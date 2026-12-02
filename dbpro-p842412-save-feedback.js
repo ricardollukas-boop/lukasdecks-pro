@@ -28,6 +28,21 @@
     if(!row)return;
     toast(T('Coming soon. This tool is still in development.','Em breve. Esta ferramenta ainda está em desenvolvimento.','Próximamente. Esta herramienta aún está en desarrollo.'),'warn');
   },true);
+  /* P84.24.22 — "Send to Estimate" forgot the deck area the drawing already calculated */
+  function wrapSend(){
+    var os=window.applyDrawingToEstimate;
+    if(typeof os!=='function'||os.__dbpArea)return false;
+    var w=function(){
+      var area=0;try{area=parseFloat(String((document.getElementById('drawAreaSqft')||{}).textContent||'').replace(/,/g,''))||0}catch(_){}
+      var ca=document.getElementById('customArea');
+      if(area>0&&ca){ca.value=String(Math.round(area*100)/100)}
+      var r=os.apply(this,arguments);
+      try{if(area>0&&ca){ca.value=String(Math.round(area*100)/100);ca.dispatchEvent(new Event('input',{bubbles:true}));if(typeof window.calc==='function')window.calc()}}catch(_){}
+      return r;
+    };
+    w.__dbpArea=true;window.applyDrawingToEstimate=w;return true;
+  }
+  if(!wrapSend()){var sn=0,siv=setInterval(function(){if(wrapSend()||++sn>40)clearInterval(siv)},250)}
   function val(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
   /* P84.24.14 — the detailed estimate did not store the chosen project status */
   function wrapCalc(){
