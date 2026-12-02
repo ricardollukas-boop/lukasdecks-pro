@@ -20,7 +20,7 @@
       actions.className='ct-actions dbpro-employee-save-actions';
       actions.appendChild(button);
     }
-    if(actions.previousElementSibling!==fields){
+    if(actions.previousElementSibling!==fields&&!card.querySelector('.dbpro-employee-permanent-actions')){
       fields.insertAdjacentElement('afterend',actions);
     }
     if(card.classList.contains('dbpro-form-open')){

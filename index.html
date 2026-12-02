@@ -80,7 +80,7 @@
   }catch(e){}
 })();
 </script>
-<script src="dbpro-config.js?v=P84.24.23"></script><link rel="stylesheet" href="dbpro-v730-estimate.css?v=730"/><link rel="stylesheet" href="dbpro-v764-package-estimate.css?v=764"/><link rel="stylesheet" href="dbpro-v772-package-rebuild.css?v=831"/><link rel="stylesheet" href="dbpro-v782-help-actions.css?v=784"/><link rel="stylesheet" href="dbpro-v732-team.css?v=732"/><link rel="stylesheet" href="dbpro-v733-profit.css?v=733"/><link rel="stylesheet" href="dbpro-v734-more.css?v=734"/><link rel="stylesheet" href="dbpro-v735-secondary.css?v=735"/><link rel="stylesheet" href="dbpro-v738-ux.css?v=738"/><link rel="stylesheet" href="dbpro-p8421210-more-tools-back-fix.css?v=8421210"/><link rel="stylesheet" href="dbpro-v741-time-entry.css?v=741"/><link rel="stylesheet" href="dbpro-v924-live-shifts.css?v=92531"/><link rel="stylesheet" href="dbpro-v742-notifications.css?v=742"/><link rel="stylesheet" href="dbpro-v743-history.css?v=743"/><link rel="stylesheet" href="dbpro-v744-payments.css?v=744"/><link rel="stylesheet" href="dbpro-v745-projects.css?v=745"/><link rel="stylesheet" href="dbpro-v746-invoice.css?v=746"/><link rel="stylesheet" href="dbpro-v757-projects-compact.css?v=757"/><meta content="no-cache" http-equiv="Cache-Control"/><meta content="rc12-p84.22.27-dashboard-final-polish" name="dbpro-build"/>
+<script src="dbpro-config.js?v=P84.24.24"></script><link rel="stylesheet" href="dbpro-v730-estimate.css?v=730"/><link rel="stylesheet" href="dbpro-v764-package-estimate.css?v=764"/><link rel="stylesheet" href="dbpro-v772-package-rebuild.css?v=831"/><link rel="stylesheet" href="dbpro-v782-help-actions.css?v=784"/><link rel="stylesheet" href="dbpro-v732-team.css?v=732"/><link rel="stylesheet" href="dbpro-v733-profit.css?v=733"/><link rel="stylesheet" href="dbpro-v734-more.css?v=734"/><link rel="stylesheet" href="dbpro-v735-secondary.css?v=735"/><link rel="stylesheet" href="dbpro-v738-ux.css?v=738"/><link rel="stylesheet" href="dbpro-p8421210-more-tools-back-fix.css?v=8421210"/><link rel="stylesheet" href="dbpro-v741-time-entry.css?v=741"/><link rel="stylesheet" href="dbpro-v924-live-shifts.css?v=92531"/><link rel="stylesheet" href="dbpro-v742-notifications.css?v=742"/><link rel="stylesheet" href="dbpro-v743-history.css?v=743"/><link rel="stylesheet" href="dbpro-v744-payments.css?v=744"/><link rel="stylesheet" href="dbpro-v745-projects.css?v=745"/><link rel="stylesheet" href="dbpro-v746-invoice.css?v=746"/><link rel="stylesheet" href="dbpro-v757-projects-compact.css?v=757"/><meta content="no-cache" http-equiv="Cache-Control"/><meta content="rc12-p84.22.27-dashboard-final-polish" name="dbpro-build"/>
 <meta charset="utf-8"/>
 <style id="dbpro-p842182-english-safe-css">
 #languageSelect,.lang-label,#dbproLangTrigger,#dbproLangModal,[data-language-selector],.language-selector,.language-switcher,.dbpro-language-picker{display:none!important}
@@ -104,9 +104,25 @@
       try{if(typeof v==='string'&&this.nodeType===1&&!this.firstElementChild&&tc.get.call(this)===v)return}catch(_){}
       tc.set.call(this,v)},configurable:true,enumerable:tc.enumerable});
     var ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+    var last=new WeakMap();
     if(ih&&ih.set)Object.defineProperty(Element.prototype,'innerHTML',{get:ih.get,set:function(v){
-      try{if(typeof v==='string'&&v.length<600&&v.indexOf('<input')<0&&v.indexOf('<select')<0&&v.indexOf('<textarea')<0&&v.indexOf('<canvas')<0&&v.indexOf('<video')<0&&ih.get.call(this)===v)return}catch(_){}
-      ih.set.call(this,v)},configurable:true,enumerable:ih.enumerable});
+      var ok=false;
+      try{if(typeof v==='string'&&v.length<1200&&v.indexOf('<input')<0&&v.indexOf('<select')<0&&v.indexOf('<textarea')<0&&v.indexOf('<canvas')<0&&v.indexOf('<video')<0){
+        ok=true;var cur=ih.get.call(this);if(cur===v)return;
+        var l=last.get(this);if(l&&l.i===v&&l.o===cur)return; /* same input as last time and nobody changed the result */
+      }}catch(_){}
+      ih.set.call(this,v);
+      try{if(ok)last.set(this,{i:v,o:ih.get.call(this)})}catch(_){}
+    },configurable:true,enumerable:ih.enumerable});
+    /* P84.24.24 — same-value id/type writes and moves to the place a node already occupies */
+    [[Element.prototype,'id'],[HTMLButtonElement.prototype,'type']].forEach(function(p){var d=Object.getOwnPropertyDescriptor(p[0],p[1]);if(!d||!d.set)return;
+      Object.defineProperty(p[0],p[1],{get:d.get,set:function(v){if(d.get.call(this)===v&&this.hasAttribute(p[1]))return;d.set.call(this,v)},configurable:true,enumerable:d.enumerable})});
+    var iae=Element.prototype.insertAdjacentElement;
+    Element.prototype.insertAdjacentElement=function(pos,el){
+      try{var q=String(pos).toLowerCase();if(el&&((q==='beforeend'&&this.lastElementChild===el&&this.lastChild===el)||(q==='afterbegin'&&this.firstElementChild===el&&this.firstChild===el)||(q==='afterend'&&this.nextSibling===el)||(q==='beforebegin'&&this.previousSibling===el)))return el}catch(_){}
+      return iae.apply(this,arguments)};
+    var ac=Node.prototype.appendChild;
+    Node.prototype.appendChild=function(n){try{if(n&&n.nodeType===1&&n.parentNode===this&&this.lastChild===n)return n}catch(_){}return ac.apply(this,arguments)};
   }catch(e){}
 })();
 </script>
@@ -13060,7 +13076,7 @@ body.dbpro-v824-menu-open{overflow:hidden!important}
 <link rel="stylesheet" href="dbpro-v932-drawing-transition.css?v=933">
 <script src="dbpro-v932-drawing-transition.js?v=933"></script>
 <link rel="stylesheet" href="dbpro-v935-single-global-home.css?v=935">
-<script src="dbpro-v935-single-global-home.js?v=935"></script>
+<script src="dbpro-v935-single-global-home.js?v=p842424"></script>
 <script src="dbpro-v936-drawing-home-navigation.js?v=936"></script>
 <script src="dbpro-select-fix-v951.js?v=951"></script>
 <link rel="stylesheet" href="dbpro-v961-team-compact.css?v=961">
@@ -13219,7 +13235,7 @@ body.dbpro-team-standard-running .dbpro-demo-badge,body.dbpro-team-standard-runn
 
 <!-- DB Pro RC1.2 P84.19.1 — restaurar botão salvar funcionário -->
 <link rel="stylesheet" href="dbpro-p84191-employee-save.css?v=84191">
-<script src="dbpro-p84191-employee-save.js?v=84191"></script>
+<script src="dbpro-p84191-employee-save.js?v=p842424"></script>
 
 <!-- DB Pro RC1.2 P84.19.2 — botão permanente salvar funcionário -->
 <link rel="stylesheet" href="dbpro-p84192-employee-save-permanent.css?v=84192">

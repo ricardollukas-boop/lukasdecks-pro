@@ -30,8 +30,8 @@
 
     var globalHome=document.getElementById('dbproGlobalHome');
     if(globalHome){
-      globalHome.setAttribute('aria-label','Back to Dashboard');
-      globalHome.setAttribute('title','Back to Dashboard');
+      if(!globalHome.getAttribute('aria-label'))globalHome.setAttribute('aria-label','Back to Dashboard');
+      if(!globalHome.getAttribute('title'))globalHome.setAttribute('title','Back to Dashboard');
     }
   }
 
