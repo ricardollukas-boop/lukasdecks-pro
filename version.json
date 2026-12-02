@@ -1,7 +1,7 @@
 {
-  "version": "P84.24.24",
-  "build": "842424",
+  "version": "P84.25.00",
+  "build": "842500",
   "released": "2026-12-02",
-  "label": "DB Pro 1.0.0 P84.24.24",
-  "name": "Audit fixes, palette, typography, EN/PT/ES"
+  "label": "DB Pro 1.0.0 P84.25.00",
+  "name": "New Team tab"
 }
