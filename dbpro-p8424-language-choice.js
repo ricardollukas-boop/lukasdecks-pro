@@ -41,9 +41,11 @@
       '#dbpLangModal{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:20px}' +
       '#dbpLangModal .box{background:#fff;border-radius:18px;padding:20px;width:min(340px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}' +
       '#dbpLangModal h3{margin:0 0 14px;font:700 18px system-ui,-apple-system,sans-serif;color:#0f172a;text-align:center}' +
-      '#dbpLangModal .opt{all:unset!important;display:flex!important;width:100%!important;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;font:600 16px system-ui,-apple-system,sans-serif;color:#0f172a}' +
-      '#dbpLangModal .opt[aria-pressed="true"]{border-color:#c2410c;background:#fff7ed}' +
+      '#dbpLangModal .opt{all:unset!important;box-sizing:border-box!important;cursor:pointer!important;display:flex!important;align-items:center!important;width:100%!important;padding:15px 16px!important;border:1.5px solid #e2e8f0!important;border-radius:12px!important;margin:0 0 9px!important;font:600 17px/1.2 system-ui,-apple-system,sans-serif!important;color:#0f172a!important;background:#fff!important}' +
+      '#dbpLangModal .opt[aria-pressed="true"]{border-color:#d97706!important;background:#fff7ed!important}' +
+      '#dbpLangModal .opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:#d97706;font-weight:800}' +
       '.dbp-ln::after{content:attr(data-n)}' +
+      '#dbpLangFlagBtn{all:unset!important;box-sizing:border-box!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;gap:6px!important;height:40px!important;padding:0 12px!important;margin-right:10px!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;font:700 13px/1 system-ui,-apple-system,sans-serif!important;vertical-align:middle!important}#dbpLangFlagBtn .dbp-ln{font-size:18px}#dbpLangFlagBtn .dbp-code{font-size:12px;letter-spacing:.04em}' +
       '#dbpLangModal .close{all:unset;cursor:pointer;display:block;text-align:center;width:100%;padding:10px;margin-top:4px;color:#64748b;font:600 14px system-ui,-apple-system,sans-serif}';
     document.head.appendChild(st);
   }
@@ -106,18 +108,21 @@
     return seg;
   }
   function moreItem(){
-    var mm = document.getElementById('moreMenu');
-    if (!mm || document.getElementById('dbpLangSegMore')) return;
-    var old = mm.querySelector('[data-more-key="language"]'); if (old) old.remove();
-    var wrap = document.createElement('div');
-    wrap.id = 'dbpLangSegMoreWrap';
-    wrap.setAttribute('data-more-key','language');
-    wrap.style.cssText = 'padding:10px 12px 2px;text-align:center';
-    var s = seg('dbpLangSegMore'); s.style.margin = '0 auto';
-    wrap.appendChild(s);
-    var head = mm.querySelector('.dbpro-more-header');
-    if (head) { wrap.removeAttribute('data-more-key'); wrap.style.cssText = 'flex:0 0 100%;width:100%;padding:10px 0 0;text-align:center'; head.style.flexWrap = 'wrap'; head.appendChild(wrap); }
-    else mm.insertBefore(wrap, mm.firstChild);
+    /* P84.24.07 — flag button in the app header, next to the version badge */
+    var old = document.getElementById('dbpLangSegMoreWrap'); if (old) old.remove();
+    var o2 = document.querySelector('#moreMenu [data-more-key="language"]'); if (o2) o2.remove();
+    if (document.getElementById('dbpLangFlagBtn')) return;
+    var badge = document.getElementById('appVersionBadge');
+    if (!badge || !badge.parentNode) return;
+    var L = cur();
+    var o = OPTS.filter(function(x){ return x.v === L; })[0] || OPTS[0];
+    var b = document.createElement('button');
+    b.id = 'dbpLangFlagBtn'; b.type = 'button';
+    b.setAttribute('translate','no');
+    b.setAttribute('aria-label', TITLE[L] + ': ' + o.name);
+    b.innerHTML = '<span class="dbp-ln" data-n="' + o.flag + '"></span><span class="dbp-ln dbp-code" data-n="' + L.toUpperCase() + '"></span>';
+    b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openModal(); });
+    badge.parentNode.insertBefore(b, badge);
   }
   setInterval(function(){ try { moreItem(); } catch(e) {} }, 1500);
 
