@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   var HK='dbproCrewHelpersV1',EK='dbproCrewEntriesV1',TABK='dbproTeamV2Tab';
-  var S={tab:'today',date:ymd(new Date()),sel:{},editId:null,person:null,week:0,open:{},confirm:null,form:{project:'',cin:'07:00',cout:'15:30',lunch:30,notes:''}};
+  var S={tab:'today',date:ymd(new Date()),sel:{},editId:null,person:null,period:'week',off:0,open:{},confirm:null,form:{project:'',cin:'07:00',cout:'15:30',lunch:30,notes:''}};
   function lang(){try{return window.__dbproLangChoice?window.__dbproLangChoice():'en'}catch(_){return 'en'}}
   function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
   function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}}
@@ -23,6 +23,13 @@
   function fh(n){if(typeof window.dbproFormatHours==='function')return window.dbproFormatHours(n);var t=Math.round((Number(n)||0)*60);return Math.floor(t/60)+'h'+(t%60?' '+(t%60)+'m':'')}
   function fdate(s,long){try{return parse(s).toLocaleDateString(lang()==='pt'?'pt-BR':lang()==='es'?'es-US':'en-US',long?{weekday:'long',month:'short',day:'numeric'}:{month:'short',day:'numeric'})}catch(_){return s}}
   function weekRange(off){var d=new Date();d.setHours(12,0,0,0);var day=d.getDay(),diff=day===0?-6:1-day;var mon=new Date(d);mon.setDate(d.getDate()+diff+off*7);var sun=new Date(mon);sun.setDate(mon.getDate()+6);return [ymd(mon),ymd(sun)]}
+  function range(){
+    var d=new Date();d.setHours(12,0,0,0);
+    if(S.period==='month'){var a=new Date(d.getFullYear(),d.getMonth()+S.off,1,12),b=new Date(a.getFullYear(),a.getMonth()+1,0,12);return [ymd(a),ymd(b)]}
+    if(S.period==='fortnight'){var idx=d.getFullYear()*24+d.getMonth()*2+(d.getDate()>15?1:0)+S.off,y=Math.floor(idx/24),r=idx-y*24,m=Math.floor(r/2),h=r%2;
+      var s=new Date(y,m,h?16:1,12),e=h?new Date(y,m+1,0,12):new Date(y,m,15,12);return [ymd(s),ymd(e)]}
+    return weekRange(S.off)}
+  function periodName(){return S.off!==0?'':S.period==='month'?T('This month','Este mês','Este mes'):S.period==='fortnight'?T('This half-month','Esta quinzena','Esta quincena'):T('This week','Esta semana','Esta semana')}
   function helpers(){return load(HK)}
   function active(){return helpers().filter(function(h){return h.status!=='inactive'})}
   function entries(){return load(EK)}
@@ -51,7 +58,7 @@
     '#dbpTeam h1{font-size:24px;font-weight:700;margin:4px 0 2px;letter-spacing:-.01em}',
     '#dbpTeam .sub{font-size:14px;color:#64748b;margin:0 0 14px}',
     '#dbpTeam .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:0 0 14px}',
-    '#dbpTeam .tabs button{appearance:none;border:0;background:transparent;border-radius:10px;min-height:44px;font:600 14px/1.1 inherit;color:#475569;cursor:pointer;padding:0 6px}',
+    '#dbpTeam .tabs button{appearance:none;border:0;background:transparent;border-radius:10px;min-height:44px;font:600 13.5px/1.15 inherit;color:#475569;cursor:pointer;padding:4px 4px}',
     '#dbpTeam .tabs button.on{background:#fff;color:#152238;box-shadow:0 1px 3px rgba(11,22,38,.14)}',
     '#dbpTeam .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(11,22,38,.04)}',
     '#dbpTeam .card h2{font-size:17px;font-weight:700;margin:0 0 2px}',
@@ -108,7 +115,7 @@
     var hrs=mins(f.cin,f.cout,f.lunch)/60,pay=0;selIds.forEach(function(id){pay+=payOf({clockIn:f.cin,clockOut:f.cout,lunch:f.lunch},byId(hs,id))});
     var h='';
     h+='<div class="card"><h2>'+(S.editId?T('Edit entry','Editar lançamento','Editar registro'):T('Log hours','Registrar horas','Registrar horas'))+'</h2><p class="hint">'+T('Pick who worked, set the times and save. One entry is created per person.','Escolha quem trabalhou, informe os horários e salve. É criado um lançamento por pessoa.','Elige quién trabajó, indica los horarios y guarda. Se crea un registro por persona.')+'</p>';
-    if(!hs.length){h+='<div class="empty">'+T('Add your people first.','Cadastre as pessoas primeiro.','Agrega primero a las personas.')+'</div><div style="height:12px"></div><button class="btn" data-a="goPeople">'+T('Go to People','Ir para Pessoas','Ir a Personas')+'</button></div>';}
+    if(!hs.length){h+='<div class="empty">'+T('Add your people first.','Cadastre as pessoas primeiro.','Agrega primero a las personas.')+'</div><div style="height:12px"></div><button class="btn" data-a="goPeople">'+T('Go to Team','Ir para Equipe','Ir a Equipo')+'</button></div>';}
     else{
       h+='<label>'+T('Who worked?','Quem trabalhou?','¿Quién trabajó?')+'</label><div class="chips">';
       if(!S.editId)h+='<button class="chip ghost" data-a="selAll">'+(selIds.length===hs.length?T('Clear','Limpar','Limpiar'):T('Everyone','Todos','Todos'))+'</button>';
@@ -159,20 +166,21 @@
     return h;
   }
   function weekData(){
-    var w=weekRange(S.week),all=helpers(),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]}).sort(function(a,b){return a.date.localeCompare(b.date)||String(a.clockIn).localeCompare(String(b.clockIn))});
+    var w=range(),all=helpers(),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]}).sort(function(a,b){return a.date.localeCompare(b.date)||String(a.clockIn).localeCompare(String(b.clockIn))});
     var people={},jobsM={},th=0,tp=0,days={};
     es.forEach(function(e){var p=byId(all,e.helperId),hh=hoursOf(e),pp=payOf(e,p),k=String(e.helperId);
       (people[k]=people[k]||{p:p,id:k,h:0,pay:0,days:{},rows:[]});people[k].h+=hh;people[k].pay+=pp;people[k].days[e.date]=1;people[k].rows.push(e);
       var j=e.project||T('No job','Sem obra','Sin obra');(jobsM[j]=jobsM[j]||{h:0,pay:0});jobsM[j].h+=hh;jobsM[j].pay+=pp;th+=hh;tp+=pp;days[e.date+'|'+k]=1});
-    return {w:w,es:es,people:Object.keys(people).map(function(k){return people[k]}).sort(function(a,b){return String(a.p&&a.p.name).localeCompare(String(b.p&&b.p.name))}),jobs:jobsM,th:th,tp:tp,days:Object.keys(days).length};
+    return {w:w,es:es,people:Object.keys(people).map(function(k){return people[k]}).sort(function(a,b){return String(a.p&&a.p.name).localeCompare(String(b.p&&b.p.name))}),jobs:jobsM,th:th,tp:tp,days:Object.keys(days).length,nd:Object.keys(es.reduce(function(o,e){o[e.date]=1;return o},{})).length};
   }
   function vPayroll(){
     var d=weekData(),h='';
-    h+='<div class="card"><div class="week"><button data-a="wkPrev" aria-label="Previous week">‹</button><b>'+esc(fdate(d.w[0]))+' – '+esc(fdate(d.w[1]))+(S.week===0?'<br><small style="font-weight:400;color:#64748b">'+T('This week','Esta semana','Esta semana')+'</small>':'')+'</b><button data-a="wkNext" aria-label="Next week"'+(S.week>=0?' disabled style="opacity:.35"':'')+'>›</button></div>';
-    h+='<div class="preview" style="margin-top:0"><div class="kpi"><span>'+T('Hours','Horas','Horas')+'</span><b>'+fh(d.th)+'</b></div><div class="kpi"><span>'+T('Workdays','Diárias','Jornadas')+'</span><b>'+d.days+'</b></div><div class="kpi pay"><span>'+T('Payroll','Folha','Nómina')+'</span><b>'+money(d.tp)+'</b></div></div>';
-    h+='<button class="btn" data-a="pdf"'+(d.es.length?'':' disabled')+'>'+T('Weekly report (PDF)','Relatório da semana (PDF)','Informe semanal (PDF)')+'</button></div>';
+    h+='<div class="card"><div class="tabs" style="margin-bottom:12px">'+[['week',T('Week','Semana','Semana')],['fortnight',T('2 weeks','Quinzena','Quincena')],['month',T('Month','Mês','Mes')]].map(function(p){return '<button data-a="period" data-v="'+p[0]+'"'+(S.period===p[0]?' class="on"':'')+'>'+p[1]+'</button>'}).join('')+'</div>';
+    h+='<div class="week"><button data-a="wkPrev" aria-label="Previous">‹</button><b>'+esc(fdate(d.w[0]))+' – '+esc(fdate(d.w[1]))+(periodName()?'<br><small style="font-weight:400;color:#64748b">'+periodName()+'</small>':'')+'</b><button data-a="wkNext" aria-label="Next"'+(S.off>=0?' disabled style="opacity:.35"':'')+'>›</button></div>';
+    h+='<div class="preview" style="margin-top:0"><div class="kpi"><span>'+T('Hours','Horas','Horas')+'</span><b>'+fh(d.th)+'</b></div><div class="kpi"><span>'+T('Workdays','Diárias','Jornadas')+'</span><b>'+d.days+'</b></div><div class="kpi pay"><span>'+T('To pay','A pagar','A pagar')+'</span><b>'+money(d.tp)+'</b></div></div><div class="preview" style="margin-top:-6px"><div class="kpi"><span>'+T('People','Pessoas','Personas')+'</span><b>'+d.people.length+'</b></div><div class="kpi"><span>'+T('Jobs','Obras','Obras')+'</span><b>'+Object.keys(d.jobs).length+'</b></div><div class="kpi"><span>'+T('Avg / day','Média / dia','Prom. / día')+'</span><b>'+money(d.nd?d.tp/d.nd:0)+'</b></div></div>';
+    h+='<button class="btn" data-a="pdf"'+(d.es.length?'':' disabled')+'>'+T('Report (PDF)','Relatório (PDF)','Informe (PDF)')+'</button></div>';
     h+='<div class="card"><h2>'+T('Pay per person','Quanto pagar a cada um','Cuánto pagar a cada uno')+'</h2><p class="hint">'+T('Tap a name to see the days.','Toque no nome para ver os dias.','Toca un nombre para ver los días.')+'</p>';
-    if(!d.people.length)h+='<div class="empty">'+T('No hours logged in this week.','Nenhuma hora lançada nesta semana.','No hay horas registradas esta semana.')+'</div>';
+    if(!d.people.length)h+='<div class="empty">'+T('No hours logged in this period.','Nenhuma hora lançada neste período.','No hay horas registradas en este período.')+'</div>';
     d.people.forEach(function(x){var nm=x.p?x.p.name:T('Removed person','Pessoa removida','Persona eliminada'),op=S.open[x.id];
       h+='<div class="item" data-a="openP" data-id="'+esc(x.id)+'" style="cursor:pointer"><div class="ava">'+esc(String(nm).charAt(0).toUpperCase())+'</div><div class="main"><b>'+esc(nm)+'</b><small>'+nDays(Object.keys(x.days).length)+' · '+fh(x.h)+' '+(op?'▴':'▾')+'</small></div><div class="amt"><b style="color:#15803d;font-size:17px">'+money(x.pay)+'</b></div></div>';
       if(op){h+='<div class="detail">';x.rows.forEach(function(e){h+=entryRow(e,x.p,false)});h+='</div>'}});
@@ -187,7 +195,7 @@
     var rows=d.people.map(function(x){var nm=x.p?x.p.name:'Removed';
       return '<tr class="p"><td colspan="5">'+esc(nm)+' <span>'+esc(x.p?(money(x.p.rate)+(x.p.payType==='daily'?'/day':'/hour')):'')+'</span></td><td>'+fhEn(x.h)+'</td><td>'+money(x.pay)+'</td></tr>'+
       x.rows.map(function(e){return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.project||'')+'</td><td>'+esc(e.clockIn||'')+'</td><td>'+esc(e.clockOut||'')+'</td><td>'+(Number(e.lunch)||0)+' min</td><td>'+fhEn(hoursOf(e))+'</td><td>'+money(payOf(e,x.p))+'</td></tr>'}).join('')}).join('');
-    var html='<!doctype html><html><head><meta charset="utf-8"><title>Crew Time Report '+d.w[0]+'</title><style>body{font:13px/1.4 Arial,Helvetica,sans-serif;color:#111;margin:28px}h1{font-size:20px;margin:0}p{margin:2px 0 14px;color:#555}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#f3f4f6;font-size:11px;text-transform:uppercase;letter-spacing:.04em}tr.p td{background:#eef4fb;font-weight:bold}tr.p span{font-weight:normal;color:#555;margin-left:8px}td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right;white-space:nowrap}.tot{margin-top:16px;display:flex;gap:28px;justify-content:flex-end;font-size:15px}.tot b{font-size:18px}@media print{body{margin:12mm}}</style></head><body><h1>'+esc(prof.company||prof.name||'Crew Time Report')+'</h1><p>Crew Time Report · '+esc(d.w[0])+' to '+esc(d.w[1])+'</p><table><thead><tr><th>Date</th><th>Job</th><th>In</th><th>Out</th><th>Lunch</th><th>Hours</th><th>Pay</th></tr></thead><tbody>'+rows+'</tbody></table><div class="tot"><div>Total hours <b>'+fhEn(d.th)+'</b></div><div>Total payroll <b>'+money(d.tp)+'</b></div></div><script>window.onload=function(){setTimeout(function(){window.print()},200)}<\/script></body></html>';
+    var html='<!doctype html><html><head><meta charset="utf-8"><title>Crew Time Report '+d.w[0]+'</title><style>body{font:13px/1.4 Arial,Helvetica,sans-serif;color:#111;margin:28px}h1{font-size:20px;margin:0}p{margin:2px 0 14px;color:#555}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#f3f4f6;font-size:11px;text-transform:uppercase;letter-spacing:.04em}tr.p td{background:#eef4fb;font-weight:bold}tr.p span{font-weight:normal;color:#555;margin-left:8px}td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right;white-space:nowrap}.tot{margin-top:16px;display:flex;gap:28px;justify-content:flex-end;font-size:15px}.tot b{font-size:18px}@media print{body{margin:12mm}}</style></head><body><h1>'+esc(prof.company||prof.name||'Crew Time Report')+'</h1><p>Crew Time Report · '+(S.period==='month'?'Month':S.period==='fortnight'?'Half-month':'Week')+' · '+esc(d.w[0])+' to '+esc(d.w[1])+'</p><table><thead><tr><th>Date</th><th>Job</th><th>In</th><th>Out</th><th>Lunch</th><th>Hours</th><th>Pay</th></tr></thead><tbody>'+rows+'</tbody></table><div class="tot"><div>Total hours <b>'+fhEn(d.th)+'</b></div><div>Total payroll <b>'+money(d.tp)+'</b></div></div><script>window.onload=function(){setTimeout(function(){window.print()},200)}<\/script></body></html>';
     var w=window.open('','_blank');
     if(!w){toast(T('Allow pop-ups to open the report.','Permita pop-ups para abrir o relatório.','Permite las ventanas emergentes para abrir el informe.'),'warn');return}
     w.document.open();w.document.write(html);w.document.close();
@@ -199,8 +207,8 @@
     var r=root();if(!r)return;
     var page=document.getElementById('crewtimePage');if(page)page.setAttribute('data-dbp-tab',S.tab);
     var act=document.activeElement,keep=act&&r.contains(act)&&(act.getAttribute('data-f')||act.getAttribute('data-p'))?{k:act.getAttribute('data-f')?'data-f':'data-p',v:act.getAttribute('data-f')||act.getAttribute('data-p'),s:act.selectionStart,e:act.selectionEnd}:null;
-    var tabs=[['today',T('Today','Hoje','Hoy')],['people',T('People','Pessoas','Personas')],['payroll',T('Payroll','Folha','Nómina')]];
-    r.innerHTML='<h1>'+T('Team','Equipe','Equipo')+'</h1><p class="sub">'+T('Log hours, manage people and see what to pay.','Registre horas, gerencie pessoas e veja quanto pagar.','Registra horas, gestiona personas y mira cuánto pagar.')+'</p><div class="tabs">'+tabs.map(function(t){return '<button data-a="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+(S.tab==='people'?vPeople():S.tab==='payroll'?vPayroll():vToday());
+    var tabs=[['people',T('Team','Equipe','Equipo')],['today',T('Log hours','Registrar horas','Registrar horas')],['payroll',T('Summary','Balanço','Balance')]];
+    r.innerHTML='<h1>'+T('Team','Equipe','Equipo')+'</h1><p class="sub">'+T('Your people, their hours and what to pay.','Suas pessoas, as horas delas e quanto pagar.','Tu gente, sus horas y cuánto pagar.')+'</p><div class="tabs">'+tabs.map(function(t){return '<button data-a="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+(S.tab==='people'?vPeople():S.tab==='payroll'?vPayroll():vToday());
     if(keep){var el=r.querySelector('['+keep.k+'="'+keep.v+'"]');if(el){try{el.focus({preventScroll:true});if(keep.s!=null&&el.setSelectionRange&&/text|tel/.test(el.type))el.setSelectionRange(keep.s,keep.e)}catch(_){}}}
   }
   function setTab(t){S.tab=t;S.confirm=null;try{localStorage.setItem(TABK,t)}catch(_){}render();if(t==='today'){try{window.ctRefreshCloudSubmissions&&window.ctRefreshCloudSubmissions()}catch(_){}}}
@@ -242,8 +250,9 @@
       case 'togP':hs=helpers();p=byId(hs,id);if(p){p.status=p.status==='inactive'?'active':'inactive';save(HK,hs);delete S.sel[id];legacy();render()}break;
       case 'delP':S.confirm='p:'+id;render();break;
       case 'delP2':save(HK,helpers().filter(function(x){return String(x.id)!==String(id)}));S.confirm=null;delete S.sel[id];legacy();toast(T('Person deleted. Past hours are kept.','Pessoa excluída. As horas já lançadas foram mantidas.','Persona eliminada. Las horas registradas se mantienen.'));render();break;
-      case 'wkPrev':S.week--;S.open={};render();break;
-      case 'wkNext':if(S.week<0){S.week++;S.open={};render()}break;
+      case 'wkPrev':S.off--;S.open={};render();break;
+      case 'wkNext':if(S.off<0){S.off++;S.open={};render()}break;
+      case 'period':S.period=v;S.off=0;S.open={};try{localStorage.setItem('dbproTeamV2Period',v)}catch(_){}render();break;
       case 'openP':S.open[id]=!S.open[id];render();break;
       case 'pdf':pdf();break;
     }
@@ -264,7 +273,7 @@
       r.addEventListener('click',onClick);r.addEventListener('input',onInput);r.addEventListener('change',onInput);
       var back=page.querySelector(':scope>.dbpro-team-back-wrap');
       if(back&&back.nextSibling)page.insertBefore(r,back.nextSibling);else page.insertBefore(r,page.firstChild);
-      try{var t=localStorage.getItem(TABK);if(t==='today'||t==='people'||t==='payroll')S.tab=t}catch(_){}
+      try{var t=localStorage.getItem(TABK);if(t==='today'||t==='people'||t==='payroll')S.tab=t;var pr=localStorage.getItem('dbproTeamV2Period');if(pr==='week'||pr==='fortnight'||pr==='month')S.period=pr}catch(_){}
     }
     page.classList.add('dbp-team-v2');document.body.classList.add('dbp-team-v2-on');
     render();return true;
