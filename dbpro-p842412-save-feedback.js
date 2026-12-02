@@ -23,7 +23,15 @@
   }
   window.dbproToast=toast;
   function val(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
+  /* P84.24.14 — the detailed estimate did not store the chosen project status */
+  function wrapCalc(){
+    var oc=window.calc;
+    if(typeof oc!=='function'||oc.__dbpStatus)return;
+    var w=function(){var o=oc.apply(this,arguments);try{if(o&&typeof o==='object'&&!o.status){var s=document.getElementById('status');o.status=(s&&s.value)||'Pending'}}catch(_){}return o};
+    w.__dbpStatus=true;window.calc=w;
+  }
   function wrap(){
+    wrapCalc();
     var orig=window.saveProject;
     if(typeof orig!=='function'||orig.__dbpSaveFeedback)return false;
     var w=function(){
@@ -35,7 +43,10 @@
         return;
       }
       var editing=false;try{editing=!!localStorage.getItem('ld_editing_project_v19')}catch(_){}
+      var st='';try{st=String((document.getElementById('status')||{}).value||'Pending').toLowerCase()}catch(_){}
       var r=orig.apply(this,arguments);
+      /* open the Projects list on the tab where the project just saved lives */
+      try{var g=(st.indexOf('paid')>=0||st.indexOf('pago')>=0)?'paid':(st.indexOf('complete')>=0||st.indexOf('final')>=0)?'done':st.indexOf('pend')>=0?'pending':'progress';window.__projectFilter=g;localStorage.setItem('dbproProjectFilter',g)}catch(_){}
       toast(editing?T('Project updated','Projeto atualizado','Proyecto actualizado'):T('Project saved','Projeto salvo','Proyecto guardado'));
       return r;
     };

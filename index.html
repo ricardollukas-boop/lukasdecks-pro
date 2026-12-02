@@ -5567,7 +5567,7 @@ const txt={
 function lang(){let l=localStorage.getItem('deckBuilderLanguageV31')||localStorage.getItem('deckBuilderLanguageV30')||'en';return l.startsWith('pt')?'pt':l.startsWith('es')?'es':'en'}
 function L(){return txt[lang()]||txt.en}
 function photoSrc(p){let x=Array.isArray(p.photos)&&p.photos[0];if(!x)return '';if(typeof x==='string')return x;return x.dataUrl||x.url||x.src||''}
-function statusGroup(p){let s=String(p.status||'').toLowerCase();if(s.includes('paid')||s.includes('pago'))return 'paid';if(s.includes('complete')||s.includes('final'))return 'done';if(s.includes('pending')||s.includes('pend'))return 'pending';return 'progress'}
+function statusGroup(p){let s=String(p.status||'Pending').toLowerCase();if(s.includes('paid')||s.includes('pago'))return 'paid';if(s.includes('complete')||s.includes('final'))return 'done';if(s.includes('pending')||s.includes('pend'))return 'pending';return 'progress'}
 window.__projectFilter=localStorage.getItem('dbproProjectFilter')||'progress';
 window.setProjectPremiumFilter=function(v){window.__projectFilter=v;localStorage.setItem('dbproProjectFilter',v);renderProjects()}
 window.openProjectMore=function(id){let p=getP().find(x=>String(x.id)===String(id));if(!p)return;let actions=[{label:'Copy',fn:()=>duplicateProject(id)},{label:'Delete',fn:()=>delP(id)}];if(['Completed','Paid'].includes(normalizeProjectStatus(p.status)))actions.splice(1,0,{label:'Restore',fn:()=>restoreProject(id)});let m=document.createElement('div');m.id='appCustomDialog';m.innerHTML='<div class="app-dialog-backdrop" style="position:fixed;inset:0;background:rgba(15,23,42,.52);z-index:99998"></div><div class="app-dialog-card" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(92vw,480px);background:#fff;border-radius:24px;padding:18px;z-index:99999;box-shadow:0 24px 70px rgba(0,0,0,.28)"><h3 style="margin:0 0 12px">'+esc(p.project||'Project')+'</h3>'+actions.map((a,i)=>'<button class="'+(a.label==='Delete'?'danger':'secondary')+'" data-i="'+i+'" style="width:100%;margin-top:10px">'+a.label+'</button>').join('')+'<button class="secondary" data-close style="width:100%;margin-top:10px">Close</button></div>';document.body.appendChild(m);m.querySelector('.app-dialog-backdrop').onclick=closeAppDialog;m.querySelector('[data-close]').onclick=closeAppDialog;m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{let a=actions[+b.dataset.i];closeAppDialog();a.fn()})}
@@ -14944,6 +14944,6 @@ body.trial-locked #trialExpiredBox .paywall-refresh{margin-top:9px!important;fon
 <script id="dbpro-p842319-access-gate" src="dbpro-p842319-access-gate.js?audit=842320&v=P84.23.19"></script>
 
 <script src="dbpro-p842320-safe-backup.js?v=P84.23.20"></script>
-<script src="dbpro-p8424-i18n.js?v=p842413"></script>
+<script src="dbpro-p8424-i18n.js?v=p842414"></script>
 <script src="dbpro-p8424-language-choice.js?v=p842408"></script>
-<script src="dbpro-p842412-save-feedback.js?v=p842412"></script>
+<script src="dbpro-p842412-save-feedback.js?v=p842414"></script>
