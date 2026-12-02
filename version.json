@@ -1,7 +1,7 @@
 {
-  "version": "P84.24.04",
-  "build": "842404",
+  "version": "P84.24.17",
+  "build": "842417",
   "released": "2026-12-02",
-  "label": "DB Pro 1.0.0 P84.24.04",
-  "name": "Translations EN/PT/ES"
+  "label": "DB Pro 1.0.0 P84.24.17",
+  "name": "Audit fixes, palette, typography, EN/PT/ES"
 }

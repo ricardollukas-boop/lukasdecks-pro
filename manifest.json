@@ -1,6 +1,6 @@
 {
   "id": "/",
-  "name": "DB Pro \u2013 Deck Builder Pro",
+  "name": "DB Pro – Deck Builder Pro",
   "short_name": "DB Pro",
   "description": "Professional app for estimates, projects, drawings, crew management, and reports for deck construction.",
   "start_url": "./?release=p84.23.20",
@@ -37,5 +37,5 @@
   ],
   "prefer_related_applications": false,
   "screenshots": [],
-  "version": "P84.23.21"
+  "version": "P84.24.17"
 }
