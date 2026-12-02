@@ -83,7 +83,7 @@
     '#dbpHelp ol{margin:0;padding:0;list-style:none;counter-reset:s}#dbpHelp li{counter-increment:s;display:flex;gap:10px;padding:10px 0;border-top:1px solid #e2e8f0;font-size:15px;line-height:1.4;color:#0f172a}'+
     '#dbpHelp li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#e3f0fc;color:#1565c0;font-weight:700;font-size:14px;display:grid;place-items:center}'+
     '#dbpHelp .b{display:block;width:100%;min-height:50px;border-radius:14px;font-size:16px;font-weight:700;margin-top:12px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a}#dbpHelp .b.pri{background:#1976d2;border-color:#1976d2;color:#fff}'+
-    '.dbp-help-bar{display:flex!important;align-items:center!important}.dbp-help-bar .dbpro-p842196-help.dbp-help-inline{position:static!important;margin:0 10px 0 auto!important;flex:none!important}.dbp-help-bar .dbpro-p842196-help.dbp-help-inline+.dbpro-page-assistant{margin-left:0!important}';
+    '.dbp-help-bar{display:flex!important;align-items:center!important}.dbp-help-bar .dbpro-p842196-help.dbp-help-inline{position:static!important;margin:0 0 0 auto!important;flex:none!important}.dbp-help-bar .dbpro-p842196-help.dbp-help-inline+.dbpro-page-assistant{margin-left:0!important}';
     document.head.appendChild(st);
   }
   function close(){var m=document.getElementById('dbpHelp');if(m)m.remove()}
@@ -101,6 +101,7 @@
   window.dbproOpenHelp=open;
   function mk(){var b=document.createElement('button');b.type='button';b.className='dbpro-p842196-help dbp-help-inline';b.textContent='?';return b}
   function ensure(){
+    document.querySelectorAll('.dbpro-page-assistant').forEach(function(r){if(r.style.getPropertyValue('display')!=='none')r.style.setProperty('display','none','important')});
     Object.keys(H).forEach(function(id){var page=document.getElementById(id);if(!page)return;var b;
       var bar=page.querySelector(':scope > .dbpro-secondary-actionbar')||(id==='crewtimePage'?page.querySelector(':scope > .dbpro-team-back-wrap'):null);
       if(bar){b=bar.querySelector('.dbpro-p842196-help');if(!b){b=mk();var rb=bar.querySelector('.dbpro-page-assistant');if(rb)bar.insertBefore(b,rb);else bar.appendChild(b)}bar.classList.add('dbp-help-bar')}
@@ -110,7 +111,7 @@
   /* document capture runs before the button's own listener, so every "?" opens the same sheet */
   document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.dbpro-p842196-help');if(!b)return;var page=b.closest('.page,[id$="Page"]');if(!page||!H[page.id])return;e.preventDefault();e.stopImmediatePropagation();open(page.id)},true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  function start(){css();ensure();setInterval(function(){if(!document.hidden)ensure()},1200)}
+  function start(){css();ensure();var q=0;try{new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;if(document.querySelector('.dbpro-secondary-actionbar:not(.dbp-help-bar),.dbpro-secondary-actionbar.dbp-help-bar:not(:has(.dbpro-p842196-help))'))ensure()})}).observe(document.body,{childList:true,subtree:true})}catch(_){}setInterval(function(){if(!document.hidden)ensure()},1200)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-  document.addEventListener('click',function(){setTimeout(ensure,120)},false);
+  document.addEventListener('click',function(){setTimeout(ensure,120);setTimeout(ensure,500)},false);
 })();
