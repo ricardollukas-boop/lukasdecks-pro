@@ -29,7 +29,7 @@
     var nodes=page.querySelectorAll('section,div');
     for(var i=0;i<nodes.length;i++){
       var text=(nodes[i].textContent||'').toLowerCase();
-      if((text.indexOf('central of inteligência')>=0||text.indexOf('intelligence center')>=0) && usable(nodes[i])){
+      if((text.indexOf('central de inteligência')>=0||text.indexOf('intelligence center')>=0) && usable(nodes[i])){
         return nodes[i].closest('.dbpro-intelligence')||nodes[i];
       }
     }
@@ -162,7 +162,7 @@
       'Total em Tempo Real':'Live Total','Calculadora de Lucro do Deck':'Deck Profit Calculator',
       'Calculadora de Lucro do Deck':'Deck Profit Calculator','Ver equipes e links':'View Teams and Links',
       'O que é':'What it is','Benefício':'Benefit','Quando usar':'When to use',
-      'Indicador do painel':'Dashboard Indicator','Central of Inteligência':'Intelligence Center',
+      'Indicador do painel':'Dashboard Indicator','Central de Inteligência':'Intelligence Center',
       'Central de Inteligência':'Intelligence Center','Status dos Projetos':'Project Status',
       'Ações rápidas':'Quick Actions','Projetos recentes':'Recent Projects','Resumo financeiro':'Financial Summary',
       'Pendente':'Pending','Agendado':'Scheduled','Em andamento':'In Progress','Finalizando':'Finishing',

@@ -36,7 +36,7 @@
   }
   function notifyProtected(){
     var pt=String(localStorage.getItem('deckBuilderLanguageV31')||localStorage.getItem('dbproLanguage')||document.documentElement.lang||'').toLowerCase().startsWith('pt');
-    var text=pt?'O DB Pro bloqueou uma tentativa automática of remover registros. Seus dados foram preservados.':'DB Pro blocked an automatic attempt to remove records. Your data was preserved.';
+    var text=pt?'O DB Pro bloqueou uma tentativa automática de remover registros. Seus dados foram preservados.':'DB Pro blocked an automatic attempt to remove records. Your data was preserved.';
     try{if(window.toast)window.toast(text);else console.warn(text);}catch(_){console.warn(text);}
   }
 

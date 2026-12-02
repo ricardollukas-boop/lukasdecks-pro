@@ -5,9 +5,9 @@ window.TUTORIALS = {
   "create-project":{en:["Open New Estimate","Enter customer and project name","Add dimensions, rates and scope","Review the estimate summary","Tap Save Project"],pt:["Abra Novo Orçamento","Informe cliente e nome do projeto","Adicione medidas, valores e escopo","Revise o resumo do orçamento","Toque em Salvar Projeto"]},
   "payments-extras":{en:["Open Projects","Open Project Finance","Tap Register payment","Enter the partial payment","Use Add extra service when needed"],pt:["Abra Projetos","Abra o Financeiro do Projeto","Toque em Registrar pagamento","Informe o pagamento parcial","Use Adicionar serviço extra quando precisar"]},
   "project-status":{en:["Open Projects","Use the status selector","Choose Pending, In Progress or Finalizing","Select Paid when the project is complete","Paid projects appear in Paid & Completed Projects"],pt:["Abra Projetos","Use o seletor of status","Escolha Pendente, Em Andamento ou Finalizando","Selecione Pago quando o projeto estiver completo","Projetos pagos aparecem em Pagos e Finalizados"]},
-  "deck-drawing":{en:["Open Deck Drawing","Choose Side or Stairs","Use Straight, 15° angle snap or Free angle","Add Rectangle, Circle or Triangle when needed","Send the drawing values to the estimate"],pt:["Abra Desenho do Deck","Escolha Lado ou Escadas","Use Reto, ângulo of 15° ou ângulo livre","Adicione Retângulo, Círculo ou Triângulo quando precisar","Envie os valores do desenho para o orçamento"]},
+  "deck-drawing":{en:["Open Deck Drawing","Choose Side or Stairs","Use Straight, 15° angle snap or Free angle","Add Rectangle, Circle or Triangle when needed","Send the drawing values to the estimate"],pt:["Abra Desenho do Deck","Escolha Lado ou Escadas","Use Reto, ângulo de 15° ou ângulo livre","Adicione Retângulo, Círculo ou Triângulo quando precisar","Envie os valores do desenho para o orçamento"]},
   "create-invoice":{en:["Open Invoice","Select the saved project","Confirm customer and description","Review total, paid amount and balance","Generate or share the invoice"],pt:["Abra Fatura","Selecione o projeto salvo","Confirme cliente e descrição","Revise total, valor pago e saldo","Gere ou compartilhe a fatura"]},
-  "calculators":{en:["Open Calculator","Use Board Calculator, Joist Calculator or Concrete Footings","Enter job measurements","Review the instant result","Tap Use in Estimate"],pt:["Abra Calculadora","Use Calculadora de Tábuas, Joists ou Sapatas of Concreto","Informe as medidas do serviço","Confira o resultado instantâneo","Toque em Use in Estimate"]}
+  "calculators":{en:["Open Calculator","Use Board Calculator, Joist Calculator or Concrete Footings","Enter job measurements","Review the instant result","Tap Use in Estimate"],pt:["Abra Calculadora","Use Calculadora de Tábuas, Joists ou Sapatas de Concreto","Informe as medidas do serviço","Confira o resultado instantâneo","Toque em Use in Estimate"]}
 };
 window._tutorialTimer=null;
 window.playTutorial=function(key){
@@ -75,7 +75,7 @@ window.updateTutorialLanguage = function(){
   var langEl = document.getElementById('languageSelect') || document.querySelector('.lang-select');
   var isPt = langEl && String(langEl.value || '').toLowerCase().indexOf('pt') === 0;
   var map = {
-    tutorialsTitle: isPt ? 'Vídeos Tutoriais' : 'Tutorial Videos',
+    tutorialsTitle: isPt ? 'Tutoriais' : 'Tutorials',
     tutorialsSubtitle: isPt ? 'Guias visuais rápidos para aprender as principais funções do app.' : 'Quick visual guides to learn the main app functions.',
     tutorialsBadge: isPt ? 'Guias Rápidos' : 'Quick Guides',
     tutorialsNote: isPt ? 'Tutoriais visuais integrados funcionam diretamente dentro do app.' : 'Built-in visual tutorials work directly inside the app.'

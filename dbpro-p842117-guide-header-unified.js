@@ -11,7 +11,7 @@
 
     var all=textOf(sheet).toLowerCase();
     if(all.indexOf('novo orçamento')!==-1 || all.indexOf('new estimate')!==-1){
-      return 'Treinamento of Novo Orçamento';
+      return 'Treinamento de Novo Orçamento';
     }
     if(all.indexOf('dashboard')!==-1 || all.indexOf('guia interativo')!==-1){
       return 'Guia Interativo do DB Pro';
@@ -20,7 +20,7 @@
       return 'Calculadora de Lucro do Deck';
     }
     if(all.indexOf('equipe')!==-1 || all.indexOf('team manager')!==-1){
-      return 'Gerenciador of Equipe';
+      return 'Gerenciador de Equipe';
     }
     return 'Treinamento DB Pro';
   }

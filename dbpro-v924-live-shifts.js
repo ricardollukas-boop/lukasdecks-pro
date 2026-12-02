@@ -38,7 +38,7 @@
    if(!editor||String(editor.id)!==String(e.id))return'';
    const type=editor.action;
    const isBreak=type==='break', isResume=type==='resume', isFinish=type==='finish';
-   const title=isBreak?t('Informar início do almoço','Enter lunch start'):isResume?t('Informar retorno do almoço','Enter lunch return'):t('Informar horário of saída','Enter clock-out time');
+   const title=isBreak?t('Informar início do almoço','Enter lunch start'):isResume?t('Informar retorno do almoço','Enter lunch return'):t('Informar horário de saída','Enter clock-out time');
    const label=isBreak?t('Início do almoço','Lunch start'):isResume?t('Retorno do almoço','Lunch return'):t('Saída','Clock out');
    const quick=isResume&&e.liveBreakStart?`<div class="ct-lunch-quick"><div class="ct-lunch-quick-title">${t('Duração do almoço','Lunch duration')}</div><div class="ct-lunch-options"><button type="button" data-lunch-duration="30"><b>30</b><span>${t('minutos','minutes')}</span></button><button type="button" data-lunch-duration="60"><b>1</b><span>${t('hora','hour')}</span></button><button type="button" data-lunch-custom><b>✎</b><span>${t('Personalizado','Custom')}</span></button></div><p class="ct-lunch-preview" data-lunch-preview>${t('Início do almoço','Lunch start')}: <strong>${esc(e.liveBreakStart)}</strong></p></div>`:'';
    return `<div class="ct-live-editor" data-editor-for="${esc(e.id)}"><div class="ct-live-editor-title">${title}</div>${quick}<label class="ct-live-time-label">${label}<input type="text" readonly inputmode="none" class="ct-live-time db-time-input" data-live-time data-dbpro-timepicker data-time-title="${esc(title)}" autocomplete="off" aria-label="${label}" placeholder="${t('Selecionar horário','Select time')}"></label><div class="ct-live-editor-actions"><button type="button" data-editor-cancel>${t('Cancelar','Cancel')}</button><button type="button" class="save" data-editor-save="${type}">${t('Salvar horário','Save time')}</button></div></div>`;
@@ -75,7 +75,7 @@
    if(action==='break'&&last?.end&&value<toMinutes(last.end))return t('O almoço não pode começar antes do retorno anterior.','Lunch cannot start before the previous return.');
    if(action==='resume'&&e.liveBreakStart&&value<toMinutes(e.liveBreakStart))return t('O retorno não pode ser anterior ao início do almoço.','Return cannot be before lunch start.');
    if(action==='finish'){
-     if(e.liveState==='break')return t('Informe primeiro o horário of retorno do almoço.','Enter the lunch return time first.');
+     if(e.liveState==='break')return t('Informe primeiro o horário de retorno do almoço.','Enter the lunch return time first.');
      if(last?.end&&value<toMinutes(last.end))return t('A saída não pode ser anterior ao retorno do almoço.','Clock-out cannot be before lunch return.');
    }
    return'';

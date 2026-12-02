@@ -11,7 +11,7 @@
       'Total em Tempo Real':'Live Total','Calculadora de Lucro do Deck':'Deck Profit Calculator',
       'Calculadora de Lucro do Deck':'Deck Profit Calculator','Ver equipes e links':'View teams and links',
       'O que é':'What it is','Benefício':'Benefit','Quando usar':'When to use',
-      'Indicador do painel':'Dashboard indicator','Central of Inteligência':'Intelligence Center',
+      'Indicador do painel':'Dashboard indicator','Central de Inteligência':'Intelligence Center',
       'Central de Inteligência':'Intelligence Center','Status dos Projetos':'Project Status',
       'Ações rápidas':'Quick Actions','Projetos recentes':'Recent Projects','Resumo financeiro':'Financial Summary'
     };

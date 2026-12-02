@@ -17,7 +17,7 @@
     'Análise do projeto':'Project Analysis',
     'Análise de projeto':'Project Analysis',
     'Sugestões de melhoria':'Project Recommendations',
-    'Sugestões of melhoria':'Project Recommendations',
+    'Sugestões de melhoria':'Project Recommendations',
     'Verificação estrutural':'Structural Review',
     'Revisão do orçamento':'Estimate Review',
     'Revisar':'Review',

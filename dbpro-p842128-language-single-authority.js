@@ -14,7 +14,7 @@ const LABELS={
 const ALIASES=[
  ['novo orçamento','new estimate','nuevo presupuesto','nouveau devis','nuovo preventivo'],
  ['criar fatura','criar invoice','create invoice','crear factura','créer une facture','crea fattura'],
- ['calculadora de lucro','profit calculator','calculadora de ganancias','calculateur of bénéfice','calcolatore profitto'],
+ ['calculadora de lucro','profit calculator','calculadora de ganancias','calculateur de bénéfice','calcolatore profitto'],
  ['desenho do deck','desenho do Deck','deck drawing','deck designer','dibujo del deck','diseño del deck','conception de terrasse','progettazione deck']
 ];
 function canon(x){return String(x||'').replace(/\s+/g,' ').trim().toLocaleLowerCase()}

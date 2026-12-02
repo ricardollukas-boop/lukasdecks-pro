@@ -62,7 +62,7 @@
       const result=await call('authenticate',{reason:t('Entrar no DB Pro','Sign in to DB Pro')});
       if(!result||!result.access_token||!result.refresh_token) throw new Error(t('Sessão biométrica não encontrada. Entre com a senha e ative novamente.','Biometric session was not found. Sign in with your password and enable it again.'));
       const client=window.DBP_SUPABASE_CLIENT;
-      if(!client||!client.auth) throw new Error(t('Serviço of login indisponível.','Sign-in service unavailable.'));
+      if(!client||!client.auth) throw new Error(t('Serviço de login indisponível.','Sign-in service unavailable.'));
       const out=await client.auth.setSession({access_token:result.access_token,refresh_token:result.refresh_token});
       if(out.error) throw out.error;
       location.reload();

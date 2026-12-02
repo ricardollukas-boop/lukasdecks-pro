@@ -118,7 +118,7 @@
     'Confirmation email sent again. Check Inbox, Spam, Promotions and Updates.':'E-mail de confirmação enviado novamente. Verifique Caixa de entrada, Spam, Promoções e Atualizações.',
     'Enter email and password.':'Digite e-mail e senha.',
     'After 3 incorrect attempts, reset your password to regain access.':'Após 3 tentativas incorretas, redefina sua senha para recuperar o acesso.',
-    'Enter your email to receive a secure password reset link.':'Digite seu e-mail para receber um link seguro of redefinição of senha.',
+    'Enter your email to receive a secure password reset link.':'Digite seu e-mail para receber um link seguro de redefinição de senha.',
     'Password reset email sent. Check Inbox, Spam, Promotions and Updates.':'E-mail para redefinir a senha enviado. Verifique Caixa de entrada, Spam, Promoções e Atualizações.',
     'Create a new password to regain access to your account.':'Crie uma nova senha para recuperar o acesso à sua conta.',
     'Your password was updated successfully. You can now sign in.':'Sua senha foi atualizada com sucesso. Agora você pode entrar.',

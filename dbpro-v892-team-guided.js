@@ -158,7 +158,7 @@
       reports:{en:'Reports & Payroll',pt:'Relatórios e folha','pt-PT':'Relatórios e salários',es:'Informes y nómina',fr:'Rapports et paie',it:'Rapporti e paghe'},
       remember:{en:'Remember my choice',pt:'Lembrar minha escolha','pt-PT':'Memorizar a minha escolha',es:'Recordar mi elección',fr:'Mémoriser mon choix',it:'Ricorda la mia scelta'},
       rememberHint:{en:'Next time, open directly in the selected function.',pt:'Na próxima vez, abrir direto na função escolhida.','pt-PT':'Da próxima vez, abrir diretamente na função escolhida.',es:'La próxima vez, abrir directamente la función elegida.',fr:'La prochaine fois, ouvrir directement la fonction choisie.',it:'La prossima volta, apri direttamente la funzione scelta.'},
-      change:{en:'Change starting function',pt:'Trocar função inicial','pt-PT':'Alterar função inicial',es:'Cambiar función inicial',fr:'Changer la fonction of démarrage',it:'Cambia funzione iniziale'}
+      change:{en:'Change starting function',pt:'Trocar função inicial','pt-PT':'Alterar função inicial',es:'Cambiar función inicial',fr:'Changer la fonction de démarrage',it:'Cambia funzione iniziale'}
     };
     return (D[key]&&D[key][L])||(D[key]&&D[key].en)||key;
   }
