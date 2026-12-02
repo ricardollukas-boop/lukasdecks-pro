@@ -6,7 +6,7 @@
 (function(){
   'use strict';
   var HK='dbproCrewHelpersV1',EK='dbproCrewEntriesV1',CK='dbproTeamV2Crews',TABK='dbproTeamV3Tab',MINE='mine';
-  var S={tab:'mine',date:ymd(new Date()),sel:{},editId:null,person:null,crewForm:null,logCrew:null,showLink:false,period:'week',off:0,open:{},confirm:null,day:ymd(new Date()),form:{project:'',h:'8',m:'0'}};
+  var S={tab:'mine',date:ymd(new Date()),sel:{},editId:null,person:null,crewForm:null,logCrew:null,showLink:false,period:'week',off:0,open:{},confirm:null,day:ymd(new Date()),form:{project:'',ih:'7',im:'00',ia:'AM',oh:'3',om:'30',oa:'PM',lunch:'30'}};
   function lang(){try{return window.__dbproLangChoice?window.__dbproLangChoice():'en'}catch(_){return 'en'}}
   function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
   function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}}
@@ -87,6 +87,7 @@
     '#dbpTeam input:focus,#dbpTeam select:focus{outline:2px solid #1677d2;outline-offset:1px;border-color:#1677d2}',
     '#dbpTeam .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
     '#dbpTeam input.big{font-size:26px;font-weight:700;text-align:center;min-height:60px}',
+    '#dbpTeam .trow{display:grid;grid-template-columns:1fr auto 1fr 72px;gap:8px;align-items:center}','#dbpTeam .trow i{font-style:normal;font-size:26px;font-weight:700;color:#475569}','#dbpTeam .ampm{min-height:60px;border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-size:18px;font-weight:700}',
     '#dbpTeam .stepper{display:grid;grid-template-columns:54px 54px 1fr 54px 54px;gap:6px;align-items:stretch}',
     '#dbpTeam .stp{appearance:none;border:1px solid #cbd5e1;background:#f8fafc;color:#152238;border-radius:12px;min-height:54px;height:54px;margin:0;font:700 15px inherit;cursor:pointer;padding:0;touch-action:manipulation}',
     '#dbpTeam .stp:active{background:#dbeafe;border-color:#1677d2}',
@@ -146,12 +147,18 @@
   }
   function entryRow(e,p,first){
     var c=S.confirm==='e:'+e.id;
-    return '<div class="item'+(first?' first':'')+'"><div class="main"><b>'+esc(p?p.name:T('Removed person','Pessoa removida','Persona eliminada'))+(e.source==='crew-link'?'<span class="tag lead">'+T('sent by leader','enviado pelo líder','enviado por el líder')+'</span>':'')+'</b><small>'+esc(e.project||T('No job','Sem obra','Sin obra'))+'</small>'+
+    return '<div class="item'+(first?' first':'')+'"><div class="main"><b>'+esc(p?p.name:T('Removed person','Pessoa removida','Persona eliminada'))+(e.source==='crew-link'?'<span class="tag lead">'+T('sent by leader','enviado pelo líder','enviado por el líder')+'</span>':'')+'</b><small>'+esc(e.project||T('No job','Sem obra','Sin obra'))+'</small><small>'+esc(ft(e.clockIn)+' – '+ft(e.clockOut)+(Number(e.lunch)?' · '+T('lunch','almoço','almuerzo')+' '+Number(e.lunch)+' min':''))+'</small>'+
       '<div class="acts"><button class="btn soft sm" data-a="editE" data-id="'+esc(e.id)+'">'+T('Edit','Editar','Editar')+'</button>'+(c?'<button class="btn danger sm" data-a="delE2" data-id="'+esc(e.id)+'">'+T('Confirm delete','Confirmar exclusão','Confirmar')+'</button>':'<button class="btn soft sm" data-a="delE" data-id="'+esc(e.id)+'">'+T('Delete','Excluir','Eliminar')+'</button>')+'</div></div>'+
       '<div class="amt"><b>'+fh(hoursOf(e))+'</b><small>'+money(payOf(e,p))+'</small></div></div>';
   }
-  function fmins(){var f=S.form,h=Math.max(0,Math.min(23,parseInt(f.h,10)||0)),m=Math.max(0,Math.min(59,parseInt(f.m,10)||0));return h*60+m}
-  function times(){var tm=Math.min(fmins(),16*60+59),e=7*60+tm;return {cin:'07:00',cout:String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0'),lunch:0}}
+  function t24(h,m,a){h=Math.max(0,Math.min(23,parseInt(h,10)||0));m=Math.max(0,Math.min(59,parseInt(m,10)||0));if(h<=12){if(a==='PM'&&h<12)h+=12;if(a==='AM'&&h===12)h=0}return h*60+m}
+  function p2(n){return String(n).padStart(2,'0')}
+  function hm(x){return p2(Math.floor(x/60))+':'+p2(x%60)}
+  function flunch(){return Math.max(0,Math.min(600,parseInt(S.form.lunch,10)||0))}
+  function times(){var f=S.form;return {cin:hm(t24(f.ih,f.im,f.ia)),cout:hm(t24(f.oh,f.om,f.oa)),lunch:flunch()}}
+  function fmins(){var t=times();return mins(t.cin,t.cout,t.lunch)}
+  function t12(v){var a=String(v||'').split(':').map(Number);if(a.length<2||isNaN(a[0]))return null;var h=a[0],m=a[1]||0;return {h:String(h%12||12),m:p2(m),a:h>=12?'PM':'AM'}}
+  function ft(v){var t=t12(v);return t?t.h+':'+t.m+' '+t.a:''}
   function ftime(v){var p=String(v||'').split(':').map(Number);if(p.length<2||isNaN(p[0]))return '--:--';if(lang()!=='en')return String(p[0]).padStart(2,'0')+':'+String(p[1]).padStart(2,'0');var h=p[0]%12||12;return h+':'+String(p[1]).padStart(2,'0')+' '+(p[0]<12?'AM':'PM')}
   function stepper(key,label,val){
     function b(d,txt){return '<button type="button" class="stp" data-a="step" data-k="'+key+'" data-v="'+d+'" aria-label="'+esc(label+' '+txt)+'">'+txt+'</button>'}
@@ -160,7 +167,7 @@
   function logCard(cid){
     var hs=activeIn(cid),all=helpers(),f=S.form,h='';
     var ids=hs.filter(function(x){return S.sel[x.id]}).map(function(x){return x.id});
-    var tt=times(),hrs=fmins()/60,pay=0;ids.forEach(function(id){pay+=payOf({clockIn:tt.cin,clockOut:tt.cout,lunch:0},byId(hs,id))});
+    var tt=times(),hrs=fmins()/60,pay=0;ids.forEach(function(id){pay+=payOf({clockIn:tt.cin,clockOut:tt.cout,lunch:tt.lunch},byId(hs,id))});
     h+='<div class="card"><h2>'+(S.editId?T('Edit entry','Editar lançamento','Editar registro'):T('Log hours','Marcar horas','Registrar horas'))+(cid!==MINE?' · '+esc(crewName(cid)):'')+'</h2>';
     if(!hs.length){h+='<p class="hint">'+T('Add the first person to start logging hours.','Adicione a primeira pessoa para começar a marcar as horas.','Agrega a la primera persona para empezar a registrar horas.')+'</p><button class="btn" data-a="newP" data-v="'+esc(cid)+'">+ '+T('Add person','Adicionar pessoa','Agregar persona')+'</button>'+(cid!==MINE?'<div style="height:8px"></div><button class="btn soft" data-a="closeLog">'+T('Back','Voltar','Volver')+'</button>':'')+'</div>';return h}
     h+='<p class="hint">'+T('Pick who worked, enter the hours and save.','Escolha quem trabalhou, coloque as horas e salve.','Elige quién trabajó, pon las horas y guarda.')+'</p>';
@@ -169,7 +176,10 @@
     hs.forEach(function(p){if(S.editId&&!S.sel[p.id])return;h+='<button class="chip'+(S.sel[p.id]?' on':'')+'" data-a="sel" data-id="'+esc(p.id)+'"'+(S.editId?' disabled':'')+'>'+esc(p.name)+'</button>'});
     h+='</div>';
     h+='<div class="row2"><div><label>'+T('Date','Data','Fecha')+'</label><input type="date" data-f="date" value="'+esc(S.date)+'"></div><div><label>'+T('Job','Obra','Obra')+'</label><input type="text" list="dbpTeamJobs" data-f="project" placeholder="'+T('Job name','Nome da obra','Nombre de la obra')+'" value="'+esc(f.project)+'"><datalist id="dbpTeamJobs">'+jobs().map(function(j){return '<option value="'+esc(j)+'">'}).join('')+'</datalist></div></div>';
-    h+='<div class="row2"><div><label>'+T('Hours','Horas','Horas')+'</label><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="23" data-f="h" value="'+esc(f.h)+'" class="big"></div><div><label>'+T('Minutes','Minutos','Minutos')+'</label><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="59" data-f="m" value="'+esc(f.m)+'" class="big"></div></div>';
+    function tf(lbl,kh,km,ka){return '<label>'+lbl+'</label><div class="trow"><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="23" data-f="'+kh+'" value="'+esc(f[kh])+'" class="big" placeholder="'+T('hour','hora','hora')+'"><i>:</i><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="59" data-f="'+km+'" value="'+esc(f[km])+'" class="big" placeholder="min"><button type="button" class="ampm" data-a="ampm" data-v="'+ka+'">'+esc(f[ka])+'</button></div>'}
+    h+=tf(T('Clock in','Entrada','Entrada'),'ih','im','ia');
+    h+='<label>'+T('Lunch (minutes)','Almoço (minutos)','Almuerzo (minutos)')+'</label><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="600" data-f="lunch" value="'+esc(f.lunch)+'" class="big">';
+    h+=tf(T('Clock out','Saída','Salida'),'oh','om','oa');
     h+='<div class="preview" data-prev="1"><div class="kpi"><span>'+T('People','Pessoas','Personas')+'</span><b>'+ids.length+'</b></div><div class="kpi"><span>'+T('Each','Cada um','Cada uno')+'</span><b>'+fh(hrs)+'</b></div><div class="kpi pay"><span>'+T('Pay','A pagar','A pagar')+'</span><b>'+money(pay)+'</b></div></div>';
     h+='<button class="btn orange" data-a="saveDay" data-v="'+esc(cid)+'">'+(S.editId?T('Save changes','Salvar alterações','Guardar cambios'):T('Save hours','Salvar horas','Guardar horas'))+'</button>';
     if(S.editId)h+='<div style="height:8px"></div><button class="btn soft" data-a="cancelEdit">'+T('Cancel','Cancelar','Cancelar')+'</button>';
@@ -298,11 +308,11 @@
   function saveDay(cid){
     var f=S.form,hs=activeIn(cid),ids=hs.filter(function(h){return S.sel[h.id]}).map(function(h){return h.id});
     if(!ids.length)return toast(T('Select at least one person.','Selecione pelo menos uma pessoa.','Selecciona al menos una persona.'),'warn');
-    if(fmins()<=0)return toast(T('Enter the hours worked.','Coloque as horas trabalhadas.','Pon las horas trabajadas.'),'warn');
+    if(fmins()<=0)return toast(T('Check clock in, lunch and clock out.','Confira entrada, almoço e saída.','Revisa entrada, almuerzo y salida.'),'warn');
     var tt=times();
     var es=entries();
-    if(S.editId){var e=byId(es,S.editId);if(e){e.date=S.date;e.project=String(f.project||'').trim();e.clockIn=tt.cin;e.clockOut=tt.cout;e.lunch=0}save(EK,es);S.editId=null;S.sel={};toast(T('Entry updated','Lançamento atualizado','Registro actualizado'))}
-    else{var dup=0;ids.forEach(function(id){if(es.some(function(x){return x.date===S.date&&String(x.helperId)===String(id)&&String(x.project||'')===String(f.project||'').trim()&&mins(x.clockIn,x.clockOut,x.lunch)===fmins()})){dup++;return}es.push({id:uid(),helperId:id,date:S.date,project:String(f.project||'').trim(),clockIn:tt.cin,clockOut:tt.cout,lunch:0,notes:''})});save(EK,es);
+    if(S.editId){var e=byId(es,S.editId);if(e){e.date=S.date;e.project=String(f.project||'').trim();e.clockIn=tt.cin;e.clockOut=tt.cout;e.lunch=tt.lunch}save(EK,es);S.editId=null;S.sel={};toast(T('Entry updated','Lançamento atualizado','Registro actualizado'))}
+    else{var dup=0;ids.forEach(function(id){if(es.some(function(x){return x.date===S.date&&String(x.helperId)===String(id)&&String(x.project||'')===String(f.project||'').trim()&&x.clockIn===tt.cin&&x.clockOut===tt.cout})){dup++;return}es.push({id:uid(),helperId:id,date:S.date,project:String(f.project||'').trim(),clockIn:tt.cin,clockOut:tt.cout,lunch:tt.lunch,notes:''})});save(EK,es);
       var n=ids.length-dup;toast(n?T('Hours saved for '+n+' people','Horas salvas para '+n+' pessoa(s)','Horas guardadas para '+n+' persona(s)'):T('These hours were already logged.','Essas horas já estavam marcadas.','Estas horas ya estaban registradas.'),n?undefined:'warn');S.sel={}}
     legacy();render();
   }
@@ -313,13 +323,13 @@
       case 'sel':S.sel[id]=!S.sel[id];render();break;
       case 'selAll':hs=activeIn(v);var allOn=hs.length&&hs.every(function(h){return S.sel[h.id]});S.sel={};if(!allOn)hs.forEach(function(h){S.sel[h.id]=true});render();break;
       case 'step':var k=el.getAttribute('data-k'),pp=String(S.form[k]||'07:00').split(':').map(Number),mm=((pp[0]||0)*60+(pp[1]||0)+Number(v)+1440)%1440;mm=Math.round(mm/15)*15%1440;S.form[k]=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');render();break;
-      case 'lunch':S.form.lunch=Number(v)||0;render();break;
+      case 'ampm':S.form[v]=S.form[v]==='AM'?'PM':'AM';render();break;
       case 'saveDay':saveDay(v);break;
       case 'cancelEdit':S.editId=null;S.sel={};render();break;
       case 'openLog':S.logCrew=id;S.sel={};S.editId=null;c=byId(crews(),id);if(c&&c.job)S.form.project=c.job;render();try{root().scrollIntoView({block:'start'})}catch(_){}break;
       case 'toggleLink':S.showLink=!S.showLink;render();if(S.showLink){try{var rr2=window.ctRefreshCloudSubmissions&&window.ctRefreshCloudSubmissions();if(rr2&&rr2.catch)rr2.catch(function(){})}catch(_){}}break;
       case 'closeLog':S.logCrew=null;S.sel={};S.editId=null;render();break;
-      case 'editE':e=byId(entries(),id);if(!e)break;p=byId(helpers(),e.helperId);S.editId=e.id;S.date=e.date;S.sel={};S.sel[e.helperId]=true;var em=mins(e.clockIn,e.clockOut,e.lunch);S.form={project:e.project||'',h:String(Math.floor(em/60)),m:String(em%60)};if(p&&p.crewId!==MINE){S.tab='others';S.logCrew=p.crewId}else{S.tab='mine';S.logCrew=null}render();try{root().scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}break;
+      case 'editE':e=byId(entries(),id);if(!e)break;p=byId(helpers(),e.helperId);S.editId=e.id;S.date=e.date;S.sel={};S.sel[e.helperId]=true;var ti=t12(e.clockIn)||{h:'7',m:'00',a:'AM'},to=t12(e.clockOut)||{h:'3',m:'30',a:'PM'};S.form={project:e.project||'',ih:ti.h,im:ti.m,ia:ti.a,oh:to.h,om:to.m,oa:to.a,lunch:String(Number(e.lunch)||0)};if(p&&p.crewId!==MINE){S.tab='others';S.logCrew=p.crewId}else{S.tab='mine';S.logCrew=null}render();try{root().scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}break;
       case 'delE':S.confirm='e:'+id;render();break;
       case 'delE2':saveDel(EK,entries().filter(function(x){return String(x.id)!==String(id)}));S.confirm=null;if(S.editId===id)S.editId=null;legacy();toast(T('Entry deleted','Lançamento excluído','Registro eliminado'));render();break;
       case 'newP':S.person={id:'',name:'',phone:'',payType:'hourly',rate:'',crewId:v||MINE,isLeader:false};render();try{root().scrollIntoView({block:'start'})}catch(_){}break;
@@ -356,7 +366,7 @@
     else if(f){S.form[f]=t.value;if(f!=='project')updPreview()}
     else if(p&&S.person){S.person[p]=t.type==='checkbox'?t.checked:t.value}
     else if(c&&S.crewForm){S.crewForm[c]=t.value}}
-  function updPreview(){var r=root();if(!r)return;var tt=times(),cid=S.tab==='others'?S.logCrew:MINE,hs=activeIn(cid).filter(function(h){return S.sel[h.id]}),pay=0;hs.forEach(function(h){pay+=payOf({clockIn:tt.cin,clockOut:tt.cout,lunch:0},h)});var k=r.querySelectorAll('[data-prev] .kpi b');if(k.length===3){k[1].textContent=fh(fmins()/60);k[2].textContent=money(pay)}}
+  function updPreview(){var r=root();if(!r)return;var tt=times(),cid=S.tab==='others'?S.logCrew:MINE,hs=activeIn(cid).filter(function(h){return S.sel[h.id]}),pay=0;hs.forEach(function(h){pay+=payOf({clockIn:tt.cin,clockOut:tt.cout,lunch:tt.lunch},h)});var k=r.querySelectorAll('[data-prev] .kpi b');if(k.length===3){k[1].textContent=fh(fmins()/60);k[2].textContent=money(pay)}}
 
   function mount(){
     var page=document.getElementById('crewtimePage');if(!page)return false;
