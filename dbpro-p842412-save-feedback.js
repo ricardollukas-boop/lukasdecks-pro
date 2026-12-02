@@ -22,6 +22,12 @@
     clearTimeout(timer);timer=setTimeout(function(){el.classList.remove('show')},kind==='warn'?3800:2800);
   }
   window.dbproToast=toast;
+  /* P84.24.19 — tools still in development answer the tap instead of doing nothing */
+  document.addEventListener('click',function(e){
+    var row=e.target&&e.target.closest&&e.target.closest('.dbpro-tool-row.coming');
+    if(!row)return;
+    toast(T('Coming soon. This tool is still in development.','Em breve. Esta ferramenta ainda está em desenvolvimento.','Próximamente. Esta herramienta aún está en desarrollo.'),'warn');
+  },true);
   function val(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
   /* P84.24.14 — the detailed estimate did not store the chosen project status */
   function wrapCalc(){
