@@ -139,7 +139,7 @@ async function automaticRepair(){
  }catch(e){msg('Automatic Repair could not be completed. Try Refresh App Cache.');if(b){b.disabled=false;b.textContent='Automatic Repair'}}
 }
 
-function send(){const subject=encodeURIComponent(`DB Pro Diagnostic Report — ${BUILD}`),body=encodeURIComponent(text());location.href=`mailto:contact@lukasdecks.com?subject=${subject}&body=${body}`}
+function send(){const subject=encodeURIComponent(`DB Pro Diagnostic Report — ${BUILD}`),body=encodeURIComponent(text());location.href=`mailto:hello@sidekinpets.com?subject=${subject}&body=${body}`}
 window.dbproOpenAboutDiagnostics=open;
 function start(){ensure();window.DBPRO_BUILD=`DB Pro ${VERSION} ${BUILD}`;const b=$('appVersionBadge');if(b)b.textContent=VERSION;try{const expected=sessionStorage.getItem('dbpro_expected_build_after_update');if(expected){sessionStorage.removeItem('dbpro_expected_build_after_update');setTimeout(()=>{if(expected===BUILD)msg(`Update completed successfully. Current build: ${BUILD}.`);else msg(`Update did not activate. Expected ${expected}, but ${BUILD} is still running.`)},500)}}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

@@ -117,7 +117,7 @@ function sendFeedbackEmail(){
  'Bug or problem?\n'+bug+'\n\n'+
  'Would you use this for your business? '+use+'\n\n'+
  'Version: v171';
- window.location.href='mailto:contact@lukasdecks.com?subject='+enc('Deck Builder Pro Feedback')+'&body='+enc(body);
+ window.location.href='mailto:hello@sidekinpets.com?subject='+enc('Deck Builder Pro Feedback')+'&body='+enc(body);
  const msg=document.getElementById('fbMsg'); if(msg) msg.textContent='Your email app should open with the feedback ready to send.';
 }
 function clearFeedbackForm(){
