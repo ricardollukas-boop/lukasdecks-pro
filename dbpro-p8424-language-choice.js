@@ -92,18 +92,34 @@
   }
   window.dbproOpenLanguageChoice = openModal;
 
+  function seg(id){
+    var seg = document.createElement('div');
+    seg.id = id; seg.className = 'dbp-lang-seg'; seg.setAttribute('role','group'); seg.setAttribute('aria-label','Language / Idioma');
+    OPTS.forEach(function(o){
+      var b = document.createElement('button'); b.type='button';
+      b.setAttribute('translate','no'); b.setAttribute('data-v',o.v); b.setAttribute('aria-label',o.name);
+      b.setAttribute('aria-pressed', String(o.v === cur()));
+      b.innerHTML = '<span class="dbp-ln" data-n="' + o.flag + ' ' + o.name + '"></span>';
+      b.addEventListener('click', function(e){ e.stopPropagation(); choose(o.v); });
+      seg.appendChild(b);
+    });
+    return seg;
+  }
   function moreItem(){
     var mm = document.getElementById('moreMenu');
-    if (!mm || mm.querySelector('[data-more-key="language"]')) return;
-    var it = document.createElement('div');
-    it.setAttribute('data-more-key', 'language');
-    it.setAttribute('onclick', 'window.dbproOpenLanguageChoice()');
-    var L = cur();
-    var flag = (OPTS.filter(function(o){ return o.v === L; })[0] || OPTS[0]).flag;
-    it.textContent = '🌐 ' + TITLE[L] + ' · ' + flag;
-    var legal = mm.querySelector('[data-more-key="legal"]');
-    if (legal) mm.insertBefore(it, legal); else mm.appendChild(it);
+    if (!mm || document.getElementById('dbpLangSegMore')) return;
+    var old = mm.querySelector('[data-more-key="language"]'); if (old) old.remove();
+    var wrap = document.createElement('div');
+    wrap.id = 'dbpLangSegMoreWrap';
+    wrap.setAttribute('data-more-key','language');
+    wrap.style.cssText = 'padding:10px 12px 2px;text-align:center';
+    var s = seg('dbpLangSegMore'); s.style.margin = '0 auto';
+    wrap.appendChild(s);
+    var head = mm.querySelector('.dbpro-more-header');
+    if (head) { wrap.removeAttribute('data-more-key'); wrap.style.cssText = 'flex:0 0 100%;width:100%;padding:10px 0 0;text-align:center'; head.style.flexWrap = 'wrap'; head.appendChild(wrap); }
+    else mm.insertBefore(wrap, mm.firstChild);
   }
+  setInterval(function(){ try { moreItem(); } catch(e) {} }, 1500);
 
   function refreshAuth(){
     try { if (window.dbproApplyTrialAuthCopy) window.dbproApplyTrialAuthCopy(); } catch(e) {}
