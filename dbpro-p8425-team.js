@@ -86,6 +86,10 @@
     '#dbpTeam .check{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;font-weight:600;color:#334155;text-transform:none;letter-spacing:0}',
     '#dbpTeam input:focus,#dbpTeam select:focus{outline:2px solid #1677d2;outline-offset:1px;border-color:#1677d2}',
     '#dbpTeam .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '#dbpTeam .stepper{display:grid;grid-template-columns:54px 54px 1fr 54px 54px;gap:6px;align-items:stretch}',
+    '#dbpTeam .stp{appearance:none;border:1px solid #cbd5e1;background:#f8fafc;color:#152238;border-radius:12px;min-height:54px;height:54px;margin:0;font:700 15px inherit;cursor:pointer;padding:0;touch-action:manipulation}',
+    '#dbpTeam .stp:active{background:#dbeafe;border-color:#1677d2}',
+    '#dbpTeam .tval{display:grid;place-items:center;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:20px;font-weight:700;letter-spacing:.01em;height:54px;margin:0}',
     '#dbpTeam .chips{display:flex;flex-wrap:wrap;gap:8px}',
     '#dbpTeam .chip{appearance:none;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;min-height:40px;padding:0 14px;font:600 14px inherit;cursor:pointer}',
     '#dbpTeam .chip.on{background:#1677d2;border-color:#1677d2;color:#fff}','#dbpTeam .chip.ghost{border-style:dashed;color:#1677d2}',
@@ -145,6 +149,10 @@
       '<div class="acts"><button class="btn soft sm" data-a="editE" data-id="'+esc(e.id)+'">'+T('Edit','Editar','Editar')+'</button>'+(c?'<button class="btn danger sm" data-a="delE2" data-id="'+esc(e.id)+'">'+T('Confirm delete','Confirmar exclusão','Confirmar')+'</button>':'<button class="btn soft sm" data-a="delE" data-id="'+esc(e.id)+'">'+T('Delete','Excluir','Eliminar')+'</button>')+'</div></div>'+
       '<div class="amt"><b>'+fh(hoursOf(e))+'</b><small>'+money(payOf(e,p))+'</small></div></div>';
   }
+  function ftime(v){var p=String(v||'').split(':').map(Number);if(p.length<2||isNaN(p[0]))return '--:--';if(lang()!=='en')return String(p[0]).padStart(2,'0')+':'+String(p[1]).padStart(2,'0');var h=p[0]%12||12;return h+':'+String(p[1]).padStart(2,'0')+' '+(p[0]<12?'AM':'PM')}
+  function stepper(key,label,val){
+    function b(d,txt){return '<button type="button" class="stp" data-a="step" data-k="'+key+'" data-v="'+d+'" aria-label="'+esc(label+' '+txt)+'">'+txt+'</button>'}
+    return '<label>'+esc(label)+'</label><div class="stepper">'+b(-60,'−1h')+b(-15,'−15')+'<div class="tval">'+esc(ftime(val))+'</div>'+b(15,'+15')+b(60,'+1h')+'</div>'}
   /* time log for one crew (cid) */
   function logCard(cid){
     var hs=activeIn(cid),all=helpers(),f=S.form,h='';
@@ -158,7 +166,7 @@
     hs.forEach(function(p){if(S.editId&&!S.sel[p.id])return;h+='<button class="chip'+(S.sel[p.id]?' on':'')+'" data-a="sel" data-id="'+esc(p.id)+'"'+(S.editId?' disabled':'')+'>'+esc(p.name)+'</button>'});
     h+='</div>';
     h+='<div class="row2"><div><label>'+T('Date','Data','Fecha')+'</label><input type="date" data-f="date" value="'+esc(S.date)+'"></div><div><label>'+T('Job','Obra','Obra')+'</label><input type="text" list="dbpTeamJobs" data-f="project" placeholder="'+T('Job name','Nome da obra','Nombre de la obra')+'" value="'+esc(f.project)+'"><datalist id="dbpTeamJobs">'+jobs().map(function(j){return '<option value="'+esc(j)+'">'}).join('')+'</datalist></div></div>';
-    h+='<div class="row2"><div><label>'+T('Clock in','Entrada','Entrada')+'</label><input type="time" data-f="cin" value="'+esc(f.cin)+'"></div><div><label>'+T('Clock out','Saída','Salida')+'</label><input type="time" data-f="cout" value="'+esc(f.cout)+'"></div></div>';
+    h+=stepper('cin',T('Clock in','Entrada','Entrada'),f.cin)+stepper('cout',T('Clock out','Saída','Salida'),f.cout);
     h+='<label>'+T('Lunch break','Intervalo de almoço','Pausa de almuerzo')+'</label><div class="chips">'+[0,30,45,60].map(function(m){return '<button class="chip'+(Number(f.lunch)===m?' on':'')+'" data-a="lunch" data-v="'+m+'">'+(m?m+' min':T('None','Sem','Sin'))+'</button>'}).join('')+'</div>';
     h+='<div class="preview" data-prev="1"><div class="kpi"><span>'+T('People','Pessoas','Personas')+'</span><b>'+ids.length+'</b></div><div class="kpi"><span>'+T('Hours each','Horas cada','Horas c/u')+'</span><b>'+fh(hrs)+'</b></div><div class="kpi pay"><span>'+T('Pay','A pagar','A pagar')+'</span><b>'+money(pay)+'</b></div></div>';
     h+='<button class="btn orange" data-a="saveDay" data-v="'+esc(cid)+'">'+(S.editId?T('Save changes','Salvar alterações','Guardar cambios'):T('Save hours','Salvar horas','Guardar horas'))+'</button>';
@@ -302,6 +310,7 @@
       case 'tab':setTab(v);break;
       case 'sel':S.sel[id]=!S.sel[id];render();break;
       case 'selAll':hs=activeIn(v);var allOn=hs.length&&hs.every(function(h){return S.sel[h.id]});S.sel={};if(!allOn)hs.forEach(function(h){S.sel[h.id]=true});render();break;
+      case 'step':var k=el.getAttribute('data-k'),pp=String(S.form[k]||'07:00').split(':').map(Number),mm=((pp[0]||0)*60+(pp[1]||0)+Number(v)+1440)%1440;mm=Math.round(mm/15)*15%1440;S.form[k]=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');render();break;
       case 'lunch':S.form.lunch=Number(v)||0;render();break;
       case 'saveDay':saveDay(v);break;
       case 'cancelEdit':S.editId=null;S.sel={};render();break;
