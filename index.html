@@ -3339,7 +3339,7 @@ html body #dbproMainNav .more-dots{-webkit-mask-image:url("data:image/svg+xml,%3
 @media(max-width:520px){#tutorialPlayerOverlay .tvideo{min-height:288px!important;padding:9px!important}#tutorialPlayerOverlay .tphone{height:268px!important}#tutorialPlayerOverlay .tdemo{height:214px!important}#tutorialPlayerOverlay .tscene{height:170px!important}#tutorialPlayerOverlay .tclose{width:34px!important;height:34px!important;font-size:20px!important}}
 </style>
 <script id="tutorial-copy-polish-v125" src="dbpro-inline-13.js?v=702"></script>
-<script id="v150-true-connected-side-fix" src="dbpro-inline-14-p26.js?v=p842273-beam-clip"></script>
+<script id="v150-true-connected-side-fix" src="dbpro-inline-14-p26.js?v=p842413"></script>
 <script id="v196.2-command-safety-fix" src="dbpro-inline-15.js?v=702"></script>
 <style id="v200-real-workflow-tutorials">
 #tutorialsPage .tutorial-grid,#tutorialsPage .tutorial-card,#tutorialsPage .tutorial-note{display:none!important}
@@ -4446,8 +4446,8 @@ body.drawing-focus #drawingPage{max-width:1024px!important;margin:0 auto!importa
    if(btns[2])btns[2].textContent=isPt()?'Início':'Home';
    var size=p.querySelector('.smart-chip-size'); if(size)size.textContent=isPt()?'Dimensões em pés (ft)':'Dimensions in feet (ft)';
    var actions=p.querySelectorAll('.smart-quick-actions button');
-   var pa=['Close shape','Rectangle','Novo lado','Limpar','Enviar para orçamento'];
-   var ea=['Close Shape','Rectangle','New Side','Clear','Send to Estimate'];
+   var pa=['Novo lado','Enviar para orçamento'];
+   var ea=['New Side','Send to Estimate'];
    actions.forEach(function(x,i){if(i<5)x.textContent=(isPt()?pa:ea)[i]});
    var sum=p.querySelector('.smart-summary-title h2');if(sum)sum.textContent=isPt()?'Medidas do Projeto':'Project Measurements';
    document.querySelectorAll('#appVersionBadge').forEach(function(x){x.textContent=window.DBPRO_CONFIG.version});
@@ -4564,7 +4564,7 @@ body.drawing-focus #drawingPage{max-width:1024px!important;margin:0 auto!importa
   var tools=p.querySelectorAll('.smart-toolrail small'); ['Side','Stairs','Beam','Footings','Measure'].forEach(function(t,i){if(tools[i])tools[i].textContent=t});
   var chip=p.querySelector('.smart-chip-size'); if(chip)chip.textContent='Dimensions in feet (ft)';
   var eng=p.querySelector('.smart-chip-stairs'); if(eng)eng.textContent='⚙  Engineering';
-  var acts=p.querySelectorAll('.smart-quick-actions button'); ['Close Shape','Rectangle','＋  New Side','Clear','▧  Send to Estimate'].forEach(function(t,i){if(acts[i])acts[i].textContent=t});
+  var acts=p.querySelectorAll('.smart-quick-actions button'); ['＋  New Side','▧  Send to Estimate'].forEach(function(t,i){if(acts[i])acts[i].textContent=t});
   var sum=p.querySelector('.smart-summary-title h2'); if(sum)sum.textContent='Project Measurements';
   var kick=p.querySelector('.smart-summary-title .section-kicker'); if(kick)kick.textContent='LIVE SUMMARY';
   var metricLabels=p.querySelectorAll('.smart-metrics span'); ['TOTAL AREA','PERIMETER','BEAMS','FOOTINGS'].forEach(function(t,i){if(metricLabels[i])metricLabels[i].textContent=t});
@@ -14944,6 +14944,6 @@ body.trial-locked #trialExpiredBox .paywall-refresh{margin-top:9px!important;fon
 <script id="dbpro-p842319-access-gate" src="dbpro-p842319-access-gate.js?audit=842320&v=P84.23.19"></script>
 
 <script src="dbpro-p842320-safe-backup.js?v=P84.23.20"></script>
-<script src="dbpro-p8424-i18n.js?v=p842406"></script>
+<script src="dbpro-p8424-i18n.js?v=p842413"></script>
 <script src="dbpro-p8424-language-choice.js?v=p842408"></script>
 <script src="dbpro-p842412-save-feedback.js?v=p842412"></script>
