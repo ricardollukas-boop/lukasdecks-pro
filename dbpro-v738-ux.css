@@ -1,14 +1,14 @@
 /* DB Pro v738 — More menu interaction fix: clickable sheet above overlay */
 :root{
-  --ux-sheet-bg:#f4f7fa;
-  --ux-sheet-line:#dbe5ed;
-  --ux-sheet-shadow:0 -20px 55px rgba(5,18,37,.30);
+  --ux-sheet-bg:#f1f5f9;
+  --ux-sheet-line:#e2e8f0;
+  --ux-sheet-shadow:0 -20px 55px rgba(11,22,38,.30);
 }
 /* The menu lives inside the sticky nav stacking context (z-index:4).
    Keep the backdrop below that context so it never intercepts menu taps. */
 #dbproMoreBackdrop{
   position:fixed;inset:0;z-index:3;
-  background:rgba(2,12,27,.24);
+  background:rgba(11,22,38,.24);
   -webkit-backdrop-filter:none;backdrop-filter:none;
   opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .2s ease,visibility .2s ease;
@@ -38,12 +38,12 @@ body.dbpro-more-open #moreMenu{touch-action:pan-y!important;pointer-events:auto!
   #moreMenu.dbpro-more-center::before{
     content:""!important;display:block!important;position:sticky!important;top:-12px!important;
     z-index:4!important;width:46px!important;height:5px!important;margin:-5px auto 12px!important;
-    border-radius:999px!important;background:#b8c4ce!important;
+    border-radius:999px!important;background:#cbd5e1!important;
   }
   #moreMenu .dbpro-more-header{
     position:sticky!important;top:0!important;z-index:3!important;
     margin:0 0 10px!important;padding:15px 16px!important;
-    border-radius:18px!important;box-shadow:0 8px 20px rgba(8,26,43,.12)!important;
+    border-radius:18px!important;box-shadow:0 8px 20px rgba(11,22,38,.12)!important;
     pointer-events:auto!important;
   }
   #moreMenu>div[data-more-key]{
@@ -52,11 +52,11 @@ body.dbpro-more-open #moreMenu{touch-action:pan-y!important;pointer-events:auto!
   }
   #moreMenu>div[data-more-key]::after{
     content:"›";position:absolute;right:17px;top:50%;transform:translateY(-50%);
-    color:#8997a5;font-size:24px;font-weight:500;pointer-events:none;
+    color:#94a3b8;font-size:24px;font-weight:500;pointer-events:none;
   }
 }
 @keyframes dbproSheetIn{from{transform:translateY(28px);opacity:.25}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#moreMenu.dbpro-more-center{animation:none!important}#dbproMoreBackdrop{transition:none!important}}
 button,.tab,[role="button"],#moreMenu>div[data-more-key]{-webkit-tap-highlight-color:transparent}
-button:focus-visible,.tab:focus-visible,[role="button"]:focus-visible{outline:3px solid rgba(245,124,22,.32)!important;outline-offset:2px!important}
+button:focus-visible,.tab:focus-visible,[role="button"]:focus-visible{outline:3px solid rgba(224,120,0,.32)!important;outline-offset:2px!important}
 @media(pointer:coarse){button,.tab,[role="button"]{min-height:44px}}

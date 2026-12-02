@@ -23,14 +23,14 @@
   bottom: -5px !important;
   height: 7px !important;
   border-radius: 0 0 13px 13px !important;
-  background: #b6c0c4 !important;
+  background: #cbd5e1 !important;
   pointer-events: none !important;
 }
-#dbproPanel-measureCalc .dbpro-construction-keypad .unit::after { background:#102d40 !important; }
-#dbproPanel-measureCalc .dbpro-construction-keypad .operator::after { background:#101a20 !important; }
-#dbproPanel-measureCalc .dbpro-construction-keypad .equals::after { background:#c45e00 !important; }
-#dbproPanel-measureCalc .dbpro-construction-keypad .clear::after { background:#9e1723 !important; }
-#dbproPanel-measureCalc .dbpro-construction-keypad .clear-all::after { background:#d8a76c !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .unit::after { background:#1e2d42 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .operator::after { background:#0b1626 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .equals::after { background:#b45309 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .clear::after { background:#7f1d1d !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .clear-all::after { background:#fed7aa !important; }
 #dbproPanel-measureCalc .dbpro-construction-memory button:active,
 #dbproPanel-measureCalc .dbpro-construction-keypad button:active,
 #dbproPanel-measureCalc .dbpro-fraction-list button:active {

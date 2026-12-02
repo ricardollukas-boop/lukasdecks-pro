@@ -48,7 +48,7 @@ html.dbpro-ios .card,
 html.dbpro-ios [class*="card"],
 html.dbpro-ios [class*="sheet"],
 html.dbpro-ios [class*="dialog"]{
-  box-shadow:0 4px 14px rgba(15,23,42,.08)!important;
+  box-shadow:0 4px 14px rgba(11,22,38,.08)!important;
 }
 /* Keep long off-screen sections cheap without changing their layout. */
 @supports (content-visibility:auto){

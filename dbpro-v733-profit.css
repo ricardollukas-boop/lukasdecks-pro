@@ -1,41 +1,41 @@
 /* DB Pro v733 — Profit module standardized to the v729 dashboard visual language */
 #deckprofitPage{max-width:1180px;margin:0 auto;padding:20px 14px 36px}
-#deckprofitPage .profit-hero{background:linear-gradient(135deg,#ffffff 0%,#f8fbff 100%);border:1px solid #e4eaf0;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(26,43,63,.08);margin-bottom:18px;align-items:center}
-#deckprofitPage .profit-hero h1{font-size:clamp(28px,4vw,40px)!important;letter-spacing:-.035em;margin:0 0 6px!important;color:#15243a!important}
-#deckprofitPage .profit-hero .sub{max-width:680px;font-size:15px!important;line-height:1.55!important;color:#687486!important;margin:0!important}
-#deckprofitPage .profit-live{background:linear-gradient(145deg,#fffaf0,#fff4df)!important;border:1px solid #efd19a!important;border-radius:18px!important;padding:14px 16px!important;min-width:150px!important;box-shadow:0 10px 24px rgba(201,116,0,.1)!important}
-#deckprofitPage .profit-live span{text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:10px!important;color:#a86400!important}
-#deckprofitPage .profit-live b{font-size:24px!important;color:#b96500!important}
+#deckprofitPage .profit-hero{background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);border:1px solid #e2e8f0;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(30,45,66,.08);margin-bottom:18px;align-items:center}
+#deckprofitPage .profit-hero h1{font-size:clamp(28px,4vw,40px)!important;letter-spacing:-.035em;margin:0 0 6px!important;color:#152238!important}
+#deckprofitPage .profit-hero .sub{max-width:680px;font-size:15px!important;line-height:1.55!important;color:#64748b!important;margin:0!important}
+#deckprofitPage .profit-live{background:linear-gradient(145deg,#fff7ed,#ffedd5)!important;border:1px solid #fed7aa!important;border-radius:18px!important;padding:14px 16px!important;min-width:150px!important;box-shadow:0 10px 24px rgba(224,120,0,.1)!important}
+#deckprofitPage .profit-live span{text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:10px!important;color:#b45309!important}
+#deckprofitPage .profit-live b{font-size:24px!important;color:#b45309!important}
 #deckprofitPage .profit-layout{gap:18px!important}
-#deckprofitPage .profit-section,#deckprofitPage .profit-summary{background:#fff!important;border:1px solid #e4eaf0!important;border-radius:22px!important;box-shadow:0 12px 30px rgba(29,47,68,.075)!important;overflow:hidden}
+#deckprofitPage .profit-section,#deckprofitPage .profit-summary{background:#ffffff!important;border:1px solid #e2e8f0!important;border-radius:22px!important;box-shadow:0 12px 30px rgba(30,45,66,.075)!important;overflow:hidden}
 #deckprofitPage .profit-section{margin-bottom:14px!important}
-#deckprofitPage .profit-section summary{padding:18px!important;background:linear-gradient(180deg,#fff,#fbfcfe);min-height:74px}
-#deckprofitPage .profit-section summary b{font-size:16px!important;color:#1c2b3e!important}
-#deckprofitPage .profit-section summary small{font-size:12px!important;line-height:1.4!important;color:#768191!important}
-#deckprofitPage .profit-step{width:38px!important;height:38px!important;background:#fff3dd!important;color:#c36d00!important;box-shadow:inset 0 0 0 1px #f4ddb4;font-size:15px!important}
-#deckprofitPage .profit-body{padding:18px!important;background:#fff}
-#deckprofitPage .profit-tip{background:#eef8f5!important;color:#176a5d!important;border:1px solid #cfe8e1;border-radius:14px!important;padding:12px 14px!important;font-size:12px!important}
-#deckprofitPage label{display:block!important;font-size:12px!important;font-weight:700!important;color:#3f4c5c!important;margin:0 0 7px!important;letter-spacing:.01em}
-#deckprofitPage input,#deckprofitPage select,#deckprofitPage textarea{width:100%;min-height:50px!important;border:1px solid #dbe3ea!important;border-radius:14px!important;background:#fff!important;padding:12px 14px!important;font-size:16px!important;color:#17263a!important;box-shadow:0 2px 8px rgba(24,39,58,.03)!important;transition:border-color .18s,box-shadow .18s,transform .18s}
-#deckprofitPage input:focus,#deckprofitPage select:focus,#deckprofitPage textarea:focus{border-color:#df7b00!important;outline:0!important;box-shadow:0 0 0 4px rgba(223,123,0,.12)!important}
+#deckprofitPage .profit-section summary{padding:18px!important;background:linear-gradient(180deg,#ffffff,#f8fafc);min-height:74px}
+#deckprofitPage .profit-section summary b{font-size:16px!important;color:#1e2d42!important}
+#deckprofitPage .profit-section summary small{font-size:12px!important;line-height:1.4!important;color:#64748b!important}
+#deckprofitPage .profit-step{width:38px!important;height:38px!important;background:#ffedd5!important;color:#e07800!important;box-shadow:inset 0 0 0 1px #fed7aa;font-size:15px!important}
+#deckprofitPage .profit-body{padding:18px!important;background:#ffffff}
+#deckprofitPage .profit-tip{background:#f0fdf4!important;color:#166534!important;border:1px solid #f0fdf4;border-radius:14px!important;padding:12px 14px!important;font-size:12px!important}
+#deckprofitPage label{display:block!important;font-size:12px!important;font-weight:700!important;color:#475569!important;margin:0 0 7px!important;letter-spacing:.01em}
+#deckprofitPage input,#deckprofitPage select,#deckprofitPage textarea{width:100%;min-height:50px!important;border:1px solid #e2e8f0!important;border-radius:14px!important;background:#ffffff!important;padding:12px 14px!important;font-size:16px!important;color:#152238!important;box-shadow:0 2px 8px rgba(30,45,66,.03)!important;transition:border-color .18s,box-shadow .18s,transform .18s}
+#deckprofitPage input:focus,#deckprofitPage select:focus,#deckprofitPage textarea:focus{border-color:#e07800!important;outline:0!important;box-shadow:0 0 0 4px rgba(224,120,0,.12)!important}
 #deckprofitPage .profit-mini{gap:12px!important}
-#deckprofitPage .profit-auto{background:#f5f8fb!important;border:1px solid #e5ebf0;border-radius:13px!important;padding:10px 11px!important;margin-top:-4px!important;margin-bottom:12px!important}
-#deckprofitPage .link-btn{min-height:34px!important;padding:6px 10px!important;border-radius:10px!important;background:#eaf2f8!important;color:#285675!important;font-size:12px!important;font-weight:700!important}
+#deckprofitPage .profit-auto{background:#f8fafc!important;border:1px solid #e2e8f0;border-radius:13px!important;padding:10px 11px!important;margin-top:-4px!important;margin-bottom:12px!important}
+#deckprofitPage .link-btn{min-height:34px!important;padding:6px 10px!important;border-radius:10px!important;background:#f1f5f9!important;color:#12365a!important;font-size:12px!important;font-weight:700!important}
 #deckprofitPage .profit-summary{padding:20px!important}
 #deckprofitPage .summary-head{padding-bottom:16px!important;margin-bottom:16px!important}
-#deckprofitPage .summary-head h2{font-size:22px!important;color:#17263a!important}
-#deckprofitPage .summary-total b{font-size:28px!important;color:#bd6900!important}
+#deckprofitPage .summary-head h2{font-size:22px!important;color:#152238!important}
+#deckprofitPage .summary-total b{font-size:28px!important;color:#b45309!important}
 #deckprofitPage .profit-results{gap:10px!important}
-#deckprofitPage .profit-results .result{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:56px!important;background:#f7f9fc!important;border:1px solid #e8edf2!important;border-radius:14px!important;padding:13px 14px!important}
-#deckprofitPage .profit-results .result span{font-size:12px!important;font-weight:700!important;color:#667383!important}
-#deckprofitPage .profit-results .result b{font-size:16px!important;color:#17263a!important;text-align:right}
-#deckprofitPage .profit-results .result.main{background:#fff8eb!important;border-color:#f1d6a3!important}
-#deckprofitPage .profit-results .result.goodbox{background:#edf9f5!important;border-color:#cce9df!important}
-#deckprofitPage .profit-results .result.goodbox b{color:#087765!important}
+#deckprofitPage .profit-results .result{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:56px!important;background:#f8fafc!important;border:1px solid #e2e8f0!important;border-radius:14px!important;padding:13px 14px!important}
+#deckprofitPage .profit-results .result span{font-size:12px!important;font-weight:700!important;color:#64748b!important}
+#deckprofitPage .profit-results .result b{font-size:16px!important;color:#152238!important;text-align:right}
+#deckprofitPage .profit-results .result.main{background:#fff7ed!important;border-color:#fed7aa!important}
+#deckprofitPage .profit-results .result.goodbox{background:#f0fdf4!important;border-color:#dcfce7!important}
+#deckprofitPage .profit-results .result.goodbox b{color:#166534!important}
 #deckprofitPage .profit-actions{gap:10px!important;margin-top:16px!important}
 #deckprofitPage .profit-actions button{min-height:50px!important;border-radius:14px!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important}
-#deckprofitPage .profit-actions .primary{background:#df7b00!important;color:#fff!important;border:1px solid #df7b00!important;box-shadow:0 8px 18px rgba(223,123,0,.18)!important}
-#deckprofitPage .profit-actions .secondary{background:#fff!important;color:#2b3d50!important;border:1px solid #dbe3ea!important}
+#deckprofitPage .profit-actions .primary{background:#e07800!important;color:#ffffff!important;border:1px solid #e07800!important;box-shadow:0 8px 18px rgba(224,120,0,.18)!important}
+#deckprofitPage .profit-actions .secondary{background:#ffffff!important;color:#334155!important;border:1px solid #e2e8f0!important}
 #deckprofitPage .profit-note{margin-top:14px!important;border-radius:14px!important;padding:12px 14px!important;font-size:12px!important;line-height:1.45!important}
 @media(max-width:800px){
   #deckprofitPage{padding:14px 10px 30px}

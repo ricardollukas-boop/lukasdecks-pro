@@ -21,7 +21,7 @@
   display:flex!important;
   align-items:center!important;
   gap:6px!important;
-  color:#137a3f!important;
+  color:#15803d!important;
   font-size:13px!important;
   font-weight:700!important;
   white-space:nowrap!important;
@@ -31,12 +31,12 @@
   width:8px;
   height:8px;
   border-radius:50%;
-  background:#24a35a;
-  box-shadow:0 0 0 3px rgba(36,163,90,.12);
+  background:#16a34a;
+  box-shadow:0 0 0 3px rgba(22,163,74,.12);
   flex:0 0 auto;
 }
 #trialBanner .dbpro-trial-sub-line{
-  color:#2e6848!important;
+  color:#166534!important;
   font-size:11px!important;
   font-weight:700!important;
   white-space:nowrap!important;

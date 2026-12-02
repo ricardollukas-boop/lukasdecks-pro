@@ -23,14 +23,14 @@
  #paymentsPage .pay-list-head{margin:14px 1px 8px;align-items:flex-start}
  #paymentsPage .pay-list-head h2{font-size:18px}
  #paymentsPage .pay-list-head .small{font-size:12px;line-height:1.35}
- #paymentsPage .pay-list-head>span{background:#eef2f6;border-radius:999px;padding:6px 9px;white-space:nowrap}
+ #paymentsPage .pay-list-head>span{background:#f1f5f9;border-radius:999px;padding:6px 9px;white-space:nowrap}
  #paymentsPage .pay-project-list{gap:8px}
- #paymentsPage .pay-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px;border-radius:16px;box-shadow:0 5px 16px rgba(15,23,42,.045)}
+ #paymentsPage .pay-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px;border-radius:16px;box-shadow:0 5px 16px rgba(11,22,38,.045)}
  #paymentsPage .pay-person{min-width:0}
  #paymentsPage .pay-person strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #paymentsPage .pay-person small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #paymentsPage .pay-status{font-size:10px;padding:5px 8px}
- #paymentsPage .pay-numbers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f7f9fb;border:1px solid #edf1f4;border-radius:12px;padding:8px}
+ #paymentsPage .pay-numbers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f8fafc;border:1px solid #f1f5f9;border-radius:12px;padding:8px}
  #paymentsPage .pay-number{min-width:0}
  #paymentsPage .pay-number span{font-size:10px;white-space:nowrap}
  #paymentsPage .pay-number b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

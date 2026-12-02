@@ -1,38 +1,38 @@
 /* DB Pro v1038 — modo demonstração guiada */
-.dbpro-v1038-overview{position:relative!important;z-index:2147480500!important;box-shadow:0 0 0 2px rgba(22,141,240,.75),0 0 0 6px rgba(22,141,240,.10)!important;border-radius:12px!important}
-.dbpro-v1038-active{position:relative!important;z-index:2147480900!important;box-shadow:0 0 0 3px #168df0,0 0 0 8px rgba(22,141,240,.18)!important;border-radius:12px!important;animation:dbpro1038pulse .7s ease 1}
-.dbpro-v1038-number{position:absolute;z-index:2147481200;width:24px;height:24px;border-radius:50%;background:#168df0;color:#fff;display:grid;place-items:center;font:700 12px/1 system-ui;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
-.dbpro-v1038-demo-note{position:fixed;z-index:2147482300;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#fff;border:1px solid #cfe5f7;border-radius:16px;padding:13px 15px;box-shadow:0 16px 40px rgba(0,45,82,.24);pointer-events:none}
-.dbpro-v1038-demo-note small{display:block;color:#0e83db;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.06em;margin-bottom:3px}.dbpro-v1038-demo-note b{display:block;color:#173149;font-size:16px;margin-bottom:3px}.dbpro-v1038-demo-note span{display:block;color:#5f7182;line-height:1.35}
-.dbpro-v1038-tourbar{position:fixed;z-index:2147482400;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;background:#0c3457;color:#fff;padding:7px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.dbpro-v1038-tourbar button{width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#123b5d;font-weight:700;font-size:18px;display:grid;place-items:center}.dbpro-v1038-tourbar button:disabled{opacity:.35}.dbpro-v1038-tourbar span{min-width:72px;text-align:center;font-weight:700;font-size:13px}
+.dbpro-v1038-overview{position:relative!important;z-index:2147480500!important;box-shadow:0 0 0 2px rgba(22,119,210,.75),0 0 0 6px rgba(22,119,210,.10)!important;border-radius:12px!important}
+.dbpro-v1038-active{position:relative!important;z-index:2147480900!important;box-shadow:0 0 0 3px #1677d2,0 0 0 8px rgba(22,119,210,.18)!important;border-radius:12px!important;animation:dbpro1038pulse .7s ease 1}
+.dbpro-v1038-number{position:absolute;z-index:2147481200;width:24px;height:24px;border-radius:50%;background:#1677d2;color:#ffffff;display:grid;place-items:center;font:700 12px/1 system-ui;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+.dbpro-v1038-demo-note{position:fixed;z-index:2147482300;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#ffffff;border:1px solid #dbeafe;border-radius:16px;padding:13px 15px;box-shadow:0 16px 40px rgba(18,54,90,.24);pointer-events:none}
+.dbpro-v1038-demo-note small{display:block;color:#1677d2;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.06em;margin-bottom:3px}.dbpro-v1038-demo-note b{display:block;color:#1e2d42;font-size:16px;margin-bottom:3px}.dbpro-v1038-demo-note span{display:block;color:#64748b;line-height:1.35}
+.dbpro-v1038-tourbar{position:fixed;z-index:2147482400;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;background:#12365a;color:#ffffff;padding:7px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.dbpro-v1038-tourbar button{width:38px;height:38px;border:0;border-radius:50%;background:#ffffff;color:#12365a;font-weight:700;font-size:18px;display:grid;place-items:center}.dbpro-v1038-tourbar button:disabled{opacity:.35}.dbpro-v1038-tourbar span{min-width:72px;text-align:center;font-weight:700;font-size:13px}
 @keyframes dbpro1038pulse{0%{transform:scale(.985)}55%{transform:scale(1.012)}100%{transform:scale(1)}}
 /* v1039 — demonstração automática com dados fictícios */
-body.dbpro-demo-data-active::before{content:'DEMONSTRAÇÃO · DADOS FICTÍCIOS';position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;background:#0b5f96;color:#fff;border-radius:999px;padding:6px 12px;font:700 10px/1 system-ui;letter-spacing:.08em;pointer-events:none}
+body.dbpro-demo-data-active::before{content:'DEMONSTRAÇÃO · DADOS FICTÍCIOS';position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;background:#0f5fae;color:#ffffff;border-radius:999px;padding:6px 12px;font:700 10px/1 system-ui;letter-spacing:.08em;pointer-events:none}
 .dbpro-v1038-demo-note{max-width:min(520px,calc(100vw - 28px));bottom:calc(70px + env(safe-area-inset-bottom));padding:11px 13px}
 .dbpro-v1038-tourbar{bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
-.dbpro-v1038-active input,.dbpro-v1038-active select,.dbpro-v1038-active textarea{background:#eef8ff!important;transition:background .2s ease}
+.dbpro-v1038-active input,.dbpro-v1038-active select,.dbpro-v1038-active textarea{background:#eff6ff!important;transition:background .2s ease}
 /* v1040 — percurso completo do topo ao fim */
-.dbpro-v1038-overview{outline:2px solid rgba(22,141,240,.88)!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(22,141,240,.10)!important}
-.dbpro-v1038-active{outline:3px solid #168df0!important;outline-offset:4px!important;box-shadow:0 0 0 8px rgba(22,141,240,.15)!important}
+.dbpro-v1038-overview{outline:2px solid rgba(22,119,210,.88)!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(22,119,210,.10)!important}
+.dbpro-v1038-active{outline:3px solid #1677d2!important;outline-offset:4px!important;box-shadow:0 0 0 8px rgba(22,119,210,.15)!important}
 .dbpro-v1038-demo-note{font-size:15px}
 .dbpro-v1038-demo-note span{font-size:14px}
 /* v1041 — apresentação automática real */
 .dbpro-v1041-intro{bottom:calc(24px + env(safe-area-inset-bottom));text-align:left}
-.dbpro-v1041-coach{pointer-events:none;border:2px solid #168df0;background:rgba(255,255,255,.98)}
+.dbpro-v1041-coach{pointer-events:none;border:2px solid #1677d2;background:rgba(255,255,255,.98)}
 .dbpro-v1038-active{scroll-margin-top:120px!important;scroll-margin-bottom:150px!important;transition:outline-color .2s ease,box-shadow .2s ease!important}
 .dbpro-v1038-tourbar{min-width:270px;justify-content:center}
 @media(max-width:420px){.dbpro-v1038-demo-note{left:12px;right:12px}.dbpro-v1038-tourbar{min-width:260px}}
 
 /* v1042 — contorno independente e sempre visível */
-.dbpro-v1042-spotlight{position:fixed;z-index:2147482200;pointer-events:none;border:4px solid #1597f5;border-radius:15px;box-shadow:0 0 0 5px rgba(21,151,245,.20),0 8px 30px rgba(0,74,135,.25);transition:left .48s cubic-bezier(.22,1,.36,1),top .48s cubic-bezier(.22,1,.36,1),width .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1),opacity .18s ease;animation:dbpro1042spot .65s ease 1;background:rgba(255,255,255,.015)}
+.dbpro-v1042-spotlight{position:fixed;z-index:2147482200;pointer-events:none;border:4px solid #4a9bea;border-radius:15px;box-shadow:0 0 0 5px rgba(74,155,234,.20),0 8px 30px rgba(0,74,135,.25);transition:left .48s cubic-bezier(.22,1,.36,1),top .48s cubic-bezier(.22,1,.36,1),width .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1),opacity .18s ease;animation:dbpro1042spot .65s ease 1;background:rgba(255,255,255,.015)}
 @keyframes dbpro1042spot{0%{transform:scale(.97);opacity:.2}60%{transform:scale(1.015);opacity:1}100%{transform:scale(1);opacity:1}}
 body.dbpro-demo-data-active .dbpro-v1038-active{outline:none!important;box-shadow:none!important}
 /* v1043 — primeiro teste: navegação top-to-bottom, sem explicações */
 .dbpro-v1043-nav-only{padding:12px 16px!important;min-height:0!important}
 .dbpro-v1043-nav-only small{display:block;font-size:11px!important;margin-bottom:3px!important}
 .dbpro-v1043-nav-only b{font-size:18px!important;line-height:1.2!important}
-.dbpro-v1042-spotlight{border:4px solid #1597ed!important;border-radius:18px!important;box-shadow:0 0 0 5px rgba(21,151,237,.16),0 8px 26px rgba(0,90,170,.18)!important}
+.dbpro-v1042-spotlight{border:4px solid #4a9bea!important;border-radius:18px!important;box-shadow:0 0 0 5px rgba(74,155,234,.16),0 8px 26px rgba(15,95,174,.18)!important}
 
 /* RC1.2 P55 — production UI: remove development-only sample-data badge */
 body.dbpro-demo-data-active::before{display:none!important;content:none!important}
@@ -42,9 +42,9 @@ body.dbpro-demo-data-active::before{display:none!important;content:none!importan
    safety layer for inputs, buttons, cards and summaries on every screen. */
 body.dbpro-demo-data-active .dbpro-v1038-active,
 .dbpro-v1038-active{
-  outline:3px solid #1597ed!important;
+  outline:3px solid #4a9bea!important;
   outline-offset:5px!important;
-  box-shadow:0 0 0 7px rgba(21,151,237,.18),0 8px 24px rgba(0,90,170,.14)!important;
+  box-shadow:0 0 0 7px rgba(74,155,234,.18),0 8px 24px rgba(15,95,174,.14)!important;
   border-radius:14px!important;
 }
 .dbpro-v1042-spotlight{
@@ -66,9 +66,9 @@ body.dbpro-profit-guide-running.dbpro-demo-data-active .dbpro-v1038-active{
   box-shadow:none!important;
 }
 body.dbpro-profit-guide-running .dbpro-v1042-spotlight{
-  border:3px solid #1687ff!important;
+  border:3px solid #1677d2!important;
   border-radius:17px!important;
-  box-shadow:0 0 0 4px rgba(22,135,255,.18),0 10px 30px rgba(2,42,86,.24)!important;
+  box-shadow:0 0 0 4px rgba(22,135,255,.18),0 10px 30px rgba(18,54,90,.24)!important;
   transition:left .22s ease,top .22s ease,width .22s ease,height .22s ease,opacity .12s ease!important;
   animation:none!important;
 }

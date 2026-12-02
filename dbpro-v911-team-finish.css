@@ -19,14 +19,14 @@
   justify-content:flex-start!important;
   gap:10px!important;
   padding:0 48px 0 18px!important;
-  color:#172033!important;
+  color:#152238!important;
   font-size:16px!important;
   font-weight:700!important;
   position:relative!important;
 }
 #crewtimePage .dbpro-team-form-toggle::before{
   content:'+'!important;
-  color:#078bd0!important;
+  color:#4a9bea!important;
   font-size:28px!important;
   line-height:1!important;
   font-weight:400!important;
@@ -50,7 +50,7 @@
   height:44px!important;
   min-width:88px!important;
   padding:0 12px!important;
-  border:1px solid #dce3eb!important;
+  border:1px solid #e2e8f0!important;
   border-radius:12px!important;
   background:#f8fafc!important;
   color:#334155!important;
@@ -75,7 +75,7 @@
   height:auto!important;
   padding:0 12px 12px!important;
   margin:0!important;
-  background:#fff!important;
+  background:#ffffff!important;
   border-radius:0 0 16px 16px!important;
   grid-template-columns:repeat(4,minmax(0,1fr))!important;
   gap:7px!important;
@@ -97,9 +97,9 @@
   white-space:nowrap!important;
 }
 #crewtimePage .ct-team-detail button:nth-child(4){
-  color:#a33b32!important;
-  background:#fff8f7!important;
-  border:1px solid #f0d0cc!important;
+  color:#7f1d1d!important;
+  background:#fef2f2!important;
+  border:1px solid #fee2e2!important;
 }
 #crewtimePage .ct-team-row[aria-expanded="false"] + .ct-team-detail{display:none!important}
 
@@ -109,7 +109,7 @@
   padding-bottom:10px!important;
 }
 #crewtimePage #dbproV892InboxToggle .dbpro-v911-inbox-action{
-  color:#0f6fae!important;
+  color:#0f5fae!important;
   font-size:12px!important;
   font-weight:700!important;
 }

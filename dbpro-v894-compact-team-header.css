@@ -1,10 +1,10 @@
 /* DB Pro v894 — compact professional crew dashboard header */
 #crewtimePage{
-  --v894-ink:#142238;
-  --v894-muted:#66758a;
-  --v894-line:#dfe7f0;
-  --v894-blue:#174f88;
-  --v894-orange:#d85a0b;
+  --v894-ink:#152238;
+  --v894-muted:#64748b;
+  --v894-line:#e2e8f0;
+  --v894-blue:#0f5fae;
+  --v894-orange:#b45309;
 }
 #crewtimePage .ct-hero{
   display:grid!important;
@@ -39,7 +39,7 @@
   padding:8px 13px!important;
   border:1px solid var(--v894-line)!important;
   border-radius:12px!important;
-  background:#f7f9fc!important;
+  background:#f8fafc!important;
   color:#334155!important;
   box-shadow:none!important;
   font-size:12px!important;
@@ -56,8 +56,8 @@
   padding:12px 11px 10px 48px!important;
   border:1px solid var(--v894-line)!important;
   border-radius:14px!important;
-  background:#fff!important;
-  box-shadow:0 4px 14px rgba(15,23,42,.045)!important;
+  background:#ffffff!important;
+  box-shadow:0 4px 14px rgba(11,22,38,.045)!important;
   overflow:hidden!important;
 }
 #crewtimePage .ct-dash::before{
@@ -69,8 +69,8 @@
   display:grid!important;
   place-items:center!important;
   border-radius:9px!important;
-  background:#eef3f8!important;
-  color:#315b7d!important;
+  background:#f1f5f9!important;
+  color:#12365a!important;
   font-size:15px!important;
   line-height:1!important;
 }
@@ -86,15 +86,15 @@
   bottom:12px!important;
   width:3px!important;
   border-radius:0 4px 4px 0!important;
-  background:#5d8fc1!important;
+  background:#4a9bea!important;
 }
-#crewtimePage .ct-dash:nth-child(2)::after{background:#3b9a70!important}
+#crewtimePage .ct-dash:nth-child(2)::after{background:#15803d!important}
 #crewtimePage .ct-dash:nth-child(3)::after{background:#8c5ab5!important}
-#crewtimePage .ct-dash:nth-child(4)::after{background:#c6812b!important}
+#crewtimePage .ct-dash:nth-child(4)::after{background:#e07800!important}
 #crewtimePage .ct-dash span{
   display:block!important;
   margin:0!important;
-  color:#69778a!important;
+  color:#64748b!important;
   font-size:10px!important;
   line-height:1.15!important;
   letter-spacing:.055em!important;
@@ -115,7 +115,7 @@
   padding:6px!important;
   border:1px solid var(--v894-line)!important;
   border-radius:16px!important;
-  background:#f5f7fa!important;
+  background:#f8fafc!important;
   box-shadow:none!important;
 }
 #crewtimePage .ct-tab{
@@ -125,27 +125,27 @@
   border-radius:12px!important;
   background:transparent!important;
   box-shadow:none!important;
-  color:#59687a!important;
+  color:#64748b!important;
   font-size:12px!important;
   font-weight:700!important;
 }
 #crewtimePage .ct-tab.active{
-  background:#fff!important;
+  background:#ffffff!important;
   color:var(--v894-blue)!important;
-  border-color:#dce5ee!important;
-  box-shadow:0 3px 10px rgba(15,23,42,.07)!important;
+  border-color:#e2e8f0!important;
+  box-shadow:0 3px 10px rgba(11,22,38,.07)!important;
 }
 #crewtimePage .ct-tab[data-tab="entry"],
 #crewtimePage .ct-tab.dbpro-v892-primary-tab{
   background:var(--v894-orange)!important;
-  color:#fff!important;
+  color:#ffffff!important;
   border-color:transparent!important;
   box-shadow:0 5px 12px rgba(216,90,11,.18)!important;
 }
 #crewtimePage .ct-tab[data-tab="entry"].active,
 #crewtimePage .ct-tab.dbpro-v892-primary-tab.active{
-  background:#b94508!important;
-  color:#fff!important;
+  background:#b45309!important;
+  color:#ffffff!important;
 }
 #crewtimePage .dbpro-v891-intro{
   margin:0 16px 12px!important;

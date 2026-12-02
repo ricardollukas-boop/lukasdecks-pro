@@ -24,7 +24,7 @@ body.dbpro-v932-entering main > .page:not(#drawingPage) {
 /* O desenho permanece disponível e nunca recebe a faixa escura of transição. */
 body.dbpro-v932-entering,
 body.dbpro-v932-drawing {
-  background:#f4f7fb !important;
+  background:#f1f5f9 !important;
 }
 body.dbpro-v932-entering #drawingPage,
 body.dbpro-v932-drawing #drawingPage {

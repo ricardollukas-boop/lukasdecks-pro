@@ -7,8 +7,8 @@
 }
 
 #crewtimePage .dbpro-work-crews-section .dbpro-crews-block{
-  background:#f8fafb!important;
-  border:1px solid #e3e9ee!important;
+  background:#f8fafc!important;
+  border:1px solid #e2e8f0!important;
   border-radius:12px!important;
   padding:12px!important;
   margin-top:10px!important;
@@ -19,14 +19,14 @@
   font-size:18px!important;
   line-height:1.15!important;
   font-weight:700!important;
-  color:#102033!important;
+  color:#152238!important;
 }
 
 #crewtimePage .dbpro-work-crews-section .dbpro-crews-desc{
   margin:0 0 10px!important;
   font-size:12px!important;
   line-height:1.35!important;
-  color:#718191!important;
+  color:#64748b!important;
 }
 
 #crewtimePage .dbpro-work-crews-section #ctNewCrewBtn,

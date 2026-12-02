@@ -29,11 +29,11 @@
   justify-content:center!important;
   padding:0!important;
   margin:0!important;
-  border:1px solid rgba(12,42,70,.16)!important;
+  border:1px solid rgba(30,45,66,.16)!important;
   border-radius:15px!important;
-  background:#fff!important;
-  color:#0c2a46!important;
-  box-shadow:0 6px 18px rgba(12,42,70,.12)!important;
+  background:#ffffff!important;
+  color:#1e2d42!important;
+  box-shadow:0 6px 18px rgba(30,45,66,.12)!important;
   font:700 24px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;
   cursor:pointer!important;
   -webkit-tap-highlight-color:transparent!important;
@@ -42,12 +42,12 @@
   transform:none!important;
 }
 .dbpro-page-assistant{
-  background:linear-gradient(145deg,#258de0,#0872c9)!important;
-  border-color:#1976d2!important;
-  color:#fff!important;
+  background:linear-gradient(145deg,#4a9bea,#1677d2)!important;
+  border-color:#1677d2!important;
+  color:#ffffff!important;
 }
 .dbpro-page-back:active,.dbpro-page-assistant:active{transform:scale(.96)!important}
-.dbpro-page-back:focus-visible,.dbpro-page-assistant:focus-visible{outline:3px solid rgba(30,126,210,.35)!important;outline-offset:2px!important}
+.dbpro-page-back:focus-visible,.dbpro-page-assistant:focus-visible{outline:3px solid rgba(22,119,210,.35)!important;outline-offset:2px!important}
 @media(max-width:480px){
   .dbpro-secondary-actionbar{min-height:54px!important;margin-bottom:10px!important;padding:6px 2px!important}
   .dbpro-page-back,.dbpro-page-assistant{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex-basis:46px!important;border-radius:14px!important;font-size:22px!important}
@@ -86,10 +86,10 @@
   line-height:1.2!important;
   text-align:left!important;
   white-space:normal!important;
-  background:#fff!important;
-  color:#17243a!important;
-  border:1px solid #dce3ec!important;
-  box-shadow:0 6px 18px rgba(20,32,51,.06)!important;
+  background:#ffffff!important;
+  color:#152238!important;
+  border:1px solid #e2e8f0!important;
+  box-shadow:0 6px 18px rgba(21,34,56,.06)!important;
 }
 #projectsPage.dbpro-has-secondary-actions .projects-advanced::before{
   content:none!important;

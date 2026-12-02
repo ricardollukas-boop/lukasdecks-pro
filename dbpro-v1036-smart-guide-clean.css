@@ -1,6 +1,6 @@
 /* DB Pro v1036 — ajuda simples, única e sem sobreposição */
 .dbpro-v1036-helpbar{height:52px;display:flex;align-items:center;justify-content:flex-end;padding:7px 8px 5px;margin:0 0 4px;box-sizing:border-box;position:relative;z-index:40}
-.dbpro-v1034-help-btn{position:static!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;border:2px solid #168df0!important;background:#fff!important;color:#168df0!important;font-size:20px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 3px 10px rgba(22,141,240,.12)!important;padding:0!important;margin:0!important;touch-action:manipulation}
+.dbpro-v1034-help-btn{position:static!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;border:2px solid #1677d2!important;background:#ffffff!important;color:#1677d2!important;font-size:20px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 3px 10px rgba(22,119,210,.12)!important;padding:0!important;margin:0!important;touch-action:manipulation}
 .dbpro-v1034-help-btn:active{transform:scale(.94)}
 /* painel menor e mais fácil para primeira utilização */
 .dbpro-v1034-sheet{width:min(480px,100%)!important;max-height:78dvh!important;border-radius:24px 24px 0 0!important}

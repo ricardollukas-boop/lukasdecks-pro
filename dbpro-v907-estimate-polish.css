@@ -1,20 +1,20 @@
 /* DB Pro v907 — estimate workflow polish */
 #estimatePage .estimate-head .sub{max-width:560px}
-.dbpro-est-progress{background:#fff;border:1px solid #e1e7ee;border-radius:16px;padding:13px 15px;margin:12px 0;box-shadow:0 4px 16px rgba(18,31,48,.04)}
-.dbpro-est-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#637083;font-size:12px;font-weight:700}
-.dbpro-est-progress-track{height:8px;background:#edf1f5;border-radius:999px;overflow:hidden}
-.dbpro-est-progress-bar{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ea580c);border-radius:inherit;transition:width .25s ease}
+.dbpro-est-progress{background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:13px 15px;margin:12px 0;box-shadow:0 4px 16px rgba(21,34,56,.04)}
+.dbpro-est-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#64748b;font-size:12px;font-weight:700}
+.dbpro-est-progress-track{height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+.dbpro-est-progress-bar{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#e07800);border-radius:inherit;transition:width .25s ease}
 .dbpro-est-progress-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
-.dbpro-est-step{border:0;background:transparent;padding:4px 2px;color:#7a8492;font-size:10px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbpro-est-step.done{color:#15803d}.dbpro-est-step.current{color:#c2410c}
-.dbpro-est-step .dot{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#eef2f6;margin-right:3px;font-size:10px}
+.dbpro-est-step{border:0;background:transparent;padding:4px 2px;color:#64748b;font-size:10px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbpro-est-step.done{color:#15803d}.dbpro-est-step.current{color:#b45309}
+.dbpro-est-step .dot{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#f1f5f9;margin-right:3px;font-size:10px}
 .dbpro-est-step.done .dot{background:#dcfce7}.dbpro-est-step.current .dot{background:#ffedd5}
 #estimatePage .estimate-actions{grid-template-columns:minmax(0,2fr) minmax(150px,1fr);align-items:start}
 #estimatePage .estimate-actions>.secondary,#estimatePage .estimate-actions>.clear-soft{display:none!important}
-.dbpro-more-actions{position:relative}.dbpro-more-actions>summary{list-style:none;cursor:pointer;min-height:48px;border:1px solid #dbe2e9;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#243247;padding:0 16px}.dbpro-more-actions>summary::-webkit-details-marker{display:none}.dbpro-more-actions>summary:after{content:'⌄';margin-left:8px;color:#667486}.dbpro-more-actions[open]>summary:after{transform:rotate(180deg)}
-.dbpro-more-menu{position:absolute;right:0;bottom:56px;z-index:40;min-width:220px;background:#fff;border:1px solid #dce3ea;border-radius:14px;padding:7px;box-shadow:0 14px 34px rgba(15,23,42,.18)}
-.dbpro-more-menu button{width:100%;margin:0;background:#fff;color:#1f2937;border:0;text-align:left;padding:12px;border-radius:9px;font-weight:700}.dbpro-more-menu button:hover{background:#f5f7fa}.dbpro-more-menu .danger-item{color:#b42318}
-.dbpro-summary-toggle{width:100%;margin-top:10px;background:#f5f7fa;border:1px solid #e1e6ec;color:#334155;border-radius:10px;min-height:42px;font-weight:700}
+.dbpro-more-actions{position:relative}.dbpro-more-actions>summary{list-style:none;cursor:pointer;min-height:48px;border:1px solid #e2e8f0;background:#ffffff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1e2d42;padding:0 16px}.dbpro-more-actions>summary::-webkit-details-marker{display:none}.dbpro-more-actions>summary:after{content:'⌄';margin-left:8px;color:#64748b}.dbpro-more-actions[open]>summary:after{transform:rotate(180deg)}
+.dbpro-more-menu{position:absolute;right:0;bottom:56px;z-index:40;min-width:220px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:7px;box-shadow:0 14px 34px rgba(11,22,38,.18)}
+.dbpro-more-menu button{width:100%;margin:0;background:#ffffff;color:#1e2d42;border:0;text-align:left;padding:12px;border-radius:9px;font-weight:700}.dbpro-more-menu button:hover{background:#f8fafc}.dbpro-more-menu .danger-item{color:#b42318}
+.dbpro-summary-toggle{width:100%;margin-top:10px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155;border-radius:10px;min-height:42px;font-weight:700}
 .estimate-summary.dbpro-compact:not(.dbpro-expanded) #detailedSummaryGrid .metric:nth-child(n+3),.estimate-summary.dbpro-compact:not(.dbpro-expanded) .profit-panel .result:nth-child(n+3),.estimate-summary.dbpro-compact:not(.dbpro-expanded) .note{display:none}
 .estimate-summary.dbpro-compact:not(.dbpro-expanded) #detailedSummaryGrid{grid-template-columns:1fr 1fr}
 @media(max-width:430px){.dbpro-est-progress-steps{gap:1px}.dbpro-est-step{font-size:0}.dbpro-est-step .dot{font-size:10px;margin:0}.dbpro-est-progress-head{font-size:11px}#estimatePage .estimate-actions{grid-template-columns:1fr}.dbpro-more-menu{left:0;right:0;bottom:54px}}

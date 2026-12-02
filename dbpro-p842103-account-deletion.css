@@ -1,7 +1,7 @@
 .dbpro-delete-account-btn,
 #dbproDeleteAccountBtn{
   border:1px solid #b42318!important;
-  background:#fff!important;
+  background:#ffffff!important;
   color:#b42318!important;
   font-weight:700!important;
   padding:10px 14px!important;
@@ -10,23 +10,23 @@
   min-height:42px;
 }
 .dbpro-delete-account-btn:hover,
-#dbproDeleteAccountBtn:hover{background:#fff5f4!important}
+#dbproDeleteAccountBtn:hover{background:#fef2f2!important}
 .dbpro-delete-account-btn:active,
 #dbproDeleteAccountBtn:active{transform:scale(.98)}
-#dbproDeleteOverlay{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:18px}
-#dbproDeleteCard{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;color:#172033;border-radius:22px;padding:22px;box-shadow:0 28px 80px rgba(0,0,0,.32)}
+#dbproDeleteOverlay{position:fixed;inset:0;z-index:2147483000;background:rgba(11,22,38,.68);display:flex;align-items:center;justify-content:center;padding:18px}
+#dbproDeleteCard{width:min(520px,100%);max-height:92vh;overflow:auto;background:#ffffff;color:#152238;border-radius:22px;padding:22px;box-shadow:0 28px 80px rgba(0,0,0,.32)}
 #dbproDeleteCard h2{margin:0 0 8px;font-size:1.35rem}
-#dbproDeleteCard p{line-height:1.5;color:#475467}
-#dbproDeleteCard .danger-box{background:#fff4f2;border:1px solid #fecdca;border-radius:14px;padding:12px;margin:14px 0;color:#912018}
+#dbproDeleteCard p{line-height:1.5;color:#475569}
+#dbproDeleteCard .danger-box{background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:12px;margin:14px 0;color:#7f1d1d}
 #dbproDeleteCard label{display:block;font-weight:700;margin:14px 0 6px}
-#dbproDeleteCard input[type="password"]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfd5df;border-radius:12px;font-size:16px}
+#dbproDeleteCard input[type="password"]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px}
 #dbproDeleteCard .dbpro-delete-check{display:flex;align-items:flex-start;gap:10px;line-height:1.35;cursor:pointer}
 #dbproDeleteCard .dbpro-delete-check input[type="checkbox"]{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#b42318}
 #dbproDeleteCard .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 #dbproDeleteCard button{padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}
-#dbproDeleteCancel{border:1px solid #cfd5df;background:#fff;color:#344054}
-#dbproDeleteConfirm{border:1px solid #b42318;background:#b42318;color:#fff}
+#dbproDeleteCancel{border:1px solid #cbd5e1;background:#ffffff;color:#334155}
+#dbproDeleteConfirm{border:1px solid #b42318;background:#b42318;color:#ffffff}
 #dbproDeleteConfirm:disabled{opacity:.5;cursor:not-allowed}
 #dbproDeleteStatus{min-height:22px;margin-top:10px;font-weight:700}
-#dbproDeleteStatus.error{color:#b42318}#dbproDeleteStatus.success{color:#067647}
+#dbproDeleteStatus.error{color:#b42318}#dbproDeleteStatus.success{color:#166534}
 body.dbpro-account-delete-busy{overflow:hidden}

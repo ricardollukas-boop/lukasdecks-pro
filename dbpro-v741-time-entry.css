@@ -5,8 +5,8 @@
 #crewtimePage #ctEntryPane .ct-section-head .ct-mini{flex:0 0 auto!important;min-height:40px!important;padding:8px 11px!important;white-space:nowrap!important}
 
 #crewtimePage #ctEntryPane .ct-fields>.full:first-child{
-  padding:14px!important;border:1px solid #dce6f0!important;border-radius:18px!important;
-  background:linear-gradient(180deg,#f8fbff,#f4f8fc)!important;
+  padding:14px!important;border:1px solid #e2e8f0!important;border-radius:18px!important;
+  background:linear-gradient(180deg,#f8fafc,#f1f5f9)!important;
 }
 #crewtimePage #ctEntryPane .ct-fields>.full:first-child>label{font-size:15px!important;margin-bottom:10px!important}
 #crewtimePage #ctEntryPane .ct-select-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 10px!important}
@@ -15,16 +15,16 @@
 #crewtimePage .ct-picker-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 10px}
 #crewtimePage .ct-picker-search{position:relative;min-width:0}
 #crewtimePage .ct-picker-search::before{content:'⌕';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:18px;color:#64748b;pointer-events:none}
-#crewtimePage .ct-picker-search input{width:100%!important;min-height:44px!important;padding:9px 12px 9px 40px!important;border-radius:13px!important;background:#fff!important}
+#crewtimePage .ct-picker-search input{width:100%!important;min-height:44px!important;padding:9px 12px 9px 40px!important;border-radius:13px!important;background:#ffffff!important}
 #crewtimePage .ct-selected-count{min-height:40px;display:flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;white-space:nowrap}
 
 #crewtimePage #ctTeamPicker{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;max-height:320px!important;overflow:auto!important;padding:2px!important;scrollbar-width:thin}
-#crewtimePage #ctTeamPicker .ct-check{min-height:62px!important;margin:0!important;padding:10px 12px!important;border-radius:14px!important;box-shadow:none!important;background:#fff!important;align-items:center!important}
+#crewtimePage #ctTeamPicker .ct-check{min-height:62px!important;margin:0!important;padding:10px 12px!important;border-radius:14px!important;box-shadow:none!important;background:#ffffff!important;align-items:center!important}
 #crewtimePage #ctTeamPicker .ct-check input{width:21px!important;height:21px!important;min-height:0!important;flex:0 0 auto!important}
 #crewtimePage #ctTeamPicker .ct-check span{min-width:0!important}
 #crewtimePage #ctTeamPicker .ct-check b{display:block!important;font-size:14px!important;line-height:1.2!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crewtimePage #ctTeamPicker .ct-check small{display:block!important;margin-top:3px!important;font-size:11px!important;line-height:1.2!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#crewtimePage #ctTeamPicker .ct-check:has(input:checked){border-color:#f59e0b!important;background:#fff8e8!important;box-shadow:0 0 0 2px rgba(245,158,11,.10)!important}
+#crewtimePage #ctTeamPicker .ct-check:has(input:checked){border-color:#f59e0b!important;background:#fff7ed!important;box-shadow:0 0 0 2px rgba(245,158,11,.10)!important}
 #crewtimePage #ctTeamPicker .ct-search-hidden{display:none!important}
 
 #crewtimePage #ctEntryPane .ct-fields{gap:12px!important}

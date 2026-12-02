@@ -1,14 +1,14 @@
 /* DB Pro v732 — Team module visual system, based on the v729 dashboard language */
 #crewtimePage{
-  --ct-navy:#071a33;
-  --ct-navy-2:#10283f;
-  --ct-orange:#e98500;
-  --ct-orange-soft:#fff3df;
-  --ct-ink:#10233d;
-  --ct-muted:#718096;
-  --ct-line:#e4eaf1;
+  --ct-navy:#152238;
+  --ct-navy-2:#1e2d42;
+  --ct-orange:#e07800;
+  --ct-orange-soft:#ffedd5;
+  --ct-ink:#152238;
+  --ct-muted:#64748b;
+  --ct-line:#e2e8f0;
   --ct-surface:#ffffff;
-  --ct-bg:#f4f7fb;
+  --ct-bg:#f1f5f9;
   max-width:1180px;
   padding:24px 18px 92px;
 }
@@ -41,7 +41,7 @@
 #crewtimePage .ct-main-action{
   background:var(--ct-navy)!important;
   border-color:var(--ct-navy)!important;
-  color:#fff!important;
+  color:#ffffff!important;
 }
 #crewtimePage .ct-dashboard{
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -53,10 +53,10 @@
   overflow:hidden;
   min-height:132px;
   padding:20px;
-  border:1px solid rgba(206,216,228,.9);
+  border:1px solid rgba(203,213,225,.9);
   border-radius:24px;
   background:var(--ct-surface);
-  box-shadow:0 12px 30px rgba(15,35,61,.08);
+  box-shadow:0 12px 30px rgba(21,34,56,.08);
 }
 #crewtimePage .ct-dash::before{
   content:'';
@@ -64,14 +64,14 @@
   width:50px;height:50px;
   margin-bottom:17px;
   border-radius:16px;
-  background:#edf3f8 center/24px 24px no-repeat;
+  background:#f1f5f9 center/24px 24px no-repeat;
 }
 #crewtimePage .ct-dash:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23335270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")}
 #crewtimePage .ct-dash:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23335270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
 #crewtimePage .ct-dash:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23335270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='M7 15h2'/%3E%3C/svg%3E")}
 #crewtimePage .ct-dash:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23335270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l7-4 7 4v14'/%3E%3Cpath d='M9 21v-6h6v6'/%3E%3C/svg%3E")}
 #crewtimePage .ct-dash span{
-  color:#718096;
+  color:#64748b;
   font-size:11px;
   letter-spacing:.06em;
 }
@@ -88,7 +88,7 @@
   border:1px solid var(--ct-line);
   border-radius:24px;
   background:#f8fafc;
-  box-shadow:0 10px 28px rgba(15,35,61,.06);
+  box-shadow:0 10px 28px rgba(21,34,56,.06);
 }
 #crewtimePage .ct-tab{
   position:relative;
@@ -97,11 +97,11 @@
   padding:34px 14px 10px;
   border:1px solid transparent;
   border-radius:18px;
-  background:#fff;
-  color:#506174;
+  background:#ffffff;
+  color:#475569;
   font-size:13px;
   font-weight:700;
-  box-shadow:0 5px 14px rgba(15,35,61,.05);
+  box-shadow:0 5px 14px rgba(21,34,56,.05);
 }
 #crewtimePage .ct-tab::before{
   content:'';
@@ -117,17 +117,17 @@
 #crewtimePage .ct-tab[data-tab="entry"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11h5v-2h-5V6h-2v7Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11h5v-2h-5V6h-2v7Z'/%3E%3C/svg%3E")}
 #crewtimePage .ct-tab[data-tab="reports"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h18v18H3V3Zm4 14h2v-6H7v6Zm4 0h2V7h-2v10Zm4 0h2v-3h-2v3Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h18v18H3V3Zm4 14h2v-6H7v6Zm4 0h2V7h-2v10Zm4 0h2v-3h-2v3Z'/%3E%3C/svg%3E")}
 #crewtimePage .ct-tab.active{
-  background:linear-gradient(145deg,#163e6f,#0c2d55);
-  border-color:#1f4e83;
-  color:#fff;
-  box-shadow:0 12px 25px rgba(14,53,94,.24);
+  background:linear-gradient(145deg,#12365a,#12365a);
+  border-color:#12365a;
+  color:#ffffff;
+  box-shadow:0 12px 25px rgba(18,54,90,.24);
 }
 #crewtimePage .ct-card{
   border:1px solid var(--ct-line);
   border-radius:26px;
   padding:24px;
   background:var(--ct-surface);
-  box-shadow:0 14px 34px rgba(15,35,61,.08);
+  box-shadow:0 14px 34px rgba(21,34,56,.08);
 }
 #crewtimePage .ct-card h2{
   color:var(--ct-ink);
@@ -141,7 +141,7 @@
 #crewtimePage .ct-fields label,
 #crewtimePage .ct-filterbar label{
   margin-bottom:7px;
-  color:#41536a;
+  color:#475569;
   font-size:13px;
   font-weight:700;
 }
@@ -151,13 +151,13 @@
 #crewtimePage .ct-filterbar input,
 #crewtimePage .ct-filterbar select{
   min-height:54px!important;
-  border:1.5px solid #dce4ed!important;
+  border:1.5px solid #e2e8f0!important;
   border-radius:17px!important;
-  background:#fff!important;
+  background:#ffffff!important;
   color:var(--ct-ink)!important;
   font-size:16px!important;
   padding:0 16px!important;
-  box-shadow:inset 0 1px 2px rgba(15,35,61,.02)!important;
+  box-shadow:inset 0 1px 2px rgba(21,34,56,.02)!important;
 }
 #crewtimePage .ct-fields textarea{min-height:112px!important;padding-top:14px!important}
 #crewtimePage .ct-fields input:focus,
@@ -166,7 +166,7 @@
 #crewtimePage .ct-filterbar input:focus,
 #crewtimePage .ct-filterbar select:focus{
   border-color:var(--ct-orange)!important;
-  box-shadow:0 0 0 4px rgba(233,133,0,.13)!important;
+  box-shadow:0 0 0 4px rgba(224,120,0,.13)!important;
   outline:none!important;
 }
 #crewtimePage .ct-actions{gap:10px}
@@ -181,7 +181,7 @@
 #crewtimePage #ctSaveDayBtn{
   background:var(--ct-orange)!important;
   border-color:var(--ct-orange)!important;
-  color:#fff!important;
+  color:#ffffff!important;
 }
 #crewtimePage .ct-helper-list{gap:14px;margin-top:20px}
 #crewtimePage .ct-helper,
@@ -189,23 +189,23 @@
   border:1px solid var(--ct-line)!important;
   border-radius:20px!important;
   padding:17px!important;
-  box-shadow:0 8px 22px rgba(15,35,61,.06)!important;
+  box-shadow:0 8px 22px rgba(21,34,56,.06)!important;
 }
 #crewtimePage .ct-avatar{
   width:44px;height:44px;
   border-radius:14px;
-  background:#edf3f8;
-  color:#244e73;
+  background:#f1f5f9;
+  color:#12365a;
 }
 #crewtimePage .ct-helper-main b{color:var(--ct-ink);font-size:16px}
 #crewtimePage .ct-helper small{color:var(--ct-muted)}
 #crewtimePage .ct-helper-stat{
   padding:11px;
-  border:1px solid #e8edf3;
+  border:1px solid #e2e8f0;
   border-radius:13px;
   background:#f8fafc;
 }
-#crewtimePage .ct-helper-stat span{color:#748295}
+#crewtimePage .ct-helper-stat span{color:#64748b}
 #crewtimePage .ct-helper-stat b{color:var(--ct-ink);font-size:15px}
 #crewtimePage .ct-summary{gap:12px;margin:16px 0}
 #crewtimePage .ct-kpi{
@@ -228,20 +228,20 @@
 #crewtimePage .ct-table-wrap{
   border:1px solid var(--ct-line);
   border-radius:18px;
-  background:#fff;
+  background:#ffffff;
 }
-#crewtimePage .ct-table th{padding:13px;background:#f2f6fa;color:#53647a}
-#crewtimePage .ct-table td{padding:13px;color:#26394f}
+#crewtimePage .ct-table th{padding:13px;background:#f1f5f9;color:#475569}
+#crewtimePage .ct-table td{padding:13px;color:#334155}
 #crewtimePage .ct-check{
   border:1px solid var(--ct-line)!important;
   border-radius:17px!important;
   min-height:66px!important;
-  box-shadow:0 4px 12px rgba(15,35,61,.04);
+  box-shadow:0 4px 12px rgba(21,34,56,.04);
 }
 #crewtimePage .ct-check:has(input:checked){
   border-color:var(--ct-orange)!important;
   background:var(--ct-orange-soft)!important;
-  box-shadow:0 0 0 3px rgba(233,133,0,.1)!important;
+  box-shadow:0 0 0 3px rgba(224,120,0,.1)!important;
 }
 #crewtimePage .ct-check input{accent-color:var(--ct-orange)!important}
 #crewtimePage .ct-entry-preview>div{
@@ -251,17 +251,17 @@
   padding:14px!important;
 }
 #crewtimePage .ct-inline-note{
-  border-color:#f3d7ad;
+  border-color:#fed7aa;
   border-radius:15px;
-  background:#fff8ec;
-  color:#76501e;
+  background:#fff7ed;
+  color:#8a3c0a;
   padding:13px 14px;
 }
 #crewtimePage .ct-empty{
-  border:1px dashed #d7e0ea;
+  border:1px dashed #e2e8f0;
   border-radius:16px;
-  background:#fbfcfe;
-  color:#78879a;
+  background:#f8fafc;
+  color:#64748b;
 }
 @media(max-width:800px){
   #crewtimePage{padding:20px 14px 84px}

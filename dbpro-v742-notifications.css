@@ -5,15 +5,15 @@
   align-items:center!important;
 }
 .dbpro-dialog-backdrop{
-  background:rgba(10,20,34,.42)!important;
+  background:rgba(11,22,38,.42)!important;
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
 .dbpro-dialog-card{
   width:min(100%,420px)!important;
-  border:1px solid rgba(209,219,230,.9)!important;
+  border:1px solid rgba(203,213,225,.9)!important;
   border-radius:24px!important;
-  box-shadow:0 24px 64px rgba(10,30,50,.26)!important;
+  box-shadow:0 24px 64px rgba(21,34,56,.26)!important;
 }
 .dbpro-dialog-accent{height:4px!important}
 .dbpro-dialog-body{padding:24px 22px 12px!important}
@@ -23,13 +23,13 @@
   border-radius:16px!important;font-size:22px!important;
 }
 .dbpro-dialog-title{font-size:22px!important;letter-spacing:-.025em!important;margin:1px 0 7px!important}
-.dbpro-dialog-message{font-size:16px!important;line-height:1.5!important;color:#5b6774!important}
+.dbpro-dialog-message{font-size:16px!important;line-height:1.5!important;color:#64748b!important}
 .dbpro-dialog-actions{padding:16px 22px 22px!important;gap:10px!important}
 .dbpro-dialog-btn{min-height:52px!important;border-radius:14px!important;font-size:16px!important}
-.dbpro-dialog-btn.cancel{background:#eef2f6!important;color:#24364a!important;border:1px solid #dbe3eb!important}
-.dbpro-dialog-btn.ok{box-shadow:0 8px 18px rgba(239,125,0,.2)!important}
-.dbpro-dialog-card.danger .dbpro-dialog-btn.ok{box-shadow:0 8px 18px rgba(200,60,50,.2)!important}
-.dbpro-dialog-input{min-height:52px!important;border-radius:14px!important;background:#fbfcfd!important}
+.dbpro-dialog-btn.cancel{background:#f1f5f9!important;color:#1e2d42!important;border:1px solid #e2e8f0!important}
+.dbpro-dialog-btn.ok{box-shadow:0 8px 18px rgba(224,120,0,.2)!important}
+.dbpro-dialog-card.danger .dbpro-dialog-btn.ok{box-shadow:0 8px 18px rgba(180,35,24,.2)!important}
+.dbpro-dialog-input{min-height:52px!important;border-radius:14px!important;background:#f8fafc!important}
 @media(max-width:520px){
  .dbpro-dialog-root{align-items:end!important;padding:10px 10px max(10px,env(safe-area-inset-bottom))!important}
  .dbpro-dialog-card{width:100%!important;border-radius:26px 26px 20px 20px!important;animation:dbpNotifyUp .22s cubic-bezier(.2,.8,.2,1)!important}

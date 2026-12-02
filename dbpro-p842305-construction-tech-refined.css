@@ -1,9 +1,9 @@
 
 /* P84.23.05 — Construction Tech refinement */
 :root{
- --c25-bg:#f2f5f7;--c25-card:#fff;--c25-soft:#f7f9fb;--c25-line:#dbe4ea;
- --c25-navy:#0c2238;--c25-blue:#197fb7;--c25-cyan:#169bb5;--c25-muted:#718191;
- --c25-orange:#ed8a00;--c25-green:#15966a;--c25-shadow:0 5px 16px rgba(22,45,65,.055);
+ --c25-bg:#f1f5f9;--c25-card:#ffffff;--c25-soft:#f8fafc;--c25-line:#e2e8f0;
+ --c25-navy:#152238;--c25-blue:#4a9bea;--c25-cyan:#169bb5;--c25-muted:#64748b;
+ --c25-orange:#e07800;--c25-green:#15803d;--c25-shadow:0 5px 16px rgba(30,45,66,.055);
 }
 #dashboardPage,#crewtimePage{background:var(--c25-bg)!important}
 
@@ -71,7 +71,7 @@
 #crewtimePage .dbpro-v891-intro{border-left-color:var(--c25-blue)!important}
 #crewtimePage .ct-tab[data-tab="entry"],
 #crewtimePage :is(#ctSaveDayBtn,#ctConfirmFinish,#ctNewCrewBtn,button[id*="NewCrew"],button[id*="AddHelper"],.ct-add-helper,.ct-main-action){
- background:linear-gradient(180deg,#f39a18,var(--c25-orange))!important
+ background:linear-gradient(180deg,#f59e0b,var(--c25-orange))!important
 }
 
 /* Main dashboard metrics become tighter */

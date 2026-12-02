@@ -23,17 +23,17 @@
 }
 #crewtimePage .ct-tab-indicator{display:none!important}
 #crewtimePage .ct-tab.active{
-  background:#fff!important;
-  color:var(--v894-blue,#174f88)!important;
-  border:1px solid #dce5ee!important;
-  box-shadow:0 3px 10px rgba(15,23,42,.07)!important;
+  background:#ffffff!important;
+  color:var(--v894-blue,#0f5fae)!important;
+  border:1px solid #e2e8f0!important;
+  box-shadow:0 3px 10px rgba(11,22,38,.07)!important;
 }
 #crewtimePage .ct-tab[data-tab="entry"],
 #crewtimePage .ct-tab.dbpro-v892-primary-tab,
 #crewtimePage .ct-tab[data-tab="entry"].active,
 #crewtimePage .ct-tab.dbpro-v892-primary-tab.active{
-  background:linear-gradient(135deg,#d85a0b,#c94d05)!important;
-  color:#fff!important;
+  background:linear-gradient(135deg,#b45309,#b45309)!important;
+  color:#ffffff!important;
   border-color:transparent!important;
   box-shadow:0 5px 12px rgba(216,90,11,.2)!important;
 }

@@ -1,11 +1,11 @@
-.dbpro-v898-crews-section{margin:16px 0 18px;border:1px solid #dbe5ef;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(15,31,55,.06);overflow:hidden}
-.dbpro-v898-crews-head{width:100%;border:0;background:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#142238;cursor:pointer}
-.dbpro-v898-crews-head span{display:grid;gap:4px}.dbpro-v898-crews-head strong{font-size:1.22rem}.dbpro-v898-crews-head small{font-size:.9rem;color:#67778b;line-height:1.35}.dbpro-v898-crews-head b{font-size:1.2rem;color:#6f8195}
-.dbpro-v898-crews-body{padding:0 14px 16px}.dbpro-v898-crews-body>#ctInviteManager{margin:0!important;padding:14px!important;border:1px solid #e3eaf1!important;border-radius:18px!important;background:#f9fbfd!important}
+.dbpro-v898-crews-section{margin:16px 0 18px;border:1px solid #e2e8f0;border-radius:22px;background:#ffffff;box-shadow:0 10px 24px rgba(21,34,56,.06);overflow:hidden}
+.dbpro-v898-crews-head{width:100%;border:0;background:#ffffff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#152238;cursor:pointer}
+.dbpro-v898-crews-head span{display:grid;gap:4px}.dbpro-v898-crews-head strong{font-size:1.22rem}.dbpro-v898-crews-head small{font-size:.9rem;color:#64748b;line-height:1.35}.dbpro-v898-crews-head b{font-size:1.2rem;color:#64748b}
+.dbpro-v898-crews-body{padding:0 14px 16px}.dbpro-v898-crews-body>#ctInviteManager{margin:0!important;padding:14px!important;border:1px solid #e2e8f0!important;border-radius:18px!important;background:#f8fafc!important}
 .dbpro-v898-crews-body .dbpro-manager-head{gap:12px;align-items:flex-start}.dbpro-v898-crews-body .dbpro-manager-head h2{font-size:1.15rem}.dbpro-v898-crews-body .dbpro-manager-head .primary{white-space:nowrap}
-.dbpro-v898-project-step{background:#f4f8fc;border-radius:14px;padding:10px}.dbpro-v898-status-label{margin-top:10px!important;display:block}
-.dbpro-team-card{border:1px solid #dce5ee!important;border-radius:16px!important;padding:15px!important;background:#fff!important;box-shadow:0 5px 14px rgba(15,31,55,.05)}
-.dbpro-team-card h3{margin:0 0 6px!important}.dbpro-v898-project{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 0 8px;color:#506277;font-size:.9rem}.dbpro-v898-status{font-size:.75rem;font-weight:700;border-radius:999px;padding:5px 9px;background:#e9f7ef;color:#187445}.dbpro-v898-status.paused{background:#fff4db;color:#8a5a00}.dbpro-v898-status.finished{background:#edf0f4;color:#596575}.dbpro-team-meta{color:#5f7084!important;line-height:1.5}
+.dbpro-v898-project-step{background:#f1f5f9;border-radius:14px;padding:10px}.dbpro-v898-status-label{margin-top:10px!important;display:block}
+.dbpro-team-card{border:1px solid #e2e8f0!important;border-radius:16px!important;padding:15px!important;background:#ffffff!important;box-shadow:0 5px 14px rgba(21,34,56,.05)}
+.dbpro-team-card h3{margin:0 0 6px!important}.dbpro-v898-project{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 0 8px;color:#475569;font-size:.9rem}.dbpro-v898-status{font-size:.75rem;font-weight:700;border-radius:999px;padding:5px 9px;background:#f0fdf4;color:#166534}.dbpro-v898-status.paused{background:#ffedd5;color:#8a3c0a}.dbpro-v898-status.finished{background:#f1f5f9;color:#475569}.dbpro-team-meta{color:#64748b!important;line-height:1.5}
 .dbpro-team-card .ct-actions{display:grid!important;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.dbpro-team-card .ct-actions .primary{min-height:44px}.dbpro-team-card .ct-actions .ct-danger{min-width:88px}
 @media(max-width:560px){.dbpro-v898-crews-head{padding:16px}.dbpro-v898-crews-body{padding:0 10px 12px}.dbpro-v898-crews-body .dbpro-manager-head{display:grid}.dbpro-v898-crews-body .dbpro-manager-head .primary{width:100%}.dbpro-v898-project{align-items:flex-start;flex-direction:column}.dbpro-team-card .ct-actions{grid-template-columns:1fr}.dbpro-team-card .ct-actions .ct-danger{width:100%}}
 #dbproV898CrewsBody:not([hidden]){display:block!important}
@@ -14,30 +14,30 @@
 
 /* DB Pro P84.21.70 — refinement scoped only to created crew cards.
    CSS-only: no JavaScript, no HTML injection, no changes to submission logic. */
-#ctInviteManager{--crew-ink:#10223a;--crew-muted:#66768a;--crew-line:#dbe5ef;--crew-soft:#f6f9fc;--crew-orange:#e87500}
+#ctInviteManager{--crew-ink:#152238;--crew-muted:#64748b;--crew-line:#e2e8f0;--crew-soft:#f8fafc;--crew-orange:#e07800}
 #ctInviteManager .dbpro-manager-head{gap:10px!important;margin-bottom:14px!important}
 #ctInviteManager .dbpro-manager-head h2{font-size:clamp(1.55rem,5vw,2rem)!important;line-height:1.08!important;margin:0!important;color:var(--crew-ink)!important}
 #ctInviteManager .dbpro-manager-head p{font-size:.96rem!important;line-height:1.35!important;margin:3px 0 0!important;color:var(--crew-muted)!important}
 #ctInviteManager > h3{font-size:clamp(1.35rem,4.5vw,1.8rem)!important;line-height:1.12!important;margin:18px 0 8px!important;color:var(--crew-ink)!important}
 
-#ctInviteManager .dbpro-team-card{border:1px solid var(--crew-line)!important;border-radius:20px!important;background:#fff!important;box-shadow:0 8px 22px rgba(15,31,55,.07)!important;margin-top:10px!important}
-#ctInviteManager .dbpro-v718-team-toggle{min-height:58px!important;padding:11px 14px!important;background:#fff!important}
+#ctInviteManager .dbpro-team-card{border:1px solid var(--crew-line)!important;border-radius:20px!important;background:#ffffff!important;box-shadow:0 8px 22px rgba(21,34,56,.07)!important;margin-top:10px!important}
+#ctInviteManager .dbpro-v718-team-toggle{min-height:58px!important;padding:11px 14px!important;background:#ffffff!important}
 #ctInviteManager .dbpro-v718-team-copy strong{font-size:1.05rem!important;line-height:1.18!important;color:var(--crew-ink)!important}
 #ctInviteManager .dbpro-v718-team-copy small{font-size:.82rem!important;line-height:1.25!important;margin-top:2px!important;color:var(--crew-muted)!important}
-#ctInviteManager .dbpro-v718-team-body{padding:10px 14px 14px!important;background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%)!important}
+#ctInviteManager .dbpro-v718-team-body{padding:10px 14px 14px!important;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)!important}
 
-#ctInviteManager .dbpro-v898-project{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;padding:9px 10px!important;border:1px solid #e5ecf3!important;border-radius:13px!important;background:var(--crew-soft)!important;color:#485a70!important;font-size:.9rem!important;line-height:1.25!important}
+#ctInviteManager .dbpro-v898-project{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;padding:9px 10px!important;border:1px solid #e2e8f0!important;border-radius:13px!important;background:var(--crew-soft)!important;color:#475569!important;font-size:.9rem!important;line-height:1.25!important}
 #ctInviteManager .dbpro-v898-project > span:first-child{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 #ctInviteManager .dbpro-v898-status{font-size:.72rem!important;line-height:1!important;padding:6px 9px!important;white-space:nowrap!important}
 
-#ctInviteManager .dbpro-team-members{margin:0 0 10px!important;padding:9px 10px!important;border:1px solid #e5ecf3!important;border-radius:13px!important;background:#fff!important;color:#526378!important;font-size:.88rem!important;line-height:1.4!important}
+#ctInviteManager .dbpro-team-members{margin:0 0 10px!important;padding:9px 10px!important;border:1px solid #e2e8f0!important;border-radius:13px!important;background:#ffffff!important;color:#475569!important;font-size:.88rem!important;line-height:1.4!important}
 #ctInviteManager .dbpro-team-members strong{color:var(--crew-ink)!important}
 
 #ctInviteManager .dbpro-team-card .ct-actions{display:grid!important;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;gap:8px!important;margin-top:0!important;align-items:stretch!important}
 #ctInviteManager .dbpro-team-card .ct-actions button{min-height:43px!important;height:auto!important;margin:0!important;padding:9px 10px!important;border-radius:13px!important;font-size:.9rem!important;line-height:1.15!important;font-weight:700!important;box-shadow:none!important}
-#ctInviteManager .dbpro-team-card .ct-actions .secondary{background:#eef3f8!important;color:#203148!important;border:1px solid #dce5ee!important}
-#ctInviteManager .dbpro-team-card .ct-actions .primary{background:var(--crew-orange)!important;color:#fff!important;border:1px solid #cf6800!important}
-#ctInviteManager .dbpro-team-card .ct-actions .ct-danger{grid-column:1/-1!important;min-height:38px!important;background:#fff!important;color:#b42332!important;border:1px solid #f0cbd0!important;font-size:.84rem!important}
+#ctInviteManager .dbpro-team-card .ct-actions .secondary{background:#f1f5f9!important;color:#1e2d42!important;border:1px solid #e2e8f0!important}
+#ctInviteManager .dbpro-team-card .ct-actions .primary{background:var(--crew-orange)!important;color:#ffffff!important;border:1px solid #e07800!important}
+#ctInviteManager .dbpro-team-card .ct-actions .ct-danger{grid-column:1/-1!important;min-height:38px!important;background:#ffffff!important;color:#b42318!important;border:1px solid #fecaca!important;font-size:.84rem!important}
 #ctInviteManager .dbpro-team-card .ct-actions button:active{transform:translateY(1px)!important}
 
 @media(max-width:560px){
@@ -74,16 +74,16 @@
 /* P84.21.85 — refinamento visual seguro do cartão of equipe (somente CSS) */
 #ctInviteManager .dbpro-team-card{
   overflow:hidden!important;
-  border:1px solid #dce6ef!important;
+  border:1px solid #e2e8f0!important;
   border-radius:24px!important;
-  background:#fff!important;
-  box-shadow:0 10px 26px rgba(21,43,69,.08)!important;
+  background:#ffffff!important;
+  box-shadow:0 10px 26px rgba(30,45,66,.08)!important;
 }
 #ctInviteManager .dbpro-v718-team-toggle{
   min-height:60px!important;
   padding:12px 14px!important;
   border-radius:23px 23px 0 0!important;
-  background:linear-gradient(180deg,#ffffff 0%,#f8fbfd 100%)!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)!important;
 }
 #ctInviteManager .dbpro-v718-team-copy{
   min-width:0!important;
@@ -93,33 +93,33 @@
 #ctInviteManager .dbpro-v718-team-copy strong{
   font-size:1.12rem!important;
   letter-spacing:-.015em!important;
-  color:#13233a!important;
+  color:#152238!important;
 }
 #ctInviteManager .dbpro-v718-team-copy small{
-  color:#66778b!important;
+  color:#64748b!important;
   font-size:.82rem!important;
 }
 #ctInviteManager .dbpro-v718-team-body{
   padding:10px 13px 13px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v898-project{
   margin:0 0 9px!important;
   padding:8px 10px!important;
   min-height:38px!important;
-  border:1px solid #e3ebf2!important;
+  border:1px solid #e2e8f0!important;
   border-radius:15px!important;
-  background:#f7fafc!important;
-  color:#52657a!important;
+  background:#f8fafc!important;
+  color:#64748b!important;
 }
 #ctInviteManager .dbpro-v898-project > span:first-child{
   font-weight:600!important;
-  color:#40536a!important;
+  color:#475569!important;
 }
 #ctInviteManager .dbpro-v898-status{
   padding:5px 10px!important;
   border-radius:999px!important;
-  box-shadow:inset 0 0 0 1px rgba(15,118,78,.08)!important;
+  box-shadow:inset 0 0 0 1px rgba(22,101,52,.08)!important;
 }
 #ctInviteManager .dbpro-team-meta,
 #ctInviteManager .dbpro-v718-team-copy small{
@@ -129,10 +129,10 @@
   margin:0 0 10px!important;
   padding:8px 10px!important;
   min-height:38px!important;
-  border:1px solid #e3ebf2!important;
+  border:1px solid #e2e8f0!important;
   border-radius:15px!important;
-  background:#fbfcfe!important;
-  color:#5c6e82!important;
+  background:#f8fafc!important;
+  color:#64748b!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions{
   display:grid!important;
@@ -150,13 +150,13 @@
   text-wrap:balance!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .secondary{
-  background:#eef3f7!important;
-  border-color:#dbe5ee!important;
-  color:#213249!important;
+  background:#f1f5f9!important;
+  border-color:#e2e8f0!important;
+  color:#1e2d42!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .primary{
-  background:linear-gradient(180deg,#e65312 0%,#c94308 100%)!important;
-  border-color:#bf3c05!important;
+  background:linear-gradient(180deg,#b45309 0%,#b45309 100%)!important;
+  border-color:#b45309!important;
   box-shadow:0 5px 12px rgba(207,70,8,.18)!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .ct-danger{
@@ -164,9 +164,9 @@
   min-height:34px!important;
   padding:6px 9px!important;
   border-radius:13px!important;
-  background:#fff!important;
-  border:1px solid #f0d4d8!important;
-  color:#b42431!important;
+  background:#ffffff!important;
+  border:1px solid #fee2e2!important;
+  color:#b42318!important;
   box-shadow:none!important;
 }
 @media(max-width:430px){
@@ -185,13 +185,13 @@
    Somente CSS: preserva criação, edição, exclusão, compartilhamento e Supabase. */
 #ctInviteManager .dbpro-team-card{
   border-radius:22px!important;
-  border-color:#d8e3ed!important;
-  box-shadow:0 8px 22px rgba(18,39,65,.07)!important;
+  border-color:#e2e8f0!important;
+  box-shadow:0 8px 22px rgba(21,34,56,.07)!important;
 }
 #ctInviteManager .dbpro-v718-team-toggle{
   min-height:56px!important;
   padding:11px 13px!important;
-  background:linear-gradient(180deg,#fff 0%,#f7fafc 100%)!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)!important;
 }
 #ctInviteManager .dbpro-v718-team-copy{
   grid-template-columns:minmax(0,1fr)!important;
@@ -212,13 +212,13 @@
   display:grid!important;
   place-items:center!important;
   border-radius:50%!important;
-  background:#eef4f8!important;
-  border:1px solid #d7e2eb!important;
-  color:#40546a!important;
+  background:#f1f5f9!important;
+  border:1px solid #e2e8f0!important;
+  color:#475569!important;
 }
 #ctInviteManager .dbpro-v718-team-body{
   padding:9px 12px 12px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v898-project{
   grid-template-columns:minmax(0,1fr) auto!important;
@@ -226,7 +226,7 @@
   padding:8px 10px!important;
   margin-bottom:8px!important;
   border-radius:14px!important;
-  background:#f6f9fc!important;
+  background:#f8fafc!important;
 }
 #ctInviteManager .dbpro-v898-project > span:first-child{
   font-size:.88rem!important;
@@ -240,7 +240,7 @@
   padding:8px 10px!important;
   margin-bottom:9px!important;
   border-radius:14px!important;
-  background:#fafcfe!important;
+  background:#f8fafc!important;
   font-size:.8rem!important;
   line-height:1.35!important;
   white-space:normal!important;
@@ -260,14 +260,14 @@
   line-height:1.15!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .secondary{
-  background:#eef3f7!important;
-  color:#203249!important;
-  border-color:#d9e4ed!important;
+  background:#f1f5f9!important;
+  color:#1e2d42!important;
+  border-color:#e2e8f0!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .primary{
-  background:linear-gradient(180deg,#e97600 0%,#cf5d00 100%)!important;
-  border-color:#c75800!important;
-  box-shadow:0 4px 10px rgba(207,93,0,.16)!important;
+  background:linear-gradient(180deg,#e07800 0%,#b45309 100%)!important;
+  border-color:#b45309!important;
+  box-shadow:0 4px 10px rgba(180,83,9,.16)!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .ct-danger{
   grid-column:1/-1!important;
@@ -275,9 +275,9 @@
   padding:5px 9px!important;
   border-radius:12px!important;
   font-size:.75rem!important;
-  background:#fff!important;
-  color:#b42332!important;
-  border-color:#efd0d5!important;
+  background:#ffffff!important;
+  color:#b42318!important;
+  border-color:#fee2e2!important;
 }
 @media(max-width:390px){
   #ctInviteManager .dbpro-team-card .ct-actions{
@@ -334,7 +334,7 @@
   grid-template-columns:minmax(0,1fr) auto!important;
   align-items:center!important;
   column-gap:10px!important;
-  color:#5f7084!important;
+  color:#64748b!important;
 }
 #ctInviteManager .dbpro-team-members{
   margin-bottom:7px!important;
@@ -353,9 +353,9 @@
 #ctInviteManager .dbpro-team-card .ct-actions .ct-danger{
   min-height:31px!important;
   padding:4px 8px!important;
-  background:#fff!important;
-  border:1px solid #efcbd1!important;
-  color:#b42332!important;
+  background:#ffffff!important;
+  border:1px solid #fecaca!important;
+  color:#b42318!important;
   box-shadow:none!important;
 }
 @media(max-width:390px){
@@ -383,18 +383,18 @@
   gap:8px!important;
   min-width:0!important;
   padding:7px 9px!important;
-  border:1px solid #e1e8ef!important;
+  border:1px solid #e2e8f0!important;
   border-radius:13px!important;
   background:#f8fafc!important;
   line-height:1.2!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v898-meta-item strong{
-  color:#53657a!important;
+  color:#64748b!important;
   font-size:.72rem!important;
   white-space:nowrap!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v898-meta-item > span{
-  color:#1d2a3b!important;
+  color:#1e2d42!important;
   font-weight:700!important;
   font-size:.78rem!important;
   overflow:hidden!important;
@@ -409,7 +409,7 @@
 }
 #ctInviteManager .dbpro-team-card .dbpro-team-members > strong{
   padding-top:4px!important;
-  color:#405268!important;
+  color:#475569!important;
   font-size:.73rem!important;
   white-space:nowrap!important;
 }
@@ -426,9 +426,9 @@
   min-height:24px!important;
   padding:3px 8px!important;
   border-radius:999px!important;
-  border:1px solid #dce7ee!important;
-  background:#fff!important;
-  color:#31445a!important;
+  border:1px solid #e2e8f0!important;
+  background:#ffffff!important;
+  color:#334155!important;
   font-size:.69rem!important;
   font-weight:700!important;
   line-height:1!important;
@@ -456,34 +456,34 @@
 #ctInviteManager .dbpro-team-card{
   padding:0!important;
   border-radius:28px!important;
-  border:1px solid #dce6ee!important;
-  background:#fff!important;
-  box-shadow:0 10px 28px rgba(22,44,74,.08)!important;
+  border:1px solid #e2e8f0!important;
+  background:#ffffff!important;
+  box-shadow:0 10px 28px rgba(18,54,90,.08)!important;
   overflow:hidden!important;
 }
 #ctInviteManager .dbpro-v718-team-toggle{
   padding:22px 24px 14px!important;
   min-height:auto!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v718-team-copy strong{
   font-size:1.34rem!important;
   line-height:1.15!important;
-  color:#14253b!important;
+  color:#152238!important;
   margin:0!important;
 }
 #ctInviteManager .dbpro-v718-team-body{
   padding:0 24px 22px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v898-project{
   order:-1!important;
   min-height:58px!important;
   margin:0 0 22px!important;
   padding:12px 18px!important;
-  border:1px solid #dce6ee!important;
+  border:1px solid #e2e8f0!important;
   border-radius:22px!important;
-  background:linear-gradient(180deg,#fbfdff 0%,#f3f8fb 100%)!important;
+  background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%)!important;
   display:flex!important;
   flex-direction:row!important;
   align-items:center!important;
@@ -493,7 +493,7 @@
 #ctInviteManager .dbpro-v898-project > span:first-child{
   font-size:1.05rem!important;
   font-weight:700!important;
-  color:#263a52!important;
+  color:#334155!important;
   padding-left:2px!important;
 }
 #ctInviteManager .dbpro-v898-status{
@@ -518,21 +518,21 @@
   gap:10px!important;
   min-height:62px!important;
   padding:13px 17px!important;
-  border:1px solid #dce6ee!important;
+  border:1px solid #e2e8f0!important;
   border-radius:21px!important;
-  background:#f9fbfd!important;
+  background:#f8fafc!important;
 }
 #ctInviteManager .dbpro-v898-meta-icon{
   font-size:1.05rem!important;
   line-height:1!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v898-meta-item strong{
-  color:#607287!important;
+  color:#64748b!important;
   font-size:.8rem!important;
   font-weight:700!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v898-meta-item > span:last-child{
-  color:#14253b!important;
+  color:#152238!important;
   font-size:1rem!important;
   font-weight:700!important;
   text-align:right!important;
@@ -541,9 +541,9 @@
   display:block!important;
   margin:0 0 17px!important;
   padding:14px 18px!important;
-  border:1px solid #dce6ee!important;
+  border:1px solid #e2e8f0!important;
   border-radius:22px!important;
-  background:#fbfcfe!important;
+  background:#f8fafc!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v898-member-chips{
   display:grid!important;
@@ -558,16 +558,16 @@
   gap:7px!important;
   min-height:38px!important;
   padding:8px 12px!important;
-  border:1px solid #d8e3ec!important;
+  border:1px solid #e2e8f0!important;
   border-radius:999px!important;
-  background:#fff!important;
-  color:#203249!important;
+  background:#ffffff!important;
+  color:#1e2d42!important;
   font-size:.78rem!important;
   font-weight:700!important;
   white-space:nowrap!important;
 }
 #ctInviteManager .dbpro-v898-chip-icon{
-  color:#75889d!important;
+  color:#64748b!important;
   font-size:.58rem!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions{
@@ -584,23 +584,23 @@
   font-weight:700!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .secondary{
-  background:#eef4f8!important;
-  color:#203249!important;
-  border:1px solid #d8e3ec!important;
+  background:#f1f5f9!important;
+  color:#1e2d42!important;
+  border:1px solid #e2e8f0!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .primary{
-  background:linear-gradient(180deg,#ff8500 0%,#ea6900 100%)!important;
-  border:1px solid #dc6400!important;
-  color:#fff!important;
-  box-shadow:0 6px 14px rgba(234,105,0,.16)!important;
+  background:linear-gradient(180deg,#e07800 0%,#e07800 100%)!important;
+  border:1px solid #e07800!important;
+  color:#ffffff!important;
+  box-shadow:0 6px 14px rgba(224,120,0,.16)!important;
 }
 #ctInviteManager .dbpro-team-card .ct-actions .ct-danger{
   grid-column:1/-1!important;
   min-height:44px!important;
   margin-top:2px!important;
-  background:#fff!important;
-  color:#c32935!important;
-  border:1px solid #efcbd1!important;
+  background:#ffffff!important;
+  color:#b42318!important;
+  border:1px solid #fecaca!important;
   box-shadow:none!important;
 }
 @media(max-width:560px){
@@ -622,11 +622,11 @@
 /* P84.21.92 — seta retrátil estável, preservando integralmente o layout P84.21.90. */
 #ctInviteManager .dbpro-team-card > .dbpro-v898-project{
   margin:0 24px 22px!important;
-  border:1px solid #dce6ee!important;
+  border:1px solid #e2e8f0!important;
   border-radius:22px!important;
   padding:12px 18px!important;
   min-height:58px!important;
-  background:linear-gradient(180deg,#fbfdff 0%,#f3f8fb 100%)!important;
+  background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%)!important;
   display:flex!important;
   align-items:center!important;
   justify-content:space-between!important;
@@ -634,16 +634,16 @@
 }
 #ctInviteManager .dbpro-v898-project-name{
   min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
-  font-size:1.05rem!important;font-weight:700!important;color:#263a52!important;
+  font-size:1.05rem!important;font-weight:700!important;color:#334155!important;
 }
 #ctInviteManager .dbpro-v898-project-actions{display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important}
 #ctInviteManager .dbpro-v898-card-chevron{
   width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;
-  display:grid!important;place-items:center!important;border:1px solid #d4e0e9!important;border-radius:50%!important;
-  background:#fff!important;color:#243b55!important;font-size:1.05rem!important;font-weight:700!important;line-height:1!important;
-  box-shadow:0 4px 10px rgba(24,48,77,.08)!important;cursor:pointer!important;
+  display:grid!important;place-items:center!important;border:1px solid #e2e8f0!important;border-radius:50%!important;
+  background:#ffffff!important;color:#334155!important;font-size:1.05rem!important;font-weight:700!important;line-height:1!important;
+  box-shadow:0 4px 10px rgba(18,54,90,.08)!important;cursor:pointer!important;
 }
-#ctInviteManager .dbpro-v898-card-chevron:active{transform:translateY(1px)!important;box-shadow:0 2px 5px rgba(24,48,77,.08)!important}
+#ctInviteManager .dbpro-v898-card-chevron:active{transform:translateY(1px)!important;box-shadow:0 2px 5px rgba(18,54,90,.08)!important}
 #ctInviteManager .dbpro-team-card[data-collapsed="true"] > .dbpro-v718-team-toggle,
 #ctInviteManager .dbpro-team-card[data-collapsed="true"] > .dbpro-v718-team-body{display:none!important}
 #ctInviteManager .dbpro-team-card[data-collapsed="false"] > .dbpro-v718-team-toggle{display:flex!important}
@@ -658,7 +658,7 @@
    Somente refinamento visual; preserva renderização, retração e ações existentes. */
 #ctInviteManager .dbpro-team-card{
   border-radius:30px!important;
-  box-shadow:0 12px 30px rgba(25,47,76,.08)!important;
+  box-shadow:0 12px 30px rgba(30,45,66,.08)!important;
 }
 #ctInviteManager .dbpro-team-card > .dbpro-v898-project{
   margin:0 20px 24px!important;
@@ -881,24 +881,24 @@
 #ctInviteManager .dbpro-team-card{
   padding:0!important;
   overflow:hidden!important;
-  border:1px solid #d8e3ec!important;
+  border:1px solid #e2e8f0!important;
   border-radius:26px!important;
-  background:#fff!important;
-  box-shadow:0 8px 22px rgba(18,39,65,.07)!important;
+  background:#ffffff!important;
+  box-shadow:0 8px 22px rgba(21,34,56,.07)!important;
 }
 #ctInviteManager .dbpro-team-card > .dbpro-v898-project{
   margin:0!important;
   min-height:62px!important;
   padding:13px 22px!important;
   border:0!important;
-  border-bottom:1px solid #dce6ee!important;
+  border-bottom:1px solid #e2e8f0!important;
   border-radius:0!important;
-  background:#fff!important;
+  background:#ffffff!important;
   box-shadow:none!important;
 }
 #ctInviteManager .dbpro-v718-team-toggle{
   padding:16px 34px 8px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v718-team-copy strong{
   margin-left:0!important;
@@ -906,7 +906,7 @@
 }
 #ctInviteManager .dbpro-v718-team-body{
   padding:0 24px 20px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v718-team-copy small,
 #ctInviteManager .dbpro-team-card .dbpro-team-meta{
@@ -977,10 +977,10 @@
   margin:12px 0 0!important;
   padding:0!important;
   overflow:hidden!important;
-  border:1px solid #d9e2ea!important;
+  border:1px solid #e2e8f0!important;
   border-radius:24px!important;
-  background:#fff!important;
-  box-shadow:0 6px 18px rgba(19,39,65,.055)!important;
+  background:#ffffff!important;
+  box-shadow:0 6px 18px rgba(21,34,56,.055)!important;
 }
 #ctInviteManager .dbpro-team-card > .dbpro-v898-project{
   display:flex!important;
@@ -994,16 +994,16 @@
   box-sizing:border-box!important;
   gap:12px!important;
   border:0!important;
-  border-bottom:1px solid #dfe6ec!important;
+  border-bottom:1px solid #e2e8f0!important;
   border-radius:0!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v898-project-name{
   min-width:0!important;
   overflow:hidden!important;
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
-  color:#111f35!important;
+  color:#152238!important;
   font-size:1.12rem!important;
   font-weight:700!important;
   line-height:1.2!important;
@@ -1011,10 +1011,10 @@
 #ctInviteManager .dbpro-v898-project-actions{display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important}
 #ctInviteManager .dbpro-v898-status{
   padding:7px 13px!important;
-  border:1px solid #bde4cc!important;
+  border:1px solid #dcfce7!important;
   border-radius:999px!important;
-  background:#eefaf2!important;
-  color:#14833d!important;
+  background:#f0fdf4!important;
+  color:#15803d!important;
   font-size:.78rem!important;
   font-weight:700!important;
   white-space:nowrap!important;
@@ -1028,7 +1028,7 @@
   padding:0!important;
   border:0!important;
   background:transparent!important;
-  color:#17283e!important;
+  color:#1e2d42!important;
   box-shadow:none!important;
   font-size:1.28rem!important;
   line-height:1!important;
@@ -1038,14 +1038,14 @@
   min-height:0!important;
   margin:0!important;
   padding:20px 28px 4px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v718-team-copy{display:block!important;width:100%!important;min-width:0!important}
 #ctInviteManager .dbpro-v718-team-copy strong{
   display:block!important;
   margin:0!important;
   padding:0!important;
-  color:#101d31!important;
+  color:#152238!important;
   font-size:1.55rem!important;
   font-weight:700!important;
   line-height:1.16!important;
@@ -1056,7 +1056,7 @@
   margin:0!important;
   padding:0 24px 22px!important;
   box-sizing:border-box!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v718-team-copy small,
 #ctInviteManager .dbpro-team-card .dbpro-team-meta{
@@ -1076,21 +1076,21 @@
   padding:13px 16px!important;
   box-sizing:border-box!important;
   column-gap:10px!important;
-  border:1px solid #dce4ea!important;
+  border:1px solid #e2e8f0!important;
   border-radius:22px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-v898-meta-icon{grid-area:icon!important;font-size:1.2rem!important}
-#ctInviteManager .dbpro-v898-meta-item strong{grid-area:label!important;color:#65758a!important;font-size:.82rem!important;font-weight:700!important}
-#ctInviteManager .dbpro-v898-meta-item>span:last-child{grid-area:value!important;color:#111e32!important;font-size:1.08rem!important;font-weight:700!important;text-align:left!important}
+#ctInviteManager .dbpro-v898-meta-item strong{grid-area:label!important;color:#64748b!important;font-size:.82rem!important;font-weight:700!important}
+#ctInviteManager .dbpro-v898-meta-item>span:last-child{grid-area:value!important;color:#152238!important;font-size:1.08rem!important;font-weight:700!important;text-align:left!important}
 #ctInviteManager .dbpro-team-card .dbpro-team-members{
   width:100%!important;
   margin:0 0 16px!important;
   padding:16px!important;
   box-sizing:border-box!important;
-  border:1px solid #dce4ea!important;
+  border:1px solid #e2e8f0!important;
   border-radius:23px!important;
-  background:#fff!important;
+  background:#ffffff!important;
 }
 #ctInviteManager .dbpro-team-card .dbpro-v898-member-chips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 12px!important;width:100%!important}
 #ctInviteManager .dbpro-team-card .dbpro-v898-member-chip{
@@ -1101,17 +1101,17 @@
   min-height:44px!important;
   padding:9px 12px!important;
   box-sizing:border-box!important;
-  border:1px solid #dce4ea!important;
+  border:1px solid #e2e8f0!important;
   border-radius:999px!important;
-  background:#fff!important;
-  color:#17253a!important;
+  background:#ffffff!important;
+  color:#152238!important;
   font-size:.9rem!important;
   font-weight:700!important;
   white-space:nowrap!important;
   overflow:hidden!important;
   text-overflow:ellipsis!important;
 }
-#ctInviteManager .dbpro-v898-chip-icon{margin-right:8px!important;font-size:.62rem!important;color:#25354b!important}
+#ctInviteManager .dbpro-v898-chip-icon{margin-right:8px!important;font-size:.62rem!important;color:#1e2d42!important}
 #ctInviteManager .dbpro-team-card .ct-actions{display:grid!important;grid-template-columns:1fr 1.15fr!important;gap:10px 12px!important;width:100%!important;margin:0!important}
 #ctInviteManager .dbpro-team-card .ct-actions button{
   min-width:0!important;
@@ -1123,15 +1123,15 @@
   line-height:1.15!important;
   white-space:normal!important;
 }
-#ctInviteManager .dbpro-team-card .ct-actions .secondary{background:#eef3f7!important;color:#17263a!important;border:1px solid #d6e0e8!important}
-#ctInviteManager .dbpro-team-card .ct-actions .primary{background:linear-gradient(180deg,#ff9200,#f07800)!important;color:#fff!important;border:1px solid #e97800!important}
+#ctInviteManager .dbpro-team-card .ct-actions .secondary{background:#f1f5f9!important;color:#152238!important;border:1px solid #e2e8f0!important}
+#ctInviteManager .dbpro-team-card .ct-actions .primary{background:linear-gradient(180deg,#f59e0b,#e07800)!important;color:#ffffff!important;border:1px solid #e07800!important}
 #ctInviteManager .dbpro-team-card .ct-actions .ct-danger{
   grid-column:1/-1!important;
   min-height:48px!important;
   margin:0!important;
-  background:#fff!important;
-  color:#d41425!important;
-  border:1px solid #ef9aa2!important;
+  background:#ffffff!important;
+  color:#dc2626!important;
+  border:1px solid #fecaca!important;
 }
 @media(max-width:560px){
   #ctInviteManager .dbpro-team-card{border-radius:22px!important}

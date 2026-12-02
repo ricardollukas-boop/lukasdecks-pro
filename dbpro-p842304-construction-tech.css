@@ -1,10 +1,10 @@
 
 /* DB Pro P84.23.04 — Construction Tech pilot: Dashboard + Team only */
 :root{
- --ct-navy:#0b1f33;--ct-navy2:#102a43;--ct-bg:#f3f6f8;--ct-card:#ffffff;
- --ct-line:#d9e2e8;--ct-text:#102033;--ct-muted:#6b7c8e;--ct-blue:#1687c9;
- --ct-cyan:#12a9c7;--ct-orange:#f28c00;--ct-orange2:#ff9d14;--ct-green:#15966a;
- --ct-shadow:0 8px 24px rgba(20,42,62,.07);
+ --ct-navy:#152238;--ct-navy2:#1e2d42;--ct-bg:#f1f5f9;--ct-card:#ffffff;
+ --ct-line:#e2e8f0;--ct-text:#152238;--ct-muted:#64748b;--ct-blue:#4a9bea;
+ --ct-cyan:#12a9c7;--ct-orange:#e07800;--ct-orange2:#f59e0b;--ct-green:#15803d;
+ --ct-shadow:0 8px 24px rgba(30,45,66,.07);
 }
 body{background:var(--ct-bg)!important;color:var(--ct-text)}
 /* Keep DB Pro's existing dark navigation, but make it more technical and restrained */
@@ -37,8 +37,8 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 #crewtimePage .ct-page-head h1{font-size:28px!important;font-weight:700!important}
 #crewtimePage .ct-page-head .ct-muted{color:var(--ct-muted)!important}
 #crewtimePage :is(.ct-back,.ct-help){
- background:#fff!important;color:var(--ct-navy)!important;border:1px solid var(--ct-line)!important;
- border-radius:14px!important;box-shadow:0 4px 12px rgba(20,42,62,.06)!important
+ background:#ffffff!important;color:var(--ct-navy)!important;border:1px solid var(--ct-line)!important;
+ border-radius:14px!important;box-shadow:0 4px 12px rgba(30,45,66,.06)!important
 }
 
 /* KPIs: compact technical instruments, not oversized decorative cards */
@@ -47,7 +47,7 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card){
  min-height:92px!important;padding:13px 14px!important;border-radius:15px!important;
- background:#fff!important;border:1px solid var(--ct-line)!important;box-shadow:none!important
+ background:#ffffff!important;border:1px solid var(--ct-line)!important;box-shadow:none!important
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) span{
  color:var(--ct-muted)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.055em!important
@@ -56,23 +56,23 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
  color:var(--ct-text)!important;font-size:22px!important;font-weight:700!important
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) :is(.ct-icon,.icon){
- background:#edf4f8!important;color:var(--ct-navy2)!important;border-radius:11px!important
+ background:#f1f5f9!important;color:var(--ct-navy2)!important;border-radius:11px!important
 }
 #crewtimePage #ctHoursAuthorityNote{color:var(--ct-muted)!important;margin:7px 2px 12px!important}
 
 /* Main navigation inside Team: Log hours is the field action */
 #crewtimePage .ct-tabs{
  padding:4px!important;gap:4px!important;border:1px solid var(--ct-line)!important;
- background:#fff!important;border-radius:14px!important;box-shadow:none!important
+ background:#ffffff!important;border-radius:14px!important;box-shadow:none!important
 }
 #crewtimePage .ct-tab{
  min-height:45px!important;border:0!important;border-radius:10px!important;
  background:transparent!important;color:var(--ct-navy)!important;font-weight:700!important
 }
-#crewtimePage .ct-tab.active{background:#eaf1f5!important;color:var(--ct-navy)!important;box-shadow:none!important}
+#crewtimePage .ct-tab.active{background:#f1f5f9!important;color:var(--ct-navy)!important;box-shadow:none!important}
 #crewtimePage .ct-tab[data-tab="entry"]{
- background:linear-gradient(180deg,var(--ct-orange2),var(--ct-orange))!important;color:#fff!important;
- box-shadow:0 6px 14px rgba(242,140,0,.18)!important
+ background:linear-gradient(180deg,var(--ct-orange2),var(--ct-orange))!important;color:#ffffff!important;
+ box-shadow:0 6px 14px rgba(224,120,0,.18)!important
 }
 /* If Team is active, keep orange Log Hours visually primary without changing tab behavior */
 #crewtimePage .ct-tab[data-tab="entry"]:not(.active){opacity:1!important}
@@ -81,56 +81,56 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 #crewtimePage .ct-tab.active::after{
  content:"";display:block;height:2px;border-radius:2px;background:var(--ct-blue);margin:5px auto -7px;width:28px
 }
-#crewtimePage .ct-tab[data-tab="entry"].active::after{background:#fff}
+#crewtimePage .ct-tab[data-tab="entry"].active::after{background:#ffffff}
 
 /* informational strip */
 #crewtimePage .dbpro-v891-intro{
- background:#eef6f8!important;border:1px solid #cce4e9!important;border-left:4px solid var(--ct-cyan)!important;
+ background:#f1f5f9!important;border:1px solid #e2e8f0!important;border-left:4px solid var(--ct-cyan)!important;
  border-radius:13px!important;box-shadow:none!important;color:var(--ct-text)!important
 }
 
 /* Sections: one level of card hierarchy */
 #crewtimePage details,#crewtimePage .ct-card,#crewtimePage #ctTeamInboxWrap{
- background:#fff!important;border:1px solid var(--ct-line)!important;border-radius:16px!important;
+ background:#ffffff!important;border:1px solid var(--ct-line)!important;border-radius:16px!important;
  box-shadow:none!important;margin-bottom:14px!important
 }
 #crewtimePage details>summary{color:var(--ct-text)!important;font-weight:700!important}
 #crewtimePage details .ct-card,#crewtimePage details .ct-section,#crewtimePage .ct-inner-card{
- background:#f8fafb!important;border:1px solid #e5ebef!important;border-radius:13px!important;box-shadow:none!important
+ background:#f8fafc!important;border:1px solid #e2e8f0!important;border-radius:13px!important;box-shadow:none!important
 }
 
 /* Primary actions */
 #crewtimePage :is(#ctNewCrewBtn,button[id*="NewCrew"],button[id*="AddHelper"],.ct-add-helper,.ct-main-action,#ctSaveDayBtn,#ctConfirmFinish){
  background:linear-gradient(180deg,var(--ct-orange2),var(--ct-orange))!important;
- color:#fff!important;border:0!important;border-radius:12px!important;font-weight:700!important;
- box-shadow:0 5px 12px rgba(242,140,0,.15)!important
+ color:#ffffff!important;border:0!important;border-radius:12px!important;font-weight:700!important;
+ box-shadow:0 5px 12px rgba(224,120,0,.15)!important
 }
 /* Secondary construction actions */
 #crewtimePage :is(.secondary,.ct-filterbar button,#dbproRefreshHours,#ctConfirmEdit){
- background:#fff!important;color:var(--ct-navy)!important;border:1px solid var(--ct-line)!important;
+ background:#ffffff!important;color:var(--ct-navy)!important;border:1px solid var(--ct-line)!important;
  border-radius:11px!important;box-shadow:none!important
 }
 
 /* Inputs */
 #crewtimePage :is(input,select,textarea){
- background:#fff!important;color:var(--ct-text)!important;border:1px solid var(--ct-line)!important;
+ background:#ffffff!important;color:var(--ct-text)!important;border:1px solid var(--ct-line)!important;
  border-radius:11px!important;box-shadow:none!important
 }
-#crewtimePage :is(input,textarea)::placeholder{color:#91a0af!important}
+#crewtimePage :is(input,textarea)::placeholder{color:#94a3b8!important}
 
 /* Employee cards */
 #crewtimePage #ctHelperList .ct-helper{
- background:#fff!important;border:1px solid var(--ct-line)!important;border-left:4px solid var(--ct-blue)!important;
+ background:#ffffff!important;border:1px solid var(--ct-line)!important;border-left:4px solid var(--ct-blue)!important;
  border-radius:13px!important;box-shadow:none!important
 }
 #crewtimePage #ctHelperList .ct-helper-stat{background:transparent!important;border:0!important}
 #crewtimePage #ctHelperList .ct-status.active{
- background:#e9f7f1!important;color:var(--ct-green)!important;border:1px solid #bde5d4!important
+ background:#f0fdf4!important;color:var(--ct-green)!important;border:1px solid #dcfce7!important
 }
 
 /* Inbox */
 #crewtimePage :is(.ct-empty,.ct-inbox-empty){
- background:#f8fafb!important;border:1px dashed #cbd7df!important;color:var(--ct-muted)!important;border-radius:12px!important
+ background:#f8fafc!important;border:1px dashed #cbd5e1!important;color:var(--ct-muted)!important;border-radius:12px!important
 }
 
 /* Remove any theme switcher inherited from experiments */

@@ -14,13 +14,13 @@
 .dbpro-guide-info-block b,
 .dbpro-v1151-info b{display:block!important;font-size:15px!important;font-weight:700!important;line-height:1.25!important;margin:0!important}
 .dbpro-guide-info-block span,
-.dbpro-v1151-info span{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;color:#334b63!important}
-.dbpro-guide-what,.dbpro-v1151-info.what{background:#eef7ff!important;border-color:#b9dcfa!important}
-.dbpro-guide-what b,.dbpro-v1151-info.what b{color:#096da8!important}
-.dbpro-guide-benefit,.dbpro-v1151-info.benefit{background:#eefbf3!important;border-color:#b9e6c9!important}
-.dbpro-guide-benefit b,.dbpro-v1151-info.benefit b{color:#167a42!important}
-.dbpro-guide-when,.dbpro-v1151-info.when{background:#fff8e7!important;border-color:#f2d79b!important}
-.dbpro-guide-when b,.dbpro-v1151-info.when b{color:#a66100!important}
+.dbpro-v1151-info span{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;color:#334155!important}
+.dbpro-guide-what,.dbpro-v1151-info.what{background:#eff6ff!important;border-color:#bfdbfe!important}
+.dbpro-guide-what b,.dbpro-v1151-info.what b{color:#0f5fae!important}
+.dbpro-guide-benefit,.dbpro-v1151-info.benefit{background:#f0fdf4!important;border-color:#bbf7d0!important}
+.dbpro-guide-benefit b,.dbpro-v1151-info.benefit b{color:#15803d!important}
+.dbpro-guide-when,.dbpro-v1151-info.when{background:#fff7ed!important;border-color:#fed7aa!important}
+.dbpro-guide-when b,.dbpro-v1151-info.when b{color:#b45309!important}
 #dbproV1115TeamExplain h3,#dbproV1114EstimateExplain h3,[id*="DashboardExplain"] h3{margin-bottom:4px!important}
 @media(max-width:600px){
  .dbpro-guide-info-block,.dbpro-v1151-info{padding:10px 12px!important;margin-top:8px!important;border-radius:12px!important}
@@ -45,9 +45,9 @@
   border:1px solid transparent!important;
   box-shadow:none!important;
 }
-.dbpro-guide-info-block.dbpro-guide-what{background:#eef7ff!important;border-color:#b9dcfa!important}
-.dbpro-guide-info-block.dbpro-guide-benefit{background:#eefbf3!important;border-color:#b9e6c9!important}
-.dbpro-guide-info-block.dbpro-guide-when{background:#fff8e7!important;border-color:#f2d79b!important}
-.dbpro-guide-info-block.dbpro-guide-what b{color:#096da8!important}
-.dbpro-guide-info-block.dbpro-guide-benefit b{color:#167a42!important}
-.dbpro-guide-info-block.dbpro-guide-when b{color:#a66100!important}
+.dbpro-guide-info-block.dbpro-guide-what{background:#eff6ff!important;border-color:#bfdbfe!important}
+.dbpro-guide-info-block.dbpro-guide-benefit{background:#f0fdf4!important;border-color:#bbf7d0!important}
+.dbpro-guide-info-block.dbpro-guide-when{background:#fff7ed!important;border-color:#fed7aa!important}
+.dbpro-guide-info-block.dbpro-guide-what b{color:#0f5fae!important}
+.dbpro-guide-info-block.dbpro-guide-benefit b{color:#15803d!important}
+.dbpro-guide-info-block.dbpro-guide-when b{color:#b45309!important}
