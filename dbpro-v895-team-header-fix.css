@@ -1,0 +1,59 @@
+/* DB Pro v895 — fixes compact crew header navigation */
+#crewtimePage .ct-tabs{
+  grid-template-columns:1.35fr 1fr 1fr!important;
+  align-items:stretch!important;
+}
+#crewtimePage .ct-tab{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  line-height:1.15!important;
+}
+/* Older theme layers inject icons over the labels. Keep this compact bar text-only. */
+#crewtimePage .ct-tab::before,
+#crewtimePage .ct-tab::after{
+  content:none!important;
+  display:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+#crewtimePage .ct-tab-indicator{display:none!important}
+#crewtimePage .ct-tab.active{
+  background:#fff!important;
+  color:var(--v894-blue,#174f88)!important;
+  border:1px solid #dce5ee!important;
+  box-shadow:0 3px 10px rgba(15,23,42,.07)!important;
+}
+#crewtimePage .ct-tab[data-tab="entry"],
+#crewtimePage .ct-tab.dbpro-v892-primary-tab,
+#crewtimePage .ct-tab[data-tab="entry"].active,
+#crewtimePage .ct-tab.dbpro-v892-primary-tab.active{
+  background:linear-gradient(135deg,#d85a0b,#c94d05)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:0 5px 12px rgba(216,90,11,.2)!important;
+}
+/* Make the help action useful but visually secondary. */
+#crewtimePage .ct-help,
+#crewtimePage [data-help]{
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  min-height:42px!important;
+  font-size:20px!important;
+  box-shadow:0 4px 12px rgba(216,90,11,.16)!important;
+}
+#crewtimePage .ct-hero{align-items:center!important}
+#crewtimePage .ct-top-actions{margin-top:2px!important}
+#crewtimePage .ct-dashboard{margin-bottom:10px!important}
+#crewtimePage .ct-tabs{margin-bottom:10px!important}
+@media(max-width:520px){
+  #crewtimePage .ct-tabs{grid-template-columns:1.28fr 1fr 1fr!important}
+  #crewtimePage .ct-tab{font-size:11px!important;padding:6px 4px!important}
+  #crewtimePage .ct-help,
+  #crewtimePage [data-help]{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;font-size:18px!important}
+}

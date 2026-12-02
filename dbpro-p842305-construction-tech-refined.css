@@ -1,0 +1,81 @@
+
+/* P84.23.05 — Construction Tech refinement */
+:root{
+ --c25-bg:#f2f5f7;--c25-card:#fff;--c25-soft:#f7f9fb;--c25-line:#dbe4ea;
+ --c25-navy:#0c2238;--c25-blue:#197fb7;--c25-cyan:#169bb5;--c25-muted:#718191;
+ --c25-orange:#ed8a00;--c25-green:#15966a;--c25-shadow:0 5px 16px rgba(22,45,65,.055);
+}
+#dashboardPage,#crewtimePage{background:var(--c25-bg)!important}
+
+/* Dashboard: one consistent card language */
+#dashboardPage :is(.dash-card,.metric-card,.summary-card,.card){
+ background:var(--c25-card)!important;border:1px solid var(--c25-line)!important;
+ border-radius:15px!important;box-shadow:var(--c25-shadow)!important
+}
+#dashboardPage :is(.dash-card,.metric-card,.summary-card) :is(.label,small){
+ color:var(--c25-muted)!important
+}
+
+/* Intelligence Center: remove decorative orange frame; use technical accent */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]){
+ border:1px solid var(--c25-line)!important;border-left:4px solid var(--c25-blue)!important;
+ border-top-color:var(--c25-line)!important;box-shadow:var(--c25-shadow)!important
+}
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"])::before,
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"])::after{
+ background:none!important;border:0!important
+}
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) hr{
+ border-color:var(--c25-line)!important
+}
+
+/* Workflow / project status */
+#dashboardPage :is([class*="workflow"],[class*="project-status"],[id*="projectStatus"]){
+ border-color:var(--c25-line)!important;box-shadow:var(--c25-shadow)!important
+}
+#dashboardPage :is([class*="workflow"],[class*="project-status"],[id*="projectStatus"]) :is(h2,h3){
+ color:var(--c25-navy)!important
+}
+
+/* Quick access */
+#dashboardPage :is([class*="quick-access"],[id*="quickAccess"]){
+ border-color:var(--c25-line)!important;box-shadow:var(--c25-shadow)!important
+}
+#dashboardPage :is([class*="quick-access"],[id*="quickAccess"]) button,
+#dashboardPage :is([class*="quick-access"],[id*="quickAccess"]) .card{
+ background:var(--c25-soft)!important;border:1px solid var(--c25-line)!important;box-shadow:none!important
+}
+
+/* Continue working */
+#dashboardPage :is([class*="continue-working"],[id*="continueWorking"]){
+ border-color:var(--c25-line)!important;box-shadow:var(--c25-shadow)!important
+}
+
+/* Orange is now reserved for actual attention/action */
+#dashboardPage :is(.section-kicker,.eyebrow,.overline){
+ color:var(--c25-blue)!important
+}
+#dashboardPage :is(.warning,.attention,.urgent,[data-status="attention"]){
+ color:var(--c25-orange)!important
+}
+
+/* reduce orange decorative rules */
+#dashboardPage :is(.orange-line,.accent-line,[class*="orange-border"]){
+ background:var(--c25-blue)!important;border-color:var(--c25-blue)!important
+}
+
+/* Team keeps same system */
+#crewtimePage :is(.ct-stat,.ct-stat-card,details,.ct-card,#ctTeamInboxWrap,.ct-helper){
+ border-color:var(--c25-line)!important;box-shadow:none!important
+}
+#crewtimePage .dbpro-v891-intro{border-left-color:var(--c25-blue)!important}
+#crewtimePage .ct-tab[data-tab="entry"],
+#crewtimePage :is(#ctSaveDayBtn,#ctConfirmFinish,#ctNewCrewBtn,button[id*="NewCrew"],button[id*="AddHelper"],.ct-add-helper,.ct-main-action){
+ background:linear-gradient(180deg,#f39a18,var(--c25-orange))!important
+}
+
+/* Main dashboard metrics become tighter */
+@media(max-width:600px){
+ #dashboardPage :is(.dash-card,.metric-card,.summary-card,.card){border-radius:14px!important}
+ #dashboardPage :is(.metric-card,.summary-card){min-height:104px!important}
+}

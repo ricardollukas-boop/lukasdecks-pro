@@ -1,0 +1,21 @@
+/* DB Pro v897 — only the selected crew function is orange */
+#crewtimePage .ct-tabs .ct-tab,
+#crewtimePage .ct-tabs .ct-tab.dbpro-v892-primary-tab,
+#crewtimePage .ct-tabs .ct-tab[data-tab="entry"]{
+  background:#fff!important;
+  color:#536274!important;
+  border:1px solid #dce5ee!important;
+  box-shadow:none!important;
+}
+#crewtimePage .ct-tabs .ct-tab.active,
+#crewtimePage .ct-tabs .ct-tab.dbpro-v892-primary-tab.active,
+#crewtimePage .ct-tabs .ct-tab[data-tab="entry"].active{
+  background:linear-gradient(135deg,#ef6507,#d65205)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:0 5px 13px rgba(216,90,11,.22)!important;
+}
+#crewtimePage .ct-tabs .ct-tab:not(.active):hover{
+  background:#f8fafc!important;
+  color:#334155!important;
+}

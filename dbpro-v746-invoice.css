@@ -1,0 +1,30 @@
+/* DB Pro v746 — Faturas simplificadas */
+#invoicePage{--inv-gap:16px;max-width:1180px;margin-inline:auto}
+#invoicePage>h1.no-print{margin:0 0 6px;font-size:clamp(1.65rem,4vw,2.2rem);letter-spacing:-.035em;color:#0f172a}
+#invoicePage>p.sub.no-print{margin:0 0 18px;color:#64748b;max-width:720px;line-height:1.5}
+#invoicePage>.card.no-print{padding:18px;border:1px solid #e2e8f0;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.06);display:grid;gap:14px}
+#invoicePage>.card.no-print>label{font-size:.78rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:#475569;margin:0 0 -7px}
+#invoicePage>.card.no-print select,#invoicePage>.card.no-print input{min-height:48px;border:1px solid #cbd5e1;border-radius:13px;background:#f8fafc;padding:0 14px;font-size:16px;color:#0f172a;transition:border-color .18s,box-shadow .18s,background .18s}
+#invoicePage>.card.no-print select:focus,#invoicePage>.card.no-print input:focus{outline:0;border-color:#f59e0b;background:#fff;box-shadow:0 0 0 4px rgba(245,158,11,.14)}
+#invoicePage>.card.no-print .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#invoicePage>.card.no-print .fields>div{min-width:0}
+#invoicePage>.card.no-print .fields label{display:block;margin-bottom:6px;color:#475569;font-size:.82rem;font-weight:750}
+#invoicePage>.card.no-print .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+#invoicePage>.card.no-print .btnrow button{min-height:48px;border-radius:13px;font-weight:800}
+#invoicePage .invoice-preview{margin-top:18px;max-width:none;padding:clamp(20px,4vw,34px);border:1px solid #e2e8f0;border-radius:22px;box-shadow:0 14px 40px rgba(15,23,42,.08);overflow:hidden}
+#invoicePage .invoice-head{align-items:flex-start;border-bottom:1px solid #cbd5e1;padding-bottom:18px}
+#invoicePage .invoice-head h2{font-size:clamp(1.25rem,3vw,1.75rem);letter-spacing:-.025em}
+#invoicePage .invoice-meta{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;min-width:170px}
+#invoicePage .invoice-meta>b{display:block;color:#0f172a}
+#invoicePage table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}
+#invoicePage th{background:#0f172a;color:#fff;padding:12px;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+#invoicePage td{padding:14px 12px;border-top:1px solid #e2e8f0;background:#fff}
+#invoicePage th:last-child,#invoicePage td:last-child{text-align:right;white-space:nowrap}
+#invoicePage .result{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:11px 14px;margin-top:8px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+#invoicePage .result span:first-child{color:#475569;font-weight:700}
+#invoicePage .result b,#invoicePage .invoice-total{font-size:1.08rem;font-weight:900}
+#invoicePage .result:last-of-type{background:#fff7ed;border-color:#fed7aa}
+#invoicePage .invoice-total{color:#c2410c}
+@media(min-width:900px){#invoicePage{display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr);gap:22px;align-items:start}#invoicePage>h1,#invoicePage>p{grid-column:1/-1}#invoicePage>.card.no-print{position:sticky;top:90px}#invoicePage>.invoice-preview{margin-top:0}#invoicePage>br{display:none}}
+@media(max-width:640px){#invoicePage>.card.no-print{padding:14px;border-radius:17px;gap:12px}#invoicePage>.card.no-print .fields{grid-template-columns:1fr}#invoicePage>.card.no-print .btnrow{grid-template-columns:1fr}#invoicePage .invoice-preview{padding:18px 14px;border-radius:18px}#invoicePage .invoice-head{display:flex;gap:12px}#invoicePage .invoice-meta{min-width:0;width:auto;text-align:right;margin-top:0;padding:10px}#invoicePage .invoice-meta>b{font-size:18px!important}#invoicePage .result{padding:10px 11px}#invoicePage th,#invoicePage td{padding:10px 9px}}
+@media(max-width:420px){#invoicePage .invoice-head{display:block}#invoicePage .invoice-meta{margin-top:12px;text-align:left}#invoicePage .invoice-preview{font-size:.94rem}}

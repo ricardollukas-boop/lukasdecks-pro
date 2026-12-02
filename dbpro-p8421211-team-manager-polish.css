@@ -1,0 +1,65 @@
+/* DB Pro P84.21.212 — Team Manager back button above title */
+#crewtimePage{position:relative!important}
+#crewtimePage .dbpro-team-back-wrap{
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  margin:0 0 14px!important;
+}
+#crewtimePage .dbpro-team-back{
+  width:56px!important;
+  height:56px!important;
+  min-width:56px!important;
+  padding:0!important;
+  border:1px solid #d7e0e8!important;
+  border-radius:17px!important;
+  background:#fff!important;
+  color:#12304b!important;
+  display:grid!important;
+  place-items:center!important;
+  font-size:31px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  box-shadow:0 9px 24px rgba(15,31,49,.10)!important;
+  -webkit-tap-highlight-color:transparent!important;
+  touch-action:manipulation!important;
+  cursor:pointer!important;
+  z-index:8!important;
+}
+#crewtimePage .dbpro-team-back:active{transform:scale(.97)!important}
+#crewtimePage>.ct-hero{margin-top:0!important}
+
+/* Preserve the compact refinements from P84.21.211. */
+#crewtimePage .ct-dashboard{gap:8px!important;margin-bottom:10px!important}
+#crewtimePage .ct-dash{padding:10px!important}
+#crewtimePage .ct-tabs{margin-bottom:9px!important;gap:6px!important}
+#crewtimePage .ct-tab{padding-top:8px!important;padding-bottom:8px!important}
+#crewtimePage #ctTeamPane>.ct-card,
+#crewtimePage #ctReportsPane>.ct-card,
+#crewtimePage #ctEntryPane>.ct-card{margin-top:0!important}
+#crewtimePage #ctSaveHelperBtn,
+#crewtimePage #dbproPermanentSaveEmployee,
+#crewtimePage #ctTeamPane .ct-actions .primary{
+  min-height:46px!important;
+  padding-top:10px!important;
+  padding-bottom:10px!important;
+}
+#crewtimePage .dbpro-leader-kpis{gap:7px!important;margin-top:9px!important;margin-bottom:9px!important}
+#crewtimePage .dbpro-leader-kpis>div{padding-top:9px!important;padding-bottom:9px!important}
+#crewtimePage .dbpro-hours-intro,
+#crewtimePage .dbpro-team-intro{margin-top:8px!important;margin-bottom:10px!important}
+
+@media(max-width:700px){
+  #crewtimePage{padding-top:6px!important}
+  #crewtimePage .dbpro-team-back-wrap{margin-bottom:12px!important}
+  #crewtimePage .dbpro-team-back{width:52px!important;height:52px!important;min-width:52px!important;border-radius:16px!important;font-size:29px!important}
+  #crewtimePage .ct-hero h1{font-size:23px!important}
+  #crewtimePage .ct-hero .sub{margin-top:1px!important;line-height:1.25!important}
+  #crewtimePage .ct-dashboard{gap:7px!important}
+  #crewtimePage .ct-dash{padding:9px!important}
+  #crewtimePage .ct-dash b{font-size:17px!important}
+  #crewtimePage .ct-tabs{gap:5px!important}
+  #crewtimePage .ct-tab{padding:8px 10px!important}
+  #crewtimePage .ct-card{padding:11px!important}
+  #crewtimePage .dbpro-leader-kpis{gap:6px!important}
+}

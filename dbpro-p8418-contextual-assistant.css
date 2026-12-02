@@ -1,0 +1,75 @@
+/* DB Pro RC1.2 P84.18 — assistente contextual e área útil do desenho */
+#drawingPage.dbpro-has-secondary-actions>.dbpro-secondary-actionbar{
+  min-height:50px!important;height:50px!important;margin:0 0 6px!important;padding:2px 4px!important;
+}
+#drawingPage .dbpro-page-back,#drawingPage .dbpro-page-assistant{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex-basis:44px!important;border-radius:14px!important;font-size:22px!important;
+}
+#drawingPage.dbpro-has-secondary-actions{padding-top:0!important}
+#dbproAiModal .dbpro-ai-actions{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+#dbproAiModal .dbpro-ai-context-action{width:100%!important;text-align:left!important}
+#dbproAiModal .dbpro-ai-context-action b{display:block!important}
+#dbproAiModal .dbpro-ai-context-action span{display:block!important;margin-top:5px!important}
+@media(min-width:760px){#dbproAiModal .dbpro-ai-actions{grid-template-columns:1fr 1fr!important}}
+
+/* DB Pro RC1.2 P84.19 — refinamento final da barra e teclado do Assistente */
+#drawingPage.dbpro-has-secondary-actions > .dbpro-secondary-actionbar{
+  min-height:46px!important;
+  height:46px!important;
+  margin:0 0 4px!important;
+  padding:1px 6px!important;
+  background:rgba(247,249,252,.96)!important;
+  border-bottom:1px solid rgba(12,42,70,.08)!important;
+}
+#drawingPage .dbpro-page-back,#drawingPage .dbpro-page-assistant{
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex-basis:40px!important;
+  border-radius:13px!important;font-size:20px!important;box-shadow:0 4px 12px rgba(12,42,70,.10)!important;
+}
+#drawingPage.dbpro-has-secondary-actions > .drawing-shell,
+#drawingPage.dbpro-has-secondary-actions > .draw-shell,
+#drawingPage.dbpro-has-secondary-actions > .drawing-workspace{margin-top:0!important}
+
+#dbproAiModal{
+  --dbpro-ai-vv-height:100dvh;
+  height:var(--dbpro-ai-vv-height)!important;
+  max-height:var(--dbpro-ai-vv-height)!important;
+  align-items:flex-end!important;
+  overflow:hidden!important;
+}
+#dbproAiModal .dbpro-ai-sheet{
+  display:flex!important;
+  flex-direction:column!important;
+  width:min(720px,100%)!important;
+  max-height:calc(var(--dbpro-ai-vv-height) - 12px)!important;
+  overflow:hidden!important;
+  overscroll-behavior:contain!important;
+}
+#dbproAiModal .dbpro-ai-head{flex:0 0 auto!important;position:relative!important;z-index:3!important}
+#dbproAiModal .dbpro-ai-body{
+  min-height:0!important;
+  flex:1 1 auto!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding-bottom:max(12px,env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:96px!important;
+}
+#dbproAiModal .dbpro-ai-question{
+  position:sticky!important;
+  bottom:0!important;
+  z-index:5!important;
+  margin:12px -2px -2px!important;
+  padding:10px 2px max(8px,env(safe-area-inset-bottom))!important;
+  background:linear-gradient(to bottom,rgba(247,249,252,.72),#f7f9fc 22%)!important;
+}
+#dbproAiModal .dbpro-ai-question input{min-height:48px!important;font-size:16px!important}
+#dbproAiModal .dbpro-ai-question button{min-height:48px!important}
+#dbproAiModal.dbpro-ai-keyboard-open .dbpro-ai-actions{gap:9px!important}
+#dbproAiModal.dbpro-ai-keyboard-open .dbpro-ai-context-action{min-height:58px!important;padding:10px!important}
+#dbproAiModal.dbpro-ai-keyboard-open .dbpro-ai-result{min-height:110px!important}
+@media(max-width:520px){
+  #dbproAiModal{padding:6px!important}
+  #dbproAiModal .dbpro-ai-sheet{max-height:calc(var(--dbpro-ai-vv-height) - 6px)!important;border-radius:20px 20px 10px 10px!important}
+  #dbproAiModal .dbpro-ai-body{padding:10px 12px max(8px,env(safe-area-inset-bottom))!important}
+  #dbproAiModal .dbpro-ai-head{padding:14px 16px!important}
+}

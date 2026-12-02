@@ -1,0 +1,288 @@
+
+/* P84.23.08 — Team Manager layout refinement only */
+
+#crewtimePage{
+  --tm-bg:#f3f6f8;
+  --tm-card:#ffffff;
+  --tm-soft:#f8fafb;
+  --tm-line:#dbe4ea;
+  --tm-text:#102033;
+  --tm-muted:#718191;
+  --tm-navy:#0c2238;
+  --tm-blue:#197fb7;
+  --tm-cyan:#169bb5;
+  --tm-orange:#ed8a00;
+  background:var(--tm-bg)!important;
+}
+
+/* Header */
+#crewtimePage .ct-page-head{
+  margin-bottom:12px!important;
+}
+#crewtimePage .ct-page-head h1{
+  font-size:28px!important;
+  font-weight:950!important;
+  letter-spacing:-.025em!important;
+}
+#crewtimePage .ct-page-head .ct-muted{
+  color:var(--tm-muted)!important;
+  font-size:13px!important;
+}
+
+/* crew link becomes quiet secondary action */
+#crewtimePage .ct-top-actions{
+  margin:0 0 12px!important;
+}
+#crewtimePage .ct-top-actions button,
+#crewtimePage [data-ct="crews"]{
+  min-height:42px!important;
+  padding:0 14px!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  border:1px solid var(--tm-line)!important;
+  color:var(--tm-navy)!important;
+  box-shadow:none!important;
+}
+
+/* KPI cards tighter */
+#crewtimePage :is(.ct-dashboard,.ct-summary-grid,.ct-stats){
+  gap:8px!important;
+  margin:10px 0 6px!important;
+}
+#crewtimePage :is(.ct-stat,.ct-stat-card){
+  min-height:84px!important;
+  padding:11px 12px!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  border:1px solid var(--tm-line)!important;
+  box-shadow:none!important;
+}
+#crewtimePage :is(.ct-stat,.ct-stat-card) span{
+  font-size:9px!important;
+  color:var(--tm-muted)!important;
+  letter-spacing:.06em!important;
+  font-weight:900!important;
+}
+#crewtimePage :is(.ct-stat,.ct-stat-card) b{
+  font-size:22px!important;
+  color:var(--tm-text)!important;
+}
+#crewtimePage #ctHoursAuthorityNote{
+  margin:6px 2px 12px!important;
+  font-size:12px!important;
+  color:var(--tm-muted)!important;
+}
+
+/* Tabs: Log hours as primary action; Team/Reports as navigation */
+#crewtimePage .ct-tabs{
+  grid-template-columns:1.15fr 1fr 1fr!important;
+  gap:4px!important;
+  padding:4px!important;
+  background:#fff!important;
+  border:1px solid var(--tm-line)!important;
+  border-radius:13px!important;
+}
+#crewtimePage .ct-tab{
+  min-height:43px!important;
+  border-radius:9px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--tm-navy)!important;
+  font-weight:850!important;
+  box-shadow:none!important;
+}
+#crewtimePage .ct-tab[data-tab="entry"]{
+  background:linear-gradient(180deg,#f39a18,var(--tm-orange))!important;
+  color:#fff!important;
+}
+#crewtimePage .ct-tab.active:not([data-tab="entry"]){
+  background:#eaf1f5!important;
+  color:var(--tm-navy)!important;
+}
+#crewtimePage .ct-tab::after{display:none!important}
+
+/* Start-function link */
+#crewtimePage .ct-starting-function,
+#crewtimePage a[href*="starting"]{
+  margin:8px auto 14px!important;
+  font-size:12px!important;
+  color:var(--tm-blue)!important;
+}
+
+/* Intro strip */
+#crewtimePage .dbpro-v891-intro{
+  margin:0 0 14px!important;
+  padding:13px 14px!important;
+  border-radius:12px!important;
+  background:#eef6f8!important;
+  border:1px solid #cde3e8!important;
+  border-left:3px solid var(--tm-cyan)!important;
+}
+
+/* Major section cards */
+#crewtimePage details,
+#crewtimePage #ctTeamInboxWrap{
+  background:#fff!important;
+  border:1px solid var(--tm-line)!important;
+  border-radius:14px!important;
+  padding:14px!important;
+  margin:0 0 14px!important;
+  box-shadow:none!important;
+}
+#crewtimePage details>summary{
+  font-size:19px!important;
+  font-weight:950!important;
+  color:var(--tm-text)!important;
+  line-height:1.15!important;
+}
+
+/* Nested content */
+#crewtimePage details .ct-card,
+#crewtimePage details .ct-section,
+#crewtimePage details .ct-inner-card{
+  margin-top:10px!important;
+  padding:12px!important;
+  border-radius:12px!important;
+  background:var(--tm-soft)!important;
+  border:1px solid #e5ebef!important;
+  box-shadow:none!important;
+}
+
+/* Work crews specific cleanup */
+#crewtimePage details[data-section="crews"],
+#crewtimePage .dbpro-work-crews-section{
+  overflow:hidden!important;
+}
+#crewtimePage .dbpro-work-crews-section .dbpro-crews-main-title{
+  font-size:18px!important;
+  font-weight:900!important;
+  color:var(--tm-text)!important;
+  margin:0 0 2px!important;
+}
+#crewtimePage .dbpro-work-crews-section .dbpro-crews-subtitle{
+  color:var(--tm-muted)!important;
+  font-size:12px!important;
+  margin-bottom:10px!important;
+}
+
+/* Primary create action */
+#crewtimePage #ctNewCrewBtn,
+#crewtimePage button[id*="NewCrew"]{
+  width:100%!important;
+  min-height:44px!important;
+  border-radius:11px!important;
+  background:linear-gradient(180deg,#f39a18,var(--tm-orange))!important;
+  color:#fff!important;
+  font-weight:900!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* Created crews empty state */
+#crewtimePage .ct-empty{
+  min-height:64px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:14px!important;
+  border-radius:11px!important;
+  background:#fbfcfd!important;
+  border:1px dashed #cbd7df!important;
+  color:var(--tm-muted)!important;
+}
+
+/* Employees */
+#crewtimePage .dbpro-employees-section{
+  background:#fff!important;
+}
+#crewtimePage .dbpro-employees-section .dbpro-section-description{
+  color:var(--tm-muted)!important;
+  font-size:12px!important;
+  margin:3px 0 10px!important;
+}
+#crewtimePage button[id*="AddHelper"],
+#crewtimePage .ct-add-helper{
+  width:100%!important;
+  min-height:44px!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  color:var(--tm-blue)!important;
+  border:1px solid #9fc9dd!important;
+  box-shadow:none!important;
+  font-weight:850!important;
+}
+#crewtimePage .ct-filterbar{
+  display:grid!important;
+  gap:8px!important;
+  margin-top:8px!important;
+}
+#crewtimePage .ct-filterbar button,
+#crewtimePage .secondary{
+  min-height:40px!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:var(--tm-navy)!important;
+  border:1px solid var(--tm-line)!important;
+}
+#crewtimePage :is(input,select,textarea){
+  min-height:44px!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  border:1px solid var(--tm-line)!important;
+}
+
+/* Employee cards */
+#crewtimePage #ctHelperList .ct-helper{
+  padding:12px!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  border:1px solid var(--tm-line)!important;
+  border-left:4px solid var(--tm-blue)!important;
+  box-shadow:none!important;
+}
+#crewtimePage #ctHelperList .ct-helper-stat{
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+}
+#crewtimePage #ctHelperList .ct-helper-stat span{
+  color:var(--tm-muted)!important;
+}
+
+/* Team inbox deemphasized */
+#crewtimePage #ctTeamInboxWrap{
+  background:#fff!important;
+}
+#crewtimePage #ctTeamInboxWrap h2,
+#crewtimePage #ctTeamInboxWrap h3{
+  font-size:18px!important;
+  margin-bottom:2px!important;
+}
+#crewtimePage #ctTeamInboxWrap .ct-muted{
+  font-size:12px!important;
+  color:var(--tm-muted)!important;
+}
+#crewtimePage #ctTeamInboxWrap .ct-card{
+  padding:0!important;
+  margin:10px 0 0!important;
+  border:0!important;
+  background:transparent!important;
+}
+
+/* Mobile spacing */
+@media(max-width:600px){
+  #crewtimePage{
+    padding-left:10px!important;
+    padding-right:10px!important;
+  }
+  #crewtimePage .ct-page-head h1{font-size:25px!important}
+  #crewtimePage :is(.ct-stat,.ct-stat-card){
+    min-height:80px!important;
+    padding:10px!important;
+  }
+  #crewtimePage details,
+  #crewtimePage #ctTeamInboxWrap{
+    padding:13px!important;
+    border-radius:13px!important;
+  }
+}

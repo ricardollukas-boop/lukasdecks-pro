@@ -1,0 +1,217 @@
+/* DB Pro P84.20.88 — professional first-contact showcase */
+#trialGate{background:linear-gradient(160deg,#07111f 0%,#0f1f34 55%,#14243b 100%)!important}
+#trialGate .trial-card{width:min(620px,100%)!important;max-width:620px!important;padding:22px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 24px 70px rgba(0,0,0,.42)!important}
+#trialGate #trialTitle{font-size:clamp(27px,6vw,36px)!important;letter-spacing:-.03em!important;margin-bottom:4px!important;color:#0f172a!important}
+#dbproWelcomeShowcase{margin:0 0 14px}
+#dbproWelcomeShowcase .dbp-welcome-kicker{text-align:center;font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#b45309;margin:0 0 5px}
+#dbproWelcomeShowcase .dbp-welcome-lead{text-align:center;color:#475569;font-size:.9rem;line-height:1.42;margin:0 auto 12px;max-width:500px}
+#dbproWelcomeShowcase .dbp-welcome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dbproWelcomeShowcase .dbp-feature{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:center;min-height:54px;padding:9px 10px;border:1px solid #e2e8f0;border-radius:13px;background:#f8fafc}
+#dbproWelcomeShowcase .dbp-feature-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e9eef5;color:#152238;font-size:17px;font-weight:900}
+#dbproWelcomeShowcase .dbp-feature strong{display:block;color:#172033;font-size:.79rem;line-height:1.15;margin-bottom:2px}
+#dbproWelcomeShowcase .dbp-feature span{display:block;color:#64748b;font-size:.67rem;line-height:1.2}
+#dbproWelcomeShowcase .dbp-welcome-proof{margin:9px 0 0;padding:8px 10px;border-radius:11px;background:#fff7ed;color:#9a3412;text-align:center;font-size:.74rem;font-weight:850}
+#trialGate.auth-pending #dbproWelcomeShowcase{display:none!important}
+#trialGate.auth-login #dbproWelcomeShowcase .dbp-welcome-grid{display:none}
+#trialGate.auth-login #dbproWelcomeShowcase .dbp-welcome-lead{margin-bottom:6px}
+#trialGate.auth-login #dbproWelcomeShowcase .dbp-welcome-proof{display:none}
+@media(max-width:520px){
+ #trialGate .trial-card{padding:17px 14px 15px!important;border-radius:20px!important}
+ #dbproWelcomeShowcase .dbp-welcome-grid{grid-template-columns:1fr;gap:6px;max-height:226px;overflow:auto;padding-right:2px;scrollbar-width:thin}
+ #dbproWelcomeShowcase .dbp-feature{min-height:49px;padding:7px 9px}
+ #dbproWelcomeShowcase .dbp-feature-icon{width:31px;height:31px;font-size:15px}
+ #dbproWelcomeShowcase .dbp-feature strong{font-size:.76rem}
+ #dbproWelcomeShowcase .dbp-feature span{font-size:.65rem}
+ #dbproWelcomeShowcase .dbp-welcome-lead{font-size:.82rem;margin-bottom:9px}
+}
+@media(max-height:760px) and (max-width:520px){
+ #dbproWelcomeShowcase .dbp-welcome-grid{max-height:155px}
+ #dbproWelcomeShowcase .dbp-welcome-proof{display:none}
+}
+
+/* DB Pro P84.21.158 — stable signup showcase on mobile
+   Keep a single page scroll. Never create a nested scroll area inside the
+   benefits list, because its retained scrollTop made the screen open showing
+   different cards on otherwise identical devices/sessions. */
+@media (max-width:520px){
+  #dbproWelcomeShowcase .dbp-welcome-grid{
+    max-height:none!important;
+    overflow:visible!important;
+    padding-right:0!important;
+    scrollbar-width:none!important;
+    gap:5px!important;
+  }
+  #dbproWelcomeShowcase .dbp-feature{
+    min-height:46px!important;
+    padding:6px 8px!important;
+    grid-template-columns:30px minmax(0,1fr)!important;
+    gap:8px!important;
+    border-radius:12px!important;
+  }
+  #dbproWelcomeShowcase .dbp-feature-icon{
+    width:30px!important;
+    height:30px!important;
+    border-radius:9px!important;
+    font-size:14px!important;
+  }
+  #dbproWelcomeShowcase .dbp-feature strong{
+    font-size:.75rem!important;
+    line-height:1.12!important;
+    margin-bottom:1px!important;
+  }
+  #dbproWelcomeShowcase .dbp-feature span{
+    font-size:.64rem!important;
+    line-height:1.16!important;
+  }
+  #dbproWelcomeShowcase .dbp-welcome-proof{
+    margin-top:7px!important;
+    padding:7px 9px!important;
+  }
+}
+@media (max-height:760px) and (max-width:520px){
+  #dbproWelcomeShowcase .dbp-welcome-grid{
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #dbproWelcomeShowcase .dbp-welcome-proof{
+    display:block!important;
+  }
+}
+
+/* DB Pro P84.21.159 — final signup spacing refinements
+   Scope: visual spacing only. Authentication, trial and validation logic untouched. */
+@media (max-width:520px){
+  #dbproWelcomeShowcase{
+    margin-bottom:7px!important;
+  }
+  #dbproWelcomeShowcase .dbp-welcome-grid{
+    gap:4px!important;
+  }
+  #dbproWelcomeShowcase .dbp-feature{
+    min-height:42px!important;
+    padding:5px 8px!important;
+  }
+  #dbproWelcomeShowcase .dbp-welcome-proof{
+    margin-top:6px!important;
+    padding:6px 9px!important;
+  }
+  #trialGate #trialCreateHelp{
+    margin-top:0!important;
+    margin-bottom:8px!important;
+  }
+  #trialGate #passwordRules{
+    margin:5px 0 7px!important;
+    padding:6px 9px!important;
+    line-height:1.38!important;
+  }
+  #trialGate #passwordRules div{
+    margin:1px 0!important;
+  }
+  #trialGate #trialSignupBtn{
+    min-height:48px!important;
+    height:48px!important;
+    margin-top:5px!important;
+    margin-bottom:6px!important;
+    font-weight:900!important;
+    letter-spacing:-.01em!important;
+    box-shadow:0 7px 16px rgba(217,119,6,.24)!important;
+  }
+  #trialGate #trialSignupBtn:active{
+    transform:translateY(1px)!important;
+    box-shadow:0 3px 9px rgba(217,119,6,.20)!important;
+  }
+  #trialGate #trialResendBtn,
+  #trialGate #trialSwitchToLogin{
+    min-height:40px!important;
+    height:40px!important;
+  }
+}
+
+/* DB Pro P84.21.160 — final signup micro-refinements
+   Visual-only: 5% tighter benefit cards, reduced gap before form,
+   and a true 44x44 accessible checkbox target. */
+@media (max-width:520px){
+  #dbproWelcomeShowcase{
+    margin-bottom:2px!important;
+  }
+  #dbproWelcomeShowcase .dbp-feature{
+    min-height:40px!important;
+    padding:4px 8px!important;
+  }
+  #trialGate #trialCreateHelp{
+    margin-top:0!important;
+    margin-bottom:7px!important;
+    padding-top:6px!important;
+  }
+  #trialGate #legalAcceptRow{
+    grid-template-columns:44px minmax(0,1fr)!important;
+    align-items:start!important;
+  }
+  #trialGate #legalAcceptCheckbox{
+    appearance:none!important;
+    -webkit-appearance:none!important;
+    width:44px!important;
+    height:44px!important;
+    min-width:44px!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:10px!important;
+    background:
+      linear-gradient(#fff,#fff) center/25px 25px no-repeat,
+      linear-gradient(#94a3b8,#94a3b8) center/27px 27px no-repeat!important;
+    cursor:pointer!important;
+    touch-action:manipulation!important;
+    box-shadow:none!important;
+  }
+  #trialGate #legalAcceptCheckbox:checked{
+    background:
+      linear-gradient(135deg,transparent 43%,#fff 43% 52%,transparent 52%) 14px 21px/9px 14px no-repeat,
+      linear-gradient(45deg,transparent 42%,#fff 42% 52%,transparent 52%) 20px 16px/15px 20px no-repeat,
+      linear-gradient(#d97706,#d97706) center/27px 27px no-repeat!important;
+  }
+  #trialGate #legalAcceptCheckbox:focus-visible{
+    outline:3px solid rgba(217,119,6,.28)!important;
+    outline-offset:1px!important;
+  }
+}
+
+/* DB Pro P84.21.161 — login final refinements
+   Visual-only: improve the new-account return action and tighten the
+   presentation copy. No authentication or trial logic changes. */
+#trialGate.auth-login #trialBackToCreate{
+  min-height:42px!important;
+  padding:9px 14px!important;
+  margin:0 0 12px!important;
+  background:#f8fafc!important;
+  color:#64748b!important;
+  border:1px solid #cbd5e1!important;
+  border-radius:12px!important;
+  font-size:.88rem!important;
+  font-weight:850!important;
+  box-shadow:0 2px 7px rgba(15,23,42,.05)!important;
+}
+#trialGate.auth-login #trialBackToCreate:hover{
+  background:#f1f5f9!important;
+  border-color:#94a3b8!important;
+  color:#334155!important;
+}
+#trialGate.auth-login #trialBackToCreate:focus-visible{
+  outline:3px solid rgba(217,119,6,.23)!important;
+  outline-offset:2px!important;
+}
+#trialGate.auth-login #dbproWelcomeShowcase .dbp-welcome-kicker{
+  margin-bottom:1px!important;
+}
+#trialGate.auth-login #dbproWelcomeShowcase .dbp-welcome-lead{
+  margin-top:0!important;
+}
+@media(max-width:520px){
+  #trialGate.auth-login #trialBackToCreate{
+    min-height:40px!important;
+    padding:8px 12px!important;
+    margin-bottom:10px!important;
+    font-size:.84rem!important;
+  }
+}

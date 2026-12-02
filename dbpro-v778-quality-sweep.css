@@ -1,0 +1,4 @@
+/* DB Pro v778 — consistency fixes */
+.estimate-title-row{align-items:flex-start!important;gap:12px!important}
+.dbpro-v777-help-btn{flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;margin-left:auto!important;margin-top:2px!important}
+@media(max-width:520px){.estimate-head{align-items:flex-start!important}.estimate-title-block{min-width:0!important}.estimate-head h1{overflow-wrap:anywhere}.estimate-live{flex:0 0 auto}}

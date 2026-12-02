@@ -1,0 +1,69 @@
+/* DB Pro v757 — Projetos: busca e filtros compactos no celular */
+@media (max-width: 520px){
+  #projectsPage{padding:18px 12px calc(88px + env(safe-area-inset-bottom))!important}
+  #projectsPage>.projects-premium-head{
+    position:relative!important;
+    display:block!important;
+    min-height:0!important;
+    margin:0 0 12px!important;
+    padding:0 54px 0 0!important;
+  }
+  #projectsPage>.projects-premium-head h1{font-size:31px!important;line-height:1.08!important;margin:0!important}
+  #projectsPage>.projects-premium-head .sub{font-size:14px!important;line-height:1.35!important;margin:7px 0 0!important;max-width:none!important}
+  #projectsPage .projects-advanced{
+    position:absolute!important;
+    top:0!important;
+    right:0!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    font-size:0!important;
+    border-radius:14px!important;
+    display:grid!important;
+    place-items:center!important;
+  }
+  #projectsPage .projects-advanced::before{content:'⚙️';font-size:18px;line-height:1}
+
+  .projects-compact-toolbar{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:8px!important;
+    align-items:center!important;
+    margin:0 0 10px!important;
+  }
+  #projectCompactSearch{height:44px!important;border-radius:14px!important;font-size:14px!important;padding-left:39px!important}
+  .projects-search-wrap::before{left:12px!important;font-size:18px!important}
+  .projects-result-count{padding:8px 10px!important;font-size:11px!important;line-height:1!important}
+  .projects-backup-toggle{min-height:40px!important;margin-bottom:10px!important;border-radius:13px!important;padding:8px 12px!important}
+  .projects-list-shell{padding:10px!important;border-radius:18px!important}
+  .project-filter-row{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;
+    overflow:visible!important;
+    margin:0 0 10px!important;
+    padding:0!important;
+  }
+  .project-filter{
+    width:100%!important;
+    min-width:0!important;
+    min-height:38px!important;
+    padding:6px 3px!important;
+    border-radius:12px!important;
+    font-size:10.5px!important;
+    line-height:1.05!important;
+    gap:3px!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  .project-filter .count{min-width:20px!important;width:20px!important;height:20px!important;padding:0!important;font-size:10px!important;flex:0 0 20px!important}
+  .project-empty-premium{padding:24px 8px!important;font-size:14px!important}
+}
+@media (max-width: 370px){
+  .project-filter{font-size:9.5px!important}
+  .project-filter .count{min-width:18px!important;width:18px!important;height:18px!important;flex-basis:18px!important}
+}

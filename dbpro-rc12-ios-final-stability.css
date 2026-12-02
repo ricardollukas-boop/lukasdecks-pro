@@ -1,0 +1,28 @@
+/* RC1.2 — final iOS visual stability. No generated version text. */
+#appVersionBadge{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:5.3ch!important;
+  width:5.3ch!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+  font-feature-settings:"tnum" 1!important;
+  contain:layout paint style!important;
+}
+html.dbpro-ios-final-stable body,
+html.dbpro-ios-final-stable button,
+html.dbpro-ios-final-stable input,
+html.dbpro-ios-final-stable select,
+html.dbpro-ios-final-stable textarea{
+  -webkit-font-smoothing:antialiased;
+  text-rendering:auto;
+}
+html.dbpro-ios-final-stable #appVersionBadge,
+html.dbpro-ios-final-stable header,
+html.dbpro-ios-final-stable .brand{
+  -webkit-transform:translateZ(0);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}

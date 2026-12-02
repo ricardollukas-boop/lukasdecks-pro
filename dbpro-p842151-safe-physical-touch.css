@@ -1,0 +1,49 @@
+/* P84.21.51 — feedback físico seguro sem alterar o relevo estrutural P84.21.49.
+   A tecla e sua camada ::after permanecem imóveis. Somente uma película interna ::before
+   anima após um toque confirmado, portanto a sombra não desaparece durante rolagem. */
+#dbproPanel-measureCalc .cc-keygrid button,
+#dbproPanel-measureCalc .cc-all-fracs button,
+#dbproPanel-measureCalc .cc-clear button{
+  position:relative;
+}
+
+#dbproPanel-measureCalc .cc-keygrid button::before,
+#dbproPanel-measureCalc .cc-all-fracs button::before,
+#dbproPanel-measureCalc .cc-clear button::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.10),rgba(0,0,0,.035) 55%,rgba(255,255,255,.05));
+  box-shadow:inset 0 3px 5px rgba(0,0,0,.12),inset 0 -1px 0 rgba(255,255,255,.22);
+  transform:translateY(0);
+  -webkit-transform:translateY(0);
+  transition:opacity 55ms linear,transform 55ms ease;
+}
+
+#dbproPanel-measureCalc button.cc-touch-pressed::before{
+  opacity:1;
+  transform:translateY(2px);
+  -webkit-transform:translateY(2px);
+}
+
+#dbproPanel-measureCalc button.cc-touch-release::before{
+  opacity:0;
+  transform:translateY(0);
+  -webkit-transform:translateY(0);
+  transition-duration:120ms;
+}
+
+@media (prefers-reduced-motion:reduce){
+  #dbproPanel-measureCalc .cc-keygrid button::before,
+  #dbproPanel-measureCalc .cc-all-fracs button::before,
+  #dbproPanel-measureCalc .cc-clear button::before{
+    transition:none!important;
+    transform:none!important;
+    -webkit-transform:none!important;
+  }
+}

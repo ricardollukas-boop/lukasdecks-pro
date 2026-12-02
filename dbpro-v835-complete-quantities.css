@@ -1,0 +1,13 @@
+#drawingPage .dbpro-v835-calc{margin:12px;padding:14px;border:1px solid #d9e5ef;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(15,23,42,.07);font-family:inherit}
+#drawingPage .dbpro-v835-calc h3{margin:0 0 4px;color:#1f3147;font-size:18px}
+#drawingPage .dbpro-v835-calc .sub{margin:0 0 12px;color:#6b7d90;font-size:12px}
+#drawingPage .dbpro-v835-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#drawingPage .dbpro-v835-controls label{font-size:10px;font-weight:850;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+#drawingPage .dbpro-v835-controls input,#drawingPage .dbpro-v835-controls select{display:block;width:100%;min-height:42px;margin-top:4px;padding:8px;border:1px solid #cedae5;border-radius:10px;background:#fff;color:#1e293b;font-size:14px;font-weight:800}
+#drawingPage .dbpro-v835-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#drawingPage .dbpro-v835-metric{padding:10px;border-radius:12px;background:#f2f8fd;color:#63788d;font-size:11px}
+#drawingPage .dbpro-v835-metric b{display:block;margin-top:3px;color:#0879c6;font-size:16px}
+#drawingPage .dbpro-v835-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+#drawingPage .dbpro-v835-segment{padding:9px;border:1px solid #e1e9f0;border-radius:10px;background:#fff;color:#334155;font-size:12px;font-weight:800}
+#drawingPage .dbpro-v835-note{margin-top:10px;padding:9px 10px;border-radius:10px;background:#fff7e8;color:#805500;font-size:11px;font-weight:700;line-height:1.35}
+@media(max-width:520px){#drawingPage .dbpro-v835-controls{grid-template-columns:1fr 1fr}#drawingPage .dbpro-v835-controls label:last-child{grid-column:1/-1}}

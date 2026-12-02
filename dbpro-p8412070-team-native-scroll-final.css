@@ -1,0 +1,35 @@
+/* DB Pro RC1.2 P84.20.70 — rolagem nativa final da tela Equipe
+   Sem listeners of toque, sem MutationObserver e sem scroll interno. */
+html, body {
+  overscroll-behavior-y: none;
+}
+#crewtimePage,
+#crewtimePage #ctTeamPane,
+#crewtimePage #ctTeamPane .ct-card,
+#crewtimePage #ctTeamPane .ct-team-list,
+#crewtimePage #ctTeamPane .ct-team-card,
+#crewtimePage #ctTeamPane .ct-team-row,
+#crewtimePage #ctTeamPane .ct-team-detail {
+  overflow-anchor: none !important;
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+#crewtimePage #ctTeamPane,
+#crewtimePage #ctTeamPane .ct-card,
+#crewtimePage #ctTeamPane .ct-team-list,
+#crewtimePage #ctTeamPane .ct-team-card,
+#crewtimePage #ctTeamPane .ct-team-detail,
+#crewtimePage #ctTeamPane .ct-team-detail.open {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  contain: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+#crewtimePage #ctTeamPane .ct-team-row,
+#crewtimePage #ctTeamPane .ct-team-detail,
+#crewtimePage #ctTeamPane .ct-team-detail * {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,20 @@
+/* DB Pro RC1.2 P84.19.1 — botão of salvar funcionário sempre visível com formulário aberto */
+@media (max-width:640px){
+  #crewtimePage #ctTeamPane>.ct-card.dbpro-form-open .ct-actions:has(#ctSaveHelperBtn),
+  #crewtimePage #ctTeamPane>.ct-card.dbpro-form-open .ct-actions:has(button[onclick="ctSaveHelper()"]) {
+    display:flex!important;
+    width:100%!important;
+    margin:12px 0 14px!important;
+  }
+  #crewtimePage #ctSaveHelperBtn,
+  #crewtimePage #ctTeamPane button[onclick="ctSaveHelper()"]{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    width:100%!important;
+    min-height:52px!important;
+    border-radius:14px!important;
+    font-size:16px!important;
+    font-weight:900!important;
+  }
+}

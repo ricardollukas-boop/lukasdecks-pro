@@ -1,0 +1,45 @@
+/* DB Pro RC1.2 P84.20.83 — solid calculator key depth, stable while scrolling */
+#dbproPanel-measureCalc .dbpro-construction-memory button,
+#dbproPanel-measureCalc .dbpro-construction-keypad button,
+#dbproPanel-measureCalc .dbpro-fraction-list button {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  margin-bottom: 4px !important;
+  border-bottom-width: 1px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  will-change: auto !important;
+}
+#dbproPanel-measureCalc .dbpro-construction-memory button::after,
+#dbproPanel-measureCalc .dbpro-construction-keypad button::after,
+#dbproPanel-measureCalc .dbpro-fraction-list button::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  left: -1px !important;
+  right: -1px !important;
+  bottom: -5px !important;
+  height: 7px !important;
+  border-radius: 0 0 13px 13px !important;
+  background: #b6c0c4 !important;
+  pointer-events: none !important;
+}
+#dbproPanel-measureCalc .dbpro-construction-keypad .unit::after { background:#102d40 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .operator::after { background:#101a20 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .equals::after { background:#c45e00 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .clear::after { background:#9e1723 !important; }
+#dbproPanel-measureCalc .dbpro-construction-keypad .clear-all::after { background:#d8a76c !important; }
+#dbproPanel-measureCalc .dbpro-construction-memory button:active,
+#dbproPanel-measureCalc .dbpro-construction-keypad button:active,
+#dbproPanel-measureCalc .dbpro-fraction-list button:active {
+  top: 3px !important;
+  margin-bottom: 1px !important;
+}
+#dbproPanel-measureCalc .dbpro-construction-memory button:active::after,
+#dbproPanel-measureCalc .dbpro-construction-keypad button:active::after,
+#dbproPanel-measureCalc .dbpro-fraction-list button:active::after {
+  height: 4px !important;
+  bottom: -2px !important;
+}

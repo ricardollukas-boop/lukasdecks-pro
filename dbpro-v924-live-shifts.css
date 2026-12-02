@@ -1,0 +1,46 @@
+/* DB Pro v924 — Relógio nativo igual ao portal do líder */
+#ctLiveShiftCard{margin:0 0 16px;border:1px solid #cfe0ef;border-radius:18px;background:linear-gradient(145deg,#f8fbff,#eef7ff);padding:16px;box-shadow:0 8px 22px rgba(15,65,110,.06)}
+#ctLiveShiftCard .ct-live-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+#ctLiveShiftCard h3{margin:0;color:#10243a;font-size:18px}
+#ctLiveShiftCard .ct-live-sub{margin:3px 0 0;color:#64748b;font-size:13px;line-height:1.4}
+#ctLiveShiftCard .ct-live-count{flex:none;border-radius:999px;background:#e6f7ee;color:#087647;border:1px solid #b9e8d0;padding:5px 9px;font-size:12px;font-weight:800}
+#ctLiveShiftCard .ct-live-empty{border:1px dashed #cbd9e6;background:rgba(255,255,255,.7);border-radius:14px;padding:13px;color:#526579;font-size:13px}
+#ctLiveShiftCard .ct-live-start{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,#ec6b00,#d94b09);color:#fff;font-weight:800;font-size:15px;box-shadow:0 7px 16px rgba(217,75,9,.18)}
+#ctLiveShiftCard .ct-live-list{display:grid;gap:10px}
+#ctLiveShiftCard .ct-live-row{background:#fff;border:1px solid #dce6ef;border-radius:15px;padding:12px;box-shadow:0 3px 10px rgba(15,23,42,.04)}
+#ctLiveShiftCard .ct-live-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#ctLiveShiftCard .ct-live-name{font-weight:850;color:#14263b;font-size:15px}
+#ctLiveShiftCard .ct-live-job{color:#69798a;font-size:12px;margin-top:2px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ctLiveShiftCard .ct-live-status{border-radius:999px;padding:5px 8px;font-size:11px;font-weight:850;white-space:nowrap}
+#ctLiveShiftCard .ct-live-status.working{background:#e9f9ef;color:#087647;border:1px solid #bce8cc}
+#ctLiveShiftCard .ct-live-status.break{background:#fff7df;color:#9a5b00;border:1px solid #f2d98e}
+#ctLiveShiftCard .ct-live-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:11px 0}
+#ctLiveShiftCard .ct-live-metric{background:#f7fafc;border-radius:10px;padding:8px}
+#ctLiveShiftCard .ct-live-metric small{display:block;color:#718096;font-size:9px;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
+#ctLiveShiftCard .ct-live-metric b{display:block;color:#172b40;font-size:13px;margin-top:2px}
+#ctLiveShiftCard .ct-live-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ctLiveShiftCard .ct-live-action{min-height:42px;border-radius:11px;border:1px solid #cddce8;background:#f8fbfd;color:#24445f;font-weight:800;font-size:13px}
+#ctLiveShiftCard .ct-live-action.primary{background:#e9f6fc;border-color:#a9d8ec;color:#07688f}
+#ctLiveShiftCard .ct-live-action.finish{background:#fff5f1;border-color:#f0c7ba;color:#a63e21}
+#ctLiveShiftCard .ct-live-editor{margin-top:10px;border:1px solid #c9d9e8;background:#f8fbff;border-radius:13px;padding:12px}
+#ctLiveShiftCard .ct-live-editor-title{font-weight:850;color:#18334d;margin-bottom:9px;font-size:13px}
+#ctLiveShiftCard .ct-live-editor label{display:block;color:#526579;font-weight:750;font-size:12px}
+#ctLiveShiftCard .ct-live-editor input[type=time]{display:block;width:100%;min-height:52px;margin-top:7px;border:1px solid #d7e0e8;border-radius:12px;background:#fff;color:#172b40;font:inherit;font-size:16px;padding:0 14px;box-sizing:border-box;appearance:auto;-webkit-appearance:auto;color-scheme:light;cursor:pointer}
+#ctLiveShiftCard .ct-live-editor input[type=time]::-webkit-calendar-picker-indicator{display:block;opacity:1;cursor:pointer}
+#ctLiveShiftCard .ct-live-editor-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:10px}
+#ctLiveShiftCard .ct-live-editor-actions button{min-height:40px;border-radius:10px;border:1px solid #d3dee8;background:#fff;color:#526579;font-weight:800}
+#ctLiveShiftCard .ct-live-editor-actions button.save{background:#0b6f94;border-color:#0b6f94;color:#fff}
+#ctLiveShiftCard .ct-live-note{margin-top:9px;color:#657689;font-size:11px;line-height:1.35}
+@media(max-width:480px){#ctLiveShiftCard{padding:13px}#ctLiveShiftCard .ct-live-head{align-items:center}#ctLiveShiftCard .ct-live-actions{grid-template-columns:1fr}#ctLiveShiftCard .ct-live-metrics{grid-template-columns:repeat(3,1fr)}}
+/* DB Pro P84.20.31 — almoço rápido: 30 min, 1 hora ou personalizado */
+#ctLiveShiftCard .ct-lunch-quick{margin:0 0 12px;padding:11px;border:1px solid #d8e5ef;border-radius:12px;background:#fff}
+#ctLiveShiftCard .ct-lunch-quick-title{font-size:12px;font-weight:850;color:#24445f;margin-bottom:8px}
+#ctLiveShiftCard .ct-lunch-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ctLiveShiftCard .ct-lunch-options button{min-height:58px;border:1px solid #cbdbe7;border-radius:11px;background:#f8fbfd;color:#24445f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:800}
+#ctLiveShiftCard .ct-lunch-options button b{font-size:17px;line-height:1}
+#ctLiveShiftCard .ct-lunch-options button span{font-size:10px}
+#ctLiveShiftCard .ct-lunch-options button.selected{background:#e4f6fb;border-color:#0784a8;color:#056b87;box-shadow:0 0 0 2px rgba(7,132,168,.12)}
+#ctLiveShiftCard .ct-lunch-preview{margin:8px 0 0;color:#60758a;font-size:11px;line-height:1.35}
+#ctLiveShiftCard .ct-lunch-preview strong{color:#17334d}
+#ctLiveShiftCard .ct-live-time-label{margin-top:2px}
+@media(max-width:360px){#ctLiveShiftCard .ct-lunch-options{grid-template-columns:1fr 1fr}#ctLiveShiftCard .ct-lunch-options button:last-child{grid-column:1/-1}}

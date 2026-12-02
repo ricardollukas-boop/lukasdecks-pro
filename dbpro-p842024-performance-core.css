@@ -1,0 +1,39 @@
+/* DB Pro P84.20.24 — mobile interaction and scroll performance */
+html{scroll-behavior:auto!important;-webkit-text-size-adjust:100%;}
+button,a,[role="button"],input,select,textarea{touch-action:manipulation;}
+.page:not(.hidden) .card,
+.page:not(.hidden) .dbo-module,
+.page:not(.hidden) .est-section,
+.page:not(.hidden) .tutorial-card,
+.page:not(.hidden) .ct-section,
+.page:not(.hidden) section{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 240px;
+}
+/* Never defer active overlays, viewers, forms or drawing surfaces. */
+.modal,.overlay,[role="dialog"],#drawingPage,#stairTechnicalModal,
+.dbpro-stair-viewer,.dbpro-stair-stage,canvas,svg,form,
+.page-switching,.dbpro-guide-overlay{
+  content-visibility:visible!important;
+  contain:none!important;
+}
+/* Expensive visual effects are temporarily removed only while a finger is moving. */
+.dbpro-interacting .card,
+.dbpro-interacting .dbo-module,
+.dbpro-interacting .metric,
+.dbpro-interacting .kpi,
+.dbpro-interacting button,
+.dbpro-interacting .action-tile,
+.dbpro-interacting [class*="shadow"]{
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  transition:none!important;
+  animation-play-state:paused!important;
+}
+.dbpro-page-switching *{transition:none!important;animation:none!important;}
+@media (max-width:900px){
+  .page:not(.hidden){contain:layout style;}
+  .card,.dbo-module,.metric,.kpi{transform:none;}
+}

@@ -1,0 +1,361 @@
+/* DB Pro v730 — Novo Orçamento aligned to the v729 dashboard design system */
+#estimatePage{
+  --dbp-navy:#071a33;
+  --dbp-navy-2:#102b48;
+  --dbp-blue:#2f628c;
+  --dbp-orange:#e48300;
+  --dbp-orange-soft:#fff5e6;
+  --dbp-bg:#f3f6fa;
+  --dbp-card:#ffffff;
+  --dbp-line:#e3e9f0;
+  --dbp-text:#132238;
+  --dbp-muted:#728094;
+  --dbp-success:#17805f;
+  --dbp-danger:#b23b3b;
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px 18px 110px;
+  color:var(--dbp-text);
+}
+#estimatePage .estimate-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin:0 0 22px;
+}
+#estimatePage .estimate-head h1{
+  margin:0;
+  font-size:clamp(30px,4vw,42px);
+  line-height:1.05;
+  letter-spacing:-.035em;
+  color:var(--dbp-text);
+  font-weight:900;
+}
+#estimatePage .estimate-head .sub{
+  margin:10px 0 0;
+  max-width:690px;
+  color:var(--dbp-muted);
+  font-size:16px;
+  line-height:1.5;
+}
+#estimatePage .estimate-live{
+  display:block;
+  min-width:128px;
+  padding:13px 16px;
+  border:1px solid #f0d4a7;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fffaf1,#fff3db);
+  box-shadow:0 12px 28px rgba(195,119,13,.10);
+}
+#estimatePage .estimate-live span{
+  display:block;
+  color:#8e7657;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+#estimatePage .estimate-live b{
+  display:block;
+  margin-top:3px;
+  color:#ad6200;
+  font-size:24px;
+  font-weight:900;
+}
+#estimatePage .estimate-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.58fr) minmax(310px,.72fr);
+  gap:22px;
+  align-items:start;
+}
+#estimatePage .estimate-main{min-width:0}
+#estimatePage .est-section{
+  background:var(--dbp-card);
+  border:1px solid var(--dbp-line);
+  border-radius:24px;
+  margin:0 0 16px;
+  overflow:hidden;
+  box-shadow:0 14px 36px rgba(20,45,75,.075);
+}
+#estimatePage .est-section summary{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:76px;
+  padding:15px 18px;
+  cursor:pointer;
+  list-style:none;
+  background:linear-gradient(180deg,#fff,#fcfdff);
+  transition:background .18s ease;
+}
+#estimatePage .est-section summary:hover{background:#f9fbfe}
+#estimatePage .est-section summary::-webkit-details-marker{display:none}
+#estimatePage .est-section summary::after{
+  content:'⌄';
+  margin-left:auto;
+  color:#6f7d8d;
+  font-size:23px;
+  font-weight:900;
+  transition:transform .18s ease;
+}
+#estimatePage .est-section[open] summary::after{transform:rotate(180deg)}
+#estimatePage .est-step{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(145deg,#fff5df,#ffedc9);
+  color:#c36c00;
+  box-shadow:inset 0 0 0 1px #f6dcab;
+  font-size:17px;
+  font-weight:900;
+}
+#estimatePage .est-section summary b{
+  display:block;
+  color:var(--dbp-text);
+  font-size:18px;
+  line-height:1.2;
+  font-weight:900;
+}
+#estimatePage .est-section summary small{
+  display:block;
+  margin-top:4px;
+  color:var(--dbp-muted);
+  font-size:13px;
+  line-height:1.35;
+  font-weight:600;
+}
+#estimatePage .est-body{
+  padding:20px;
+  border-top:1px solid #edf1f5;
+  background:#fff;
+}
+#estimatePage .fields{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+#estimatePage .fields>.full{grid-column:1/-1}
+#estimatePage label{
+  display:block;
+  margin:0 0 8px;
+  color:#314056;
+  font-size:14px;
+  line-height:1.3;
+  font-weight:850;
+}
+#estimatePage input,
+#estimatePage select,
+#estimatePage textarea{
+  width:100%;
+  min-height:54px;
+  padding:13px 15px;
+  border:1.5px solid #dbe3ec;
+  border-radius:16px;
+  background:#fff;
+  color:#17263b;
+  font:inherit;
+  font-size:16px;
+  outline:none;
+  box-shadow:0 2px 8px rgba(25,51,82,.025);
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+#estimatePage textarea{min-height:128px;resize:vertical}
+#estimatePage input::placeholder,
+#estimatePage textarea::placeholder{color:#98a3b1}
+#estimatePage input:focus,
+#estimatePage select:focus,
+#estimatePage textarea:focus{
+  border-color:#d88a24;
+  box-shadow:0 0 0 4px rgba(228,131,0,.13);
+  background:#fffefb;
+}
+#estimatePage .field-hint,
+#estimatePage .auto-row,
+#estimatePage .small{
+  color:var(--dbp-muted);
+  font-size:12px;
+  line-height:1.45;
+}
+#estimatePage .field-hint{margin-top:7px}
+#estimatePage .auto-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:7px;
+}
+#estimatePage .link-btn{
+  min-height:32px;
+  padding:5px 10px;
+  border:0;
+  border-radius:10px;
+  background:var(--dbp-orange-soft);
+  color:#a65b00;
+  font-weight:850;
+}
+#estimatePage .area-preview,
+#estimatePage .helper-box{
+  margin-top:10px;
+  padding:13px 14px;
+  border-radius:15px;
+  background:#f1f8f6;
+  border:1px solid #d7eee7;
+  color:#286b5d;
+}
+#estimatePage .job-address-row{display:grid;grid-template-columns:1fr 64px;gap:10px}
+#estimatePage .address-map-btn,
+#estimatePage .job-photo-add{
+  min-height:54px;
+  border:1px solid #e4c48e;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffaf0,#fff2d9);
+  color:#9d5a00;
+  font-weight:900;
+  box-shadow:none;
+}
+#estimatePage .address-map-btn{font-size:24px;padding:0}
+#estimatePage .job-photos-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+#estimatePage .job-photo-add{padding:12px 16px}
+#estimatePage .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#estimatePage button.primary,
+#estimatePage button.secondary,
+#estimatePage button.danger,
+#estimatePage .estimate-actions button{
+  min-height:52px;
+  border-radius:16px;
+  padding:12px 18px;
+  font-weight:900;
+  letter-spacing:-.01em;
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+}
+#estimatePage button.primary,
+#estimatePage .estimate-actions .save-main{
+  border:1px solid #071a33;
+  background:linear-gradient(145deg,#102b48,#06182f);
+  color:#fff;
+  box-shadow:0 10px 22px rgba(7,26,51,.18);
+}
+#estimatePage button.secondary{
+  border:1px solid #d9e1ea;
+  background:#fff;
+  color:#24364c;
+  box-shadow:0 6px 16px rgba(20,45,75,.06);
+}
+#estimatePage button.danger{border:1px solid #f1cccc;background:#fff5f5;color:var(--dbp-danger)}
+#estimatePage button:active{transform:translateY(1px);filter:brightness(.98)}
+#estimatePage .estimate-actions{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  gap:11px;
+  margin-top:18px;
+}
+#estimatePage .estimate-actions .clear-soft{
+  grid-column:1/-1;
+  min-height:42px;
+  border:0;
+  background:transparent;
+  color:#a24444;
+  box-shadow:none;
+}
+#estimatePage .estimate-summary{
+  position:sticky;
+  top:14px;
+  padding:20px;
+  border:1px solid var(--dbp-line);
+  border-radius:24px;
+  background:#fff;
+  box-shadow:0 16px 40px rgba(20,45,75,.09);
+}
+#estimatePage .summary-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding-bottom:17px;
+  margin-bottom:15px;
+  border-bottom:1px solid #e9eef3;
+}
+#estimatePage .summary-head h2{margin:0;color:var(--dbp-text);font-size:21px;font-weight:900}
+#estimatePage .summary-head small{display:block;margin-top:4px;color:var(--dbp-muted);font-size:12px}
+#estimatePage .summary-total{text-align:right}
+#estimatePage .summary-total span{display:block;color:#8a7658;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+#estimatePage .summary-total b{display:block;margin-top:3px;color:#b96800;font-size:27px;font-weight:950}
+#estimatePage .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#estimatePage .metric{
+  padding:12px;
+  border:1px solid #e6ebf1;
+  border-radius:15px;
+  background:#f8fafc;
+}
+#estimatePage .metric span{display:block;color:var(--dbp-muted);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.035em}
+#estimatePage .metric b{display:block;margin-top:4px;color:var(--dbp-text);font-size:17px;font-weight:900}
+#estimatePage .profit-panel{margin-top:15px;padding-top:10px;border-top:1px solid #e9eef3}
+#estimatePage .result{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 2px;
+  border-bottom:1px solid #edf1f5;
+}
+#estimatePage .result span{color:#657286;font-size:13px;font-weight:700}
+#estimatePage .result b{color:var(--dbp-text);font-size:15px;font-weight:900;text-align:right}
+#estimatePage .profit-strong{
+  margin:7px 0;
+  padding:13px 14px;
+  border:1px solid #cde9df;
+  border-radius:15px;
+  background:#eef9f5;
+}
+#estimatePage .profit-strong b{color:var(--dbp-success);font-size:18px}
+#estimatePage .note{
+  margin-top:14px;
+  padding:12px 13px;
+  border-radius:14px;
+  background:#f6f8fb;
+  color:#6d7887;
+  line-height:1.45;
+}
+@media(max-width:860px){
+  #estimatePage{padding:20px 16px 105px}
+  #estimatePage .estimate-layout{grid-template-columns:1fr}
+  #estimatePage .estimate-summary{position:static}
+}
+@media(max-width:560px){
+  #estimatePage{padding:18px 12px 105px}
+  #estimatePage .estimate-head{align-items:center;margin-bottom:18px}
+  #estimatePage .estimate-head h1{font-size:30px}
+  #estimatePage .estimate-head .sub{font-size:14px}
+  #estimatePage .estimate-live{min-width:104px;padding:11px 12px;border-radius:18px}
+  #estimatePage .estimate-live span{font-size:10px}
+  #estimatePage .estimate-live b{font-size:20px}
+  #estimatePage .est-section{border-radius:22px}
+  #estimatePage .est-section summary{min-height:72px;padding:14px}
+  #estimatePage .est-step{width:38px;height:38px;flex-basis:38px}
+  #estimatePage .est-section summary b{font-size:17px}
+  #estimatePage .est-section summary small{font-size:12px}
+  #estimatePage .est-body{padding:16px 14px 18px}
+  #estimatePage .fields{grid-template-columns:1fr;gap:15px}
+  #estimatePage .fields>.full{grid-column:auto}
+  #estimatePage input,#estimatePage select,#estimatePage textarea{min-height:56px;border-radius:16px}
+  #estimatePage .job-photos-head{align-items:stretch;flex-direction:column}
+  #estimatePage .job-photo-add{width:100%}
+  #estimatePage .estimate-actions{grid-template-columns:1fr 1fr}
+  #estimatePage .estimate-actions .save-main{grid-column:1/-1}
+  #estimatePage .estimate-summary{padding:17px;border-radius:22px}
+}
+@media(max-width:380px){
+  #estimatePage .estimate-head{align-items:flex-start;flex-direction:column}
+  #estimatePage .estimate-live{width:100%;text-align:left}
+  #estimatePage .estimate-actions{grid-template-columns:1fr}
+  #estimatePage .estimate-actions .save-main,#estimatePage .estimate-actions .clear-soft{grid-column:auto}
+}

@@ -1,0 +1,20 @@
+/* DB Pro v935 — um único botão global para voltar ao Painel */
+#dbproDesignerHomeFloat,
+body.dbpro-drawing-open #dbproDesignerHomeFloat{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+/* O botão global atende todas as telas internas, inclusive o desenho. */
+body.dbpro-subpage-open #dbproGlobalHome,
+body.dbpro-drawing-open #dbproGlobalHome{
+  display:flex!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+body.dbpro-dashboard-open #dbproGlobalHome{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}

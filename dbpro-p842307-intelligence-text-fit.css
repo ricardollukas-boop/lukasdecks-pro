@@ -1,0 +1,98 @@
+
+/* P84.23.07 — Intelligence Center text-fit / mobile clipping fix only */
+
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]){
+  overflow:visible!important;
+  height:auto!important;
+  min-height:0!important;
+  padding-bottom:18px!important;
+}
+
+/* Header must grow with content */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .header,.head,.title-wrap,.intelligence-header,.summary-head
+){
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+
+/* Main title / subtitle */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  h1,h2,h3,.title,.headline
+){
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.16!important;
+  margin-bottom:6px!important;
+}
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .subtitle,.description,.summary,.ct-muted,p
+){
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.38!important;
+}
+
+/* Footer disclaimer must participate in layout */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .disclaimer,.footnote,.note,[class*="disclaimer"],[class*="footnote"]
+){
+  position:static!important;
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+  line-height:1.35!important;
+  margin-top:12px!important;
+  padding:0 4px 2px!important;
+  color:#7b8794!important;
+  border:0!important;
+  background:transparent!important;
+}
+
+/* Any inner wrapper around the score/footer should not clip text */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .body,.content,.inner,.content-wrap,.intelligence-body,.summary-body,.metrics-wrap
+){
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+
+/* Mobile: give header copy enough width around the 67% ring */
+@media(max-width:600px){
+  #dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]){
+    padding:16px!important;
+    padding-bottom:18px!important;
+  }
+  #dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+    h1,h2,h3,.title,.headline
+  ){
+    font-size:clamp(20px,5.2vw,26px)!important;
+    line-height:1.14!important;
+    max-width:calc(100% - 92px)!important;
+  }
+  #dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+    .subtitle,.description,.summary,.ct-muted
+  ){
+    font-size:clamp(13px,3.7vw,16px)!important;
+    max-width:calc(100% - 92px)!important;
+  }
+  #dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+    .disclaimer,.footnote,.note,[class*="disclaimer"],[class*="footnote"]
+  ){
+    font-size:12px!important;
+    line-height:1.35!important;
+    padding-bottom:4px!important;
+  }
+}
+
+/* Safety net against fixed heights inherited from older bundles */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) [style*="height:"]{
+  max-height:none!important;
+}

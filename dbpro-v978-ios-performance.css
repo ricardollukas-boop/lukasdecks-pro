@@ -1,0 +1,70 @@
+/* DB Pro v978 — iOS performance layer (safe, visual-only optimizations) */
+html.dbpro-ios,
+html.dbpro-ios body{
+  scroll-behavior:auto!important;
+  -webkit-text-size-adjust:100%;
+}
+html.dbpro-ios *,
+html.dbpro-ios *::before,
+html.dbpro-ios *::after{
+  -webkit-tap-highlight-color:transparent;
+}
+/* Safari repaints blurred/fixed layers aggressively. Keep overlays solid and light. */
+html.dbpro-ios [class*="backdrop"],
+html.dbpro-ios .modal,
+html.dbpro-ios .overlay,
+html.dbpro-ios header,
+html.dbpro-ios .app-header,
+html.dbpro-ios #trialBanner,
+html.dbpro-ios #dbproMainNav{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* Hidden pages must not participate in style/layout/paint. */
+html.dbpro-ios .hidden,
+html.dbpro-ios [hidden],
+html.dbpro-ios [id$="Page"].hidden,
+html.dbpro-ios main>section.hidden{
+  display:none!important;
+  content-visibility:hidden!important;
+}
+/* Reduce costly page-entry animations and broad transitions on iPhone/iPad. */
+html.dbpro-ios [id$="Page"],
+html.dbpro-ios .page,
+html.dbpro-ios main>section{
+  animation:none!important;
+}
+html.dbpro-ios .card,
+html.dbpro-ios [class*="card"],
+html.dbpro-ios button,
+html.dbpro-ios input,
+html.dbpro-ios select,
+html.dbpro-ios textarea{
+  transition-property:background-color,border-color,color,opacity,transform!important;
+  transition-duration:.12s!important;
+}
+/* Lighter shadows significantly reduce scrolling jank in mobile Safari. */
+html.dbpro-ios .card,
+html.dbpro-ios [class*="card"],
+html.dbpro-ios [class*="sheet"],
+html.dbpro-ios [class*="dialog"]{
+  box-shadow:0 4px 14px rgba(15,23,42,.08)!important;
+}
+/* Keep long off-screen sections cheap without changing their layout. */
+@supports (content-visibility:auto){
+  html.dbpro-ios .card,
+  html.dbpro-ios details,
+  html.dbpro-ios .tool-category,
+  html.dbpro-ios .project-card,
+  html.dbpro-ios .team-card{
+    content-visibility:auto;
+    contain-intrinsic-size:auto 180px;
+  }
+}
+/* Do not animate while the app is backgrounded or changing pages. */
+html.dbpro-app-paused *,
+html.dbpro-app-paused *::before,
+html.dbpro-app-paused *::after{
+  animation-play-state:paused!important;
+  transition:none!important;
+}

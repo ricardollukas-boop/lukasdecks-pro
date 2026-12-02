@@ -1,0 +1,32 @@
+/* DB Pro RC1.2 P84.20.26 — stable labels and fonts */
+:root{
+  --dbpro-stable-ui-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+#dashToolsKicker,
+#dashWorkflowKicker,
+#dashRecentKicker,
+.dash-eyebrow,
+.section-kicker{
+  font-family:var(--dbpro-stable-ui-font)!important;
+  font-style:normal!important;
+  font-weight:800!important;
+  font-synthesis:none!important;
+  font-variation-settings:"wght" 800!important;
+  letter-spacing:.14em!important;
+  line-height:1!important;
+  text-rendering:geometricPrecision!important;
+  -webkit-font-smoothing:antialiased!important;
+  transition:none!important;
+  animation:none!important;
+  transform:none!important;
+}
+#ctInviteList .ct-empty{
+  font-family:var(--dbpro-stable-ui-font)!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  font-synthesis:none!important;
+  text-rendering:geometricPrecision!important;
+  -webkit-font-smoothing:antialiased!important;
+  transition:none!important;
+  animation:none!important;
+}

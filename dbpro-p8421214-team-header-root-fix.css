@@ -1,0 +1,33 @@
+/* DB Pro P84.21.214 — Team Manager root header gap correction
+   Pull the entire Team page content upward as one unit on phones.
+   This removes the inherited blank spacer below the main navigation while
+   preserving the iOS safe area already handled by the app shell. */
+#crewtimePage{
+  position:relative!important;
+}
+
+@media (max-width:700px){
+  /* The app shell already reserves the header/safe-area. The Team page was
+     receiving a second vertical offset from the legacy page stack. */
+  main:has(#crewtimePage:not(.hidden)){
+    padding-top:0!important;
+  }
+  #crewtimePage:not(.hidden){
+    margin-top:-66px!important;
+    padding-top:10px!important;
+  }
+
+  /* Keep both header controls attached to the page after the root lift. */
+  #crewtimePage > .dbpro-p842196-help-slot{
+    top:10px!important;
+  }
+  #crewtimePage > .dbpro-team-back-wrap{
+    margin-top:0!important;
+    margin-bottom:8px!important;
+  }
+}
+
+/* Narrow iPhones need a slightly smaller correction. */
+@media (max-width:390px){
+  #crewtimePage:not(.hidden){margin-top:-58px!important}
+}

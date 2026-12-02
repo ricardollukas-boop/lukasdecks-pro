@@ -1,0 +1,86 @@
+
+/* P84.23.06 — Intelligence Center cleanup only */
+
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]){
+  position:relative!important;
+  overflow:hidden!important;
+  background:#ffffff!important;
+  border:1px solid #dbe4ea!important;
+  border-left:1px solid #dbe4ea!important;
+  border-top:1px solid #dbe4ea!important;
+  border-radius:15px!important;
+  box-shadow:0 5px 16px rgba(22,45,65,.055)!important;
+}
+
+/* Remove inherited technical rails / debug-like outlines */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"])::before,
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"])::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+
+/* Small header accent only */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) .section-kicker,
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) .eyebrow,
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) .overline{
+  color:#197fb7!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Inner rows: clean cards, no blue rails or table-like outlines */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .card,.row,.item,.action,.metric,.stat,.summary-card,.metric-card
+){
+  border:1px solid #e4eaef!important;
+  border-left:1px solid #e4eaef!important;
+  background:#f8fafb!important;
+  box-shadow:none!important;
+  border-radius:13px!important;
+}
+
+/* Remove vertical/edge accents from nested content */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .card,.row,.item,.action,.metric,.stat,.summary-card,.metric-card
+)::before,
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .card,.row,.item,.action,.metric,.stat,.summary-card,.metric-card
+)::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* Eliminate internal rule clutter */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) hr{
+  border:0!important;
+  height:1px!important;
+  background:#e8edf1!important;
+  margin:12px 0!important;
+}
+
+/* Footer text */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .disclaimer,.footnote,.note
+){
+  color:#7b8794!important;
+  border:0!important;
+  background:transparent!important;
+}
+
+/* Safety net for the exact oversized left rail symptom */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) [style*="border-left"],
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) [style*="background: rgb(25, 127, 183)"]{
+  border-left-width:1px!important;
+}
+
+/* Preserve the circular score visual */
+#dashboardPage :is(.intelligence-center,[class*="intelligence"],[id*="intelligence"]) :is(
+  .score-ring,.progress-ring,[class*="score"][class*="ring"],[class*="progress"][class*="ring"]
+){
+  border:0!important;
+  background:transparent!important;
+}

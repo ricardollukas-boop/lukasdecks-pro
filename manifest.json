@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "DB Pro \u2013 Deck Builder Pro",
+  "short_name": "DB Pro",
+  "description": "Professional app for estimates, projects, drawings, crew management, and reports for deck construction.",
+  "start_url": "./?release=p84.23.20",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1f2933",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "screenshots": [],
+  "version": "P84.23.21"
+}

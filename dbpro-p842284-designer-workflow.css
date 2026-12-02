@@ -1,0 +1,5 @@
+/* P84.22.85 — no duplicate workflow row. House/Ledger lives with the drawing tools. */
+#drawingPage .dd84-workflow,#drawingPage .dd84-ledger-note{display:none!important}
+#drawingPage.dd84-focus{position:static!important;inset:auto!important;z-index:auto!important;padding:0!important;max-width:var(--page-max,none)!important}
+#drawingPage .dbpro-ledger-tool{border-color:#e6c978!important;background:#fff9e8!important;color:#77520a!important}
+#drawingPage .dbpro-ledger-tool.ledger-set{background:#e8f7ef!important;border-color:#63bf8b!important;color:#17663b!important}

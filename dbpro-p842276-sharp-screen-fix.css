@@ -1,0 +1,12 @@
+/* DB Pro P84.22.76 — Sharp Screen Fix
+   Clear stale blur left by interrupted overlays or transitions,
+   but NEVER when trial-locked — the paywall blur must remain. */
+body:not(.trial-locked):not(.dbpro-biometric-open):not(.dbpro-plan-open) main,
+body:not(.trial-locked):not(.dbpro-biometric-open):not(.dbpro-plan-open) #app,
+body:not(.trial-locked):not(.dbpro-biometric-open):not(.dbpro-plan-open) [data-page],
+body:not(.trial-locked):not(.dbpro-biometric-open):not(.dbpro-plan-open) .page,
+body:not(.trial-locked):not(.dbpro-biometric-open):not(.dbpro-plan-open) .screen,
+body:not(.trial-locked):not(.dbpro-biometric-open):not(.dbpro-plan-open) .view {
+  -webkit-filter: none !important;
+  filter: none !important;
+}

@@ -1,0 +1,134 @@
+/* DB Pro RC1.2 P84.21.11 — autoridade única of Equipe > Relatórios */
+#ctReportsPane #ctRows[data-dbpro-report-authority="p842111"] .ct-entry-row,
+#ctReportsPane #ctRows[data-dbpro-report-authority="p842111"] .ct-entry-row>td,
+#ctReportsPane #ctRows[data-dbpro-report-authority="p842111"] .ct-date-group,
+#ctReportsPane .dbpro-report-collapse-all{
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+  -webkit-tap-highlight-color:transparent!important
+}
+#ctReportsPane .dbpro-report-collapsebar{display:flex;margin:10px 4px 8px}
+#ctReportsPane .dbpro-report-collapse-all{
+  width:100%;min-height:44px;padding:9px 14px;border:1px solid #cbd8e5;
+  border-radius:14px;background:#fff;color:#234866;font-weight:800;font-size:14px;
+  cursor:pointer;touch-action:manipulation
+}
+#ctReportsPane #ctRows .ct-date-group{cursor:pointer;touch-action:manipulation}
+#ctReportsPane #ctRows .ct-date-group td>span{
+  position:relative;display:flex!important;align-items:center!important;gap:10px!important;
+  width:100%!important;padding-right:44px!important
+}
+#ctReportsPane .dbpro-report-day-total{
+  margin-left:auto;font-size:12px;font-weight:900;color:#245476;background:#eef6fc;
+  border:1px solid #d7e7f2;border-radius:999px;padding:6px 10px;white-space:nowrap
+}
+#ctReportsPane .dbpro-report-day-toggle{
+  position:absolute;right:3px;top:50%;transform:translateY(-50%)!important;
+  width:36px;height:36px;border-radius:999px;background:#fff;display:grid;place-items:center;
+  font-style:normal;color:#28527a;font-size:20px;font-weight:900;
+  box-shadow:0 1px 5px rgba(15,23,42,.12);pointer-events:none
+}
+#ctReportsPane .dbpro-report-day-toggle:before{content:'⌄'}
+#ctReportsPane .ct-date-group.dbpro-report-day-collapsed .dbpro-report-day-toggle{
+  transform:translateY(-50%) rotate(-90deg)!important;background:#dcecff
+}
+#ctReportsPane .ct-entry-row.dbpro-report-row-hidden{display:none!important}
+
+@media(max-width:760px){
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]{
+    display:block!important;overflow-anchor:none!important
+  }
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-date-group{
+    display:table-row!important
+  }
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-date-group>td{
+    display:table-cell!important
+  }
+
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-entry-row{
+    display:block!important;width:100%!important;box-sizing:border-box!important;
+    margin:0 0 9px!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+    border:1px solid #dbe3ea!important;border-radius:20px!important;background:#fff!important;
+    overflow:hidden!important;box-shadow:0 4px 14px rgba(15,23,42,.045)!important;
+    cursor:pointer!important;touch-action:manipulation!important;position:relative!important
+  }
+
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-entry-row>td{
+    display:none!important;position:static!important;transform:none!important
+  }
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-entry-row>td[data-field="employee"]{
+    display:block!important;width:100%!important;min-height:64px!important;margin:0!important;
+    padding:0!important;border:0!important;box-sizing:border-box!important;position:relative!important
+  }
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-entry-row>td[data-field="employee"]:before,
+  #ctReportsPane #ctRows[data-dbpro-report-authority="p842111"]>.ct-entry-row>td[data-field="employee"]:after{
+    display:none!important;content:none!important
+  }
+  #ctReportsPane .ct-entry-name{
+    display:block!important;padding:20px 68px 18px 20px!important;font-size:20px!important;
+    line-height:1.2!important;font-weight:900!important;color:#0f172a!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+  }
+  #ctReportsPane .dbpro-report-toggle{
+    position:absolute;right:14px;top:11px;width:42px;height:42px;border-radius:999px;
+    background:#eef6ff;display:grid;place-items:center;color:#28527a;font-size:21px;
+    font-weight:900;pointer-events:none
+  }
+  #ctReportsPane .dbpro-report-toggle:before{content:'⌄'}
+  #ctReportsPane .ct-entry-row.dbpro-report-open .dbpro-report-toggle:before{content:'⌃'}
+
+  #ctReportsPane .dbpro-report-details{
+    display:block!important;padding:0 16px 16px!important;border-top:1px solid #e7edf3!important;
+    cursor:default!important
+  }
+  #ctReportsPane .dbpro-report-details[hidden]{display:none!important}
+  #ctReportsPane .dbpro-report-summary{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px
+  }
+  #ctReportsPane .dbpro-report-summary>div,
+  #ctReportsPane .dbpro-report-fields>div{
+    min-width:0;border-radius:13px;background:#f6f8fb;padding:11px 12px;box-sizing:border-box
+  }
+  #ctReportsPane .dbpro-report-summary small,
+  #ctReportsPane .dbpro-report-fields small{
+    display:block;margin-bottom:5px;font-size:10px;line-height:1;font-weight:900;
+    letter-spacing:.04em;color:#64748b
+  }
+  #ctReportsPane .dbpro-report-summary strong{
+    display:block;font-size:22px;line-height:1.1;color:#10243b;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  #ctReportsPane .dbpro-report-fields{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px
+  }
+  #ctReportsPane .dbpro-report-fields .project{grid-column:1/-1}
+  #ctReportsPane .dbpro-report-fields strong{
+    display:block;font-size:15px;line-height:1.25;color:#23364d;overflow-wrap:anywhere
+  }
+  #ctReportsPane .dbpro-report-actions{
+    display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px
+  }
+  #ctReportsPane .dbpro-report-actions button{
+    min-height:44px;border-radius:12px;font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+    touch-action:manipulation;border:1px solid #bfd6ee;background:#eef6ff;color:#234866
+  }
+  #ctReportsPane .dbpro-report-actions button.danger{
+    border-color:#f1c7c7;background:#fff5f5;color:#a22d2d
+  }
+}
+
+@media print{
+  #ctReportsPane .dbpro-report-collapsebar,
+  #ctReportsPane .dbpro-report-day-toggle,
+  #ctReportsPane .dbpro-report-actions{display:none!important}
+  #ctReportsPane .ct-entry-row.dbpro-report-row-hidden{display:table-row!important}
+}
+
+/* P84.21.13 — estado recolhido absoluto, acima of qualquer CSS histórico */
+#ctReportsPane #ctRows > .ct-entry-row[hidden],
+#ctReportsPane #ctRows > .ct-entry-row[aria-hidden="true"],
+#ctReportsPane #ctRows > .ct-entry-row.dbpro-report-row-hidden{
+  display:none!important;
+}

@@ -1,0 +1,60 @@
+/* DB Pro P84.21.215 — Team Manager compact header, iOS-safe
+   Page-only correction: never changes body, trial banner, app header,
+   browser/status-bar spacing, or the global iPhone safe-area authority. */
+
+@media (max-width:700px){
+  /* The global shell already owns the iPhone safe area. Keep this correction
+     scoped only to the visible Team page so status-bar information is never
+     overlapped or moved. */
+  #crewtimePage:not(.hidden){
+    position:relative!important;
+    margin-top:-72px!important;
+    padding-top:12px!important;
+    scroll-margin-top:0!important;
+  }
+
+  /* Back button stays fully inside the page below the app navigation. */
+  #crewtimePage:not(.hidden) > .dbpro-team-back-wrap{
+    margin:0 0 8px!important;
+    padding:0!important;
+    min-height:52px!important;
+  }
+
+  /* Keep the assistant fully visible and aligned with the back-button row. */
+  #crewtimePage:not(.hidden) > .dbpro-p842196-help-slot{
+    position:absolute!important;
+    top:12px!important;
+    right:12px!important;
+    width:52px!important;
+    height:52px!important;
+    min-height:52px!important;
+    overflow:visible!important;
+    z-index:70!important;
+  }
+  #crewtimePage:not(.hidden) > .dbpro-p842196-help-slot > .dbpro-p842196-help{
+    top:0!important;
+    right:0!important;
+    width:44px!important;
+    height:44px!important;
+    min-width:44px!important;
+    min-height:44px!important;
+  }
+
+  #crewtimePage:not(.hidden) > .ct-hero{
+    margin:0 0 10px!important;
+    padding-top:0!important;
+  }
+}
+
+/* Smaller iPhones: avoid over-lifting while retaining the compact layout. */
+@media (max-width:390px){
+  #crewtimePage:not(.hidden){margin-top:-64px!important}
+  #crewtimePage:not(.hidden) > .dbpro-p842196-help-slot{right:10px!important}
+}
+
+/* Explicitly preserve the global iOS/status-bar contract. */
+html.dbpro-iphone body,
+html.dbpro-iphone #trialBanner,
+html.dbpro-iphone header{
+  /* Intentionally no positional override in this release. */
+}

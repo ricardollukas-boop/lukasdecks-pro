@@ -1,0 +1,14 @@
+/* P84.6 — More is an overlay panel and has no help button of its own. */
+body.dbpro-more-panel-open .dbpro-v777-help-btn,
+body.dbpro-more-panel-open .dbpro-v1013-help-btn,
+body.dbpro-more-panel-open .dbpro-v1031-help-btn,
+body.dbpro-more-panel-open .dbpro-v1032-help-btn,
+body.dbpro-more-panel-open .dbpro-v1034-help-btn,
+body.dbpro-more-panel-open .dbpro760-help-btn,
+body.dbpro-more-panel-open .dbpro-sg-help-btn,
+body.dbpro-more-panel-open .estimate-smart-help-btn,
+body.dbpro-more-panel-open .dbpro-page-help {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

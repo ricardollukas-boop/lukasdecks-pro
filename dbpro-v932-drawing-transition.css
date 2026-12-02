@@ -1,0 +1,49 @@
+/* DB Pro v932 — transição estrutural do Deck Designer */
+body.dbpro-v932-entering > header,
+body.dbpro-v932-entering > nav,
+body.dbpro-v932-entering > #trialBanner,
+body.dbpro-v932-entering > #dbproMainNav,
+body.dbpro-v932-entering > .app-header,
+body.dbpro-v932-entering > .main-nav,
+body.dbpro-v932-drawing > header,
+body.dbpro-v932-drawing > nav,
+body.dbpro-v932-drawing > #trialBanner,
+body.dbpro-v932-drawing > #dbproMainNav,
+body.dbpro-v932-drawing > .app-header,
+body.dbpro-v932-drawing > .main-nav {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+}
+
+/* A tela anterior não participa da pintura durante a troca. */
+body.dbpro-v932-entering main > .page:not(#drawingPage) {
+  visibility:hidden !important;
+}
+
+/* O desenho permanece disponível e nunca recebe a faixa escura of transição. */
+body.dbpro-v932-entering,
+body.dbpro-v932-drawing {
+  background:#f4f7fb !important;
+}
+body.dbpro-v932-entering #drawingPage,
+body.dbpro-v932-drawing #drawingPage {
+  visibility:visible !important;
+  opacity:1 !important;
+}
+
+
+/* DB Pro v933 — restaura a barra vertical após a entrada limpa no Desenho. */
+body.dbpro-v932-drawing #dbproSafeScrollRail,
+body.dbpro-drawing-open #dbproSafeScrollRail,
+#dbproSafeScrollRail.dbpro-v930-visible{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:none!important;
+}
+@media(max-width:680px){
+  #dbproSafeScrollRail{right:2px!important;top:155px!important;bottom:18px!important;width:17px!important}
+  #dbproSafeScrollThumb{display:block!important;visibility:visible!important;opacity:1!important;width:11px!important}
+}

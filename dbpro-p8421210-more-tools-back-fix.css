@@ -1,0 +1,69 @@
+/* DB Pro P84.21.210 — More tools compact header + back navigation */
+@media (max-width:760px){
+  #moreMenu.dbpro-more-center{
+    padding-top:8px!important;
+    scroll-padding-top:0!important;
+  }
+  /* The panel is a destination screen, not a draggable bottom sheet. */
+  #moreMenu.dbpro-more-center::before{
+    display:none!important;
+    content:none!important;
+  }
+  #moreMenu .dbpro-more-header{
+    position:relative!important;
+    top:auto!important;
+    z-index:auto!important;
+    min-height:0!important;
+    margin:0 0 4px!important;
+    padding:8px 12px 9px 54px!important;
+    border-radius:15px!important;
+    box-shadow:none!important;
+    background:linear-gradient(135deg,#0b2137,#12334c)!important;
+    display:block!important;
+  }
+  #moreMenu .dbpro-more-header-copy{display:block!important;min-width:0!important}
+  #moreMenu .dbpro-more-header strong{
+    display:block!important;
+    font-size:17px!important;
+    line-height:1.1!important;
+  }
+  #moreMenu .dbpro-more-header small{
+    display:block!important;
+    margin-top:2px!important;
+    font-size:11.5px!important;
+    line-height:1.2!important;
+  }
+  #moreMenu .dbpro-more-back{
+    position:absolute!important;
+    left:9px!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
+    padding:0!important;
+    margin:0!important;
+    border:1px solid rgba(255,255,255,.2)!important;
+    border-radius:11px!important;
+    background:rgba(255,255,255,.98)!important;
+    color:#0b2944!important;
+    box-shadow:0 5px 14px rgba(0,0,0,.14)!important;
+    font-size:24px!important;
+    font-weight:800!important;
+    line-height:1!important;
+    display:grid!important;
+    place-items:center!important;
+    cursor:pointer!important;
+    z-index:2!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  #moreMenu .dbpro-more-back:active{transform:translateY(-50%) scale(.96)!important}
+  #moreMenu .dbpro-more-group-title{
+    padding:7px 8px 4px!important;
+  }
+  #moreMenu>div[data-more-key]{
+    min-height:64px!important;
+    margin:5px 0!important;
+  }
+}

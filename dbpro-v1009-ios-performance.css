@@ -1,0 +1,11 @@
+html.dbpro-ios{scroll-behavior:auto!important;-webkit-text-size-adjust:100%}
+html.dbpro-ios body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:none}
+html.dbpro-ios *{scroll-behavior:auto!important}
+html.dbpro-ios .page.hidden,html.dbpro-ios [hidden]{display:none!important}
+html.dbpro-ios .page:not(.hidden){contain:layout style;content-visibility:auto;contain-intrinsic-size:900px}
+html.dbpro-ios .card,html.dbpro-ios .project-group,html.dbpro-ios .team-card{box-shadow:0 2px 8px rgba(31,41,51,.045)!important}
+html.dbpro-ios .app-dialog-backdrop,html.dbpro-ios [class*="backdrop"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.dbpro-ios-scrolling *,html.dbpro-ios-boot *{animation-play-state:paused!important;transition-duration:0s!important}
+html.dbpro-ios-scrolling .card,html.dbpro-ios-scrolling [class*="shadow"]{box-shadow:none!important}
+html.dbpro-ios .struct3d-modal svg,html.dbpro-ios .struct3d-modal canvas{touch-action:none}
+@media (max-width:900px){html.dbpro-ios .page:not(.hidden){contain-intrinsic-size:700px}}

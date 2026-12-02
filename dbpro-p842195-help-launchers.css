@@ -1,0 +1,32 @@
+.dbpro-p842195-help-host{position:relative!important}
+.dbpro-p842195-help{
+  position:absolute!important;
+  top:20px!important;
+  right:22px!important;
+  z-index:1200!important;
+  width:58px!important;
+  height:70px!important;
+  min-width:58px!important;
+  min-height:58px!important;
+  padding:0!important;
+  margin:0!important;
+  border:4px solid #1597df!important;
+  border-radius:22px!important;
+  background:#fff!important;
+  color:#087cc1!important;
+  box-shadow:0 8px 20px rgba(19,74,112,.14)!important;
+  font:900 32px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+.dbpro-p842195-help:active{transform:scale(.96)!important}
+#estimatePage>.dbpro-p842195-help{top:20px!important;right:22px!important}
+@media(max-width:520px){
+  .dbpro-p842195-help{width:58px!important;height:70px!important;right:20px!important;top:20px!important}
+}

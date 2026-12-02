@@ -1,0 +1,44 @@
+/* DB Pro RC1.2 P84.20.80 — sober Professional Tools directory */
+#calculatorPage{
+ --pt80-navy:#122033;--pt80-text:#172233;--pt80-muted:#687586;
+ --pt80-line:#d9e0e7;--pt80-soft:#f3f6f8;--pt80-card:#fff;
+}
+#calculatorPage .dbpro-tool-home{background:transparent!important;color:var(--pt80-text)!important}
+#calculatorPage .dbpro-tool-head{margin-bottom:18px!important}
+#calculatorPage .dbpro-tool-head h1{color:var(--pt80-text)!important;font-weight:850!important;letter-spacing:-.03em!important}
+#calculatorPage .dbpro-tool-head p,#calculatorPage .dbpro-tool-count{color:var(--pt80-muted)!important}
+#calculatorPage .dbpro-tool-search input{background:#fff!important;border:1px solid var(--pt80-line)!important;box-shadow:none!important}
+#calculatorPage .dbpro-category-title{color:#344154!important;font-weight:850!important;letter-spacing:.08em!important}
+#calculatorPage .dbpro-tool-list{background:#fff!important;border:1px solid var(--pt80-line)!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(15,31,49,.035)!important;overflow:hidden!important}
+#calculatorPage .dbpro-tool-row{background:#fff!important;border:0!important;border-bottom:1px solid #e8edf1!important;border-radius:0!important;box-shadow:none!important;min-height:68px!important;transition:background .12s ease!important}
+#calculatorPage .dbpro-tool-row:last-child{border-bottom:0!important}
+#calculatorPage .dbpro-tool-row:hover,#calculatorPage .dbpro-tool-row:active{background:#f6f8fa!important}
+#calculatorPage .dbpro-tool-row .ico{background:#eef2f5!important;color:#526172!important;border:1px solid #e1e7ec!important;border-radius:10px!important;box-shadow:none!important;filter:grayscale(1) saturate(.15)!important}
+#calculatorPage .dbpro-tool-row strong{color:var(--pt80-text)!important;font-weight:800!important}
+#calculatorPage .dbpro-tool-row small{color:var(--pt80-muted)!important}
+#calculatorPage .dbpro-tool-row .chev{color:#98a3af!important}
+#calculatorPage .dbpro-tool-row .fav{color:#919daa!important;background:transparent!important}
+#calculatorPage .dbpro-tool-row .fav.on{color:#253b52!important}
+#calculatorPage .dbpro-tool-help{background:#fff!important;border-color:#d7dfe6!important;color:#526172!important;box-shadow:none!important}
+#calculatorPage .dbpro-tool-row.coming{opacity:.52!important}
+#calculatorPage .dbpro-tool-row.coming:after{background:#edf1f4!important;color:#667383!important;border-radius:999px!important}
+#calculatorPage .dbpro-continue-card{background:#fff!important;border:1px solid var(--pt80-line)!important;box-shadow:none!important}
+#calculatorPage .dbpro-continue-icon{background:#edf2f5!important;color:#44566a!important;filter:grayscale(1)!important}
+/* Official construction calculator: professional emphasis, no orange/gold */
+#calculatorPage .dbpro-tool-row[data-tool-id="measureCalc"],
+#calculatorPage .dbpro-tool-row.dbpro-construction-featured{
+ background:#f7f9fb!important;border-left:4px solid #223d58!important;box-shadow:none!important;
+}
+#calculatorPage .dbpro-tool-row[data-tool-id="measureCalc"] .ico,
+#calculatorPage .dbpro-tool-row.dbpro-construction-featured .ico{
+ background:#dfe7ee!important;color:#172b40!important;border-color:#d4dee7!important;filter:grayscale(1) saturate(.1)!important;
+}
+#calculatorPage .dbpro-most-used,#calculatorPage .dbpro-most-used-note,#calculatorPage .dbpro-most-used-label{
+ color:#536274!important;background:transparent!important;font-style:normal!important;font-weight:750!important;text-transform:uppercase!important;letter-spacing:.05em!important;
+}
+#calculatorPage .dbpro-most-used::first-letter{font-size:0!important}
+/* Remove warm decoration from the directory only */
+#calculatorPage .dbpro-tool-home .dbpro-category-title,
+#calculatorPage .dbpro-tool-home .dbpro-tool-row,
+#calculatorPage .dbpro-tool-home .dbpro-tool-row *{text-shadow:none!important}
+@media(max-width:420px){#calculatorPage .dbpro-tool-row{min-height:66px!important}#calculatorPage .dbpro-tool-list{border-radius:13px!important}}
