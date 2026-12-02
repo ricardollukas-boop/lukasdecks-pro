@@ -1,7 +1,7 @@
 /* DB Pro v837 — move advanced calculations into Deck Designer hamburger */
 #drawingPage #dbproV835Calc,
 #drawingPage .dbpro-parts-v833{display:none!important}
-#dbproV824Drawer .dbpro-v837-calc-item{border:0;background:transparent;color:#172033;border-radius:14px;min-height:56px;padding:10px 12px;display:flex;align-items:center;gap:13px;text-align:left;font-size:15px;font-weight:850;width:100%}
+#dbproV824Drawer .dbpro-v837-calc-item{border:0;background:transparent;color:#172033;border-radius:14px;min-height:56px;padding:10px 12px;display:flex;align-items:center;gap:13px;text-align:left;font-size:15px;font-weight:700;width:100%}
 #dbproV824Drawer .dbpro-v837-calc-item:active{background:#eaf5ff;transform:scale(.99)}
 #dbproV824Drawer .dbpro-v837-calc-view{display:none;flex:1;min-height:0;overflow:auto;padding:12px 14px 24px;background:#f6f9fc}
 #dbproV824Drawer.dbpro-v837-show-calc .dbpro-v824-list,
@@ -9,11 +9,11 @@
 #dbproV824Drawer.dbpro-v837-show-calc .dbpro-v824-foot{display:none!important}
 #dbproV824Drawer.dbpro-v837-show-calc .dbpro-v837-calc-view{display:block}
 #dbproV824Drawer .dbpro-v837-calc-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-#dbproV824Drawer .dbpro-v837-back{width:42px;height:42px;min-width:42px;border:1px solid #d9e4ee;border-radius:12px;background:#fff;color:#172235;font-size:23px;display:grid;place-items:center;padding:0}
-#dbproV824Drawer .dbpro-v837-calc-head h2{font-size:19px;margin:0;color:#172235}
+#dbproV824Drawer .dbpro-v837-back{width:42px;height:42px;min-width:42px;border:1px solid #d9e4ee;border-radius:12px;background:#fff;color:#172235;font-size:22px;display:grid;place-items:center;padding:0}
+#dbproV824Drawer .dbpro-v837-calc-head h2{font-size:18px;margin:0;color:#172235}
 #dbproV824Drawer .dbpro-v837-calc-head p{font-size:12px;margin:2px 0 0;color:#718096}
 #dbproV824Drawer #dbproV835Calc{display:block!important;margin:0!important;padding:12px!important;border:1px solid #dce7f0!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important}
-#dbproV824Drawer #dbproV835Calc h3{font-size:17px!important;margin:0 0 3px!important}
+#dbproV824Drawer #dbproV835Calc h3{font-size:16px!important;margin:0 0 3px!important}
 #dbproV824Drawer #dbproV835Calc>.sub{font-size:12px!important;margin:0 0 12px!important}
 #dbproV824Drawer #dbproV835Calc .dbpro-v835-controls{grid-template-columns:1fr!important}
 #dbproV824Drawer #dbproV835Calc .dbpro-v835-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}

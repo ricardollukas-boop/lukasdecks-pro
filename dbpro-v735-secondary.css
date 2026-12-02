@@ -6,7 +6,7 @@
 #projectsPage>.sub,#invoicePage>.sub,#calculatorPage>.sub,#drawingPage>.sub,#paymentsPage>.sub,#companiesPage>.sub,#helpersPage>.sub,#profilePage>.sub,#tutorialsPage>.sub,#feedbackPage>.sub,#actualprofitPage>.sub{color:var(--dbp-muted);margin:0 0 18px}
 #projectsPage .card,#invoicePage .card,#calculatorPage .card,#paymentsPage .card,#companiesPage .card,#helpersPage .card,#profilePage .card,#tutorialsPage .card,#feedbackPage .card,#actualprofitPage .card,#drawingPage .card{border:1px solid var(--dbp-line)!important;border-radius:var(--dbp-radius)!important;box-shadow:var(--dbp-shadow)!important;background:var(--dbp-card)!important;padding:20px!important}
 #projectsPage h2,#invoicePage h2,#calculatorPage h2,#paymentsPage h2,#companiesPage h2,#helpersPage h2,#profilePage h2,#tutorialsPage h2,#feedbackPage h2,#actualprofitPage h2,#drawingPage h2{color:var(--dbp-navy);font-size:20px;letter-spacing:-.02em;margin-top:0}
-#projectsPage button,#invoicePage button,#calculatorPage button,#paymentsPage button,#companiesPage button,#helpersPage button,#profilePage button,#tutorialsPage button,#feedbackPage button,#actualprofitPage button,#drawingPage button{border-radius:12px!important;min-height:44px;font-weight:800}
+#projectsPage button,#invoicePage button,#calculatorPage button,#paymentsPage button,#companiesPage button,#helpersPage button,#profilePage button,#tutorialsPage button,#feedbackPage button,#actualprofitPage button,#drawingPage button{border-radius:12px!important;min-height:44px;font-weight:700}
 #projectsPage input,#projectsPage select,#invoicePage input,#invoicePage select,#calculatorPage input,#paymentsPage input,#paymentsPage select,#companiesPage input,#companiesPage select,#helpersPage input,#helpersPage select,#profilePage input,#profilePage select,#profilePage textarea,#feedbackPage input,#feedbackPage select,#feedbackPage textarea,#actualprofitPage input,#actualprofitPage select,#drawingPage input,#drawingPage select{border:1px solid #cfd8e3!important;border-radius:12px!important;min-height:46px;background:#fff!important;box-shadow:0 1px 2px rgba(15,35,55,.03)}
 #projectsPage input:focus,#invoicePage input:focus,#invoicePage select:focus,#paymentsPage input:focus,#paymentsPage select:focus,#companiesPage input:focus,#helpersPage input:focus,#profilePage input:focus,#feedbackPage textarea:focus,#actualprofitPage input:focus,#drawingPage select:focus{border-color:var(--dbp-orange)!important;box-shadow:0 0 0 3px rgba(217,119,6,.13)!important;outline:0}
 /* Projects */
@@ -23,9 +23,9 @@
 #invoicePage .invoice-total{color:var(--dbp-orange)!important}
 /* Calculator */
 #calculatorPage .grid{gap:16px}
-#calculatorPage #calcDisplay{background:#eef3f8!important;border:1px solid #d8e0e8!important;border-radius:14px!important;min-height:62px;font-size:28px!important;font-weight:800;color:var(--dbp-navy);padding:12px 16px!important}
+#calculatorPage #calcDisplay{background:#eef3f8!important;border:1px solid #d8e0e8!important;border-radius:14px!important;min-height:62px;font-size:28px!important;font-weight:700;color:var(--dbp-navy);padding:12px 16px!important}
 #calculatorPage .calc-grid{gap:9px!important;margin:12px 0}
-#calculatorPage .calc-grid button{min-height:52px!important;font-size:17px;border:1px solid #dce3eb!important;background:#f8fafc!important;color:var(--dbp-navy)!important;box-shadow:none!important}
+#calculatorPage .calc-grid button{min-height:52px!important;font-size:16px;border:1px solid #dce3eb!important;background:#f8fafc!important;color:var(--dbp-navy)!important;box-shadow:none!important}
 #calculatorPage .calc-grid button.primary{background:var(--dbp-orange)!important;color:#fff!important;border-color:var(--dbp-orange)!important}
 /* Payments and finance */
 #paymentsPage .finance-entry{border:1px solid var(--dbp-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 14px rgba(15,35,55,.05);padding:13px!important}

@@ -1,22 +1,22 @@
 /* DB Pro v1036 — ajuda simples, única e sem sobreposição */
 .dbpro-v1036-helpbar{height:52px;display:flex;align-items:center;justify-content:flex-end;padding:7px 8px 5px;margin:0 0 4px;box-sizing:border-box;position:relative;z-index:40}
-.dbpro-v1034-help-btn{position:static!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;border:2px solid #168df0!important;background:#fff!important;color:#168df0!important;font-size:20px!important;font-weight:900!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 3px 10px rgba(22,141,240,.12)!important;padding:0!important;margin:0!important;touch-action:manipulation}
+.dbpro-v1034-help-btn{position:static!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;border:2px solid #168df0!important;background:#fff!important;color:#168df0!important;font-size:20px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 3px 10px rgba(22,141,240,.12)!important;padding:0!important;margin:0!important;touch-action:manipulation}
 .dbpro-v1034-help-btn:active{transform:scale(.94)}
 /* painel menor e mais fácil para primeira utilização */
 .dbpro-v1034-sheet{width:min(480px,100%)!important;max-height:78dvh!important;border-radius:24px 24px 0 0!important}
 .dbpro-v1034-sheet>header{padding:18px 20px 15px!important}
 .dbpro-v1034-sheet>header small{font-size:11px!important}
-.dbpro-v1034-sheet>header h2{font-size:23px!important}
-.dbpro-v1034-close{right:16px!important;top:14px!important;width:40px!important;height:40px!important;border-radius:13px!important;font-size:25px!important}
+.dbpro-v1034-sheet>header h2{font-size:22px!important}
+.dbpro-v1034-close{right:16px!important;top:14px!important;width:40px!important;height:40px!important;border-radius:13px!important;font-size:24px!important}
 .dbpro-v1034-welcome,.dbpro-v1034-step,.dbpro-v1034-complete,.dbpro-v1034-picker{padding:20px 18px calc(20px + env(safe-area-inset-bottom))!important}
-.dbpro-v1034-icon{width:46px!important;height:46px!important;border-radius:50%!important;font-size:23px!important;margin-bottom:12px!important}
+.dbpro-v1034-icon{width:46px!important;height:46px!important;border-radius:50%!important;font-size:22px!important;margin-bottom:12px!important}
 .dbpro-v1034-welcome h3,.dbpro-v1034-complete h3{font-size:22px!important}
 .dbpro-v1034-primary{padding:14px!important;font-size:16px!important}
-.dbpro-v1034-step h3{font-size:21px!important}
+.dbpro-v1034-step h3{font-size:20px!important}
 .dbpro-v1034-step article{padding-left:54px!important}
 .dbpro-v1034-step article>em{width:40px!important;height:40px!important;border-radius:13px!important;font-size:18px!important}
 .dbpro-v1034-coach{left:12px!important;right:12px!important;padding:13px 14px!important;border-radius:16px!important}
-.dbpro-v1034-coach b{font-size:17px!important}
+.dbpro-v1034-coach b{font-size:16px!important}
 /* jamais mostrar sistemas antigos */
 .estimate-smart-help-btn,.dbpro-v1032-help-btn,.dbpro-v1033-single-help,.dbpro-help-fab,.help-fab,[class*="old-help"]{display:none!important}
-@media(max-width:520px){.dbpro-v1036-helpbar{height:48px;padding-right:6px}.dbpro-v1034-help-btn{width:36px!important;height:36px!important;min-width:36px!important;font-size:19px!important}.dbpro-v1034-sheet{max-height:82dvh!important}}
+@media(max-width:520px){.dbpro-v1036-helpbar{height:48px;padding-right:6px}.dbpro-v1034-help-btn{width:36px!important;height:36px!important;min-width:36px!important;font-size:18px!important}.dbpro-v1034-sheet{max-height:82dvh!important}}

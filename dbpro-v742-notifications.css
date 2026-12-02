@@ -23,9 +23,9 @@
   border-radius:16px!important;font-size:22px!important;
 }
 .dbpro-dialog-title{font-size:22px!important;letter-spacing:-.025em!important;margin:1px 0 7px!important}
-.dbpro-dialog-message{font-size:15.5px!important;line-height:1.5!important;color:#5b6774!important}
+.dbpro-dialog-message{font-size:16px!important;line-height:1.5!important;color:#5b6774!important}
 .dbpro-dialog-actions{padding:16px 22px 22px!important;gap:10px!important}
-.dbpro-dialog-btn{min-height:52px!important;border-radius:14px!important;font-size:15.5px!important}
+.dbpro-dialog-btn{min-height:52px!important;border-radius:14px!important;font-size:16px!important}
 .dbpro-dialog-btn.cancel{background:#eef2f6!important;color:#24364a!important;border:1px solid #dbe3eb!important}
 .dbpro-dialog-btn.ok{box-shadow:0 8px 18px rgba(239,125,0,.2)!important}
 .dbpro-dialog-card.danger .dbpro-dialog-btn.ok{box-shadow:0 8px 18px rgba(200,60,50,.2)!important}

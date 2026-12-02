@@ -17,23 +17,23 @@
 }
 #crewtimePage .ct-team-detail.dbpro-v914-actions>.dbpro-v914-primary-action{background:#eef7ff!important;border-color:#b9dcf5!important;color:#075f96!important}
 #crewtimePage .dbpro-v914-icon{width:20px!important;height:20px!important;flex:0 0 20px!important}
-#crewtimePage .ct-team-detail.dbpro-v914-actions button b{font:inherit!important;font-weight:850!important}
+#crewtimePage .ct-team-detail.dbpro-v914-actions button b{font:inherit!important;font-weight:700!important}
 #crewtimePage .dbpro-v914-original-delete{display:none!important}
-#crewtimePage .dbpro-v914-more{grid-column:1/-1!important;height:34px!important;border:0!important;background:transparent!important;color:#607080!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:12px!important;font-weight:850!important;border-radius:9px!important}
+#crewtimePage .dbpro-v914-more{grid-column:1/-1!important;height:34px!important;border:0!important;background:transparent!important;color:#607080!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:12px!important;font-weight:700!important;border-radius:9px!important}
 #crewtimePage .dbpro-v914-more:hover,#crewtimePage .dbpro-v914-more:focus{background:#f4f7fa!important}
 #crewtimePage .dbpro-v914-more .dbpro-v914-icon{width:18px!important;height:18px!important}
 #crewtimePage .dbpro-v914-more-menu{display:none;position:absolute;right:12px;bottom:46px;z-index:20;min-width:205px;padding:7px;background:#fff;border:1px solid #dfe6ed;border-radius:13px;box-shadow:0 14px 38px rgba(15,23,42,.18)}
 #crewtimePage .dbpro-v914-more-menu.open{display:block}
-#crewtimePage .dbpro-v914-more-menu button{width:100%!important;height:42px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;padding:8px 10px!important;border:0!important;border-radius:9px!important;background:#fff8f7!important;color:#a43d35!important;font-weight:850!important;font-size:13px!important}
+#crewtimePage .dbpro-v914-more-menu button{width:100%!important;height:42px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;padding:8px 10px!important;border:0!important;border-radius:9px!important;background:#fff8f7!important;color:#a43d35!important;font-weight:700!important;font-size:13px!important}
 #crewtimePage .dbpro-v914-more-menu button .dbpro-v914-icon{width:18px!important;height:18px!important}
 .dbpro-v914-modal{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px}
 .dbpro-v914-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(2px)}
 .dbpro-v914-dialog{position:relative;width:min(92vw,460px);max-height:86dvh;overflow:auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
-.dbpro-v914-dialog-head{display:flex;justify-content:space-between;gap:12px}.dbpro-v914-dialog-head small{font-weight:900;letter-spacing:.1em;color:#a85d00}.dbpro-v914-dialog-head h3{font-size:24px;margin:3px 0}.dbpro-v914-dialog-head p{margin:0;color:#64748b}.dbpro-v914-dialog-head>button{border:0;background:#eef2f6;border-radius:13px;width:44px;height:44px;font-size:24px;font-weight:900}
-.dbpro-v914-team-list{display:grid;gap:8px;margin:18px 0}.dbpro-v914-team-option{display:flex;align-items:center;gap:11px;border:1px solid #dce3eb;border-radius:14px;padding:12px}.dbpro-v914-team-option input{width:20px;height:20px}.dbpro-v914-team-option span{display:grid}.dbpro-v914-team-option small{color:#64748b}.dbpro-v914-empty{padding:18px;text-align:center;color:#64748b;border:1px dashed #cbd5e1;border-radius:14px}.dbpro-v914-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dbpro-v914-dialog-actions button{min-height:46px;border-radius:13px;font-weight:850}
+.dbpro-v914-dialog-head{display:flex;justify-content:space-between;gap:12px}.dbpro-v914-dialog-head small{font-weight:700;letter-spacing:.1em;color:#a85d00}.dbpro-v914-dialog-head h3{font-size:24px;margin:3px 0}.dbpro-v914-dialog-head p{margin:0;color:#64748b}.dbpro-v914-dialog-head>button{border:0;background:#eef2f6;border-radius:13px;width:44px;height:44px;font-size:24px;font-weight:700}
+.dbpro-v914-team-list{display:grid;gap:8px;margin:18px 0}.dbpro-v914-team-option{display:flex;align-items:center;gap:11px;border:1px solid #dce3eb;border-radius:14px;padding:12px}.dbpro-v914-team-option input{width:20px;height:20px}.dbpro-v914-team-option span{display:grid}.dbpro-v914-team-option small{color:#64748b}.dbpro-v914-empty{padding:18px;text-align:center;color:#64748b;border:1px dashed #cbd5e1;border-radius:14px}.dbpro-v914-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dbpro-v914-dialog-actions button{min-height:46px;border-radius:13px;font-weight:700}
 @media(max-width:620px){
  #crewtimePage .ct-team-detail.dbpro-v914-actions,#crewtimePage .ct-team-detail.dbpro-v914-actions.open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #crewtimePage .ct-team-detail.dbpro-v914-actions>.dbpro-v914-action,#crewtimePage .ct-team-detail.dbpro-v914-actions>.dbpro-v914-move{height:44px!important;font-size:11.5px!important}
+ #crewtimePage .ct-team-detail.dbpro-v914-actions>.dbpro-v914-action,#crewtimePage .ct-team-detail.dbpro-v914-actions>.dbpro-v914-move{height:44px!important;font-size:11px!important}
 }
 
 /* DB Pro v915 — final icon and action cleanup */
@@ -94,7 +94,7 @@
   background:#fff8f7!important;
   color:#a43d35!important;
   font-size:12px!important;
-  font-weight:850!important;
+  font-weight:700!important;
   box-shadow:none!important;
 }
 #crewtimePage .dbpro-v917-delete .dbpro-v914-icon{width:18px!important;height:18px!important;flex:0 0 18px!important}

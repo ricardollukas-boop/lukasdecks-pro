@@ -9,20 +9,20 @@
 #crewtimePage .ct-dashboard{gap:5px!important;margin-bottom:7px!important;padding:0 1px!important}
 #crewtimePage .ct-dash{min-height:48px!important;height:48px!important;padding:5px 7px!important;border-radius:11px!important;box-shadow:0 3px 10px rgba(15,23,42,.045)!important}
 #crewtimePage .ct-dash b{font-size:14px!important;letter-spacing:-.02em!important;color:var(--v962-text)!important}
-#crewtimePage .ct-dash span:not(.ct-dash-icon){font-size:8.5px!important}
+#crewtimePage .ct-dash span:not(.ct-dash-icon){font-size:10px!important}
 
 #crewtimePage .ct-tabs{margin-bottom:7px!important;padding:3px!important;gap:4px!important;border-radius:12px!important}
-#crewtimePage .ct-tab{min-height:35px!important;height:35px!important;padding:5px 6px!important;font-size:10.5px!important;border-radius:9px!important}
+#crewtimePage .ct-tab{min-height:35px!important;height:35px!important;padding:5px 6px!important;font-size:11px!important;border-radius:9px!important}
 #crewtimePage .ct-card{padding:9px!important;margin-bottom:7px!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(15,23,42,.045)!important}
 #crewtimePage .ct-section-head{margin-bottom:6px!important}
 #crewtimePage .ct-section-head h2,#crewtimePage .ct-card>h2{font-size:16px!important;line-height:1.08!important;margin-bottom:2px!important}
-#crewtimePage .ct-muted{font-size:10.5px!important;line-height:1.2!important}
-#crewtimePage .ct-inline-note{padding:7px 9px!important;margin-top:7px!important;font-size:10.5px!important;line-height:1.25!important;border-radius:10px!important}
+#crewtimePage .ct-muted{font-size:11px!important;line-height:1.2!important}
+#crewtimePage .ct-inline-note{padding:7px 9px!important;margin-top:7px!important;font-size:11px!important;line-height:1.25!important;border-radius:10px!important}
 
 /* Equipes of trabalho */
 #crewtimePage #dbproV898CrewsBody,#crewtimePage #ctInviteManager{padding-top:0!important;margin-top:0!important}
 #crewtimePage .dbpro-team-manager-head{margin:0 0 6px!important;padding:0!important}
-#crewtimePage .dbpro-team-manager-head h2,#crewtimePage .dbpro-manager-title{font-size:19px!important;line-height:1.05!important;margin:0 0 2px!important}
+#crewtimePage .dbpro-team-manager-head h2,#crewtimePage .dbpro-manager-title{font-size:18px!important;line-height:1.05!important;margin:0 0 2px!important}
 #crewtimePage .dbpro-team-form-toggle{min-height:40px!important;height:40px!important;margin:7px 0!important;border-radius:11px!important;font-size:12px!important}
 #crewtimePage .ct-team-tools{gap:6px!important;margin:6px 0!important}
 #crewtimePage .ct-team-search,#crewtimePage .ct-team-tools input{min-height:39px!important;height:39px!important;border-radius:11px!important;font-size:12px!important}
@@ -37,26 +37,26 @@
 #crewtimePage .ct-helper-main{align-items:center!important;gap:8px!important;min-width:0!important}
 #crewtimePage .ct-avatar{width:31px!important;height:31px!important;min-width:31px!important;font-size:12px!important}
 #crewtimePage .ct-helper-main b{font-size:14px!important;line-height:1.05!important}
-#crewtimePage .ct-helper-main small{font-size:9.5px!important;line-height:1.15!important}
+#crewtimePage .ct-helper-main small{font-size:10px!important;line-height:1.15!important}
 #crewtimePage .ct-helper-stats{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;margin:5px 0 0 39px!important}
 #crewtimePage .ct-helper-stat{padding:0!important;background:transparent!important;border-radius:0!important;min-width:0!important}
-#crewtimePage .ct-helper-stat span{font-size:8px!important;display:inline!important;margin-right:3px!important}
+#crewtimePage .ct-helper-stat span{font-size:10px!important;display:inline!important;margin-right:3px!important}
 #crewtimePage .ct-helper-stat b{font-size:13px!important;display:inline!important;white-space:nowrap!important}
-#crewtimePage .ct-mini{min-height:31px!important;height:31px!important;padding:4px 8px!important;font-size:9.5px!important}
+#crewtimePage .ct-mini{min-height:31px!important;height:31px!important;padding:4px 8px!important;font-size:10px!important}
 
 /* Caixa of entrada e relatórios */
 #crewtimePage [id*="Inbox"],#crewtimePage .dbpro-v901-crew-report-host{margin-top:7px!important}
 #crewtimePage .v417-controls{gap:6px!important;padding:7px!important}
-#crewtimePage .v417-controls label{font-size:9.5px!important}
+#crewtimePage .v417-controls label{font-size:10px!important}
 #crewtimePage .v417-controls select,#crewtimePage .v417-controls input,#crewtimePage .v417-print{min-height:38px!important;height:38px!important;border-radius:10px!important;font-size:11px!important}
 #crewtimePage .v417-summary{gap:5px!important;margin:7px 0!important}
 #crewtimePage .v417-kpi{min-height:50px!important;padding:7px!important;border-radius:11px!important}
-#crewtimePage .v417-kpi span{font-size:8.5px!important}
+#crewtimePage .v417-kpi span{font-size:10px!important}
 #crewtimePage .v417-kpi b{font-size:14px!important}
 #crewtimePage .v417-team{margin-bottom:6px!important;border-radius:11px!important}
 #crewtimePage .v417-team-head{padding:7px 8px!important;min-height:42px!important}
 #crewtimePage .v417-member{padding:7px 8px!important}
-#crewtimePage .v417-day{padding:5px 6px!important;font-size:9.5px!important}
+#crewtimePage .v417-day{padding:5px 6px!important;font-size:10px!important}
 
 @media(max-width:520px){
  main:has(#crewtimePage:not(.hidden)){padding-top:8px!important}
@@ -64,14 +64,14 @@
  #crewtimePage .ct-hero{padding:0 10px!important}
  #crewtimePage .ct-dashboard{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  #crewtimePage .ct-dash{min-height:46px!important;height:46px!important;padding:4px 2px!important}
- #crewtimePage .ct-dash b{font-size:12.5px!important}
- #crewtimePage .ct-dash span:not(.ct-dash-icon){font-size:7.5px!important}
+ #crewtimePage .ct-dash b{font-size:12px!important}
+ #crewtimePage .ct-dash span:not(.ct-dash-icon){font-size:10px!important}
  #crewtimePage .ct-card{padding:8px!important}
  #crewtimePage .ct-helper-stats{margin-left:39px!important;justify-content:space-between!important;gap:5px!important}
  #crewtimePage .v417-controls{grid-template-columns:1fr 1fr!important}
  #crewtimePage .v417-controls>*:nth-child(3),#crewtimePage .v417-print{grid-column:1/-1!important}
 }
 @media(max-width:380px){
- #crewtimePage .ct-dash b{font-size:11.5px!important}
+ #crewtimePage .ct-dash b{font-size:11px!important}
  #crewtimePage .ct-helper-stat span{display:block!important;margin:0!important}
 }

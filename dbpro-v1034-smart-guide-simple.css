@@ -1,37 +1,37 @@
 /* DB Pro v1034 — Smart Guide simples, guiado e consistente */
 .dbpro-v1034-help-page{position:relative!important}
-.dbpro-v1034-help-btn{position:absolute!important;top:18px!important;right:18px!important;z-index:80!important;width:42px!important;height:42px!important;border-radius:14px!important;border:2px solid #168df0!important;background:#fff!important;color:#168df0!important;font-size:22px!important;font-weight:900!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 5px 14px rgba(22,141,240,.13)!important;padding:0!important;margin:0!important;touch-action:manipulation}
+.dbpro-v1034-help-btn{position:absolute!important;top:18px!important;right:18px!important;z-index:80!important;width:42px!important;height:42px!important;border-radius:14px!important;border:2px solid #168df0!important;background:#fff!important;color:#168df0!important;font-size:22px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 5px 14px rgba(22,141,240,.13)!important;padding:0!important;margin:0!important;touch-action:manipulation}
 .dbpro-v1034-help-btn:active{transform:scale(.95)}
 .dbpro-v1034-layer{position:fixed;inset:0;z-index:2147483000;background:rgba(7,22,38,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center}
 .dbpro-v1034-sheet{width:min(560px,100%);max-height:82dvh;background:#fff;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -18px 55px rgba(0,0,0,.22);display:flex;flex-direction:column}
-.dbpro-v1034-sheet>header{position:relative;padding:21px 22px 17px;border-bottom:1px solid #e8eef4;background:#fff}.dbpro-v1034-sheet>header small{display:block;color:#0e83db;font-weight:900;text-transform:uppercase;letter-spacing:.09em;font-size:12px;margin-bottom:4px}.dbpro-v1034-sheet>header h2{margin:0 56px 0 0;color:#142b42;font-size:25px;line-height:1.15}.dbpro-v1034-close{position:absolute;right:18px;top:17px;width:44px;height:44px;border:0;border-radius:14px;background:#eef3f8;color:#233d55;font-size:28px;font-weight:900}
-.dbpro-v1034-welcome,.dbpro-v1034-step,.dbpro-v1034-complete,.dbpro-v1034-picker{padding:24px 22px calc(24px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch}.dbpro-v1034-icon{width:54px;height:54px;border-radius:18px;background:#eaf5ff;color:#168df0;display:grid;place-items:center;font-size:28px;font-weight:900;margin-bottom:16px}.dbpro-v1034-welcome h3,.dbpro-v1034-complete h3{font-size:24px;color:#142b42;margin:0 0 8px}.dbpro-v1034-welcome p,.dbpro-v1034-complete p,.dbpro-v1034-picker>p{color:#607181;line-height:1.5;margin:0 0 18px}.dbpro-v1034-meta{display:flex;gap:10px;margin-bottom:22px}.dbpro-v1034-meta span{background:#f2f6fa;border-radius:999px;padding:8px 12px;color:#4d6174;font-weight:800;font-size:13px}.dbpro-v1034-primary{width:100%;border:0;border-radius:15px;background:#0c3457;color:#fff;padding:15px 16px;font-size:17px;font-weight:900}.dbpro-v1034-link{width:100%;border:0;background:transparent;color:#087fd5;font-weight:900;padding:15px 8px;font-size:15px}
-.dbpro-v1034-progress{display:flex;justify-content:space-between;color:#5f7182;font-weight:800;font-size:13px}.dbpro-v1034-bar{height:7px;background:#e8eef4;border-radius:99px;overflow:hidden;margin:9px 0 22px}.dbpro-v1034-bar i{display:block;height:100%;background:#168df0;border-radius:99px}.dbpro-v1034-step article{position:relative;padding:0 0 4px 62px}.dbpro-v1034-step article>em{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:15px;background:#fff0cf;color:#9b5b00;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:900}.dbpro-v1034-step h3{margin:0 0 5px;color:#142b42;font-size:24px}.dbpro-v1034-step article>p{margin:0 0 18px;color:#607181;line-height:1.45}.dbpro-v1034-step article>div:not(.dbpro-v1034-tipline){background:#f6f9fc;border-radius:15px;padding:14px;margin-bottom:12px}.dbpro-v1034-step article>div b{display:block;color:#17344e;margin-bottom:4px}.dbpro-v1034-step article>div span{color:#566b7d;line-height:1.45}.dbpro-v1034-tipline{color:#566b7d;line-height:1.45;margin:0 0 22px}.dbpro-v1034-step nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.dbpro-v1034-step nav button{border:0;background:transparent;color:#426078;font-weight:900;padding:12px 2px}.dbpro-v1034-step nav button:last-child{color:#087fd5}.dbpro-v1034-step nav button:disabled{opacity:.3}
-.dbpro-v1034-picker{display:grid;gap:10px}.dbpro-v1034-picker>p{margin-bottom:6px}.dbpro-v1034-picker>button{border:1px solid #dfe7ef;background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;text-align:left}.dbpro-v1034-picker em{width:36px;height:36px;border-radius:12px;background:#edf6ff;color:#168df0;display:grid;place-items:center;font-style:normal;font-weight:900}.dbpro-v1034-picker span{flex:1}.dbpro-v1034-picker b{display:block;color:#183149;font-size:16px}.dbpro-v1034-picker small{display:block;color:#687989;margin-top:3px;line-height:1.3}.dbpro-v1034-picker strong{font-size:24px;color:#8291a0}.dbpro-v1034-complete{text-align:center}.dbpro-v1034-complete>div{width:64px;height:64px;border-radius:50%;background:#e8f8ef;color:#149151;display:grid;place-items:center;font-size:34px;font-weight:900;margin:0 auto 16px}
-.dbpro-v1034-focus{position:relative!important;z-index:2147481000!important;box-shadow:0 0 0 3px #168df0,0 0 0 7px rgba(22,141,240,.16)!important;border-radius:12px!important;animation:dbpro1034pulse .6s ease 1}.dbpro-v1034-coach{position:fixed;z-index:2147482500;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#fff;border:1px solid #cfe6f9;border-radius:18px;padding:15px 16px;box-shadow:0 16px 45px rgba(0,45,82,.25);opacity:0;transform:translateY(12px);transition:.18s}.dbpro-v1034-coach.ready{opacity:1;transform:none}.dbpro-v1034-coach small{display:block;color:#168df0;font-weight:900;text-transform:uppercase;font-size:11px;letter-spacing:.07em}.dbpro-v1034-coach b{display:block;color:#173149;font-size:18px;margin:3px 0}.dbpro-v1034-coach p{margin:0 0 12px;color:#5f7182;line-height:1.4}.dbpro-v1034-coach>div{display:flex;gap:8px}.dbpro-v1034-coach button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:900;background:#edf3f8;color:#17344e}.dbpro-v1034-coach button:last-child{background:#168df0;color:#fff}.dbpro-v1034-toast{position:fixed;z-index:2147482600;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:86vw;background:#16344e;color:#fff;padding:11px 14px;border-radius:13px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.dbpro-v1034-sheet>header{position:relative;padding:21px 22px 17px;border-bottom:1px solid #e8eef4;background:#fff}.dbpro-v1034-sheet>header small{display:block;color:#0e83db;font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:12px;margin-bottom:4px}.dbpro-v1034-sheet>header h2{margin:0 56px 0 0;color:#142b42;font-size:24px;line-height:1.15}.dbpro-v1034-close{position:absolute;right:18px;top:17px;width:44px;height:44px;border:0;border-radius:14px;background:#eef3f8;color:#233d55;font-size:28px;font-weight:700}
+.dbpro-v1034-welcome,.dbpro-v1034-step,.dbpro-v1034-complete,.dbpro-v1034-picker{padding:24px 22px calc(24px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch}.dbpro-v1034-icon{width:54px;height:54px;border-radius:18px;background:#eaf5ff;color:#168df0;display:grid;place-items:center;font-size:28px;font-weight:700;margin-bottom:16px}.dbpro-v1034-welcome h3,.dbpro-v1034-complete h3{font-size:24px;color:#142b42;margin:0 0 8px}.dbpro-v1034-welcome p,.dbpro-v1034-complete p,.dbpro-v1034-picker>p{color:#607181;line-height:1.5;margin:0 0 18px}.dbpro-v1034-meta{display:flex;gap:10px;margin-bottom:22px}.dbpro-v1034-meta span{background:#f2f6fa;border-radius:999px;padding:8px 12px;color:#4d6174;font-weight:700;font-size:13px}.dbpro-v1034-primary{width:100%;border:0;border-radius:15px;background:#0c3457;color:#fff;padding:15px 16px;font-size:16px;font-weight:700}.dbpro-v1034-link{width:100%;border:0;background:transparent;color:#087fd5;font-weight:700;padding:15px 8px;font-size:15px}
+.dbpro-v1034-progress{display:flex;justify-content:space-between;color:#5f7182;font-weight:700;font-size:13px}.dbpro-v1034-bar{height:7px;background:#e8eef4;border-radius:99px;overflow:hidden;margin:9px 0 22px}.dbpro-v1034-bar i{display:block;height:100%;background:#168df0;border-radius:99px}.dbpro-v1034-step article{position:relative;padding:0 0 4px 62px}.dbpro-v1034-step article>em{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:15px;background:#fff0cf;color:#9b5b00;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:700}.dbpro-v1034-step h3{margin:0 0 5px;color:#142b42;font-size:24px}.dbpro-v1034-step article>p{margin:0 0 18px;color:#607181;line-height:1.45}.dbpro-v1034-step article>div:not(.dbpro-v1034-tipline){background:#f6f9fc;border-radius:15px;padding:14px;margin-bottom:12px}.dbpro-v1034-step article>div b{display:block;color:#17344e;margin-bottom:4px}.dbpro-v1034-step article>div span{color:#566b7d;line-height:1.45}.dbpro-v1034-tipline{color:#566b7d;line-height:1.45;margin:0 0 22px}.dbpro-v1034-step nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.dbpro-v1034-step nav button{border:0;background:transparent;color:#426078;font-weight:700;padding:12px 2px}.dbpro-v1034-step nav button:last-child{color:#087fd5}.dbpro-v1034-step nav button:disabled{opacity:.3}
+.dbpro-v1034-picker{display:grid;gap:10px}.dbpro-v1034-picker>p{margin-bottom:6px}.dbpro-v1034-picker>button{border:1px solid #dfe7ef;background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;text-align:left}.dbpro-v1034-picker em{width:36px;height:36px;border-radius:12px;background:#edf6ff;color:#168df0;display:grid;place-items:center;font-style:normal;font-weight:700}.dbpro-v1034-picker span{flex:1}.dbpro-v1034-picker b{display:block;color:#183149;font-size:16px}.dbpro-v1034-picker small{display:block;color:#687989;margin-top:3px;line-height:1.3}.dbpro-v1034-picker strong{font-size:24px;color:#8291a0}.dbpro-v1034-complete{text-align:center}.dbpro-v1034-complete>div{width:64px;height:64px;border-radius:50%;background:#e8f8ef;color:#149151;display:grid;place-items:center;font-size:34px;font-weight:700;margin:0 auto 16px}
+.dbpro-v1034-focus{position:relative!important;z-index:2147481000!important;box-shadow:0 0 0 3px #168df0,0 0 0 7px rgba(22,141,240,.16)!important;border-radius:12px!important;animation:dbpro1034pulse .6s ease 1}.dbpro-v1034-coach{position:fixed;z-index:2147482500;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#fff;border:1px solid #cfe6f9;border-radius:18px;padding:15px 16px;box-shadow:0 16px 45px rgba(0,45,82,.25);opacity:0;transform:translateY(12px);transition:.18s}.dbpro-v1034-coach.ready{opacity:1;transform:none}.dbpro-v1034-coach small{display:block;color:#168df0;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.07em}.dbpro-v1034-coach b{display:block;color:#173149;font-size:18px;margin:3px 0}.dbpro-v1034-coach p{margin:0 0 12px;color:#5f7182;line-height:1.4}.dbpro-v1034-coach>div{display:flex;gap:8px}.dbpro-v1034-coach button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;background:#edf3f8;color:#17344e}.dbpro-v1034-coach button:last-child{background:#168df0;color:#fff}.dbpro-v1034-toast{position:fixed;z-index:2147482600;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:86vw;background:#16344e;color:#fff;padding:11px 14px;border-radius:13px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.2)}
 @keyframes dbpro1034pulse{0%{transform:scale(.99)}55%{transform:scale(1.01)}100%{transform:scale(1)}}
 /* desativa sistemas antigos */
 .dbpro-v1032-help-btn,.dbpro-v1033-single-help,.dbpro-v1020-layer,.dbpro-v1021-layer,.dbpro-sg3-layer,#dbproHelpModal,.dbpro-help-overlay{display:none!important}
-@media(max-width:520px){.dbpro-v1034-help-btn{top:14px!important;right:14px!important;width:40px!important;height:40px!important;border-radius:13px!important;font-size:21px!important}.dbpro-v1034-sheet{max-height:86dvh}.dbpro-v1034-welcome,.dbpro-v1034-step,.dbpro-v1034-complete,.dbpro-v1034-picker{padding-left:18px;padding-right:18px}}
+@media(max-width:520px){.dbpro-v1034-help-btn{top:14px!important;right:14px!important;width:40px!important;height:40px!important;border-radius:13px!important;font-size:20px!important}.dbpro-v1034-sheet{max-height:86dvh}.dbpro-v1034-welcome,.dbpro-v1034-step,.dbpro-v1034-complete,.dbpro-v1034-picker{padding-left:18px;padding-right:18px}}
 
 /* v1090 — boas-vindas premium do guia, sem alterar o fluxo do tutorial */
-.dbpro-v1090-welcome .dbpro-v1034-icon{width:58px;height:58px;font-size:29px}
-.dbpro-v1090-welcome h3{font-size:25px!important;line-height:1.18!important;margin-bottom:10px!important}
-.dbpro-v1090-welcome>p{font-size:15.5px!important;line-height:1.55!important;margin-bottom:16px!important}
+.dbpro-v1090-welcome .dbpro-v1034-icon{width:58px;height:58px;font-size:28px}
+.dbpro-v1090-welcome h3{font-size:24px!important;line-height:1.18!important;margin-bottom:10px!important}
+.dbpro-v1090-welcome>p{font-size:16px!important;line-height:1.55!important;margin-bottom:16px!important}
 .dbpro-v1090-training{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px 9px;background:#f5f9fd;border:1px solid #dbe9f5;border-radius:14px 14px 8px 8px}
 .dbpro-v1090-training div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dbpro-v1090-training strong{font-size:14px;color:#173d5e}
-.dbpro-v1090-training small{font-size:11.5px;line-height:1.35;color:#6d8193}
-.dbpro-v1090-training>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0c3457;color:#fff;font-size:18px;font-weight:900;flex:0 0 auto}
+.dbpro-v1090-training small{font-size:11px;line-height:1.35;color:#6d8193}
+.dbpro-v1090-training>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0c3457;color:#fff;font-size:18px;font-weight:700;flex:0 0 auto}
 .dbpro-v1090-training-bar{height:5px;background:#e2edf6;border-radius:0 0 8px 8px;overflow:hidden;margin-bottom:14px}
 .dbpro-v1090-training-bar i{display:block;width:0;height:100%;background:#168df0;border-radius:999px;transition:width .3s ease}
 .dbpro-v1090-meta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;margin-bottom:20px!important}
-.dbpro-v1090-meta span{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 7px!important;font-size:11.5px!important;line-height:1.2;white-space:normal}
-@media(max-width:420px){.dbpro-v1090-meta{grid-template-columns:1fr 1fr}.dbpro-v1090-meta span:last-child{grid-column:1/-1}.dbpro-v1090-welcome h3{font-size:23px!important}}
+.dbpro-v1090-meta span{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 7px!important;font-size:11px!important;line-height:1.2;white-space:normal}
+@media(max-width:420px){.dbpro-v1090-meta{grid-template-columns:1fr 1fr}.dbpro-v1090-meta span:last-child{grid-column:1/-1}.dbpro-v1090-welcome h3{font-size:22px!important}}
 
 .dbpro-v1091-academy-welcome>header{min-height:72px;align-items:center}
 .dbpro-v1091-academy-welcome>header h2{display:none}
-.dbpro-v1091-academy-welcome>header small{font-size:13px;letter-spacing:.08em;color:#25a8ff;font-weight:900}
+.dbpro-v1091-academy-welcome>header small{font-size:13px;letter-spacing:.08em;color:#25a8ff;font-weight:700}
 .dbpro-v1091-modules{padding:24px 20px 30px}
 .dbpro-v1091-modules>h3{margin:0 0 8px;font-size:24px;color:#172c40}
 .dbpro-v1091-modules>p{margin:0 0 18px;color:#657789;line-height:1.45}
@@ -41,7 +41,7 @@
 .dbpro-v1091-modules button>b{font-size:15px}
 .dbpro-v1091-modules button>small{font-size:12px;color:#718397}
 .dbpro-v1091-modules button>strong{grid-column:3;grid-row:1/3;font-size:24px;color:#168df0}
-.dbpro-v1091-modules button>em{grid-column:3;grid-row:1/3;font-style:normal;font-size:11px;font-weight:800;color:#8796a4;background:#eef3f7;border-radius:999px;padding:5px 8px}
+.dbpro-v1091-modules button>em{grid-column:3;grid-row:1/3;font-style:normal;font-size:11px;font-weight:700;color:#8796a4;background:#eef3f7;border-radius:999px;padding:5px 8px}
 .dbpro-v1091-modules button:disabled{opacity:.66;background:#f6f8fa}
 
 /* P75 — Abertura do guia Lucro do Deck: título legível e metadados reais */
@@ -66,7 +66,7 @@
   color:#233d55!important;
 }
 @media(max-width:520px){
-  .dbpro-p69-welcome .dbpro-v1034-sheet>header h2{font-size:21px!important;padding-right:42px!important}
+  .dbpro-p69-welcome .dbpro-v1034-sheet>header h2{font-size:20px!important;padding-right:42px!important}
 }
 
 
@@ -106,7 +106,7 @@
 @media(max-width:520px){
   .dbpro-v1034-layer .dbpro-v1034-sheet.welcome > header h2,
   .dbpro-p69-welcome .dbpro-v1034-sheet.welcome > header h2 {
-    font-size:21px!important;
+    font-size:20px!important;
     line-height:1.16!important;
     padding-right:42px!important;
   }
@@ -166,7 +166,7 @@
   -webkit-text-fill-color:#25a8ff!important;
   font-size:12px!important;
   line-height:1.15!important;
-  font-weight:900!important;
+  font-weight:700!important;
   letter-spacing:.09em!important;
   opacity:1!important;
 }
@@ -180,7 +180,7 @@
   -webkit-text-fill-color:#fff!important;
   font-size:24px!important;
   line-height:1.14!important;
-  font-weight:900!important;
+  font-weight:700!important;
   opacity:1!important;
   text-shadow:none!important;
   transform:none!important;
@@ -211,7 +211,7 @@
   .dbpro-v1034-layer > .dbpro-v1034-sheet.welcome:not(.dbpro-v1091-academy-welcome) > header h2,
   .dbpro-p69-welcome .dbpro-v1034-sheet.welcome > header h2 {
     margin-right:66px!important;
-    font-size:21px!important;
+    font-size:20px!important;
     line-height:1.16!important;
   }
   .dbpro-v1034-layer > .dbpro-v1034-sheet.welcome > header .dbpro-v1034-close,

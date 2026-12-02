@@ -5,16 +5,16 @@
 }
 #calculatorPage .dbpro-tool-home{background:transparent!important;color:var(--pt80-text)!important}
 #calculatorPage .dbpro-tool-head{margin-bottom:18px!important}
-#calculatorPage .dbpro-tool-head h1{color:var(--pt80-text)!important;font-weight:850!important;letter-spacing:-.03em!important}
+#calculatorPage .dbpro-tool-head h1{color:var(--pt80-text)!important;font-weight:700!important;letter-spacing:-.03em!important}
 #calculatorPage .dbpro-tool-head p,#calculatorPage .dbpro-tool-count{color:var(--pt80-muted)!important}
 #calculatorPage .dbpro-tool-search input{background:#fff!important;border:1px solid var(--pt80-line)!important;box-shadow:none!important}
-#calculatorPage .dbpro-category-title{color:#344154!important;font-weight:850!important;letter-spacing:.08em!important}
+#calculatorPage .dbpro-category-title{color:#344154!important;font-weight:700!important;letter-spacing:.08em!important}
 #calculatorPage .dbpro-tool-list{background:#fff!important;border:1px solid var(--pt80-line)!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(15,31,49,.035)!important;overflow:hidden!important}
 #calculatorPage .dbpro-tool-row{background:#fff!important;border:0!important;border-bottom:1px solid #e8edf1!important;border-radius:0!important;box-shadow:none!important;min-height:68px!important;transition:background .12s ease!important}
 #calculatorPage .dbpro-tool-row:last-child{border-bottom:0!important}
 #calculatorPage .dbpro-tool-row:hover,#calculatorPage .dbpro-tool-row:active{background:#f6f8fa!important}
 #calculatorPage .dbpro-tool-row .ico{background:#eef2f5!important;color:#526172!important;border:1px solid #e1e7ec!important;border-radius:10px!important;box-shadow:none!important;filter:grayscale(1) saturate(.15)!important}
-#calculatorPage .dbpro-tool-row strong{color:var(--pt80-text)!important;font-weight:800!important}
+#calculatorPage .dbpro-tool-row strong{color:var(--pt80-text)!important;font-weight:700!important}
 #calculatorPage .dbpro-tool-row small{color:var(--pt80-muted)!important}
 #calculatorPage .dbpro-tool-row .chev{color:#98a3af!important}
 #calculatorPage .dbpro-tool-row .fav{color:#919daa!important;background:transparent!important}
@@ -34,7 +34,7 @@
  background:#dfe7ee!important;color:#172b40!important;border-color:#d4dee7!important;filter:grayscale(1) saturate(.1)!important;
 }
 #calculatorPage .dbpro-most-used,#calculatorPage .dbpro-most-used-note,#calculatorPage .dbpro-most-used-label{
- color:#536274!important;background:transparent!important;font-style:normal!important;font-weight:750!important;text-transform:uppercase!important;letter-spacing:.05em!important;
+ color:#536274!important;background:transparent!important;font-style:normal!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.05em!important;
 }
 #calculatorPage .dbpro-most-used::first-letter{font-size:0!important}
 /* Remove warm decoration from the directory only */

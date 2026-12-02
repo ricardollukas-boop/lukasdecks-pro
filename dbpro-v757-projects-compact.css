@@ -8,7 +8,7 @@
     margin:0 0 12px!important;
     padding:0 54px 0 0!important;
   }
-  #projectsPage>.projects-premium-head h1{font-size:31px!important;line-height:1.08!important;margin:0!important}
+  #projectsPage>.projects-premium-head h1{font-size:28px!important;line-height:1.08!important;margin:0!important}
   #projectsPage>.projects-premium-head .sub{font-size:14px!important;line-height:1.35!important;margin:7px 0 0!important;max-width:none!important}
   #projectsPage .projects-advanced{
     position:absolute!important;
@@ -54,7 +54,7 @@
     min-height:38px!important;
     padding:6px 3px!important;
     border-radius:12px!important;
-    font-size:10.5px!important;
+    font-size:11px!important;
     line-height:1.05!important;
     gap:3px!important;
     white-space:normal!important;
@@ -64,6 +64,6 @@
   .project-empty-premium{padding:24px 8px!important;font-size:14px!important}
 }
 @media (max-width: 370px){
-  .project-filter{font-size:9.5px!important}
+  .project-filter{font-size:10px!important}
   .project-filter .count{min-width:18px!important;width:18px!important;height:18px!important;flex-basis:18px!important}
 }

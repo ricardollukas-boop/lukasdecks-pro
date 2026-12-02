@@ -14,19 +14,19 @@
 #ctTeamsHoursPane .dbpro-group-title-wrap small{display:block!important;margin-top:3px!important;font-size:12px!important;color:#64748b!important}
 #ctTeamsHoursPane .dbpro-group-total{display:flex!important;flex-direction:column!important;align-items:flex-end!important}
 #ctTeamsHoursPane .dbpro-group-total span{font-size:10px!important;text-transform:uppercase!important;color:#64748b!important}
-#ctTeamsHoursPane .dbpro-group-total b{font-size:17px!important;color:#0f766e!important}
+#ctTeamsHoursPane .dbpro-group-total b{font-size:16px!important;color:#0f766e!important}
 #ctTeamsHoursPane .dbpro-hour-card{padding:12px 13px!important;border-bottom:1px solid #edf2f7!important}
 #ctTeamsHoursPane .dbpro-hour-card:last-child{border-bottom:0!important}
 #ctTeamsHoursPane .dbpro-hour-top{display:flex!important;justify-content:space-between!important;gap:10px!important;margin-bottom:8px!important}
 #ctTeamsHoursPane .dbpro-hour-top b{display:block!important;font-size:16px!important}
 #ctTeamsHoursPane .dbpro-hour-top small{display:block!important;margin-top:2px!important;font-size:11px!important;color:#64748b!important}
-#ctTeamsHoursPane .dbpro-hour-date{padding:5px 8px!important;border-radius:999px!important;background:#eef2f7!important;font-size:11px!important;font-weight:800!important;color:#475569!important;white-space:nowrap!important}
+#ctTeamsHoursPane .dbpro-hour-date{padding:5px 8px!important;border-radius:999px!important;background:#eef2f7!important;font-size:11px!important;font-weight:700!important;color:#475569!important;white-space:nowrap!important}
 #ctTeamsHoursPane .dbpro-hour-summary{display:flex!important;justify-content:space-between!important;margin-bottom:7px!important;padding:7px 9px!important;border-radius:10px!important;background:#f8fafc!important;font-size:12px!important;color:#64748b!important}
 #ctTeamsHoursPane .dbpro-hour-summary b{color:#0f766e!important}
 #ctTeamsHoursPane .dbpro-worker-hours{display:grid!important;gap:5px!important}
 #ctTeamsHoursPane .dbpro-worker-row{display:grid!important;grid-template-columns:minmax(80px,1fr) auto auto auto!important;align-items:center!important;gap:7px!important;padding:7px 8px!important;border:1px solid #edf2f7!important;border-radius:10px!important}
 #ctTeamsHoursPane .dbpro-worker-row span,#ctTeamsHoursPane .dbpro-worker-row small{font-size:12px!important;color:#64748b!important;white-space:nowrap!important}
-#ctTeamsHoursPane .dbpro-worker-row em{font-style:normal!important;font-size:13px!important;font-weight:900!important;color:#0f766e!important;white-space:nowrap!important}
+#ctTeamsHoursPane .dbpro-worker-row em{font-style:normal!important;font-size:13px!important;font-weight:700!important;color:#0f766e!important;white-space:nowrap!important}
 #ctTeamsHoursPane .dbpro-hour-actions{display:flex!important;justify-content:flex-end!important;margin-top:8px!important}
 #ctTeamsHoursPane .dbpro-hour-actions button{min-height:38px!important;padding:8px 13px!important;border-radius:10px!important;font-size:13px!important}
 @media(max-width:560px){#ctTeamsHoursPane .dbpro-worker-row{grid-template-columns:minmax(0,1fr) auto!important;gap:3px 8px!important}#ctTeamsHoursPane .dbpro-worker-row span,#ctTeamsHoursPane .dbpro-worker-row small{grid-column:1!important}#ctTeamsHoursPane .dbpro-worker-row em{grid-column:2!important;grid-row:1/4!important}#ctTeamsHoursPane .dbpro-hour-actions button{width:100%!important}}

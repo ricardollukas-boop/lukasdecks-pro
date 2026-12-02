@@ -7,7 +7,7 @@
   border-radius:16px;
   background:#f8fafc;
   color:#10243b;
-  font:800 16px/1.2 inherit;
+  font:700 16px/1.2 inherit;
   align-items:center;
   justify-content:center;
   gap:10px;
@@ -20,6 +20,6 @@
 .dbpro-biometric-mark{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:#eaf2f9;color:#123b5b}
 .dbpro-biometric-mark svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dbpro-biometric-card h2{margin:0 0 8px;font-size:22px}.dbpro-biometric-card p{margin:0 0 18px;color:#5b6775;line-height:1.5}
-.dbpro-biometric-actions{display:grid;gap:10px}.dbpro-biometric-actions button{min-height:50px;border-radius:14px;font-weight:800;font-size:15px}
+.dbpro-biometric-actions{display:grid;gap:10px}.dbpro-biometric-actions button{min-height:50px;border-radius:14px;font-weight:700;font-size:15px}
 #dbproEnableBiometric{border:0;background:#e47f00;color:white}.dbpro-biometric-later{border:1px solid #d7dee7;background:#f8fafc;color:#26384d}
 .dbpro-biometric-note{font-size:12px!important;margin-top:14px!important;color:#718096!important}

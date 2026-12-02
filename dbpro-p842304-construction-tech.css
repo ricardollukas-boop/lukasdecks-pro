@@ -22,10 +22,10 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
  background:var(--ct-card)!important;box-shadow:var(--ct-shadow)!important
 }
 #dashboardPage :is(.dash-card,.metric-card,.summary-card) :is(.label,small){
- color:var(--ct-muted)!important;font-weight:800!important;letter-spacing:.04em
+ color:var(--ct-muted)!important;font-weight:700!important;letter-spacing:.04em
 }
 #dashboardPage :is(.dash-card,.metric-card,.summary-card) :is(.value,b,strong){
- color:var(--ct-text)!important;font-weight:900!important
+ color:var(--ct-text)!important;font-weight:700!important
 }
 #dashboardPage .intelligence-center,#dashboardPage [class*="intelligence"]{
  border-top:3px solid var(--ct-orange)!important
@@ -34,7 +34,7 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 /* Team page frame */
 #crewtimePage{padding-bottom:90px!important}
 #crewtimePage .ct-page-head{margin-bottom:14px!important}
-#crewtimePage .ct-page-head h1{font-size:29px!important;font-weight:950!important}
+#crewtimePage .ct-page-head h1{font-size:28px!important;font-weight:700!important}
 #crewtimePage .ct-page-head .ct-muted{color:var(--ct-muted)!important}
 #crewtimePage :is(.ct-back,.ct-help){
  background:#fff!important;color:var(--ct-navy)!important;border:1px solid var(--ct-line)!important;
@@ -50,10 +50,10 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
  background:#fff!important;border:1px solid var(--ct-line)!important;box-shadow:none!important
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) span{
- color:var(--ct-muted)!important;font-size:10px!important;font-weight:900!important;letter-spacing:.055em!important
+ color:var(--ct-muted)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.055em!important
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) b{
- color:var(--ct-text)!important;font-size:23px!important;font-weight:950!important
+ color:var(--ct-text)!important;font-size:22px!important;font-weight:700!important
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) :is(.ct-icon,.icon){
  background:#edf4f8!important;color:var(--ct-navy2)!important;border-radius:11px!important
@@ -67,7 +67,7 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 }
 #crewtimePage .ct-tab{
  min-height:45px!important;border:0!important;border-radius:10px!important;
- background:transparent!important;color:var(--ct-navy)!important;font-weight:850!important
+ background:transparent!important;color:var(--ct-navy)!important;font-weight:700!important
 }
 #crewtimePage .ct-tab.active{background:#eaf1f5!important;color:var(--ct-navy)!important;box-shadow:none!important}
 #crewtimePage .ct-tab[data-tab="entry"]{
@@ -94,7 +94,7 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
  background:#fff!important;border:1px solid var(--ct-line)!important;border-radius:16px!important;
  box-shadow:none!important;margin-bottom:14px!important
 }
-#crewtimePage details>summary{color:var(--ct-text)!important;font-weight:900!important}
+#crewtimePage details>summary{color:var(--ct-text)!important;font-weight:700!important}
 #crewtimePage details .ct-card,#crewtimePage details .ct-section,#crewtimePage .ct-inner-card{
  background:#f8fafb!important;border:1px solid #e5ebef!important;border-radius:13px!important;box-shadow:none!important
 }
@@ -102,7 +102,7 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 /* Primary actions */
 #crewtimePage :is(#ctNewCrewBtn,button[id*="NewCrew"],button[id*="AddHelper"],.ct-add-helper,.ct-main-action,#ctSaveDayBtn,#ctConfirmFinish){
  background:linear-gradient(180deg,var(--ct-orange2),var(--ct-orange))!important;
- color:#fff!important;border:0!important;border-radius:12px!important;font-weight:900!important;
+ color:#fff!important;border:0!important;border-radius:12px!important;font-weight:700!important;
  box-shadow:0 5px 12px rgba(242,140,0,.15)!important
 }
 /* Secondary construction actions */
@@ -139,7 +139,7 @@ header,.topbar,.app-header,#mainNav,.bottom-nav,.nav-shell{box-shadow:none!impor
 /* Mobile density */
 @media(max-width:600px){
  #crewtimePage{padding-left:12px!important;padding-right:12px!important}
- #crewtimePage .ct-page-head h1{font-size:26px!important}
+ #crewtimePage .ct-page-head h1{font-size:24px!important}
  #crewtimePage :is(.ct-stat,.ct-stat-card){min-height:86px!important;padding:12px!important}
  #crewtimePage details,#crewtimePage .ct-card,#crewtimePage #ctTeamInboxWrap{border-radius:14px!important}
 }

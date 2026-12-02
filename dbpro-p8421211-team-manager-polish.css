@@ -17,8 +17,8 @@
   color:#12304b!important;
   display:grid!important;
   place-items:center!important;
-  font-size:31px!important;
-  font-weight:900!important;
+  font-size:28px!important;
+  font-weight:700!important;
   line-height:1!important;
   box-shadow:0 9px 24px rgba(15,31,49,.10)!important;
   -webkit-tap-highlight-color:transparent!important;
@@ -52,12 +52,12 @@
 @media(max-width:700px){
   #crewtimePage{padding-top:6px!important}
   #crewtimePage .dbpro-team-back-wrap{margin-bottom:12px!important}
-  #crewtimePage .dbpro-team-back{width:52px!important;height:52px!important;min-width:52px!important;border-radius:16px!important;font-size:29px!important}
-  #crewtimePage .ct-hero h1{font-size:23px!important}
+  #crewtimePage .dbpro-team-back{width:52px!important;height:52px!important;min-width:52px!important;border-radius:16px!important;font-size:28px!important}
+  #crewtimePage .ct-hero h1{font-size:22px!important}
   #crewtimePage .ct-hero .sub{margin-top:1px!important;line-height:1.25!important}
   #crewtimePage .ct-dashboard{gap:7px!important}
   #crewtimePage .ct-dash{padding:9px!important}
-  #crewtimePage .ct-dash b{font-size:17px!important}
+  #crewtimePage .ct-dash b{font-size:16px!important}
   #crewtimePage .ct-tabs{gap:5px!important}
   #crewtimePage .ct-tab{padding:8px 10px!important}
   #crewtimePage .ct-card{padding:11px!important}

@@ -1,7 +1,7 @@
-#dbproSafe3D{position:fixed;inset:0;z-index:2147483000;display:none;background:#f5f6f7;color:#26323a;font-family:Arial,sans-serif}
+#dbproSafe3D{position:fixed;inset:0;z-index:2147483000;display:none;background:#f5f6f7;color:#26323a;font-family:inherit}
 #dbproSafe3D.open{display:flex;flex-direction:column}
 #dbproSafe3D .safe3d-head{height:62px;flex:0 0 62px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid #d9dee2;box-sizing:border-box}
-#dbproSafe3D .safe3d-title{font-size:18px;font-weight:800}.safe3d-sub{font-size:12px;color:#64717a;margin-top:2px}
+#dbproSafe3D .safe3d-title{font-size:18px;font-weight:700}.safe3d-sub{font-size:12px;color:#64717a;margin-top:2px}
 #dbproSafe3D button{border:1px solid #cbd2d7;background:#fff;color:#26323a;border-radius:9px;padding:9px 13px;font-weight:700;font-size:14px}
 #dbproSafe3D .safe3d-stage{min-height:0;flex:1;overflow:auto;padding:12px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
 #dbproSafe3D .safe3d-paper{width:min(100%,900px);margin:0 auto;background:#fff;border:1px solid #d9dee2;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden}
@@ -12,7 +12,7 @@ html.dbpro-safe3d-open,html.dbpro-safe3d-open body{overflow:hidden!important}
 #dbproSafe3D .safe3d-stage{touch-action:pan-y}
 #dbproSafe3D .safe3d-loading{padding:48px 20px;text-align:center;color:#64717a;font-weight:700}
 #dbproSafe3D .safe3d-controls{display:flex;gap:7px;padding:8px 12px;background:#f7f9fb;border-bottom:1px solid #d9dee2;overflow-x:auto;white-space:nowrap}
-#dbproSafe3D .safe3d-controls button{border:1px solid #ccd5dc;background:#fff;color:#283640;border-radius:10px;padding:9px 12px;font-weight:750;font-size:12px;min-width:max-content}
+#dbproSafe3D .safe3d-controls button{border:1px solid #ccd5dc;background:#fff;color:#283640;border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px;min-width:max-content}
 #dbproSafe3D .safe3d-controls button:active{background:#e9f3ff}
 #dbproSafe3D .safe3d-paper{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #dbproSafe3D .safe3d-paper:active{cursor:grabbing}
@@ -22,11 +22,11 @@ html.dbpro-safe3d-open,html.dbpro-safe3d-open body{overflow:hidden!important}
 #dbproSafe3D .safe3d-views{background:#fff}
 
 /* v980: stable loading/error state */
-#dbproSafe3D .safe3d-loading{display:flex;min-height:180px;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-weight:800;color:#55616b;text-align:center}
+#dbproSafe3D .safe3d-loading{display:flex;min-height:180px;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-weight:700;color:#55616b;text-align:center}
 #dbproSafe3D .safe3d-loading small{font-size:13px;font-weight:600;color:#7a8792}
 #dbproSafe3D .safe3d-error{display:flex;min-height:180px;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px;text-align:center;color:#7b2e22}
 #dbproSafe3D .safe3d-error-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#dbproSafe3D .safe3d-error-actions button{min-height:46px;padding:0 18px;border:1px solid #cbd5df;border-radius:14px;background:#fff;font-weight:800;color:#17263a}
+#dbproSafe3D .safe3d-error-actions button{min-height:46px;padding:0 18px;border:1px solid #cbd5df;border-radius:14px;background:#fff;font-weight:700;color:#17263a}
 
 /* P84.22.03 — Professional 3D presentation and iOS-safe polish */
 #dbproSafe3D .safe3d-exit-presentation{display:none;position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;background:rgba(17,24,39,.88);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 10px 28px rgba(0,0,0,.25)}

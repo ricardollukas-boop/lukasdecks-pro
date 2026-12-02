@@ -2,8 +2,8 @@
 #dashboardPage .dbpro-intelligence{margin:14px 0;display:grid;gap:12px}
 #dashboardPage .dbpro-intelligence-card{background:#fff;border:1px solid #e5eaf0;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);padding:16px}
 #dashboardPage .dbpro-intelligence-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:12px}
-#dashboardPage .dbpro-intelligence-kicker{font-size:10px;font-weight:900;letter-spacing:.12em;color:#f97316;text-transform:uppercase;margin-bottom:4px}
-#dashboardPage .dbpro-intelligence-head h2{margin:0;font-size:19px;color:#172033}
+#dashboardPage .dbpro-intelligence-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;color:#f97316;text-transform:uppercase;margin-bottom:4px}
+#dashboardPage .dbpro-intelligence-head h2{margin:0;font-size:18px;color:#172033}
 #dashboardPage .dbpro-intelligence-head p{margin:4px 0 0;font-size:12px;color:#718096;line-height:1.45}
 #dashboardPage .dbpro-health{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#16a34a var(--score),#e8edf2 0);position:relative;flex:0 0 auto}
 #dashboardPage .dbpro-health:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
@@ -12,20 +12,20 @@
 #dashboardPage .dbpro-action-list{display:grid;gap:8px}
 #dashboardPage .dbpro-action-item{width:100%;border:1px solid #e5eaf0;background:#f8fafc;border-radius:14px;padding:11px 12px;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;color:#172033;min-height:58px}
 #dashboardPage .dbpro-action-item:active{transform:scale(.99)}
-#dashboardPage .dbpro-action-item .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid #e5eaf0;font-size:17px}
+#dashboardPage .dbpro-action-item .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid #e5eaf0;font-size:16px}
 #dashboardPage .dbpro-action-item b{display:block;font-size:13px;margin-bottom:2px}
 #dashboardPage .dbpro-action-item small{display:block;font-size:11px;color:#718096;line-height:1.3}
-#dashboardPage .dbpro-action-item .go{font-size:21px;color:#94a3b8}
+#dashboardPage .dbpro-action-item .go{font-size:20px;color:#94a3b8}
 #dashboardPage .dbpro-action-empty{padding:18px;border:1px dashed #bbf7d0;background:#f0fdf4;border-radius:14px;text-align:center;color:#166534;font-size:13px}
 #dashboardPage .dbpro-today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #dashboardPage .dbpro-today-stat{border:1px solid #e5eaf0;border-radius:14px;padding:11px;background:#fff}
-#dashboardPage .dbpro-today-stat span{display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#718096}
+#dashboardPage .dbpro-today-stat span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#718096}
 #dashboardPage .dbpro-today-stat b{display:block;font-size:20px;color:#172033;margin-top:4px}
-#dashboardPage .dbpro-intelligence-foot{margin-top:10px;font-size:10.5px;color:#94a3b8}
+#dashboardPage .dbpro-intelligence-foot{margin-top:10px;font-size:11px;color:#94a3b8}
 @media(max-width:760px){
  #dashboardPage .dbpro-intelligence-grid{grid-template-columns:1fr}
  #dashboardPage .dbpro-intelligence-card{padding:14px}
- #dashboardPage .dbpro-intelligence-head h2{font-size:17px}
+ #dashboardPage .dbpro-intelligence-head h2{font-size:16px}
 }
 @media(max-width:420px){
  #dashboardPage .dbpro-today{grid-template-columns:1fr 1fr}

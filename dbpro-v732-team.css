@@ -22,7 +22,7 @@
   font-size:clamp(28px,4vw,38px);
   line-height:1.08;
   letter-spacing:-.035em;
-  font-weight:900;
+  font-weight:700;
 }
 #crewtimePage .ct-hero .sub{
   color:var(--ct-muted);
@@ -35,7 +35,7 @@
 #crewtimePage .ct-top-actions button{
   min-height:48px;
   border-radius:15px!important;
-  font-weight:850!important;
+  font-weight:700!important;
   box-shadow:none!important;
 }
 #crewtimePage .ct-main-action{
@@ -100,7 +100,7 @@
   background:#fff;
   color:#506174;
   font-size:13px;
-  font-weight:850;
+  font-weight:700;
   box-shadow:0 5px 14px rgba(15,35,61,.05);
 }
 #crewtimePage .ct-tab::before{
@@ -134,7 +134,7 @@
   font-size:24px;
   line-height:1.15;
   letter-spacing:-.025em;
-  font-weight:900;
+  font-weight:700;
 }
 #crewtimePage .ct-muted{color:var(--ct-muted);font-size:14px;line-height:1.5}
 #crewtimePage .ct-fields{gap:14px 16px;margin-top:20px}
@@ -143,7 +143,7 @@
   margin-bottom:7px;
   color:#41536a;
   font-size:13px;
-  font-weight:850;
+  font-weight:700;
 }
 #crewtimePage .ct-fields input,
 #crewtimePage .ct-fields select,
@@ -174,7 +174,7 @@
 #crewtimePage .ct-section-head button{
   min-height:46px;
   border-radius:14px!important;
-  font-weight:850!important;
+  font-weight:700!important;
 }
 #crewtimePage .ct-actions .primary,
 #crewtimePage #ctSaveHelperBtn,
@@ -197,7 +197,7 @@
   background:#edf3f8;
   color:#244e73;
 }
-#crewtimePage .ct-helper-main b{color:var(--ct-ink);font-size:17px}
+#crewtimePage .ct-helper-main b{color:var(--ct-ink);font-size:16px}
 #crewtimePage .ct-helper small{color:var(--ct-muted)}
 #crewtimePage .ct-helper-stat{
   padding:11px;
@@ -216,7 +216,7 @@
   background:#f8fafc;
 }
 #crewtimePage .ct-kpi span{font-size:10px;letter-spacing:.055em}
-#crewtimePage .ct-kpi b{display:block;margin-top:8px;font-size:23px}
+#crewtimePage .ct-kpi b{display:block;margin-top:8px;font-size:22px}
 #crewtimePage .ct-filterbar{
   gap:12px;
   margin:18px 0;
@@ -272,13 +272,13 @@
 @media(max-width:520px){
   #crewtimePage{padding:18px 12px 78px}
   #crewtimePage .ct-hero{display:block;margin-bottom:18px}
-  #crewtimePage .ct-hero h1{font-size:30px}
+  #crewtimePage .ct-hero h1{font-size:28px}
   #crewtimePage .ct-top-actions{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}
   #crewtimePage .ct-top-actions button{width:100%;padding:0 10px!important;font-size:12px!important}
   #crewtimePage .ct-dashboard{gap:10px}
   #crewtimePage .ct-dash{min-height:117px;padding:15px;border-radius:21px}
   #crewtimePage .ct-dash::before{width:42px;height:42px;border-radius:13px;margin-bottom:12px;background-size:21px}
-  #crewtimePage .ct-dash b{font-size:23px}
+  #crewtimePage .ct-dash b{font-size:22px}
   #crewtimePage .ct-tabs{border-radius:21px;gap:8px}
   #crewtimePage .ct-tab{flex:1 0 112px;min-height:68px;padding:32px 8px 8px;font-size:12px}
   #crewtimePage .ct-card{padding:18px;border-radius:23px}

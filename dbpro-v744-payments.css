@@ -15,7 +15,7 @@
  #paymentsPage .pay-page-head>button{min-height:48px;border-radius:15px!important}
  #paymentsPage .pay-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
  #paymentsPage .pay-kpi{min-height:104px;padding:12px 13px;border-radius:17px;display:flex;flex-direction:column;justify-content:center}
- #paymentsPage .pay-kpi span{font-size:10.5px;line-height:1.25}
+ #paymentsPage .pay-kpi span{font-size:11px;line-height:1.25}
  #paymentsPage .pay-kpi b{font-size:20px;margin-top:5px}
  #paymentsPage .pay-workspace{padding:13px!important;border-radius:19px!important}
  #paymentsPage .pay-toolbar{gap:8px}
@@ -32,7 +32,7 @@
  #paymentsPage .pay-status{font-size:10px;padding:5px 8px}
  #paymentsPage .pay-numbers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f7f9fb;border:1px solid #edf1f4;border-radius:12px;padding:8px}
  #paymentsPage .pay-number{min-width:0}
- #paymentsPage .pay-number span{font-size:9px;white-space:nowrap}
+ #paymentsPage .pay-number span{font-size:10px;white-space:nowrap}
  #paymentsPage .pay-number b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #paymentsPage .pay-progress{grid-column:1/-1;margin:0;height:5px}
  #paymentsPage .pay-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px}

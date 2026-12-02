@@ -52,7 +52,7 @@ body.dbpro-more-open #moreMenu{touch-action:pan-y!important;pointer-events:auto!
   }
   #moreMenu>div[data-more-key]::after{
     content:"›";position:absolute;right:17px;top:50%;transform:translateY(-50%);
-    color:#8997a5;font-size:25px;font-weight:500;pointer-events:none;
+    color:#8997a5;font-size:24px;font-weight:500;pointer-events:none;
   }
 }
 @keyframes dbproSheetIn{from{transform:translateY(28px);opacity:.25}to{transform:translateY(0);opacity:1}}

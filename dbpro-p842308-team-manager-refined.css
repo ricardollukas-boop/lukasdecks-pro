@@ -21,7 +21,7 @@
 }
 #crewtimePage .ct-page-head h1{
   font-size:28px!important;
-  font-weight:950!important;
+  font-weight:700!important;
   letter-spacing:-.025em!important;
 }
 #crewtimePage .ct-page-head .ct-muted{
@@ -58,10 +58,10 @@
   box-shadow:none!important;
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) span{
-  font-size:9px!important;
+  font-size:10px!important;
   color:var(--tm-muted)!important;
   letter-spacing:.06em!important;
-  font-weight:900!important;
+  font-weight:700!important;
 }
 #crewtimePage :is(.ct-stat,.ct-stat-card) b{
   font-size:22px!important;
@@ -88,7 +88,7 @@
   border:0!important;
   background:transparent!important;
   color:var(--tm-navy)!important;
-  font-weight:850!important;
+  font-weight:700!important;
   box-shadow:none!important;
 }
 #crewtimePage .ct-tab[data-tab="entry"]{
@@ -130,8 +130,8 @@
   box-shadow:none!important;
 }
 #crewtimePage details>summary{
-  font-size:19px!important;
-  font-weight:950!important;
+  font-size:18px!important;
+  font-weight:700!important;
   color:var(--tm-text)!important;
   line-height:1.15!important;
 }
@@ -155,7 +155,7 @@
 }
 #crewtimePage .dbpro-work-crews-section .dbpro-crews-main-title{
   font-size:18px!important;
-  font-weight:900!important;
+  font-weight:700!important;
   color:var(--tm-text)!important;
   margin:0 0 2px!important;
 }
@@ -173,7 +173,7 @@
   border-radius:11px!important;
   background:linear-gradient(180deg,#f39a18,var(--tm-orange))!important;
   color:#fff!important;
-  font-weight:900!important;
+  font-weight:700!important;
   border:0!important;
   box-shadow:none!important;
 }
@@ -209,7 +209,7 @@
   color:var(--tm-blue)!important;
   border:1px solid #9fc9dd!important;
   box-shadow:none!important;
-  font-weight:850!important;
+  font-weight:700!important;
 }
 #crewtimePage .ct-filterbar{
   display:grid!important;
@@ -275,7 +275,7 @@
     padding-left:10px!important;
     padding-right:10px!important;
   }
-  #crewtimePage .ct-page-head h1{font-size:25px!important}
+  #crewtimePage .ct-page-head h1{font-size:24px!important}
   #crewtimePage :is(.ct-stat,.ct-stat-card){
     min-height:80px!important;
     padding:10px!important;

@@ -9,13 +9,13 @@
 #crewtimePage .dbpro-v891-intro span{display:block;margin-top:2px;font-size:12px;line-height:1.4}
 #crewtimePage #ctTeamInboxWrap{margin-top:14px}
 #crewtimePage #ctTeamInboxWrap>.ct-card{margin:0}
-#crewtimePage #ctTeamInboxWrap .dbpro-hours-head h2{font-size:19px}
+#crewtimePage #ctTeamInboxWrap .dbpro-hours-head h2{font-size:18px}
 #crewtimePage #ctTeamInboxWrap .dbpro-hours-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
 #crewtimePage .dbpro-v891-advanced{margin-top:14px;border:1px solid #dbe5ef;border-radius:15px;background:#fff;overflow:hidden}
-#crewtimePage .dbpro-v891-advanced>summary{cursor:pointer;padding:14px;font-weight:850;color:#334155;background:#f8fafc}
+#crewtimePage .dbpro-v891-advanced>summary{cursor:pointer;padding:14px;font-weight:700;color:#334155;background:#f8fafc}
 #crewtimePage .dbpro-v891-advanced-body{padding:0 14px 14px}
 #crewtimePage #ctReportsPane .dbpro-v891-report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
-#crewtimePage #ctReportsPane .dbpro-v891-filter-summary{min-width:0;display:flex;flex-wrap:wrap;gap:6px;color:#475569;font-size:12px;font-weight:750}
+#crewtimePage #ctReportsPane .dbpro-v891-filter-summary{min-width:0;display:flex;flex-wrap:wrap;gap:6px;color:#475569;font-size:12px;font-weight:700}
 #crewtimePage #ctReportsPane .dbpro-v891-filter-chip{display:inline-flex;align-items:center;min-height:32px;padding:5px 9px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155}
 #crewtimePage #ctReportsPane .dbpro-v891-filter-toggle{flex:0 0 auto;min-height:42px;padding:0 15px!important}
 #crewtimePage #ctReportsPane .ct-filterbar.dbpro-v891-collapsed{display:none!important}
@@ -43,8 +43,8 @@
   box-shadow:0 4px 12px rgba(15,23,42,.04)
 }
 #crewtimePage .dbpro-v892-section-toggle span{min-width:0;display:grid;gap:2px}
-#crewtimePage .dbpro-v892-section-toggle strong{font-size:17px;line-height:1.2}
-#crewtimePage .dbpro-v892-section-toggle small{font-size:12px;font-weight:650;color:#64748b;line-height:1.35}
+#crewtimePage .dbpro-v892-section-toggle strong{font-size:16px;line-height:1.2}
+#crewtimePage .dbpro-v892-section-toggle small{font-size:12px;font-weight:600;color:#64748b;line-height:1.35}
 #crewtimePage .dbpro-v892-section-toggle>b{font-size:22px;transition:transform .2s ease;color:#64748b}
 #crewtimePage .dbpro-v892-section-toggle[aria-expanded="true"]>b{transform:rotate(180deg)}
 #crewtimePage .dbpro-v892-section-collapsed{display:none!important}
@@ -53,12 +53,12 @@
 #crewtimePage #dbproV891Advanced>summary{font-size:14px!important;padding:13px 15px!important}
 .dbpro-v892-guide{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(15,23,42,.48);backdrop-filter:blur(4px)}
 .dbpro-v892-guide-card{position:relative;width:min(430px,100%);padding:25px 22px 20px;border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(15,23,42,.28);text-align:center;color:#172235}
-.dbpro-v892-guide-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#f1f5f9;color:#334155;font-size:25px}
+.dbpro-v892-guide-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#f1f5f9;color:#334155;font-size:24px}
 .dbpro-v892-guide-icon{font-size:36px;margin-bottom:3px}
-.dbpro-v892-guide-card h2{margin:3px 30px 6px;font-size:23px;line-height:1.15}
+.dbpro-v892-guide-card h2{margin:3px 30px 6px;font-size:22px;line-height:1.15}
 .dbpro-v892-guide-card p{margin:0 0 17px;color:#64748b;font-size:14px}
 .dbpro-v892-guide-actions{display:grid;gap:10px}
-.dbpro-v892-guide-actions button{min-height:54px;border:1px solid #dbe5ef;border-radius:15px;background:#fff;color:#1e293b;font-size:16px;font-weight:850}
+.dbpro-v892-guide-actions button{min-height:54px;border:1px solid #dbe5ef;border-radius:15px;background:#fff;color:#1e293b;font-size:16px;font-weight:700}
 .dbpro-v892-guide-actions button.primary{background:linear-gradient(135deg,#f59e0b,#ea580c);border-color:transparent;color:#fff}
 .dbpro-v892-guide-remember{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:15px;color:#64748b;font-size:13px}
 @media(max-width:560px){
@@ -71,8 +71,8 @@
 
 /* DB Pro v906 — refined contextual start assistant */
 .dbpro-v892-guide-card{width:min(410px,100%);padding:22px 20px 18px}
-.dbpro-v892-guide-icon{width:52px;height:52px;margin:0 auto 7px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#0f2744,#173f6f);box-shadow:0 8px 18px rgba(15,39,68,.18);color:#fff;font-weight:950;font-size:16px;letter-spacing:.5px}
-.dbpro-v892-guide-kicker{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#c2410c;margin-bottom:4px}
+.dbpro-v892-guide-icon{width:52px;height:52px;margin:0 auto 7px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#0f2744,#173f6f);box-shadow:0 8px 18px rgba(15,39,68,.18);color:#fff;font-weight:700;font-size:16px;letter-spacing:.5px}
+.dbpro-v892-guide-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c2410c;margin-bottom:4px}
 .dbpro-v892-guide-card h2{margin:2px 30px 5px;font-size:22px}
 .dbpro-v892-guide-card p{margin-bottom:15px}
 .dbpro-v892-guide-actions{gap:9px}
@@ -84,10 +84,10 @@
 .dbpro-v892-guide-remember span{display:grid;gap:2px}
 .dbpro-v892-guide-remember strong{font-size:13px;color:#334155}
 .dbpro-v892-guide-remember small{font-size:11px;line-height:1.35;color:#64748b}
-#crewtimePage .dbpro-v906-change-start{display:block;margin:8px auto 0;border:0;background:transparent;color:#64748b;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:3px;padding:5px 10px}
+#crewtimePage .dbpro-v906-change-start{display:block;margin:8px auto 0;border:0;background:transparent;color:#64748b;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:5px 10px}
 #crewtimePage .dbpro-v906-change-start:active{color:#c2410c}
 @media(max-width:560px){
  .dbpro-v892-guide-card{padding:20px 16px 16px}
  .dbpro-v892-guide-icon{width:48px;height:48px;border-radius:14px}
- .dbpro-v892-guide-card h2{font-size:21px}
+ .dbpro-v892-guide-card h2{font-size:20px}
 }

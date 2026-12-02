@@ -30,7 +30,7 @@
   line-height:1.05;
   letter-spacing:-.035em;
   color:var(--dbp-text);
-  font-weight:900;
+  font-weight:700;
 }
 #estimatePage .estimate-head .sub{
   margin:10px 0 0;
@@ -52,7 +52,7 @@
   display:block;
   color:#8e7657;
   font-size:12px;
-  font-weight:800;
+  font-weight:700;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
@@ -61,7 +61,7 @@
   margin-top:3px;
   color:#ad6200;
   font-size:24px;
-  font-weight:900;
+  font-weight:700;
 }
 #estimatePage .estimate-layout{
   display:grid;
@@ -95,8 +95,8 @@
   content:'⌄';
   margin-left:auto;
   color:#6f7d8d;
-  font-size:23px;
-  font-weight:900;
+  font-size:22px;
+  font-weight:700;
   transition:transform .18s ease;
 }
 #estimatePage .est-section[open] summary::after{transform:rotate(180deg)}
@@ -110,15 +110,15 @@
   background:linear-gradient(145deg,#fff5df,#ffedc9);
   color:#c36c00;
   box-shadow:inset 0 0 0 1px #f6dcab;
-  font-size:17px;
-  font-weight:900;
+  font-size:16px;
+  font-weight:700;
 }
 #estimatePage .est-section summary b{
   display:block;
   color:var(--dbp-text);
   font-size:18px;
   line-height:1.2;
-  font-weight:900;
+  font-weight:700;
 }
 #estimatePage .est-section summary small{
   display:block;
@@ -145,7 +145,7 @@
   color:#314056;
   font-size:14px;
   line-height:1.3;
-  font-weight:850;
+  font-weight:700;
 }
 #estimatePage input,
 #estimatePage select,
@@ -195,7 +195,7 @@
   border-radius:10px;
   background:var(--dbp-orange-soft);
   color:#a65b00;
-  font-weight:850;
+  font-weight:700;
 }
 #estimatePage .area-preview,
 #estimatePage .helper-box{
@@ -214,7 +214,7 @@
   border-radius:16px;
   background:linear-gradient(145deg,#fffaf0,#fff2d9);
   color:#9d5a00;
-  font-weight:900;
+  font-weight:700;
   box-shadow:none;
 }
 #estimatePage .address-map-btn{font-size:24px;padding:0}
@@ -233,7 +233,7 @@
   min-height:52px;
   border-radius:16px;
   padding:12px 18px;
-  font-weight:900;
+  font-weight:700;
   letter-spacing:-.01em;
   transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
 }
@@ -284,11 +284,11 @@
   margin-bottom:15px;
   border-bottom:1px solid #e9eef3;
 }
-#estimatePage .summary-head h2{margin:0;color:var(--dbp-text);font-size:21px;font-weight:900}
+#estimatePage .summary-head h2{margin:0;color:var(--dbp-text);font-size:20px;font-weight:700}
 #estimatePage .summary-head small{display:block;margin-top:4px;color:var(--dbp-muted);font-size:12px}
 #estimatePage .summary-total{text-align:right}
-#estimatePage .summary-total span{display:block;color:#8a7658;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-#estimatePage .summary-total b{display:block;margin-top:3px;color:#b96800;font-size:27px;font-weight:950}
+#estimatePage .summary-total span{display:block;color:#8a7658;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#estimatePage .summary-total b{display:block;margin-top:3px;color:#b96800;font-size:28px;font-weight:700}
 #estimatePage .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #estimatePage .metric{
   padding:12px;
@@ -296,8 +296,8 @@
   border-radius:15px;
   background:#f8fafc;
 }
-#estimatePage .metric span{display:block;color:var(--dbp-muted);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.035em}
-#estimatePage .metric b{display:block;margin-top:4px;color:var(--dbp-text);font-size:17px;font-weight:900}
+#estimatePage .metric span{display:block;color:var(--dbp-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.035em}
+#estimatePage .metric b{display:block;margin-top:4px;color:var(--dbp-text);font-size:16px;font-weight:700}
 #estimatePage .profit-panel{margin-top:15px;padding-top:10px;border-top:1px solid #e9eef3}
 #estimatePage .result{
   display:flex;
@@ -308,7 +308,7 @@
   border-bottom:1px solid #edf1f5;
 }
 #estimatePage .result span{color:#657286;font-size:13px;font-weight:700}
-#estimatePage .result b{color:var(--dbp-text);font-size:15px;font-weight:900;text-align:right}
+#estimatePage .result b{color:var(--dbp-text);font-size:15px;font-weight:700;text-align:right}
 #estimatePage .profit-strong{
   margin:7px 0;
   padding:13px 14px;
@@ -333,7 +333,7 @@
 @media(max-width:560px){
   #estimatePage{padding:18px 12px 105px}
   #estimatePage .estimate-head{align-items:center;margin-bottom:18px}
-  #estimatePage .estimate-head h1{font-size:30px}
+  #estimatePage .estimate-head h1{font-size:28px}
   #estimatePage .estimate-head .sub{font-size:14px}
   #estimatePage .estimate-live{min-width:104px;padding:11px 12px;border-radius:18px}
   #estimatePage .estimate-live span{font-size:10px}
@@ -341,7 +341,7 @@
   #estimatePage .est-section{border-radius:22px}
   #estimatePage .est-section summary{min-height:72px;padding:14px}
   #estimatePage .est-step{width:38px;height:38px;flex-basis:38px}
-  #estimatePage .est-section summary b{font-size:17px}
+  #estimatePage .est-section summary b{font-size:16px}
   #estimatePage .est-section summary small{font-size:12px}
   #estimatePage .est-body{padding:16px 14px 18px}
   #estimatePage .fields{grid-template-columns:1fr;gap:15px}

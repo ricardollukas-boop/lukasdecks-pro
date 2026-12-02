@@ -8,7 +8,7 @@
 .projects-search-wrap{position:relative;min-width:0}
 .projects-search-wrap::before{content:'⌕';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:20px;color:#64748b;pointer-events:none}
 #projectCompactSearch{width:100%;height:46px!important;margin:0!important;padding:0 14px 0 42px!important;border:1px solid #dbe3ec!important;border-radius:15px!important;background:#fff!important;font-size:15px!important;box-shadow:0 5px 16px rgba(15,31,55,.04)!important}
-.projects-result-count{white-space:nowrap;border:1px solid #dbe3ec;background:#fff;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:900;color:#475569}
+.projects-result-count{white-space:nowrap;border:1px solid #dbe3ec;background:#fff;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:700;color:#475569}
 .projects-backup-toggle{width:100%;min-height:42px;margin:0 0 12px!important;border-radius:14px!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:9px 13px!important}
 .projects-backup-card{padding:14px!important;margin-bottom:14px!important;border-radius:18px!important;box-shadow:none!important}
 .projects-backup-card.is-collapsed{display:none!important}
@@ -26,19 +26,19 @@
 .projects-premium-grid{gap:10px!important}
 .project-card.premium-project-card{padding:12px!important;border-radius:17px!important;box-shadow:none!important;border-color:#e3e9f0!important}
 .project-card-header{grid-template-columns:72px minmax(0,1fr)!important;gap:11px!important;align-items:center!important}
-.project-thumb{width:72px!important;height:72px!important;border-radius:14px!important;font-size:27px!important}
+.project-thumb{width:72px!important;height:72px!important;border-radius:14px!important;font-size:28px!important}
 .project-topline{gap:8px!important}.project-name{font-size:16px!important}.project-amount{font-size:16px!important}
-.project-details{margin-top:5px!important;font-size:11.5px!important;gap:3px 7px!important}
+.project-details{margin-top:5px!important;font-size:11px!important;gap:3px 7px!important}
 .project-address{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;-webkit-line-clamp:unset!important}
 .project-finance-premium{margin-top:10px!important;border-radius:13px!important}
 .project-finance-premium>div{padding:8px 5px!important}.project-finance-premium small{font-size:10px!important}.project-finance-premium b{font-size:13px!important}
 .project-actions-premium{margin-top:9px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
-.project-actions-premium button{min-height:38px!important;padding:6px 4px!important;border-radius:11px!important;font-size:11.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.project-actions-premium button{min-height:38px!important;padding:6px 4px!important;border-radius:11px!important;font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .project-empty-premium{padding:28px 14px!important;border-radius:15px!important}
 @media(max-width:520px){
  .projects-compact-toolbar{grid-template-columns:1fr}.projects-result-count{justify-self:start}
  #projectsPage>.projects-premium-head{align-items:flex-start!important}.projects-advanced{font-size:0!important;width:42px!important;padding:0!important;display:grid!important;place-items:center!important}.projects-advanced::first-letter{font-size:18px}
- .projects-actions-premium{grid-template-columns:repeat(3,1fr)!important}.projects-action{justify-content:center!important;text-align:center!important;flex-direction:column!important;gap:4px!important;padding:7px 4px!important}.projects-action b{font-size:11.5px!important}.projects-action-icon{width:31px!important;height:31px!important;font-size:16px!important}
+ .projects-actions-premium{grid-template-columns:repeat(3,1fr)!important}.projects-action{justify-content:center!important;text-align:center!important;flex-direction:column!important;gap:4px!important;padding:7px 4px!important}.projects-action b{font-size:11px!important}.projects-action-icon{width:31px!important;height:31px!important;font-size:16px!important}
  .project-card-header{grid-template-columns:58px minmax(0,1fr)!important}.project-thumb{width:58px!important;height:64px!important}.project-name,.project-amount{font-size:15px!important}
  .project-details span:nth-child(n+3){display:none!important}
  .project-actions-premium{grid-template-columns:repeat(2,minmax(0,1fr))!important}
