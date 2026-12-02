@@ -154,7 +154,7 @@
       question:{en:'What would you like to do now?',pt:'O que você deseja fazer agora?','pt-PT':'O que pretende fazer agora?',es:'¿Qué desea hacer ahora?',fr:'Que souhaitez-vous faire maintenant ?',it:'Cosa desideri fare ora?'},
       subtitle:{en:"Choose where you'd like to start.",pt:'Escolha uma tarefa e vá direto para ela.','pt-PT':'Escolha uma tarefa e avance diretamente.',es:'Elija una tarea y vaya directamente a ella.',fr:'Choisissez une tâche et accédez-y directement.',it:'Scegli un’attività e vai direttamente alla funzione.'},
       entry:{en:'Log hours',pt:'Registrar horas','pt-PT':'Registar horas',es:'Registrar horas',fr:'Saisir les heures',it:'Registra ore'},
-      team:{en:'Manage Team',pt:'Gerenciar equipe','pt-PT':'Gerir equipa',es:'Gestionar equipo',fr:'Gérer l’équipe',it:'Gestisci squadra'},
+      team:{en:'Manage Team',pt:'Gerenciar equipe','pt-PT':'Gerir equipe',es:'Gestionar equipo',fr:'Gérer l’équipe',it:'Gestisci squadra'},
       reports:{en:'Reports & Payroll',pt:'Relatórios e folha','pt-PT':'Relatórios e salários',es:'Informes y nómina',fr:'Rapports et paie',it:'Rapporti e paghe'},
       remember:{en:'Remember my choice',pt:'Lembrar minha escolha','pt-PT':'Memorizar a minha escolha',es:'Recordar mi elección',fr:'Mémoriser mon choix',it:'Ricorda la mia scelta'},
       rememberHint:{en:'Next time, open directly in the selected function.',pt:'Na próxima vez, abrir direto na função escolhida.','pt-PT':'Da próxima vez, abrir diretamente na função escolhida.',es:'La próxima vez, abrir directamente la función elegida.',fr:'La prochaine fois, ouvrir directement la fonction choisie.',it:'La prossima volta, apri direttamente la funzione scelta.'},
