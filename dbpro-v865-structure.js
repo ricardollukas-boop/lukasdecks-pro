@@ -85,7 +85,7 @@ function ensurePlanPanel(){
 }
 function renderTechnicalPlan(){
  var panel=ensurePlanPanel(),st=state();if(!panel||!st||!Array.isArray(st.items))return;
- var per=perimeterItems(),b=bounds(per);if(!b){panel.innerHTML='<div class="dbtp-empty">Feche o perímetro para gerar a planta técnica.</div>';return}
+ var per=perimeterItems(),b=bounds(per);if(!b){panel.innerHTML='<div class="dbtp-empty">Close the perimeter to generate the technical plan.</div>';return}
  var sc=scale(),width=(b.maxX-b.minX)/sc,depth=(b.maxY-b.minY)/sc,area=width*depth,perim=totalPerimeter(per);
  var joists=st.items.filter(function(it){return it&&it.joist}),beams=st.items.filter(function(it){return it&&it.beam&&it.autoStructure}),feet=st.items.filter(function(it){return it&&it.type==='footing'&&it.autoStructure});
  var j0=joists[0]||{},beamRows=beams.map(function(it,i){var len=Math.hypot(it.b.x-it.a.x,it.b.y-it.a.y)/sc;return '<tr><td>B'+(i+1)+'</td><td>'+((it.plies||2)+'-ply '+(it.size||'2x10')+' '+((it.beamType||'drop')==='drop'?'Drop':'Flush'))+'</td><td>'+fmtFt(len)+'</td></tr>'}).join('');

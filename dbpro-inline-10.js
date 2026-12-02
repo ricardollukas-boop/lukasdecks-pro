@@ -52,7 +52,7 @@ window.playTutorial=function(key){
       'create-invoice':[
         '<div class="tminihead">Invoice</div><div class="tbtn">+ New Invoice</div>',
         '<div class="tminihead">Select Project</div><div class="tcard">Smith Deck — $7,000</div>',
-        '<div class="tfield">Cliente Exemplo</div><div class="tfield">Projeto demonstrativo de deck</div>',
+        '<div class="tfield">Sample Customer</div><div class="tfield">Demo deck project</div>',
         '<div class="tcard">Total $7,000<br>Paid US$ 2.000 (DEMO)<br><span class="tmoney">Balance $5,000</span></div>',
         '<div class="tbtn">Generate Invoice</div><div class="trow"><div class="tfield">PDF</div><div class="tfield">Share</div></div>'
       ],
