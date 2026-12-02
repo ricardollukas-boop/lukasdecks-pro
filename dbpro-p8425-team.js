@@ -96,7 +96,7 @@
     '#dbpTeam .ava{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#eff6ff;color:#0f5fae;display:grid;place-items:center;font-weight:700;font-size:15px}',
     '#dbpTeam .ava.off{background:#f1f5f9;color:#94a3b8}',
     '#dbpTeam .tag{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#f1f5f9;color:#64748b;margin-left:6px;vertical-align:middle}',
-    '#dbpTeam .empty{border:1px dashed #cbd5e1;border-radius:12px;padding:18px 14px;text-align:center;color:#64748b;font-size:14px}',
+    '#dbpTeam .empty{background:#f8fafc;border-radius:12px;padding:14px;text-align:center;color:#64748b;font-size:14px}',
     '#dbpTeam .week{display:flex;align-items:center;gap:8px;margin:0 0 12px}',
     '#dbpTeam .week b{flex:1;text-align:center;font-size:15px;font-weight:600}',
     '#dbpTeam .week button{appearance:none;border:1px solid #e2e8f0;background:#fff;border-radius:12px;width:46px;height:46px;font-size:20px;color:#152238;cursor:pointer}',
@@ -117,12 +117,14 @@
     var selIds=hs.filter(function(h){return S.sel[h.id]}).map(function(h){return h.id});
     var hrs=mins(f.cin,f.cout,f.lunch)/60,pay=0;selIds.forEach(function(id){pay+=payOf({clockIn:f.cin,clockOut:f.cout,lunch:f.lunch},byId(hs,id))});
     var h='';
+    if(S.person)return personForm();
     h+='<div class="card"><h2>'+(S.editId?T('Edit entry','Editar lançamento','Editar registro'):T('Log hours','Registrar horas','Registrar horas'))+'</h2><p class="hint">'+T('For the crew that works with you. Pick who worked, set the times and save.','Para a equipe que trabalha com você. Escolha quem trabalhou, informe os horários e salve.','Para el equipo que trabaja contigo. Elige quién trabajó, indica los horarios y guarda.')+'</p>';
-    if(!hs.length){h+='<div class="empty">'+(nAll?T('Everyone is in a crew with a leader. The leader logs their hours.','Todos estão em equipes com líder. Quem marca as horas é o líder.','Todos están en equipos con líder. El líder registra las horas.'):T('Add your people first.','Cadastre as pessoas primeiro.','Agrega primero a las personas.'))+'</div><div style="height:12px"></div>'+(nAll?'<button class="btn soft" data-a="showAll">'+T('Log hours for them anyway','Marcar horas deles mesmo assim','Registrar sus horas de todos modos')+'</button>':'<button class="btn" data-a="goPeople">'+T('Go to Team','Ir para Equipe','Ir a Equipo')+'</button>')+'</div>';}
+    if(!hs.length){h+='<div class="empty">'+(nAll?T('Everyone is in a crew with a leader. The leader logs their hours.','Todos estão em equipes com líder. Quem marca as horas é o líder.','Todos están en equipos con líder. El líder registra las horas.'):T('No one in your crew yet. Add the first person to start logging hours.','Ainda não há ninguém na sua equipe. Adicione a primeira pessoa para começar a marcar as horas.','Aún no hay nadie en tu equipo. Agrega a la primera persona para empezar a registrar horas.'))+'</div><div style="height:12px"></div>'+(nAll?'<button class="btn soft" data-a="showAll">'+T('Log hours for them anyway','Marcar horas deles mesmo assim','Registrar sus horas de todos modos')+'</button>':'<button class="btn" data-a="newP" data-v="me">+ '+T('Add person to my crew','Adicionar pessoa à minha equipe','Agregar persona a mi equipo')+'</button><div style="height:8px"></div><button class="btn soft" data-a="goPeople">'+T('Manage crews with a leader','Administrar equipes com líder','Administrar equipos con líder')+'</button>')+'</div>';}
     else{
       h+='<label>'+T('Who worked?','Quem trabalhou?','¿Quién trabajó?')+'</label><div class="chips">';
       if(!S.editId)h+='<button class="chip ghost" data-a="selAll">'+(selIds.length===hs.length?T('Clear','Limpar','Limpiar'):T('Everyone','Todos','Todos'))+'</button>';
       hs.forEach(function(p){if(S.editId&&!S.sel[p.id])return;h+='<button class="chip'+(S.sel[p.id]?' on':'')+'" data-a="sel" data-id="'+esc(p.id)+'"'+(S.editId?' disabled':'')+'>'+esc(p.name)+'</button>'});
+      if(!S.editId)h+='<button class="chip ghost" data-a="newP" data-v="me">+ '+T('Person','Pessoa','Persona')+'</button>';
       if(!S.editId&&nLead)h+='<button class="chip ghost" data-a="showAll">'+(S.showAll?T('Only my crew','Só minha equipe','Solo mi equipo'):'+ '+nLead+' '+T('with a leader','com líder','con líder'))+'</button>';
       h+='</div>';
       h+='<div class="row2"><div><label>'+T('Date','Data','Fecha')+'</label><input type="date" data-f="date" value="'+esc(S.date)+'"></div><div><label>'+T('Job','Obra','Obra')+'</label><input type="text" list="dbpTeamJobs" data-f="project" placeholder="'+T('Job name','Nome da obra','Nombre de la obra')+'" value="'+esc(f.project)+'"><datalist id="dbpTeamJobs">'+jobs().map(function(j){return '<option value="'+esc(j)+'">'}).join('')+'</datalist></div></div>';
@@ -146,19 +148,21 @@
       '<div class="acts"><button class="btn soft sm" data-a="editE" data-id="'+esc(e.id)+'">'+T('Edit','Editar','Editar')+'</button>'+(c?'<button class="btn danger sm" data-a="delE2" data-id="'+esc(e.id)+'">'+T('Confirm delete','Confirmar exclusão','Confirmar')+'</button>':'<button class="btn soft sm" data-a="delE" data-id="'+esc(e.id)+'">'+T('Delete','Excluir','Eliminar')+'</button>')+'</div></div>'+
       '<div class="amt"><b>'+fh(hoursOf(e))+'</b><small>'+money(payOf(e,p))+'</small></div></div>';
   }
-  function vPeople(){
-    var hs=helpers().slice().sort(function(a,b){return (a.status==='inactive')-(b.status==='inactive')||String(a.name).localeCompare(String(b.name))});
-    var w=weekRange(0),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]});
-    var h='';
-    if(S.person){var p=S.person;
+  function personForm(){
+    var p=S.person,h='';
       h+='<div class="card"><h2>'+(p.id?T('Edit person','Editar pessoa','Editar persona'):T('New person','Nova pessoa','Nueva persona'))+'</h2>';
       h+='<label>'+T('Name','Nome','Nombre')+'</label><input type="text" data-p="name" value="'+esc(p.name)+'" placeholder="'+T('Full name','Nome completo','Nombre completo')+'">';
       h+='<div class="row2"><div><label>'+T('Role','Função','Función')+'</label><select data-p="role">'+[['Helper',T('Helper','Ajudante','Ayudante')],['Lead Carpenter',T('Lead Carpenter','Carpinteiro líder','Carpintero líder')],['Foreman',T('Foreman','Encarregado','Capataz')],['Subcontractor',T('Subcontractor','Subcontratado','Subcontratista')],['Other',T('Other','Outro','Otro')]].map(function(o){return '<option value="'+o[0]+'"'+(p.role===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div><label>'+T('Phone','Telefone','Teléfono')+'</label><input type="tel" data-p="phone" value="'+esc(p.phone)+'" placeholder="(000) 000-0000"></div></div>';
       h+='<div class="row2"><div><label>'+T('Paid','Pagamento','Pago')+'</label><select data-p="payType"><option value="hourly"'+(p.payType!=='daily'?' selected':'')+'>'+T('Per hour','Por hora','Por hora')+'</option><option value="daily"'+(p.payType==='daily'?' selected':'')+'>'+T('Per day','Por dia','Por día')+'</option></select></div><div><label>'+T('Rate ($)','Valor ($)','Tarifa ($)')+'</label><input type="number" inputmode="decimal" min="0" step="0.5" data-p="rate" value="'+esc(p.rate)+'" placeholder="0"></div></div>';
       h+='<label>'+T('Who logs this person’s hours?','Quem marca as horas desta pessoa?','¿Quién registra las horas de esta persona?')+'</label><select data-p="logBy"><option value="me"'+(p.logBy!=='leader'?' selected':'')+'>'+T('I do (works with me)','Eu (trabalha comigo)','Yo (trabaja conmigo)')+'</option><option value="leader"'+(p.logBy==='leader'?' selected':'')+'>'+T('A crew leader (I am not on site)','O líder da equipe (não estou na obra)','El líder del equipo (no estoy en la obra)')+'</option></select>';
       h+='<div style="height:14px"></div><button class="btn orange" data-a="saveP">'+T('Save person','Salvar pessoa','Guardar persona')+'</button><div style="height:8px"></div><button class="btn soft" data-a="cancelP">'+T('Cancel','Cancelar','Cancelar')+'</button></div>';
-      return h;
-    }
+    return h;
+  }
+  function vPeople(){
+    var hs=helpers().slice().sort(function(a,b){return (a.status==='inactive')-(b.status==='inactive')||String(a.name).localeCompare(String(b.name))});
+    var w=weekRange(0),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]});
+    var h='';
+    if(S.person)return personForm();
     function rowP(p){
       var mine=es.filter(function(e){return String(e.helperId)===String(p.id)}),hh=mine.reduce(function(n,e){return n+hoursOf(e)},0),pp=mine.reduce(function(n,e){return n+payOf(e,p)},0),off=p.status==='inactive',c=S.confirm==='p:'+p.id;
       return '<div class="item"><div class="ava'+(off?' off':'')+'">'+esc(String(p.name||'?').trim().charAt(0).toUpperCase())+'</div><div class="main"><b>'+esc(p.name)+(off?'<span class="tag">'+T('inactive','inativo','inactivo')+'</span>':'')+'</b><small>'+money(p.rate)+(p.payType==='daily'?T('/day','/dia','/día'):T('/hour','/hora','/hora'))+(p.phone?' · '+esc(p.phone):'')+'</small>'+
@@ -260,7 +264,7 @@
       case 'saveP':p=S.person;if(!String(p.name||'').trim())return toast(T('Enter the name.','Informe o nome.','Indica el nombre.'),'warn');
         hs=helpers();var ex=p.id?byId(hs,p.id):null;
         if(ex){ex.name=String(p.name).trim();ex.role=p.role;ex.phone=p.phone;ex.payType=p.payType;ex.rate=Number(p.rate)||0;ex.logBy=p.logBy==='leader'?'leader':'me'}
-        else hs.push({id:uid(),name:String(p.name).trim(),role:p.role,phone:p.phone||'',email:'',payType:p.payType,rate:Number(p.rate)||0,schedule:'weekly',status:'active',logBy:p.logBy==='leader'?'leader':'me'});
+        else{var nid=uid();if(S.tab==='today'&&p.logBy!=='leader')S.sel[nid]=true;hs.push({id:nid,name:String(p.name).trim(),role:p.role,phone:p.phone||'',email:'',payType:p.payType,rate:Number(p.rate)||0,schedule:'weekly',status:'active',logBy:p.logBy==='leader'?'leader':'me'})}
         save(HK,hs);S.person=null;legacy();toast(T('Person saved','Pessoa salva','Persona guardada'));render();break;
       case 'togP':hs=helpers();p=byId(hs,id);if(p){p.status=p.status==='inactive'?'active':'inactive';save(HK,hs);delete S.sel[id];legacy();render()}break;
       case 'delP':S.confirm='p:'+id;render();break;
