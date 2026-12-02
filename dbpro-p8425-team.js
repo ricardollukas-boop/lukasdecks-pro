@@ -6,7 +6,7 @@
 (function(){
   'use strict';
   var HK='dbproCrewHelpersV1',EK='dbproCrewEntriesV1',CK='dbproTeamV2Crews',TABK='dbproTeamV3Tab',MINE='mine';
-  var S={tab:'mine',date:ymd(new Date()),sel:{},editId:null,person:null,crewForm:null,logCrew:null,showLink:false,period:'week',off:0,open:{},confirm:null,day:ymd(new Date()),form:{project:'',ih:'7',im:'00',ia:'AM',oh:'3',om:'30',oa:'PM',lunch:'30',notes:''},out:{},exc:{},excOpen:null};
+  var S={tab:'mine',date:ymd(new Date()),sel:{},editId:null,person:null,crewForm:null,logCrew:null,showLink:false,period:'week',off:0,open:{},confirm:null,day:ymd(new Date()),form:{project:'',ih:'7',im:'00',ia:'AM',oh:'3',om:'30',oa:'PM',lunch:'30',notes:''},out:{},exc:{},excOpen:null,linkOpen:null,busy:false,inbox:{rows:[],at:0,loading:false,auth:true}};
   function lang(){try{return window.__dbproLangChoice?window.__dbproLangChoice():'en'}catch(_){return 'en'}}
   function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
   function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}}
@@ -87,6 +87,7 @@
     '#dbpTeam input:focus,#dbpTeam select:focus{outline:2px solid #1677d2;outline-offset:1px;border-color:#1677d2}',
     '#dbpTeam .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
     '#dbpTeam input.big{font-size:26px;font-weight:700;text-align:center;min-height:60px}',
+    '#dbpTeam .linkbox{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}','#dbpTeam .linkbox .url{font-size:13px;color:#334155;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:10px 0;word-break:break-all;user-select:all}','#dbpTeam .warnp{font-size:14px;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px;margin:10px 0}','#dbpTeam .notice{font-size:15px;font-weight:700;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px;margin-bottom:14px}','#dbpTeam .subbox{border:1px solid #fdba74;background:#fff7ed;border-radius:14px;padding:12px;margin-top:12px}','#dbpTeam .subbox .subh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}','#dbpTeam .subbox .subh b{font-size:15px;color:#0f172a}','#dbpTeam .subbox small{display:block;font-size:13px;color:#475569;margin-top:4px}','#dbpTeam .subbox small.note{font-style:italic}','#dbpTeam .subw{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid #fed7aa;margin-top:8px}','#dbpTeam .subw b{font-size:15px;color:#0f172a}','#dbpTeam .subw i{font-style:normal;font-weight:700;color:#0f172a;grid-row:1/3;grid-column:2;align-self:center}','#dbpTeam .subw span{font-size:13px;color:#475569}',
     '#dbpTeam .std{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:16px;padding:14px;margin-top:16px}','#dbpTeam .std h3,#dbpTeam .today h3{margin:0;font-size:17px;font-weight:700;color:#0f172a}','#dbpTeam .std .hint{margin:4px 0 0}','#dbpTeam .today{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:20px 0 8px}','#dbpTeam .today small{font-size:12px;color:#64748b;text-align:right;max-width:55%}','#dbpTeam .wk{display:flex;align-items:center;gap:12px;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:8px;background:#fff}','#dbpTeam .wk .main{flex:1;min-width:0}','#dbpTeam .wk .main b{display:block;font-size:16px;color:#0f172a}','#dbpTeam .wk .main small{font-size:13px;font-weight:600;color:#15803d}','#dbpTeam .wk.off .main small{color:#64748b}','#dbpTeam .wk.exc .main small{color:#c2410c}','#dbpTeam .wk.off{background:#f8fafc}','#dbpTeam .wk.off .main b{color:#64748b}','#dbpTeam .ck{flex:none;width:34px;height:34px;border-radius:9px;border:2px solid #94a3b8;background:#fff;color:#fff;font-size:20px;font-weight:700;line-height:1;padding:0}','#dbpTeam .ck.on{background:#1976d2;border-color:#1976d2}','#dbpTeam .ck:disabled{background:#15803d;border-color:#15803d;opacity:.8}','#dbpTeam .wk .btn.sm{width:auto;flex:none}','#dbpTeam .excbox{border:1px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:4px 12px 12px;margin-top:6px}',
     '#dbpTeam .trow{display:grid;grid-template-columns:1fr auto 1fr 72px;gap:8px;align-items:center}','#dbpTeam .trow i{font-style:normal;font-size:26px;font-weight:700;color:#475569}','#dbpTeam .ampm{min-height:60px;border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-size:18px;font-weight:700}',
     '#dbpTeam .stepper{display:grid;grid-template-columns:54px 54px 1fr 54px 54px;gap:6px;align-items:stretch}',
@@ -222,6 +223,75 @@
     return h;
   }
   /* ---------- tab: other crews ---------- */
+  /* ---------- leader link + inbox (DB Pro Crew app) ---------- */
+  var IMPK='dbproTeamV2Imported';
+  function sbc(){return window.DBP_SUPABASE_CLIENT||null}
+  function crewUrl(tok){var b=String(window.DBPRO_CREW_APP_URL||'https://db-pro-crew.netlify.app/');return b+(b.indexOf('?')<0?'?':'&')+'crew_invite='+encodeURIComponent(tok)}
+  function sigOf(cid){return activeIn(cid).map(function(p){return p.id+'|'+p.name}).sort().join('~')}
+  function rpc(name,args){var c=sbc();if(!c)return Promise.reject(new Error('offline'));return c.rpc(name,args||{}).then(function(r){if(r&&r.error)throw r.error;return r?r.data:null})}
+  function rpcErr(e){var m=String(e&&(e.message||e)||'');if(/auth|jwt|session|required/i.test(m))return T('Sign in to your account to use the leader link.','Entre na sua conta para usar o link do líder.','Inicia sesión en tu cuenta para usar el enlace del líder.');return T('Could not reach the server. Check the internet and try again.','Não foi possível falar com o servidor. Verifique a internet e tente de novo.','No se pudo conectar con el servidor. Revisa internet e inténtalo de nuevo.')}
+  function setLink(cid,link){var cs=crews(),c=byId(cs,cid);if(!c)return;if(link)c.link=link;else delete c.link;save(CK,cs)}
+  function createLink(cid){
+    var c=byId(crews(),cid),ps=activeIn(cid);if(!c||S.busy)return;
+    if(!ps.length)return toast(T('Add the crew people first.','Adicione as pessoas da equipe primeiro.','Agrega primero a las personas del equipo.'),'warn');
+    var lead=ps.filter(function(p){return p.isLeader})[0],tok=uid().replace(/-/g,'');
+    S.busy=true;render();
+    rpc('dbpro_create_crew_team',{p_name:c.name,p_leader_name:lead?lead.name:'',p_leader_phone:lead?(lead.phone||''):'',p_invite_token:tok,p_members:ps.map(function(p){return {helper_id:String(p.id),helper_name:p.name}})})
+      .then(function(id){setLink(cid,{teamId:id,token:tok,sig:sigOf(cid)});S.linkOpen=cid;toast(T('Leader link created','Link do líder criado','Enlace del líder creado'))})
+      .catch(function(e){toast(rpcErr(e),'warn')}).then(function(){S.busy=false;render()});
+  }
+  function revokeLink(cid,then){
+    var c=byId(crews(),cid);if(!c||!c.link||S.busy)return;S.busy=true;render();
+    rpc('dbpro_revoke_crew_team',{p_team_id:c.link.teamId}).then(function(){setLink(cid,null);S.busy=false;if(then)then();else{toast(T('Link turned off','Link desativado','Enlace desactivado'));render()}})
+      .catch(function(e){S.busy=false;toast(rpcErr(e),'warn');render()});
+  }
+  function copyLink(cid){var c=byId(crews(),cid);if(!c||!c.link)return;var u=crewUrl(c.link.token),ok=function(){toast(T('Link copied','Link copiado','Enlace copiado'))};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(u).then(ok,function(){fallbackCopy(u,ok)})}catch(_){}fallbackCopy(u,ok)}
+  function fallbackCopy(u,ok){try{var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok()}catch(_){}}
+  function shareLink(cid){var c=byId(crews(),cid);if(!c||!c.link)return;var u=crewUrl(c.link.token),txt=T('Open this link to log the crew hours in DB Pro Crew:','Abra este link para marcar as horas da equipe no DB Pro Crew:','Abre este enlace para registrar las horas del equipo en DB Pro Crew:');
+    if(navigator.share){navigator.share({title:c.name,text:txt,url:u}).catch(function(){})}else copyLink(cid)}
+  function importedSet(){var m={};load(IMPK).forEach(function(x){m[String(x)]=1});entries().forEach(function(e){if(e.cloudSubmissionId)m[String(e.cloudSubmissionId)]=1});return m}
+  function pendingRows(){var imp=importedSet();return (S.inbox.rows||[]).filter(function(r){return r&&r.id&&!r.imported_at&&String(r.review_status||'pending')==='pending'&&!imp[String(r.id)]})}
+  function rowCrew(r){var all=helpers(),cnt={},best=null;(r.workers||[]).forEach(function(w){var p=byId(all,w.helper_id);if(p&&p.crewId&&p.crewId!==MINE){cnt[p.crewId]=(cnt[p.crewId]||0)+1;if(!best||cnt[p.crewId]>cnt[best])best=p.crewId}});
+    if(!best){var c=crews().filter(function(x){return String(x.name||'').trim().toLowerCase()===String(r.team_name||'').trim().toLowerCase()})[0];if(c)best=c.id}return best}
+  function loadInbox(force){
+    if(S.inbox.loading||!sbc())return;if(!force&&Date.now()-S.inbox.at<60000)return;
+    S.inbox.loading=true;S.inbox.at=Date.now();
+    rpc('dbpro_list_crew_messages_v416').then(function(d){if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d=[]}}S.inbox.rows=Array.isArray(d)?d:[];S.inbox.auth=true})
+      .catch(function(e){if(/auth|jwt|session|required/i.test(String(e&&e.message||'')))S.inbox.auth=false})
+      .then(function(){S.inbox.loading=false;if(S.tab==='others'&&!S.person&&!S.crewForm&&!S.logCrew)render()});
+  }
+  function markImported(id){var l=load(IMPK);if(l.indexOf(String(id))<0){l.push(String(id));save(IMPK,l.slice(-500))}}
+  function approveSub(id){
+    var r=(S.inbox.rows||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!r||S.busy)return;
+    var all=helpers(),cid=rowCrew(r),es=entries(),n=0,miss=0;
+    if(!es.some(function(e){return String(e.cloudSubmissionId)===String(id)})){
+      (r.workers||[]).forEach(function(w){var p=byId(all,w.helper_id)||(cid?crewPeople(cid,all).filter(function(x){return String(x.name).trim().toLowerCase()===String(w.helper_name||'').trim().toLowerCase()})[0]:null);
+        if(!p||!w.clock_in||!w.clock_out){miss++;return}
+        es.push({id:uid(),helperId:p.id,date:String(r.work_date).slice(0,10),project:r.project||'',clockIn:String(w.clock_in).slice(0,5),clockOut:String(w.clock_out).slice(0,5),lunch:Number(w.lunch_minutes)||0,notes:[r.notes,w.notes].filter(Boolean).join(' — '),source:'crew-link',cloudSubmissionId:String(id)});n++});
+      if(n)save(EK,es)}
+    markImported(id);S.busy=true;
+    toast(n?T('Approved: hours saved for '+n+' people','Aprovado: horas salvas para '+n+' pessoa(s)','Aprobado: horas guardadas para '+n+' persona(s)')+(miss?' · '+miss+' '+T('not found','não encontrada(s)','no encontrada(s)'):''):T('Nobody in this submission is in your crews.','Ninguém deste envio está nas suas equipes.','Nadie de este envío está en tus equipos.'),n?undefined:'warn');
+    legacy();render();
+    rpc('dbpro_review_crew_submission_v322',{p_submission_id:id,p_status:'approved',p_note:''}).then(function(){return rpc('dbpro_mark_crew_submission_imported',{p_submission_id:id})}).catch(function(){}).then(function(){S.busy=false;loadInbox(true)});
+  }
+  function rejectSub(id){if(S.busy)return;S.busy=true;render();
+    rpc('dbpro_review_crew_submission_v322',{p_submission_id:id,p_status:'rejected',p_note:''}).then(function(){markImported(id);toast(T('Submission rejected','Envio recusado','Envío rechazado'))}).catch(function(e){toast(rpcErr(e),'warn')}).then(function(){S.busy=false;S.confirm=null;render();loadInbox(true)})}
+  function subBox(r){
+    var all=helpers(),tot=0,cf=S.confirm==='s:'+r.id;
+    var rows=(r.workers||[]).map(function(w){var mn=mins(w.clock_in,w.clock_out,w.lunch_minutes);tot+=mn;return '<div class="subw"><b>'+esc(w.helper_name||'')+'</b><span>'+esc(ft(w.clock_in)+' – '+ft(w.clock_out)+(Number(w.lunch_minutes)?' · '+T('lunch','almoço','almuerzo')+' '+Number(w.lunch_minutes)+' min':''))+'</span><i>'+fh(mn/60)+'</i></div>'}).join('');
+    return '<div class="subbox"><div class="subh"><span class="tag lead">'+T('sent by leader','enviado pelo líder','enviado por el líder')+'</span><b>'+esc(fdate(String(r.work_date).slice(0,10),true))+'</b></div><small>'+esc(r.project||T('No job','Sem obra','Sin obra'))+' · '+(r.workers||[]).length+' '+T('people','pessoas','personas')+' · '+fh(tot/60)+'</small>'+(r.notes?'<small class="note">'+esc(r.notes)+'</small>':'')+rows+
+      '<div class="row2" style="margin-top:10px"><button class="btn orange" data-a="subOk" data-id="'+esc(r.id)+'"'+(S.busy?' disabled':'')+'>'+T('Approve','Aprovar','Aprobar')+'</button>'+(cf?'<button class="btn danger" data-a="subNo2" data-id="'+esc(r.id)+'">'+T('Confirm reject','Confirmar recusa','Confirmar rechazo')+'</button>':'<button class="btn soft" data-a="subNo" data-id="'+esc(r.id)+'">'+T('Reject','Recusar','Rechazar')+'</button>')+'</div></div>';
+  }
+  function linkBlock(c){
+    var h='<div class="linkbox">',open=S.linkOpen===c.id;
+    if(!c.link){h+='<button class="btn soft" data-a="mkLink" data-id="'+esc(c.id)+'"'+(S.busy?' disabled':'')+'>'+T('Create leader link','Criar link do líder','Crear enlace del líder')+'</button><p class="hint" style="margin:8px 0 0">'+T('The leader opens the link in the DB Pro Crew app and sends the crew hours for you to approve.','O líder abre o link no app DB Pro Crew e envia as horas da equipe para você aprovar.','El líder abre el enlace en la app DB Pro Crew y envía las horas del equipo para que las apruebes.')+'</p>'}
+    else{var changed=c.link.sig!==sigOf(c.id),cf=S.confirm==='l:'+c.id;
+      h+='<button class="btn soft" data-a="tgLink" data-id="'+esc(c.id)+'">'+T('Leader link','Link do líder','Enlace del líder')+' · '+T('active','ativo','activo')+' '+(open?'▴':'▾')+'</button>';
+      if(changed)h+='<p class="warnp">'+T('The crew people changed. Create a new link and send it to the leader again.','As pessoas da equipe mudaram. Gere um novo link e envie de novo ao líder.','Las personas del equipo cambiaron. Genera un nuevo enlace y envíalo otra vez al líder.')+'</p><button class="btn" data-a="reLink" data-id="'+esc(c.id)+'"'+(S.busy?' disabled':'')+'>'+T('Create new link','Gerar novo link','Generar nuevo enlace')+'</button>';
+      if(open)h+='<div class="url">'+esc(crewUrl(c.link.token))+'</div><div class="row2"><button class="btn" data-a="cpLink" data-id="'+esc(c.id)+'">'+T('Copy','Copiar','Copiar')+'</button><button class="btn orange" data-a="shLink" data-id="'+esc(c.id)+'">'+T('Share','Compartilhar','Compartir')+'</button></div><div style="height:8px"></div>'+(cf?'<button class="btn danger" data-a="offLink2" data-id="'+esc(c.id)+'">'+T('Confirm: turn off this link','Confirmar: desativar este link','Confirmar: desactivar este enlace')+'</button>':'<button class="btn soft" data-a="offLink" data-id="'+esc(c.id)+'">'+T('Turn off link','Desativar link','Desactivar enlace')+'</button>')}
+    return h+'</div>';
+  }
   function vOthers(){
     if(S.person)return personForm();
     var h='';
@@ -230,8 +300,11 @@
     }
     if(S.logCrew&&byId(crews(),S.logCrew))return logCard(S.logCrew);
     var cs=crews(),all=helpers(),w=weekRange(0),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]});
+    loadInbox(false);var pend=pendingRows(),byCrew={},orphan=[];pend.forEach(function(r){var k=rowCrew(r);if(k&&byId(cs,k))(byCrew[k]=byCrew[k]||[]).push(r);else orphan.push(r)});
     h+='<p class="intro">'+T('Crews you send to jobs when you are not on site. The leader logs the hours, or you type them in.','Equipes que você manda para trabalhos em que não está na obra. O líder marca as horas, ou você mesmo lança.','Equipos que envías a trabajos donde no estás en la obra. El líder registra las horas, o las ingresas tú.')+'</p>';
     h+='<button class="btn" data-a="newC">+ '+T('New crew','Nova equipe','Nuevo equipo')+'</button><div style="height:14px"></div>';
+    if(pend.length)h+='<div class="notice">'+pend.length+' '+T('submission(s) from leaders waiting for your approval','envio(s) de líder aguardando sua aprovação','envío(s) de líder esperando tu aprobación')+'</div>';
+    if(orphan.length){h+='<div class="card"><h2>'+T('Received from other links','Recebidos de outros links','Recibidos de otros enlaces')+'</h2>';orphan.forEach(function(r){h+='<p class="hint">'+esc(r.team_name||'')+'</p>'+subBox(r)});h+='</div>'}
     if(!cs.length)h+='<div class="card"><div class="empty">'+T('No other crews yet.','Nenhuma outra equipe ainda.','Aún no hay otros equipos.')+'</div></div>';
     cs.forEach(function(c){
       var ps=crewPeople(c.id,all).sort(function(a,b){return (b.isLeader?1:0)-(a.isLeader?1:0)||String(a.name).localeCompare(String(b.name))}),cc=S.confirm==='c:'+c.id;
@@ -239,10 +312,12 @@
       h+='<div class="card"><div class="crewhead"><h2>'+esc(c.name)+'</h2><div class="tot">'+T('this week','esta semana','esta semana')+'<b>'+fh(th)+'</b></div></div><p class="hint">'+(c.job?esc(c.job)+' · ':'')+ps.length+' '+T('people','pessoas','personas')+'</p>';
       h+='<div class="row2"><button class="btn orange" data-a="openLog" data-id="'+esc(c.id)+'">'+T('Log hours','Marcar horas','Registrar horas')+'</button><button class="btn soft" data-a="newP" data-v="'+esc(c.id)+'">+ '+T('Person','Pessoa','Persona')+'</button></div><div style="height:6px"></div>';
       ps.forEach(function(p,i){h+=personRow(p,es,i===0)});
+      (byCrew[c.id]||[]).forEach(function(r){h+=subBox(r)});
+      h+=linkBlock(c);
       h+='<div class="acts" style="margin-top:12px"><button class="btn soft sm" data-a="editC" data-id="'+esc(c.id)+'">'+T('Edit crew','Editar equipe','Editar equipo')+'</button>'+(cc?'<button class="btn danger sm" data-a="delC2" data-id="'+esc(c.id)+'">'+T('Confirm: delete crew and its people','Confirmar: excluir equipe e pessoas','Confirmar: eliminar equipo y personas')+'</button>':'<button class="btn soft sm" data-a="delC" data-id="'+esc(c.id)+'">'+T('Delete crew','Excluir equipe','Eliminar equipo')+'</button>')+'</div></div>';
     });
-    h+='<button class="btn soft" data-a="toggleLink">'+T('Leader link (optional)','Link para o líder marcar as horas (opcional)','Enlace para el líder (opcional)')+' '+(S.showLink?'▴':'▾')+'</button>';
-    if(S.showLink)h+='<p class="intro" style="margin-top:12px">'+T('The leader opens a link on his phone and sends the hours. Create the link below with “+ New crew”, choose the leader and send it. What he sends arrives in the inbox underneath for you to approve.','O líder abre um link no celular dele e envia as horas. Crie o link abaixo em “+ Nova equipe”, escolha o líder e envie. O que ele mandar chega na caixa de entrada logo depois, para você aprovar.','El líder abre un enlace en su teléfono y envía las horas. Crea el enlace abajo en “+ Nuevo equipo”, elige al líder y envíalo. Lo que envíe llega a la bandeja de abajo para que lo apruebes.')+'</p>';
+    h+='<button class="btn soft" data-a="inboxRefresh">'+(S.inbox.loading?T('Checking…','Verificando…','Verificando…'):T('Check for hours sent by leaders','Verificar horas enviadas pelos líderes','Verificar horas enviadas por los líderes'))+'</button>';
+    if(!S.inbox.auth)h+='<p class="hint" style="margin-top:8px">'+T('Sign in to your account to receive the hours sent by leaders.','Entre na sua conta para receber as horas enviadas pelos líderes.','Inicia sesión para recibir las horas enviadas por los líderes.')+'</p>';
     return h;
   }
   /* ---------- tab: information ---------- */
@@ -343,6 +418,17 @@
       case 'sel':S.sel[id]=!S.sel[id];render();break;
       case 'selAll':hs=activeIn(v);var allOn=hs.length&&hs.every(function(h){return S.sel[h.id]});S.sel={};if(!allOn)hs.forEach(function(h){S.sel[h.id]=true});render();break;
       case 'step':var k=el.getAttribute('data-k'),pp=String(S.form[k]||'07:00').split(':').map(Number),mm=((pp[0]||0)*60+(pp[1]||0)+Number(v)+1440)%1440;mm=Math.round(mm/15)*15%1440;S.form[k]=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');render();break;
+      case 'mkLink':createLink(id);break;
+      case 'tgLink':S.linkOpen=S.linkOpen===id?null:id;S.confirm=null;render();break;
+      case 'cpLink':copyLink(id);break;
+      case 'shLink':shareLink(id);break;
+      case 'offLink':S.confirm='l:'+id;render();break;
+      case 'offLink2':S.confirm=null;revokeLink(id);break;
+      case 'reLink':revokeLink(id,function(){createLink(id)});break;
+      case 'subOk':approveSub(id);break;
+      case 'subNo':S.confirm='s:'+id;render();break;
+      case 'subNo2':rejectSub(id);break;
+      case 'inboxRefresh':loadInbox(true);render();break;
       case 'ampm':S.form[v]=S.form[v]==='AM'?'PM':'AM';render();break;
       case 'xampm':if(S.exc[id]){S.exc[id][v]=S.exc[id][v]==='AM'?'PM':'AM';render()}break;
       case 'tog':S.out[id]=!S.out[id];if(S.out[id]&&S.excOpen===id)S.excOpen=null;render();break;
@@ -375,7 +461,7 @@
         cs=crews();var ec=c.id?byId(cs,c.id):null;if(ec){ec.name=String(c.name).trim();ec.job=String(c.job||'').trim()}else cs.push({id:uid(),name:String(c.name).trim(),job:String(c.job||'').trim()});
         save(CK,cs);S.crewForm=null;toast(T('Crew saved','Equipe salva','Equipo guardado'));render();break;
       case 'delC':S.confirm='c:'+id;render();break;
-      case 'delC2':save(CK,crews().filter(function(x){return String(x.id)!==String(id)}));save(HK,load(HK).filter(function(x){return x.crewId!==id}));S.confirm=null;legacy();toast(T('Crew deleted. Past hours are kept.','Equipe excluída. As horas já marcadas foram mantidas.','Equipo eliminado. Las horas registradas se mantienen.'));render();break;
+      case 'delC2':c=byId(crews(),id);if(c&&c.link){rpc('dbpro_revoke_crew_team',{p_team_id:c.link.teamId}).catch(function(){})}save(CK,crews().filter(function(x){return String(x.id)!==String(id)}));save(HK,load(HK).filter(function(x){return x.crewId!==id}));S.confirm=null;legacy();toast(T('Crew deleted. Past hours are kept.','Equipe excluída. As horas já marcadas foram mantidas.','Equipo eliminado. Las horas registradas se mantienen.'));render();break;
       case 'wkPrev':S.off--;S.open={};render();break;
       case 'wkNext':if(S.off<0){S.off++;S.open={};render()}break;
       case 'period':S.period=v;S.off=0;S.open={};try{localStorage.setItem('dbproTeamV2Period',v)}catch(_){}render();break;
