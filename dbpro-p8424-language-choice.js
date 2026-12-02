@@ -46,6 +46,7 @@
       '#dbpLangModal .opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:#d97706;font-weight:800}' +
       '.dbp-ln::after{content:attr(data-n)}' +
       '#dbpLangFlagBtn{all:unset!important;box-sizing:border-box!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;gap:6px!important;height:40px!important;padding:0 12px!important;margin-right:10px!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;font:700 13px/1 system-ui,-apple-system,sans-serif!important;vertical-align:middle!important}#dbpLangFlagBtn .dbp-ln{font-size:18px}#dbpLangFlagBtn .dbp-code{font-size:12px;letter-spacing:.04em}' +
+      '#moreMenu .dbpro-more-header{display:none!important}' +
       '#dbpLangModal .close{all:unset;cursor:pointer;display:block;text-align:center;width:100%;padding:10px;margin-top:4px;color:#64748b;font:600 14px system-ui,-apple-system,sans-serif}';
     document.head.appendChild(st);
   }
