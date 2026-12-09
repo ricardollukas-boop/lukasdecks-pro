@@ -6,19 +6,19 @@
   function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var TOUR={
-    dashboardPage:function(){var t=window.DBPRO_DASHBOARD_TOUR_V1087;return !!(t&&t.start&&(t.start(),true))},
+    
     estimatePage:function(){var t=window.DBPRO_ESTIMATE_OUTLINE_V1111;return !!(t&&t.start&&(t.start(),true))},
     deckprofitPage:function(){var t=window.DBPRO_PROFIT_TOUR_P69;if(!t)return false;if(t.start){t.start();return true}if(t.openWelcome){t.openWelcome();return true}return false}
   };
-  function hasTour(id){if(id==='dashboardPage')return !!window.DBPRO_DASHBOARD_TOUR_V1087;if(id==='estimatePage')return !!window.DBPRO_ESTIMATE_OUTLINE_V1111;if(id==='deckprofitPage')return !!window.DBPRO_PROFIT_TOUR_P69;return false}
+  function hasTour(id){if(id==='estimatePage')return !!window.DBPRO_ESTIMATE_OUTLINE_V1111;if(id==='deckprofitPage')return !!window.DBPRO_PROFIT_TOUR_P69;return false}
   /* [title, what it is, steps[]] each as [en,pt,es] */
   var H={
-    dashboardPage:[['Dashboard','Painel','Panel'],
-      ['The overview of your business: active jobs, amount sold, open balances and what needs attention.','O resumo do seu negócio: obras ativas, valor vendido, saldos em aberto e o que precisa de atenção.','El resumen de tu negocio: obras activas, monto vendido, saldos pendientes y lo que necesita atención.'],
-      [['Tap a card to open the details behind that number.','Toque em um cartão para abrir os detalhes daquele número.','Toca una tarjeta para abrir los detalles de ese número.'],
-       ['Use “Project status” to see jobs by stage.','Use "Status dos projetos" para ver as obras por etapa.','Usa "Estado de los proyectos" para ver las obras por etapa.'],
-       ['“Quick access” holds your favorite tools.','"Acesso rápido" guarda suas ferramentas favoritas.','"Acceso rápido" guarda tus herramientas favoritas.'],
-       ['“Continue working” reopens your latest project.','"Continuar trabalhando" reabre seu projeto mais recente.','"Continuar trabajando" reabre tu proyecto más reciente.']]],
+    dashboardPage:[['Home','Início','Inicio'],
+      ['Where every task starts. Pick what you want to do and the app takes you there.','Onde toda tarefa começa. Escolha o que quer fazer e o app leva você até lá.','Donde empieza cada tarea. Elige qué quieres hacer y la app te lleva.'],
+      [['“New estimate” prices a deck step by step.','"Novo orçamento" calcula o preço de um deck passo a passo.','"Nuevo presupuesto" calcula el precio de un deck paso a paso.'],
+       ['Drawing, stairs, invoice and team hours each open on their own.','Desenho, escadas, fatura e horas da equipe abrem cada um separado.','Dibujo, escaleras, factura y horas del equipo se abren por separado.'],
+       ['The bar at the bottom is always there: Home, Projects, Tools, Team and More.','A barra de baixo está sempre lá: Início, Projetos, Ferramentas, Equipe e Mais.','La barra de abajo siempre está: Inicio, Proyectos, Herramientas, Equipo y Más.'],
+       ['“More” lists everything else, grouped by subject.','"Mais" lista todo o resto, agrupado por assunto.','"Más" lista todo lo demás, agrupado por tema.']]],
     estimatePage:[['New estimate','Novo orçamento','Nuevo presupuesto'],
       ['Build the price of a job step by step and save it as a project.','Monte o preço de uma obra passo a passo e salve como projeto.','Arma el precio de una obra paso a paso y guárdalo como proyecto.'],
       [['Fill in the client and the job details.','Preencha o cliente e os dados da obra.','Completa el cliente y los datos de la obra.'],

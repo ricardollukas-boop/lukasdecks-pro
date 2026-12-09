@@ -1,0 +1,129 @@
+/* DB Pro P84.27.00 — Simple navigation: bottom bar, task-first Home, organized More menu, one visual standard. */
+:root{
+  --dbp-ink:#0f1b2d;--dbp-ink2:#475569;--dbp-ink3:#64748b;--dbp-line:#e2e8f0;--dbp-bg:#f1f5f9;--dbp-card:#fff;
+  --dbp-navy:#16243a;--dbp-brand:#e07800;--dbp-brand-ink:#b45f00;--dbp-brand-soft:#fff4e5;
+  --dbp-radius:16px;--dbp-bar-h:62px;
+}
+
+/* ---- the old top tab strip gives way to the bottom bar (kept in the page: other code still reads it) ---- */
+html.dbp27 body #dbproMainNav{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;border:0!important;pointer-events:none!important}
+html.dbp27 body header #appVersionBadge{display:none!important}
+html.dbp27 body:not(.dbpro-drawing-open) #dbproGlobalHome{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html.dbp27:not(.dbp27-drawing) body{padding-bottom:calc(var(--dbp-bar-h) + 28px + env(safe-area-inset-bottom,0px))!important}
+
+/* ---- bottom bar ---- */
+html body #dbp27Bar{position:fixed!important;top:auto!important;left:0;right:0;bottom:0!important;z-index:400;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--dbp-bar-h) + env(safe-area-inset-bottom,0px));padding:0 4px env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--dbp-line);box-shadow:0 -6px 20px rgba(15,27,45,.06);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#dbp27Bar button{appearance:none;border:0;background:none;margin:0;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--dbp-ink3);font-size:11.5px!important;font-weight:600!important;line-height:1.1!important;font-family:inherit;letter-spacing:.01em;min-height:0!important;height:auto!important;width:auto!important;text-transform:none!important;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent;box-shadow:none;border-radius:12px}
+#dbp27Bar button .i{display:grid;place-items:center;width:52px;height:28px;border-radius:14px;transition:background-color .15s ease}
+#dbp27Bar button svg{width:23px;height:23px;display:block}
+#dbp27Bar button .t{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dbp27Bar button.on{color:var(--dbp-brand-ink)}
+#dbp27Bar button.on .i{background:var(--dbp-brand-soft)}
+#dbp27Bar button:focus-visible{outline:2px solid #1d6fd8;outline-offset:-3px}
+html.dbp27-drawing body #dbp27Bar,html.dbp27-typing body #dbp27Bar,html body.trial-locked #dbp27Bar{display:none!important}
+@media (min-width:900px){html body #dbp27Bar{left:50%!important;right:auto!important;transform:translateX(-50%);width:560px;bottom:14px!important;border:1px solid var(--dbp-line);border-radius:20px;height:var(--dbp-bar-h);padding-bottom:0}}
+@media (max-width:430px){html body #dbp27Bar{padding-left:0;padding-right:0}html body #dbp27Bar button{font-size:10.5px!important;letter-spacing:0;padding-left:0;padding-right:0}}
+
+/* ---- Home ---- */
+#dbp27Home{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--dbp-ink);margin:0 0 6px;display:grid;gap:12px}
+#dbp27Home .dbp27-hello{padding:2px 2px 0;padding-right:56px}
+#dbp27Home .dbp27-hello h1,#dbp27Sheet h1{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--dbp-ink)}
+#dbp27Home .dbp27-hello p{margin:6px 0 0;font-size:14.5px;line-height:1.4;color:var(--dbp-ink2)}
+#dbp27Home button,#dbp27Sheet button{appearance:none;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:0}
+#dbp27Home svg,#dbp27Sheet svg{display:block}
+
+#dbp27Home .dbp27-primary{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:var(--dbp-radius);background:var(--dbp-navy);color:#fff;box-shadow:0 10px 24px rgba(15,27,45,.18)}
+#dbp27Home .dbp27-primary .i{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--dbp-brand);color:#fff}
+#dbp27Home .dbp27-primary .i svg{width:26px;height:26px}
+#dbp27Home .dbp27-primary .c{flex:1;min-width:0;display:grid;gap:3px}
+#dbp27Home .dbp27-primary strong{font-size:18px;font-weight:800;letter-spacing:-.01em;color:#fff}
+#dbp27Home .dbp27-primary small{font-size:13px;line-height:1.35;color:#cbd5e1;font-weight:500}
+#dbp27Home .dbp27-primary .go{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:#fff;color:var(--dbp-navy);font-size:13.5px;font-weight:800}
+
+#dbp27Home .dbp27-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dbp27Home .dbp27-tile{display:grid;align-content:start;gap:4px;min-height:132px;padding:14px;border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);background:var(--dbp-card);color:var(--dbp-ink);box-shadow:0 2px 8px rgba(15,27,45,.04)}
+#dbp27Home .dbp27-tile .i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:8px}
+#dbp27Home .dbp27-tile .i svg{width:24px;height:24px}
+#dbp27Home .dbp27-tile strong{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--dbp-ink)}
+#dbp27Home .dbp27-tile small{font-size:12.5px;line-height:1.35;color:var(--dbp-ink3);font-weight:500}
+#dbp27Home .tone-a .i{background:#e8f1fe;color:#1a5fc4}
+#dbp27Home .tone-b .i{background:#fff0dc;color:#b45f00}
+#dbp27Home .tone-c .i{background:#e6f6ec;color:#177a3d}
+#dbp27Home .tone-d .i{background:#efeafd;color:#5b3fc4}
+
+.dbp27-card{border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);background:var(--dbp-card);box-shadow:0 2px 8px rgba(15,27,45,.04);overflow:hidden}
+.dbp27-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px}
+.dbp27-card-h h2{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dbp-ink3)}
+.dbp27-card-h .pill{font-size:12px;font-weight:700;color:var(--dbp-brand-ink);background:var(--dbp-brand-soft);border-radius:999px;padding:4px 10px}
+.dbp27-row,.dbp27-step{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px 10px 16px;border:0;border-top:1px solid #eef2f6;background:none;color:var(--dbp-ink);border-radius:0;box-shadow:none}
+.dbp27-card-h+.dbp27-row,.dbp27-card-h+.dbp27-step{border-top:0}
+.dbp27-row .i{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#f1f5f9;color:#334155}
+.dbp27-row .i svg{width:21px;height:21px}
+.dbp27-row .c,.dbp27-step .c{flex:1;min-width:0;display:grid;gap:2px}
+.dbp27-row strong,.dbp27-step strong{font-size:15.5px;font-weight:700;line-height:1.25;color:var(--dbp-ink)}
+.dbp27-row small,.dbp27-step small{font-size:12.5px;line-height:1.35;color:var(--dbp-ink3);font-weight:500}
+.dbp27-row .ch,.dbp27-step .ch{flex:0 0 18px;color:#94a3b8}
+.dbp27-row .ch svg,.dbp27-step .ch svg{width:18px;height:18px}
+.dbp27-row:active,.dbp27-step:active,#dbp27Home .dbp27-tile:active{background:#f8fafc}
+#dbp27Home .dbp27-row.solo{border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);background:var(--dbp-card);box-shadow:0 2px 8px rgba(15,27,45,.04);min-height:66px}
+#dbp27Home .dbp27-row.solo .i{background:#e6f4f3;color:#0f6f68}
+.dbp27-step .n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;color:#fff}
+.dbp27-step .n svg{width:15px;height:15px;stroke-width:2.6}
+.dbp27-step.done .n{background:#177a3d;border-color:#177a3d}
+.dbp27-step.done strong{color:var(--dbp-ink3);text-decoration:line-through;text-decoration-color:#cbd5e1}
+#dbp27Home .dbp27-section{margin:10px 2px 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dbp-ink3)}
+#dbp27Home button:focus-visible,#dbp27Sheet button:focus-visible{outline:2px solid #1d6fd8;outline-offset:2px}
+
+/* Home keeps the business numbers, but only once there is a job to count. The old shortcut blocks are replaced by the tasks above. */
+html.dbp27 #dashboardPage #dbproQuickAccess,
+html.dbp27 #dashboardPage .dash-hero,
+html.dbp27 #dashboardPage .quick-command{display:none!important}
+html.dbp27.dbp27-empty #dashboardPage .dash-stats,
+html.dbp27.dbp27-empty #dashboardPage .dbpro-intelligence,
+html.dbp27.dbp27-empty #dashboardPage .dash-layout,
+html.dbp27.dbp27-empty #dashboardPage .recent-card{display:none!important}
+html.dbp27 body #dashboardPage .dbpro-p842196-help-slot{position:absolute!important;right:2px!important;top:0!important;left:auto!important;bottom:auto!important;z-index:2;margin:0!important;width:auto!important;height:auto!important}
+html.dbp27 #dashboardPage{position:relative}
+
+/* ---- More: one organized list ---- */
+#dbp27Sheet{position:fixed;inset:0;z-index:390;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--dbp-bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--dbp-ink)}
+#dbp27Sheet.open{display:block}
+#dbp27Sheet .dbp27-sheet-in{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(var(--dbp-bar-h) + 30px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+#dbp27Sheet .dbp27-sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 4px}
+#dbp27Sheet .x{flex:0 0 42px;width:42px;height:42px;border-radius:12px;border:1px solid var(--dbp-line);background:#fff;color:var(--dbp-ink);display:grid;place-items:center;padding:0}
+#dbp27Sheet .x svg{width:20px;height:20px}
+html.dbp27-sheet-open,html.dbp27-sheet-open body{overflow:hidden!important}
+
+/* ---- Tools: one icon style, colored by group; unfinished tools stay out of the list ---- */
+html.dbp27 #calculatorPage .dbpro-tool-row.coming{display:none!important}
+html.dbp27 #calculatorPage #dbproToolCount{display:none!important}
+html.dbp27 #calculatorPage .dbpro-tool-row .ico{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:12px!important;border:0!important;background-size:23px 23px!important;background-repeat:no-repeat!important;background-position:center!important}
+html.dbp27 #calculatorPage .dbpro-tool-row{min-height:64px!important}
+
+@media (prefers-reduced-motion:reduce){#dbp27Bar button .i{transition:none}}
+
+/* tool icons (generated): one line weight, tinted by group */
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="regular"] .ico{background-color:#e9eef5!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2316243a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8.5%207.5h7%22%2F%3E%3Cpath%20d%3D%22M8.5%2012h.01M12%2012h.01M15.5%2012h.01M8.5%2016h.01M12%2016h.01M15.5%2016h.01%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="measureCalc"] .ico{background-color:#e9eef5!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2316243a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2016.5%2016.5%203%2021%207.5%207.5%2021z%22%2F%3E%3Cpath%20d%3D%22m7%2012.5%201.8%201.8M10%209.5l1.8%201.8M13%206.5l1.8%201.8%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="deckArea"] .ico{background-color:#fff0dc!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b45f00%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%2216%22%20height%3D%2214%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M4%209.7h16M4%2014.3h16%22%2F%3E%3Cpath%20d%3D%22M9.3%205v14M14.7%205v14%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="boards"] .ico{background-color:#fff0dc!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b45f00%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%224%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%2218%22%20height%3D%224%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2215%22%20width%3D%2218%22%20height%3D%224%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="joists"] .ico{background-color:#fff0dc!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b45f00%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18M3%2018h18%22%2F%3E%3Cpath%20d%3D%22M6%206v12M10%206v12M14%206v12M18%206v12%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="stairs"] .ico{background-color:#e8f1fe!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a5fc4%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%2020h4.5v-4.5h4.5V11H17V6.5h3.5%22%2F%3E%3Cpath%20d%3D%22M3.5%2020h17%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="quickStairs"] .ico{background-color:#e8f1fe!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a5fc4%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019h4v-4h4v-4h4%22%2F%3E%3Cpath%20d%3D%22M19%205v14%22%2F%3E%3Cpath%20d%3D%22m16.8%207.2%202.2-2.2%202.2%202.2M16.8%2016.8%2019%2019l2.2-2.2%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="concrete"] .ico{background-color:#e6f6ec!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23177a3d%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204h6l1.5%209h-9z%22%2F%3E%3Cpath%20d%3D%22M5%2013h14v4H5z%22%2F%3E%3Cpath%20d%3D%22M3%2020.5h18%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="linear"] .ico{background-color:#e6f6ec!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23177a3d%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%228%22%20width%3D%2219%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M6.5%208v3.2M10.2%208v4.5M13.8%208v3.2M17.5%208v4.5%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="materialPlanner"] .ico{background-color:#e6f6ec!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23177a3d%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%2217%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%204V2.8h6V4%22%2F%3E%3Cpath%20d%3D%22m8.3%2010%201.2%201.2%202-2.2M8.3%2015l1.2%201.2%202-2.2%22%2F%3E%3Cpath%20d%3D%22M13.5%2010.5h2.5M13.5%2015.5h2.5%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="railing"] .ico{background-color:#efeafd!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235b3fc4%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206.5h18M3%2018.5h18%22%2F%3E%3Cpath%20d%3D%22M5%204v16.5M19%204v16.5%22%2F%3E%3Cpath%20d%3D%22M8.5%206.5v12M12%206.5v12M15.5%206.5v12%22%2F%3E%3C%2Fsvg%3E")!important}
+html.dbp27 #calculatorPage .dbpro-tool-row[data-tool-id="profit"] .ico{background-color:#e6f4f3!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230f6f68%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204v16h16%22%2F%3E%3Cpath%20d%3D%22m7.5%2015%203.5-4%203%202.5%204.5-6%22%2F%3E%3Cpath%20d%3D%22M15%207.5h3.5V11%22%2F%3E%3C%2Fsvg%3E")!important}
+
+/* ---- one standard across screens: same title, same primary button ---- */
+html.dbp27 body .page h1{font-size:24px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.02em!important}
+html.dbp27 body #dbpTeam .btn:not(.soft):not(.danger),
+html.dbp27 body #dbpTeam .chip.on,
+html.dbp27 body #dbpTeam .ck.on,
+html.dbp27 body #dbpHelp .b.pri,
+html.dbp27 body #dbpBk .b.pri,html.dbp27 body #dbpBkAsk .b.pri,
+html.dbp27 body #projectsPage .project-empty-premium button,
+html.dbp27 body #estimatePage .primary.save-main{background:var(--dbp-brand)!important;background-image:none!important;border-color:var(--dbp-brand)!important;color:#fff!important}
+html.dbp27 body #dbpHelp .ic{border-color:var(--dbp-brand)!important;color:var(--dbp-brand-ink)!important}
+html.dbp27 body #dbpTeam .chip.ghost{color:var(--dbp-brand-ink)!important}
