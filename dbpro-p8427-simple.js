@@ -140,6 +140,7 @@
     var draw=id==='drawingPage';
     if(document.documentElement.classList.contains('dbp27-drawing')!==draw)document.documentElement.classList.toggle('dbp27-drawing',draw);
     if(id==='dashboardPage')renderHome();
+    if(id==='estimatePage')estimateChoice();
   }
 
   /* ---------- home ---------- */
@@ -201,6 +202,18 @@
     var s=buildSheet();
     if(s.classList.contains('open')){hideMore();sync();return}
     s.classList.add('open');s.scrollTop=0;document.documentElement.classList.add('dbp27-sheet-open');sync();
+  }
+
+  /* ---------- New estimate: one question, two ways of charging explained ---------- */
+  var EQ=['How do you charge for this job?','Como você cobra esta obra?','¿Cómo cobras esta obra?'];
+  var EO={estimateModeDetailedBtn:[['By item','Por item','Por partida'],['You enter the measurements and your rates. The app adds up the total.','Você informa as medidas e os seus valores. O app soma o total.','Ingresas las medidas y tus tarifas. La app suma el total.']],
+          estimateModePackageBtn:[['Fixed price','Preço fechado','Precio cerrado'],['You enter one total for the job and mark what is included.','Você informa um valor único para a obra e marca o que está incluído.','Ingresas un total por la obra y marcas lo que incluye.']]};
+  function estimateChoice(){
+    var q=$('pkgModeQuestion');if(q){var t=T(EQ);if(q.textContent!==t)q.textContent=t}
+    for(var id in EO){var b=$(id);if(!b||b.querySelector('.dbp27-opt'))continue;
+      var r=document.createElement('span');r.className='dbp27-radio';r.setAttribute('aria-hidden','true');
+      var o=document.createElement('span');o.className='dbp27-opt';o.innerHTML='<strong>'+esc(T(EO[id][0]))+'</strong><em>'+esc(T(EO[id][1]))+'</em>';
+      b.insertBefore(o,b.firstChild);b.insertBefore(r,b.firstChild);}
   }
 
   /* ---------- wiring ---------- */
