@@ -698,3 +698,32 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 #dbp27EstSign .sg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #dbp27EstSign .sg-row button{min-height:48px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;font:800 14.5px Inter,system-ui,sans-serif;color:#16243A}
 #dbp27EstSign .sg-row button.p{grid-column:1/-1;background:#16243A;border-color:#16243A;color:#fff}
+
+/* P84.27.26 — Start the drawing from a shape */
+#dbp27Start{background:#fff;border:1px solid #F3D9B1;border-radius:18px;padding:14px;margin:0 0 12px;display:grid;gap:8px;font-family:Inter,system-ui,sans-serif}
+#dbp27Start>b{font-size:16.5px;font-weight:800;color:#0F1B2D}
+#dbp27Start>p{margin:0;font-size:13.5px;color:#64748B;line-height:1.4}
+#dbp27Start .st-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+#dbp27Start .st-grid button{display:grid;justify-items:center;gap:4px;padding:8px 2px;min-height:84px;border-radius:14px;border:1px solid #E2E8F0;background:#fff;color:#0F1B2D;font:700 12px/1.2 Inter,system-ui,sans-serif}
+#dbp27Start .st-grid svg{width:40px;height:40px}
+#dbp27ShapeSheet{position:fixed;inset:0;z-index:2147483000;background:rgba(15,27,45,.55);display:grid;align-items:end;font-family:Inter,system-ui,sans-serif}
+#dbp27ShapeSheet .sh-card{background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:92vh;overflow:auto;width:min(560px,100%);margin:0 auto;box-sizing:border-box}
+#dbp27ShapeSheet .sh-head{display:flex;justify-content:space-between;align-items:center}
+#dbp27ShapeSheet .sh-head b{font-size:19px;font-weight:800;color:#0F1B2D}
+#dbp27ShapeSheet .sh-head button{width:44px;height:44px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;font-size:17px;color:#0F1B2D}
+#dbp27ShapeSheet p{margin:-6px 0 0;font-size:13.5px;color:#64748B}
+#dbp27ShapeSheet #shPrev{background:#F8FAFC;border-radius:14px;min-height:60px}
+#dbp27ShapeSheet #shPrev svg{display:block;width:100%;height:auto;max-height:210px}
+#dbp27ShapeSheet #shPrev text{font:700 13px Inter,system-ui,sans-serif;fill:#0F1B2D}
+#dbp27ShapeSheet #shPrev text.a{fill:#B45F00;font-size:14px;font-weight:800}
+#dbp27ShapeSheet .sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+#dbp27ShapeSheet label{display:grid;gap:6px;margin:0}
+#dbp27ShapeSheet label span{font-size:13px;font-weight:700;color:#0F1B2D;line-height:1.25}
+#dbp27ShapeSheet label small{font-size:12px;color:#64748B}
+#dbp27ShapeSheet input{width:100%;box-sizing:border-box;height:50px;border:1px solid #CBD5E1;border-radius:12px;padding:0 12px;font:800 18px Inter,system-ui,sans-serif;color:#0F1B2D;background:#fff;margin:0}
+#dbp27ShapeSheet .sh-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dbp27ShapeSheet .sh-seg button{min-height:46px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;font:700 13.5px Inter,system-ui,sans-serif;color:#0F1B2D}
+#dbp27ShapeSheet .sh-seg button.on{background:#FFF4E5;border-color:#E07800;color:#B45F00}
+#dbp27ShapeSheet .sh-err{font-size:13.5px;font-weight:600;color:#B91C1C;min-height:0;line-height:1.35}
+#dbp27ShapeSheet .sh-ok{min-height:54px;border-radius:14px;border:0;background:#E07800;color:#fff;font:800 16px Inter,system-ui,sans-serif}
+#dbp27ShapeSheet .sh-ok:disabled{opacity:.45}

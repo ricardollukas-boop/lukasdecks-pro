@@ -1291,6 +1291,29 @@ stair.x=ap.x+nx*run/2;stair.y=ap.y+ny*run/2;stair.rotation=Math.atan2(-nx,ny)*18
     if(it && it.type==='side' && !it.beam && !it.dimension) it.lineWidth=width;
     render(); status(msg('Espessura da linha atualizada.','Line thickness updated.'));
   };
+  /* P84.27.26: a ready-made deck shape with the real measurements (feet). The house side is the top edge.
+     kind: rect | L | cut. o = {w,d,nw,nd,side,c} */
+  window.drawAddSizedShape=function(kind,o){
+    const c=canvas();if(!c)return false;o=o||{};
+    const sc=scale(),W=Number(o.w)*sc,D=Number(o.d)*sc;if(!(W>0&&D>0))return false;
+    /* zoom out until the deck (with room for a stair below it) fits the visible part of the grid,
+       then place it near the top, centred, and scroll the grid sideways to show it */
+    const v=c.closest('.dbpro-canvas-viewport'),LW=logicalWidth(c);
+    const fac=()=>{const r=c.getBoundingClientRect();return r.width>0?r.width/LW:1};
+    const box=()=>{if(!v)return {w:320,h:480};const r=v.getBoundingClientRect();return {w:Math.max(160,Math.min(r.right,window.innerWidth)-Math.max(r.left,0)),h:Math.max(200,Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0))}};
+    for(let k=0;k<5;k++){const f0=fac(),bx=box();if(W*f0<=bx.w*.84&&(D+7*sc)*f0<=bx.h*.95)break;if(!window.drawZoomBy(-1))break;if(Math.abs(fac()-f0)<.001)break}
+    const fz=fac(),x=Math.round(LW/2-W/2),y=Math.round(Math.max(sc*1.5,44/fz));let P;
+    const centre=()=>{try{if(!v)return;const r=c.getBoundingClientRect(),vr=v.getBoundingClientRect();v.scrollLeft=Math.max(0,(LW/2)*(r.width/LW)-vr.width/2)}catch(_){}};
+    setTimeout(centre,60);setTimeout(centre,420);
+    if(kind==='L'){const nw=Math.min(W-sc,Math.max(sc,Number(o.nw)*sc||W/2)),nd=Math.min(D-sc,Math.max(sc,Number(o.nd)*sc||D/2));
+      P=o.side==='left'?[[0,0],[W,0],[W,D],[nw,D],[nw,D-nd],[0,D-nd]]:[[0,0],[W,0],[W,D-nd],[W-nw,D-nd],[W-nw,D],[0,D]]}
+    else if(kind==='cut'){const q=Math.min(Math.min(W/2,D)-sc*.5,Math.max(sc*.5,Number(o.c)*sc||2*sc));P=[[0,0],[W,0],[W,D-q],[W-q,D],[q,D],[0,D-q]]}
+    else P=[[0,0],[W,0],[W,D],[0,D]];
+    state.redo=[];
+    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];state.items.push({type:'side',a:{x:x+a[0],y:y+a[1]},b:{x:x+b[0],y:y+b[1]},fascia:true,rail:false})}
+    state.selected=-1;render();return true;
+  };
+  window.drawSideCount=function(){return state.items.filter(q=>q.type==='side'&&!q.dimension&&!q.joist&&!q.auto&&!q.autoStructure&&!q.beam).length};
   window.drawZoomBy=function(dir){
     const btn=document.querySelector('#drawingPage .dbpro-canvas-nav [data-act="'+(Number(dir)>0?'plus':'minus')+'"]');
     if(btn){btn.click();return true} return false;

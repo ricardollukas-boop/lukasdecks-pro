@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.25",
+  "version": "P84.27.26",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.25",
-  "name": "Team hours: overtime, hours per job, paid marks, per-person summary, CSV, new PDF, missed-day reminder"
+  "label": "DB Pro 1.0.0 P84.27.26",
+  "name": "Deck drawing: start from a ready-made shape with real measurements"
 }
