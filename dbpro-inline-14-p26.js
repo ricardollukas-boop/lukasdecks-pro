@@ -45,6 +45,8 @@
     if(!c.dataset.logicalHeight)c.dataset.logicalHeight=String(h);
   }
   function scale(){const v=Number(($('drawScale')&&$('drawScale').value)||PX_PER_FT_DEFAULT);return v>0?v:PX_PER_FT_DEFAULT}
+  /* P84.27.08: this helper was called in five places but never defined, so beams and independent lines failed with a script error */
+  function five(p){return p?{x:Number(p.x),y:Number(p.y)}:p}
   function feet(a,b){return Math.hypot(b.x-a.x,b.y-a.y)/scale()}
   function parseLen(v){
     if(typeof window.parseMeasure==='function'){const n=window.parseMeasure(v); if(isFinite(n)&&n>0)return n;}

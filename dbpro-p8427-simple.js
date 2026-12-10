@@ -249,6 +249,20 @@
     var house=$('dbproLedgerTool');if(house&&house.parentNode!==w)w.insertBefore(house,$('dbp27ToolsMore'));
   }
 
+  /* ---------- small on-screen message ---------- */
+  function toast(msg){
+    var t=$('dbp27Toast');if(!t){t=document.createElement('div');t.id='dbp27Toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+    t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},3600);
+  }
+  /* House: it marks the selected side as the one against the house. Say so, and say what is missing when nothing is selected. */
+  var LH={need:['Tap Edit, tap the side that touches the house, then tap House.','Toque em Editar, toque no lado que encosta na casa e depois em Casa.','Toca Editar, toca el lado que da a la casa y luego Casa.'],
+          done:['House side set: no railing and no fascia on it.','Lado da casa definido: sem guarda-corpo e sem fascia nele.','Lado de la casa definido: sin barandilla ni fascia.']};
+  function houseFeedback(){
+    var s=window.drawState||window.__DBPRO_DRAW_STATE,ok=false;
+    try{var i=s&&Number.isInteger(s.selected)?s.selected:-1,it=i>=0?s.items[i]:null;ok=!!(it&&/LEDGER|HOUSE/i.test(String(it.label||'')))}catch(_){}
+    toast(T(ok?LH.done:LH.need));
+  }
+
   /* ---------- wiring ---------- */
   function onClick(e){
     var c=e.target&&e.target.closest&&e.target.closest('[data-close]');
@@ -263,6 +277,8 @@
     buildBar();renderHome();sync();
     fractionFields();setTimeout(fractionFields,1500);
     document.addEventListener('click',onClick,true);
+    document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#dbproLedgerTool'))setTimeout(houseFeedback,80)},true);
+    try{if(window.DBPRO_I18N&&window.DBPRO_I18N.add)window.DBPRO_I18N.add([['Clear the entire drawing? Lines, stairs, beams, footings and dimensions will be removed.','Limpar o desenho inteiro? Linhas, escadas, vigas, sapatas e cotas serão removidas.','¿Borrar todo el dibujo? Se eliminarán líneas, escaleras, vigas, zapatas y cotas.'],['Selected line','Linha selecionada','Línea seleccionada'],['Selected beam','Viga selecionada','Viga seleccionada']])}catch(_){}
     document.addEventListener('click',function(){setTimeout(sync,80)},false);
     document.addEventListener('keydown',function(e){if(e.key==='Escape')hideMore()});
     /* keyboard open: keep the bar out of the way of the field being typed in */

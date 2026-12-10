@@ -1,7 +1,7 @@
 /* P84.22.85 — Deck Designer: remove duplicate workflow controls; keep only House/Ledger */
 (function(){'use strict';
  function page(){return document.getElementById('drawingPage')}
- function st(){return window.drawState}
+ function st(){/* P84.27.08: the drawing keeps its data in __DBPRO_DRAW_STATE; reading only drawState left the House button without effect */return window.drawState||window.__DBPRO_DRAW_STATE}
  function render(){try{if(window.drawRender)window.drawRender()}catch(e){}}
  function status(t){var e=document.getElementById('drawStatus');if(e)e.textContent=t}
  function selectedSide(){var s=st();if(!s||!Array.isArray(s.items))return null;var i=Number.isInteger(s.selected)?s.selected:-1;var it=i>=0?s.items[i]:null;return it&&it.type==='side'&&!it.beam&&!it.joist&&!it.dimension?it:null}

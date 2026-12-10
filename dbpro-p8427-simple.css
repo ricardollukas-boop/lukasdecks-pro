@@ -352,3 +352,8 @@ html.dbp27 body #drawingPage #dbp27Tools #dbproConnectLines>small{display:none!i
 html.dbp27 body #drawingPage #dbp27Tools #dbproConnectLines::before{content:"🔗";font-size:16px;line-height:1;height:19px;display:grid;place-items:center}
 html.dbp27 body #drawingPage #dbp27Tools #dbproConnectLines>span{height:auto!important;font-size:10px!important;color:inherit!important}
 html.dbp27 body #drawingPage #dbp27Tools [data-detail="width"]>small,html.dbp27 body #drawingPage #dbp27Tools #dbproConnectLines>span{font-size:8.8px!important;letter-spacing:-.03em!important}
+
+/* P84.27.08 — on-screen message */
+#dbp27Toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-12px);z-index:2147483600;max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:var(--dbp-navy);color:#fff;font:600 14px/1.35 var(--dbp-font);box-shadow:0 12px 30px rgba(15,27,45,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center}
+#dbp27Toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#dbp27Toast{transition:none}}
