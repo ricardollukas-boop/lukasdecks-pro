@@ -362,3 +362,28 @@ html.dbp27 body #drawingPage #dbp27Tools #dbproDimToggle#dbproDimToggle,html.dbp
 html.dbp27 body #drawingPage #dbp27Tools [data-draw-tool="dimension"]>small{display:none!important}
 html.dbp27 body #drawingPage #dbp27Tools [data-draw-tool="dimension"]::after{content:attr(data-dbp27-label);font-size:10px;font-weight:700;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
 html.dbp27 body #drawingPage #dbp27Tools #dbproConnectLines>span{font-size:8.4px!important;letter-spacing:-.04em!important}
+
+/* ================= P84.27.10 — selection windows: one light style, clear title, large rows ================= */
+:root{color-scheme:light}
+html.dbp27 body #dbproSelectChooser{font-family:var(--dbp-font)!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-backdrop{background:rgba(15,27,45,.5)!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-sheet{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;max-height:min(74dvh,640px)!important;background:#fff!important;color:var(--dbp-ink)!important;border-radius:20px!important;box-shadow:0 24px 60px rgba(15,27,45,.3)!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-head{padding:14px 12px 12px 18px!important;border-bottom:1px solid var(--dbp-line)!important;background:#fff!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-head strong{font-size:18px!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1.25!important;color:var(--dbp-ink)!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-head button{flex:0 0 42px!important;width:42px!important;height:42px!important;border-radius:12px!important;border:1px solid var(--dbp-line)!important;background:#fff!important;color:var(--dbp-ink)!important;display:grid!important;place-items:center!important;padding:0!important;font-size:0!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-options{padding:8px!important;display:grid!important;gap:2px!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-option{min-height:52px!important;padding:8px 12px 8px 14px!important;border:0!important;border-radius:12px!important;background:#fff!important;color:var(--dbp-ink)!important;font-size:16px!important;font-weight:600!important;line-height:1.3!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-option.selected{background:#eef2f8!important;color:var(--dbp-navy)!important;font-weight:800!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-option:active{background:#f4f7fb!important}
+html.dbp27 body #dbproSelectChooser .dbpro-select-option i{flex:0 0 22px!important;width:22px!important;height:22px!important;display:grid!important;place-items:center!important;color:var(--dbp-brand)!important;font-size:0!important}
+html.dbp27 body .dbpro-lang-sheet{background:#fff!important;color:var(--dbp-ink)!important}
+html.dbp27 body .dbpro-lang-sheet .dbpro-lang-head{border-color:var(--dbp-line)!important}
+html.dbp27 body .dbpro-lang-sheet .dbpro-lang-close{background:#fff!important;color:var(--dbp-ink)!important;border:1px solid var(--dbp-line)!important}
+html.dbp27 body .dbpro-lang-sheet .dbpro-lang-option{color:var(--dbp-ink)!important;background:#fff}
+html.dbp27 body .dbpro-lang-sheet .dbpro-lang-option .check{background:transparent!important;color:var(--dbp-brand)!important}
+html.dbp27 body .dbpro-lang-sheet .dbpro-lang-option.selected{background:#eef2f8!important;color:var(--dbp-navy)!important}
+/* windows opened from the drawing follow the same buttons and fields */
+html.dbp27 body #dbproStructureModal .dbs-save,html.dbp27 body #dbproPlanModal [class*="save"],html.dbp27 body .dbpro-popover-close{background:var(--dbp-brand)!important;background-image:none!important;border:1px solid var(--dbp-brand)!important;color:#fff!important;min-height:48px!important;border-radius:12px!important;font-size:15px!important;font-weight:700!important;box-shadow:none!important}
+html.dbp27 body #dbproStructureModal .dbs-cancel{min-height:48px!important;border-radius:12px!important;border:1px solid #cbd5e1!important;background:#fff!important;color:var(--dbp-ink)!important;font-size:15px!important;font-weight:700!important}
+html.dbp27 body #dbproStructureModal select,html.dbp27 body #dbproStructureModal input:not([type=checkbox]):not([type=radio]){min-height:48px!important;border-radius:12px!important;border:1px solid #cbd5e1!important;background-color:#fff!important;font-size:15px!important;color:var(--dbp-ink)!important;text-overflow:ellipsis}
+html.dbp27 body #dbproStructureModal label{font-size:13.5px!important;font-weight:600!important;color:#334155!important}
