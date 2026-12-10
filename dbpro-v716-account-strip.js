@@ -61,13 +61,13 @@
         const session=res&&res.data&&res.data.session;
         if(session&&session.user&&sb.from){
           const q=await Promise.race([
-            sb.from('user_subscriptions').select('trial_end,trial_expires_at,subscription_status,status,paid_until').eq('user_id',session.user.id).maybeSingle(),
+            sb.from('user_subscriptions').select('trial_end,subscription_status,status,paid_until').eq('user_id',session.user.id).maybeSingle(),
             new Promise(resolve=>setTimeout(()=>resolve({data:null,error:null}),2500))
           ]);
           const sub=q&&q.data;
           if(sub){
             const status=String(sub.subscription_status||sub.status||'').toLowerCase();
-            paid=status==='active'&&(!sub.paid_until||new Date(sub.paid_until)>new Date());
+            /* P84.27.16: the column trial_expires_at never existed on the server, so this whole request failed (HTTP 400) and a paying user was shown as "free trial". A Stripe trial with a card on file counts as an active account too. */paid=(status==='active'||status==='trialing')&&(!sub.paid_until||new Date(sub.paid_until)>new Date());
             const serverDays=daysFromEnd(sub.trial_end||sub.trial_expires_at);
             if(Number.isFinite(serverDays))days=serverDays;
           }
