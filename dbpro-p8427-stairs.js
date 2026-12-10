@@ -14,6 +14,11 @@ function tidy(){
   var pcs=lastR.treads*2,lf=Math.round(pcs*lastR.width/12*100)/100;m.textContent=lf+' LF';
   var sp=m.parentElement.querySelector('span'),nt=sp.querySelector('.dbp27-tm-note');if(!nt){nt=document.createElement('small');nt.className='dbp27-st-note dbp27-tm-note';sp.appendChild(nt)}
   nt.textContent=pcs+' × 5 1/2″ · '+f(lastR.width)}
+ /* "Top landing" read like the new platform option: say what it is - how the stair ends at the top */
+ var tl=$('stTopLanding');if(tl){var lb=tl.parentElement&&tl.parentElement.querySelector('label');var want=T(['Top of the stair','Topo da escada','Parte superior de la escalera']);if(lb&&lb.textContent!==want)lb.textContent=want;
+  var names={deck:T(['Ends at the deck floor','Termina no piso do deck','Termina en el piso del deck']),independent:T(['Has its own top tread','Tem um degrau próprio no topo','Tiene su propio peldaño arriba'])};
+  [].forEach.call(tl.options,function(o){if(names[o.value]&&o.textContent!==names[o.value])o.textContent=names[o.value]})}
+ var tf=$('stTreadFinishThickness');if(tf){var u=T(['in','pol.','pulg.']),tn={'1':'1 '+u,'1.5':'1 1/2 '+u,custom:T(['Custom','Personalizada','Personalizada'])};[].forEach.call(tf.options,function(o){if(tn[o.value]&&o.textContent!==tn[o.value])o.textContent=tn[o.value]})}
  var tape=$('stTapeRiser');if(tape&&tape.parentElement)tape.parentElement.style.display='none';
  var st=$('stStringers');if(st&&st.parentElement&&!st.parentElement.querySelector('.dbp27-st-note')&&Number(st.textContent)>0){var s=document.createElement('small');s.className='dbp27-st-note';st.parentElement.querySelector('span').appendChild(s)}
  var note=document.querySelector('#calculatorPage .dbp27-st-note');if(note)note.textContent=T(['12″ on center','12″ entre eixos','12″ entre ejes']);
@@ -193,7 +198,7 @@ function landOut(L){
  if(R&&lastR){
   var base={deckThickness:L.deckT,treadThickness:L.treadT,tread:L.tread,width:L.w,stringers:L.stringers,topLanding:'deck',nosing:lastR.nosing,valid:true};
   try{R.render(Object.assign({},base,{total:L.up.height,frameHeight:L.up.height-L.deckT,risers:L.up.risers}),{host:$('dbp27LandUp'),uid:'U',title:T(['UPPER FLIGHT — LANDING TO DECK','LANCE DE CIMA — DO PATAMAR AO DECK','TRAMO SUPERIOR — DEL DESCANSO AL DECK']),bottomLabel:T(['Landing (finished)','Patamar (piso pronto)','Descanso (terminado)'])})}catch(e){}
-  try{R.render(Object.assign({},base,{total:L.lo.height,frameHeight:L.lo.height-L.deckT,risers:L.lo.risers}),{host:$('dbp27LandLo'),uid:'L',title:T(['LOWER FLIGHT — GROUND TO LANDING','LANCE DE BAIXO — DO CHÃO AO PATAMAR','TRAMO INFERIOR — DEL SUELO AL DESCANSO']),topLabel:T(['Landing board','Tábua do patamar','Tabla del descanso'])})}catch(e){}
+  try{R.render(Object.assign({},base,{total:L.lo.height,frameHeight:L.lo.height-L.deckT,risers:L.lo.risers}),{host:$('dbp27LandLo'),uid:'L',title:T(['LOWER FLIGHT — GROUND TO LANDING','LANCE DE BAIXO — DO CHÃO AO PATAMAR','TRAMO INFERIOR — DEL SUELO AL DESCANSO']),topLabel:T(['Landing board','Tábua do patamar','Tabla del descanso']),bottomLabel:T(['Ground / finished grade','Chão / piso acabado','Suelo / piso terminado'])})}catch(e){}
  }
 }
 function landCutList(L){

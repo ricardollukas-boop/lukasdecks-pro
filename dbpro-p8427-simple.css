@@ -557,3 +557,6 @@ html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stTreadMaterial){dis
 html.dbp27 body #calculatorPage .dbp27-land-on .dbp27-land-hide{display:none!important}
 #dbp27LandOut .lo-grid{grid-template-columns:1fr 1fr}
 #dbp27LandOut .lo-grid b{white-space:nowrap}
+/* P84.27.19: the tool title already says "Stair designer"; with a landing the top is always the deck */
+html.dbp27 body #calculatorPage .dbp27-stairs > h2:first-child{display:none!important}
+html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding){display:none!important}
