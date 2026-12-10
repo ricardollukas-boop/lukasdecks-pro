@@ -1002,11 +1002,13 @@
     let i=-1;
     for(let n=state.items.length-1;n>=0;n--){
       const q=state.items[n];
-      if(q&&q.type==='side'&&!q.auto&&!q.dimension){i=n;break}
+      /* P84.27.11: undo the last thing the user placed by hand - side, beam, joist, measure, footing or stairs. Generated details stay. */ if(q&&!q.auto&&!q.autoStructure){i=n;break}
     }
     if(i<0)return;
     const it=state.items.splice(i,1)[0];
-    state.redo.push({item:it,index:i});
+    /* P84.27.11: a beam takes its generated footings and measures with it, so nothing is left loose. */
+    const kids=[];state.items=state.items.filter(q=>{if(q&&q.beamRef===it){kids.push(q);return false}return true});
+    state.redo.push({item:it,index:i,kids:kids});
     state.selected=-1;state.connect=false;state.connectFrom=null;state.activeEndpoint=null;render()
   }; window.drawRedo=function(){
     /* Restore exactly the last line removed by Undo, one line per tap. */
@@ -1014,7 +1016,8 @@
     const it=rec.item||rec;
     const i=Math.max(0,Math.min(Number.isFinite(rec.index)?rec.index:state.items.length,state.items.length));
     state.items.splice(i,0,it);
-    state.selected=i;state.connect=false;state.connectFrom=null;state.activeEndpoint='b';render()
+    if(rec.kids&&rec.kids.length)rec.kids.forEach(k=>state.items.push(k));
+    state.selected=i;state.connect=false;state.connectFrom=null;state.activeEndpoint=(it&&it.type==='side')?'b':null;render()
   }; window.setDrawMode=function(m){
     if(m==='stair'){
       state.mode='stairEdge'; state.selected=-1;
