@@ -270,28 +270,32 @@
       }
     }
   }
+  function deviceIdCookie(value){
+    const name=DBP_DEVICE_KEY+'=';
+    if(value){document.cookie=name+value+'; Max-Age='+(60*60*24*730)+'; Path=/; SameSite=Lax';return value}
+    const part=(document.cookie||'').split('; ').find(x=>x.indexOf(name)===0);
+    return part?part.slice(name.length):'';
+  }
   function getDeviceId(){
-    let id=localStorage.getItem(DBP_DEVICE_KEY);
-    if(!id){
+    // Kept in two places so it survives if one of them is cleared.
+    let id='';
+    try{id=localStorage.getItem(DBP_DEVICE_KEY)||''}catch(e){}
+    if(!/^[0-9a-f]{48}$/.test(id)) id=deviceIdCookie();
+    if(!/^[0-9a-f]{48}$/.test(id)){
       const a=new Uint8Array(24); crypto.getRandomValues(a);
       id=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
-      localStorage.setItem(DBP_DEVICE_KEY,id);
     }
+    try{localStorage.setItem(DBP_DEVICE_KEY,id)}catch(e){}
+    try{deviceIdCookie(id)}catch(e){}
     return id;
   }
   async function deviceHash(){
-    // Stable, privacy-preserving device/browser signal. The raw values never leave
-    // the device; only this SHA-256 hash is sent to Supabase. Do not include the
-    // random local device id here, otherwise a different email could reset the
-    // server-side lock by clearing localStorage.
-    const raw=[
-      navigator.userAgent||'', navigator.platform||'', navigator.vendor||'',
-      navigator.language||'', (navigator.languages||[]).join(','),
-      screen.width+'x'+screen.height, screen.colorDepth||'', screen.pixelDepth||'',
-      navigator.hardwareConcurrency||'', navigator.deviceMemory||'', navigator.maxTouchPoints||'',
-      Intl.DateTimeFormat().resolvedOptions().timeZone||''
-    ].join('|');
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+    // P84.27.17: the device is identified by an id created on this phone and kept
+    // in local storage and in a cookie. Only its SHA-256 hash goes to the server.
+    // The earlier signal (browser, screen size, language, time zone) was the same
+    // for every phone of the same model, so a second honest customer with the same
+    // model was told "this device already used its free trial".
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dbpro-device|'+getDeviceId()));
     return Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
   }
   function trialCookie(value){
@@ -471,7 +475,7 @@
     let sub = r.data;
       sub = dbpNormalizeSubscription(sub);
     const status = getSubStatus(sub);
-    const paid = status === 'active' && (!sub.paid_until || new Date(sub.paid_until) > now);
+    const paid = (status === 'active' || status === 'trialing') && (!sub.paid_until || new Date(sub.paid_until) > now);
     const endMs = sub.trial_end ? new Date(sub.trial_end).getTime() : NaN;
     if(!paid && !Number.isFinite(endMs)){
       // Keep the client read/insert-only for subscription rows. Older incomplete rows
@@ -657,7 +661,7 @@
       let sub = await ensureSubscription(session.user);
       if(runGeneration!==dbpAccessGeneration)return;
       const status = getSubStatus(sub);
-      const activePaid = status === 'active' && (!sub.paid_until || new Date(sub.paid_until) > new Date());
+      const activePaid = (status === 'active' || status === 'trialing') && (!sub.paid_until || new Date(sub.paid_until) > new Date());
 
       // Device trial defense applies only to free-trial eligibility. A valid paid
       // account must never be blocked merely because another account used this device.
