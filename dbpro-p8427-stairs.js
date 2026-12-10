@@ -100,10 +100,11 @@ function landCalc(r){
  var out,side;
  if(dir==='straight'){out=up.run+landL+lo.run;side=w}
  else if(dir==='uturn'){out=up.run+landL;side=2*w}
+ else if(dir==='both'){out=up.run+landL;side=w+2*lo.run}
  else{out=up.run+landL;side=w+lo.run}
- return {N:N,k:k,rise:rise,tread:tread,w:w,dir:dir,len:len,lo:lo,up:up,landW:landW,landL:landL,landH:lo.height,landFrame:lo.height-(Number(r.deckThickness)||0),out:out,side:side,stringers:r.stringers,deckT:Number(r.deckThickness)||0,treadT:Number(r.treadThickness)||0};
+ return {N:N,k:k,rise:rise,tread:tread,w:w,dir:dir,len:len,lo:lo,up:up,landW:landW,landL:landL,landH:lo.height,landFrame:lo.height-(Number(r.deckThickness)||0),loCount:dir==='both'?2:1,out:out,side:side,stringers:r.stringers,deckT:Number(r.deckThickness)||0,treadT:Number(r.treadThickness)||0};
 }
-var DIRS=[['left',['Turns left','Vira à esquerda','Gira a la izquierda']],['right',['Turns right','Vira à direita','Gira a la derecha']],['straight',['Straight','Reto','Recto']],['uturn',['U-turn','Volta (U)','Vuelta (U)']]];
+var DIRS=[['left',['Turns left','Vira à esquerda','Gira a la izquierda']],['right',['Turns right','Vira à direita','Gira a la derecha']],['both',['Both sides','Para os dois lados','Para los dos lados']],['straight',['Straight ahead','Reto, para frente','Recto, hacia adelante']],['uturn',['U-turn','Volta (U)','Vuelta (U)']]];
 function landUI(){
  var card=document.querySelector('#calculatorPage .dbp27-stairs');if(!card)return;
  var box=$('dbp27Land');
@@ -149,9 +150,10 @@ function planSvg(L){
  var U={x:0,y:0,w:w,h:up},P,Lo;
  if(dir==='straight'){P={x:0,y:up,w:w,h:ll};Lo={x:0,y:up+ll,w:w,h:lo,ax:'v',sign:1}}
  else if(dir==='uturn'){P={x:0,y:up,w:2*w,h:ll};Lo={x:w,y:up-lo,w:w,h:lo,ax:'v',sign:-1}}
- else if(dir==='left'){P={x:0,y:up,w:w,h:ll};Lo={x:w,y:up,w:lo,h:ll,ax:'h',sign:1}} /* going down, facing away from the deck, left is +x in this view */
+ else if(dir==='left'||dir==='both'){P={x:0,y:up,w:w,h:ll};Lo={x:w,y:up,w:lo,h:ll,ax:'h',sign:1}} /* going down, facing away from the deck, left is +x in this view */
  else{P={x:0,y:up,w:w,h:ll};Lo={x:-lo,y:up,w:lo,h:ll,ax:'h',sign:-1}}
- minX=Math.min(U.x,P.x,Lo.x);maxX=Math.max(U.x+U.w,P.x+P.w,Lo.x+Lo.w);var minY=Math.min(0,Lo.y);maxY=Math.max(P.y+P.h,Lo.y+Lo.h);
+ var Lo2=dir==='both'?{x:-lo,y:up,w:lo,h:ll,ax:'h',sign:-1}:null;
+ minX=Math.min(U.x,P.x,Lo.x,Lo2?Lo2.x:0);maxX=Math.max(U.x+U.w,P.x+P.w,Lo.x+Lo.w);var minY=Math.min(0,Lo.y);maxY=Math.max(P.y+P.h,Lo.y+Lo.h);
  var W=1000,pad=120,sc=Math.min((W-2*pad)/(maxX-minX),560/(maxY-minY+18)),ox=(W-(maxX-minX)*sc)/2-minX*sc,oy=210-minY*sc;
  var H=Math.round((maxY-minY)*sc+210+110),o=[];
  function X(v){return ox+v*sc}function Y(v){return oy+v*sc}
@@ -159,18 +161,20 @@ function planSvg(L){
  function rect(R,fill){o.push('<rect x="'+X(R.x).toFixed(1)+'" y="'+Y(R.y).toFixed(1)+'" width="'+(R.w*sc).toFixed(1)+'" height="'+(R.h*sc).toFixed(1)+'" fill="'+fill+'" stroke="#6B4A1F" stroke-width="2.5"/>')}
  /* deck */
  var dL=X(minX)-70,dR=X(maxX)+70;o.push('<rect x="'+dL.toFixed(1)+'" y="'+(Y(0)-70).toFixed(1)+'" width="'+(dR-dL).toFixed(1)+'" height="70" fill="#9A5A28" stroke="#4A2A12" stroke-width="2.5"/>');txt((dL+dR)/2,Y(0)-26,T(['DECK','DECK','DECK']),30,800,'middle','#fff');
- rect(U,'#EBD3A6');rect(P,'#D9C2A0');rect(Lo,'#EBD3A6');
+ rect(U,'#EBD3A6');rect(P,'#D9C2A0');rect(Lo,'#EBD3A6');if(Lo2)rect(Lo2,'#EBD3A6');
  /* tread lines */
  var i;for(i=1;i<=L.up.treads;i++){var yy=Y(i*L.tread);o.push('<line x1="'+X(0).toFixed(1)+'" y1="'+yy.toFixed(1)+'" x2="'+X(w).toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}
  for(i=1;i<=L.lo.treads;i++){if(Lo.ax==='v'){var y2=Lo.sign>0?Y(Lo.y+i*L.tread):Y(Lo.y+Lo.h-i*L.tread);o.push('<line x1="'+X(Lo.x).toFixed(1)+'" y1="'+y2.toFixed(1)+'" x2="'+X(Lo.x+Lo.w).toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}else{var x2=Lo.sign>0?X(Lo.x+i*L.tread):X(Lo.x+Lo.w-i*L.tread);o.push('<line x1="'+x2.toFixed(1)+'" y1="'+Y(Lo.y).toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+Y(Lo.y+Lo.h).toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}}
+ if(Lo2){for(i=1;i<=L.lo.treads;i++){var x3=X(Lo2.x+Lo2.w-i*L.tread);o.push('<line x1="'+x3.toFixed(1)+'" y1="'+Y(Lo2.y).toFixed(1)+'" x2="'+x3.toFixed(1)+'" y2="'+Y(Lo2.y+Lo2.h).toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}}
  /* arrows: direction going down */
  function arrow(x1,y1,x2,y2){var a=Math.atan2(y2-y1,x2-x1),s=16;o.push('<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#E07800" stroke-width="5" stroke-linecap="round"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(x2-s*Math.cos(a-.5)).toFixed(1)+','+(y2-s*Math.sin(a-.5)).toFixed(1)+' '+(x2-s*Math.cos(a+.5)).toFixed(1)+','+(y2-s*Math.sin(a+.5)).toFixed(1)+'" fill="#E07800"/>')}
  arrow(X(w/2),Y(up*.15),X(w/2),Y(up*.85));
  if(Lo.ax==='v'){if(Lo.sign>0)arrow(X(Lo.x+w/2),Y(Lo.y+lo*.15),X(Lo.x+w/2),Y(Lo.y+lo*.85));else arrow(X(Lo.x+w/2),Y(Lo.y+lo*.85),X(Lo.x+w/2),Y(Lo.y+lo*.15))}
  else{if(Lo.sign>0)arrow(X(Lo.x+lo*.15),Y(Lo.y+Lo.h/2),X(Lo.x+lo*.85),Y(Lo.y+Lo.h/2));else arrow(X(Lo.x+lo*.85),Y(Lo.y+Lo.h/2),X(Lo.x+lo*.15),Y(Lo.y+Lo.h/2))}
+ if(Lo2)arrow(X(Lo2.x+lo*.85),Y(Lo2.y+Lo2.h/2),X(Lo2.x+lo*.15),Y(Lo2.y+Lo2.h/2));
  /* numbered parts */
  function badge(n,x,y){o.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="24" fill="#16243A"/>');txt(x,y+10,n,28,800,'middle','#fff')}
- badge(1,X(U.x+U.w/2)+ (U.w*sc>120?40:0),Y(U.y+U.h/2));badge(2,X(P.x+P.w/2),Y(P.y+P.h/2));badge(3,X(Lo.x+Lo.w/2)+(Lo.ax==='v'&&Lo.w*sc>120?40:0),Y(Lo.y+Lo.h/2)+(Lo.ax==='h'?-0:0)+(Lo.ax==='h'&&Lo.h*sc>100?34:0));
+ badge(1,X(U.x+U.w/2)+ (U.w*sc>120?40:0),Y(U.y+U.h/2));badge(2,X(P.x+P.w/2),Y(P.y+P.h/2));if(Lo2)badge(3,X(Lo2.x+Lo2.w/2),Y(Lo2.y+Lo2.h/2)+(Lo2.h*sc>100?34:0));badge(3,X(Lo.x+Lo.w/2)+(Lo.ax==='v'&&Lo.w*sc>120?40:0),Y(Lo.y+Lo.h/2)+(Lo.ax==='h'?-0:0)+(Lo.ax==='h'&&Lo.h*sc>100?34:0));
  /* overall size */
  var by=Y(maxY)+46;o.push('<line x1="'+X(minX).toFixed(1)+'" y1="'+by+'" x2="'+X(maxX).toFixed(1)+'" y2="'+by+'" stroke="#0F1B2D" stroke-width="3"/>');txt((X(minX)+X(maxX))/2,by+40,f(maxX-minX),34,800);
  var bx=X(maxX)+44;o.push('<line x1="'+bx.toFixed(1)+'" y1="'+Y(0).toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+Y(maxY).toFixed(1)+'" stroke="#0F1B2D" stroke-width="3"/>');
@@ -188,7 +192,7 @@ function landOut(L){
  if(!on){if(out){out.style.display='none';hideOld(false)}return}
  if(!out){out=document.createElement('section');out.id='dbp27LandOut';var a=$('dbp27StDraw')||$('stSmartSummary');a.parentNode.insertBefore(out,a.nextSibling)}
  out.style.display='block';hideOld(true);
- var sig=JSON.stringify([L.N,L.k,L.rise,L.tread,L.w,L.dir,L.len,L.deckT,L.treadT,L.stringers,lang()]);
+ var sig=JSON.stringify([L.loCount,L.N,L.k,L.rise,L.tread,L.w,L.dir,L.len,L.deckT,L.treadT,L.stringers,lang()]);
  if(out.__sig===sig)return;out.__sig=sig;
  function tile(a,b){return '<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>'}
  function row(a,b,key){return '<div class="lo-row'+(key?' key':'')+'"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>'}
@@ -197,13 +201,13 @@ function landOut(L){
  var h='<div class="lo-sum"><div class="lo-title">'+esc(T(['Your stair, from the deck down','Sua escada, do deck para baixo','Su escalera, del deck hacia abajo']))+'</div>'+
   big(1,T(['From the deck to the landing','Do deck até o patamar','Del deck al descanso']),L.up.risers+' '+stepW,tw2(L.up.treads)+T(['the landing','o patamar','el descanso']))+
   big(2,T(['Landing height','Altura do patamar','Altura del descanso']),f(L.landH),T(['Top of its frame: ','Topo do frame: ','Parte superior del frame: '])+f(L.landFrame)+' · '+T(['size ','tamanho ','tamaño '])+f(L.landW)+' × '+f(L.landL))+
-  big(3,T(['From the landing to the ground','Do patamar até o chão','Del descanso al suelo']),L.lo.risers+' '+stepW,tw2(L.lo.treads)+T(['the ground','o chão','el suelo']))+
+  big(3,T(['From the landing to the ground','Do patamar até o chão','Del descanso al suelo']),L.lo.risers+' '+stepW,tw2(L.lo.treads)+T(['the ground','o chão','el suelo'])+(L.loCount>1?' · '+T(['on each side','de cada lado','a cada lado']):''))+
   '<div class="lo-each">'+esc(T(['Every step: ','Cada degrau: ','Cada peldaño: ']))+'<b>'+esc(f(L.rise))+'</b>'+esc(T([' high × ',' de altura × ',' de alto × ']))+'<b>'+esc(f(L.tread))+'</b>'+esc(T([' deep',' de pisada',' de huella']))+'<br>'+esc(T(['Space used: ','Espaço ocupado: ','Espacio ocupado: ']))+'<b>'+esc(ft(L.side)+' × '+ft(L.out))+'</b></div></div>';
  h+='<div class="lo-card"><div id="dbp27LandPlan">'+planSvg(L)+'</div><div class="lo-legend"><div><i>1</i>'+esc(T(['Upper flight: landing to deck','Lance de cima: do patamar ao deck','Tramo superior: del descanso al deck']))+'</div><div><i>2</i>'+esc(T(['Landing','Patamar','Descanso']))+'</div><div><i>3</i>'+esc(T(['Lower flight: ground to landing','Lance de baixo: do chão ao patamar','Tramo inferior: del suelo al descanso']))+'</div></div></div>';
- function flightCard(title,F){return '<div class="lo-card"><h4>'+esc(title)+'</h4>'+row(T(['Risers','Espelhos','Contrahuellas']),String(F.risers))+row(T(['Treads','Pisadas','Huellas']),String(F.treads))+row(T(['Height of this flight','Altura deste lance','Altura de este tramo']),f(F.height))+row(T(['Run of this flight','Avanço deste lance','Recorrido de este tramo']),f(F.run))+row(T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1)+row(T(['Stringer bottom cut','Corte inferior da longarina','Corte inferior de la zanca']),f(F.cut),1)+row(T(['Stringers','Longarinas','Zancas']),L.stringers+' × 2×12 · '+F.boardFt+' ft')+'</div>'}
+ function flightCard(title,F,times){times=times||1;return '<div class="lo-card"><h4>'+esc(title)+'</h4>'+row(T(['Risers','Espelhos','Contrahuellas']),String(F.risers))+row(T(['Treads','Pisadas','Huellas']),String(F.treads))+row(T(['Height of this flight','Altura deste lance','Altura de este tramo']),f(F.height))+row(T(['Run of this flight','Avanço deste lance','Recorrido de este tramo']),f(F.run))+row(T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1)+row(T(['Stringer bottom cut','Corte inferior da longarina','Corte inferior de la zanca']),f(F.cut),1)+row(T(['Stringers','Longarinas','Zancas']),(L.stringers*times)+' × 2×12 · '+F.boardFt+' ft')+(times>1?row(T(['Build','Fazer','Hacer']),T(['2 equal flights, one to each side','2 lances iguais, um para cada lado','2 tramos iguales, uno a cada lado']),1):'')+'</div>'}
  h+='<div class="lo-card"><h4>'+esc(T(['2 · Landing','2 · Patamar','2 · Descanso']))+'</h4>'+row(T(['Finished height (top of the boards)','Altura acabada (em cima das tábuas)','Altura terminada (sobre las tablas)']),f(L.landH),1)+row(T(['Top of the landing frame','Topo do frame do patamar','Parte superior del frame del descanso']),f(L.landFrame),1)+row(T(['Size','Tamanho','Tamaño']),f(L.landW)+' × '+f(L.landL))+row(T(['Decking area','Área de piso','Área de piso']),(Math.round(L.landW*L.landL/144*10)/10)+' sq ft')+'</div>';
  h+=flightCard(T(['1 · Upper flight','1 · Lance de cima','1 · Tramo superior']),L.up)+'<div class="lo-draw" id="dbp27LandUp"></div>';
- h+=flightCard(T(['3 · Lower flight','3 · Lance de baixo','3 · Tramo inferior']),L.lo)+'<div class="lo-draw" id="dbp27LandLo"></div>';
+ h+=flightCard(L.loCount>1?T(['3 · Lower flights (2)','3 · Lances de baixo (2)','3 · Tramos inferiores (2)']):T(['3 · Lower flight','3 · Lance de baixo','3 · Tramo inferior']),L.lo,L.loCount)+'<div class="lo-draw" id="dbp27LandLo"></div>';
  h+='<p class="lo-note">'+esc(T(['All risers have the same height, as the code requires. The upper stringers rest on the finished landing. Size the landing posts, beams and footings for your site.','Todos os espelhos têm a mesma altura, como o código exige. As longarinas de cima apoiam sobre o piso pronto do patamar. Dimensione postes, vigas e sapatas do patamar conforme a obra.','Todas las contrahuellas tienen la misma altura, como exige el código. Las zancas superiores se apoyan sobre el piso terminado del descanso. Dimensione postes, vigas y zapatas del descanso según la obra.']))+'</p>';
  out.innerHTML=h;
  var R=window.DBProStairRenderers&&window.DBProStairRenderers.official;
@@ -215,11 +219,11 @@ function landOut(L){
 }
 function landCutList(L){
  var pc=T(['pcs','peças','piezas']);
- function grp(title,F){return {title:title,rows:[[T(['Stringers 2×12','Longarinas 2×12','Zancas 2×12']),L.stringers+' '+pc+' · '+F.boardFt+' ft',1],[T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1],[T(['Bottom cut','Corte inferior','Corte inferior']),f(F.cut),1],[T(['Sloped length','Comprimento inclinado','Longitud inclinada']),ft(F.slope)],[T(['Tread boards 5 1/2″','Tábuas de pisada 5 1/2″','Tablas de huella 5 1/2″']),(F.treads*2)+' '+pc+' × '+f(L.w)],[T(['Riser boards (optional)','Tábuas de espelho (opcional)','Tablas de contrahuella (opcional)']),F.treads+' '+pc+' × '+f(L.w)]]}}
+ function grp(title,F,times){times=times||1;return {title:title,rows:[[T(['Stringers 2×12','Longarinas 2×12','Zancas 2×12']),(L.stringers*times)+' '+pc+' · '+F.boardFt+' ft',1],[T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1],[T(['Bottom cut','Corte inferior','Corte inferior']),f(F.cut),1],[T(['Sloped length','Comprimento inclinado','Longitud inclinada']),ft(F.slope)],[T(['Tread boards 5 1/2″','Tábuas de pisada 5 1/2″','Tablas de huella 5 1/2″']),(F.treads*2*times)+' '+pc+' × '+f(L.w)],[T(['Riser boards (optional)','Tábuas de espelho (opcional)','Tablas de contrahuella (opcional)']),(F.treads*times)+' '+pc+' × '+f(L.w)]]}}
  sheet(T(['Cut list','Lista de cortes','Lista de cortes']),L.N+' '+T(['risers','espelhos','contrahuellas'])+' · '+T(['with landing','com patamar','con descanso']),[
   grp(T(['Upper flight · landing to deck','Lance de cima · do patamar ao deck','Tramo superior · del descanso al deck']),L.up),
   {title:T(['Landing','Patamar','Descanso']),rows:[[T(['Top of the frame','Topo do frame','Parte superior del frame']),f(L.landFrame),1],[T(['Size','Tamanho','Tamaño']),f(L.landW)+' × '+f(L.landL)],[T(['Decking area','Área de piso','Área de piso']),(Math.round(L.landW*L.landL/144*10)/10)+' sq ft']]},
-  grp(T(['Lower flight · ground to landing','Lance de baixo · do chão ao patamar','Tramo inferior · del suelo al descanso']),L.lo)
+  grp(L.loCount>1?T(['Lower flights (2) · ground to landing','Lances de baixo (2) · do chão ao patamar','Tramos inferiores (2) · del suelo al descanso']):T(['Lower flight · ground to landing','Lance de baixo · do chão ao patamar','Tramo inferior · del suelo al descanso']),L.lo,L.loCount)
  ],T(FOOT));
 }
 var busy=false;
