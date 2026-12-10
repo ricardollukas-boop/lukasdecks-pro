@@ -501,3 +501,59 @@ html.dbp27 body #crewtimePage #dbpTeam h1{margin:8px 56px 14px 2px!important;min
 #calculatorPage .dbpro-tool-view-head .dbp27-qm{margin-left:auto}
 html.dbp27 body #dbp27ToolsHome h1{margin-right:56px!important}
 #dbpHelp .dbp27-showme{display:block;width:100%;min-height:48px;margin:4px 0 12px;border:0;border-radius:12px;background:#16243A;color:#fff;font-size:15px;font-weight:700;font-family:var(--dbp-font)}
+
+/* ===== P84.27.18 - Stair with a landing ===== */
+#dbp27Land{margin:16px 0 4px;padding:14px;border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);background:#F8FAFC;font-family:var(--dbp-font)}
+html.dbp27 body #dbp27Land h3{font-size:16px!important;font-weight:700!important;color:var(--dbp-ink)!important;margin:0 0 2px!important}
+#dbp27Land .l-sub,#dbp27Land .l-hint{font-size:13px;color:#64748B;margin:0 0 10px;line-height:1.35}
+#dbp27Land .l-hint{margin:6px 0 0}
+#dbp27Land .l-note{font-size:14px;color:#475569;margin:10px 0 0}
+#dbp27Land .l-note.warn{color:#8A4B00;background:#FFF4E5;border-radius:10px;padding:10px}
+html.dbp27 body #dbp27Land label{display:block!important;font-size:13px!important;font-weight:600!important;color:#475569!important;margin:14px 0 6px!important}
+#dbp27Land .l-seg,#dbp27Land .l-dirs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.dbp27 body #dbp27Land .l-seg button,html.dbp27 body #dbp27Land .l-dirs button{min-height:46px!important;margin:0!important;padding:6px 8px!important;border-radius:12px!important;border:1.5px solid #CBD5E1!important;background:#fff!important;color:var(--dbp-ink)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important;width:100%!important}
+html.dbp27 body #dbp27Land .l-seg button.on,html.dbp27 body #dbp27Land .l-dirs button.on{background:var(--dbp-navy)!important;border-color:var(--dbp-navy)!important;color:#fff!important}
+#dbp27Land .l-step{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html.dbp27 body #dbp27Land .l-step button{width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;border-radius:12px!important;border:1.5px solid #CBD5E1!important;background:#fff!important;color:var(--dbp-ink)!important;font-size:22px!important;font-weight:700!important;box-shadow:none!important}
+html.dbp27 body #dbp27Land .l-step button[disabled]{opacity:.35!important}
+#dbp27Land .l-step b{min-width:34px;text-align:center;font-size:20px;font-weight:800;color:var(--dbp-ink)}
+#dbp27Land .l-step span{font-size:14px;color:#475569}
+#dbp27Land .l-step strong{color:#B45F00;font-weight:800}
+/* with a landing, the single-flight summary, drawing and rows would be wrong: they give way to the landing results */
+html.dbp27 body #calculatorPage .dbp27-land-on #stSmartSummary,
+html.dbp27 body #calculatorPage .dbp27-land-on #dbp27StDraw,
+html.dbp27 body #calculatorPage .dbp27-land-on #stSmartCheck,
+html.dbp27 body #calculatorPage .dbp27-land-on #stSmartCheckBtn,
+html.dbp27 body #calculatorPage .dbp27-land-on #stSmartCheckResult,
+html.dbp27 body #calculatorPage .dbp27-land-on #stShowCalc,
+html.dbp27 body #calculatorPage .dbp27-land-on details,
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stTreads),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stLandingResult),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stBottomRiser),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stRun),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stAngle),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stStringer),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stStringers),
+html.dbp27 body #calculatorPage .dbp27-land-on .result:has(#stTreadMaterial){display:none!important}
+#dbp27LandOut{margin:16px 0 8px;font-family:var(--dbp-font)}
+#dbp27LandOut .lo-sum{background:var(--dbp-navy);border-radius:var(--dbp-radius);padding:16px}
+#dbp27LandOut .lo-title{color:#fff;font-size:16px;font-weight:700;margin-bottom:12px}
+#dbp27LandOut .lo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#dbp27LandOut .lo-grid>div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 6px;text-align:center}
+#dbp27LandOut .lo-grid span{display:block;color:#B8C4D6;font-size:11px;font-weight:600;line-height:1.25}
+#dbp27LandOut .lo-grid b{display:block;color:#fff;font-size:15px;font-weight:800;line-height:1.25;margin-top:4px}
+#dbp27LandOut .lo-card{background:#fff;border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);padding:12px 14px;margin-top:12px;overflow:hidden}
+#dbp27LandOut #dbp27LandPlan{margin:-6px -8px 0}
+#dbp27LandOut h4{margin:2px 0 6px;font-size:15px;font-weight:800;color:var(--dbp-ink)}
+#dbp27LandOut .lo-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #EEF2F6;font-size:14px;color:#475569}
+#dbp27LandOut .lo-row:last-child{border-bottom:0}
+#dbp27LandOut .lo-row b{color:var(--dbp-ink);font-weight:700;white-space:nowrap}
+#dbp27LandOut .lo-row.key b{color:#B45F00;font-size:16px;font-weight:800}
+#dbp27LandOut .lo-legend{display:grid;gap:6px;padding:8px 0 2px;font-size:14px;color:var(--dbp-ink)}
+#dbp27LandOut .lo-legend div{display:flex;align-items:center;gap:10px}
+#dbp27LandOut .lo-legend i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--dbp-navy);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+#dbp27LandOut .lo-draw{background:#fff;border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);margin-top:8px;overflow:hidden}
+#dbp27LandOut .lo-note{margin:12px 0 0;padding:12px;border-radius:12px;background:#FFF4E5;color:#8A4B00;font-size:13px;line-height:1.4}
+html.dbp27 body #calculatorPage .dbp27-land-on .dbp27-land-hide{display:none!important}
+#dbp27LandOut .lo-grid{grid-template-columns:1fr 1fr}
+#dbp27LandOut .lo-grid b{white-space:nowrap}

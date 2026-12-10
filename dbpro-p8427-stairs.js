@@ -66,6 +66,7 @@ function showCalc(){
 }
 function cutList(){
  var r=window.stairTools();if(!need(r))return;
+ var LL=landCalc(r);if(LL&&!LL.tooShort){landCutList(LL);return}
  var cut=Math.max(0,r.rise-(Number(r.treadThickness)||0)),boardFt=Math.ceil((r.stringer*12+6)/24)*2,pc=T(['pcs','peças','piezas']);
  sheet(T(['Cut list','Lista de cortes','Lista de cortes']),r.risers+' '+T(['risers','espelhos','contrahuellas'])+' · '+r.treads+' '+T(['treads','pisadas','huellas'])+' · '+f(r.width)+' '+T(['wide','de largura','de ancho']),[
   {title:T(['Stringers · 2×12 treated','Longarinas · 2×12 tratada','Zancas · 2×12 tratada']),rows:[[T(['Quantity','Quantidade','Cantidad']),r.stringers+' '+pc,1],[T(['Buy boards of','Comprar peças de','Comprar piezas de']),boardFt+' ft'],[T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra (contrahuella × huella)']),f(r.rise)+' × '+f(r.tread),1],[T(['Bottom cut at the ground','Corte inferior, no chão','Corte inferior, en el suelo']),f(cut),1],[T(['Sloped length','Comprimento inclinado','Longitud inclinada']),ft(r.stringer*12)]]},
@@ -74,11 +75,141 @@ function cutList(){
  ],T(FOOT));
 }
 function hookSheets(){if(window.showStairCalculation!==showCalc){window.showStairCalculation=showCalc;try{showStairCalculation=showCalc}catch(e){}}if(window.generateStairCutList!==cutList){window.generateStairCutList=cutList;try{generateStairCutList=cutList}catch(e){}}}
+/* ---------- P84.27.18 Stair with one landing (platform) ----------
+   Every riser keeps the same height. The landing sits a whole number of risers above the
+   ground, so the stair becomes two ordinary flights: ground -> landing and landing -> deck.
+   Each flight is drawn by the same drawing engine as the straight stair. */
+var LKEY='dbp27StairLandingV1';
+function landState(){var d={on:false,k:0,dir:'left',len:0};try{var v=JSON.parse(localStorage.getItem(LKEY)||'null');if(v){d.on=!!v.on;d.k=Number(v.k)||0;d.dir=v.dir||'left';d.len=Number(v.len)||0}}catch(e){}return d}
+function landSave(st){try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}}
+function landCalc(r){
+ var st=landState();if(!st.on||!r||!r.valid)return null;
+ var N=Math.round(r.risers),rise=r.rise,tread=r.tread,w=r.width||48;
+ if(N<4)return {tooShort:true,N:N};
+ var k=Math.round(st.k)||Math.round(N/2);k=Math.max(2,Math.min(N-2,k));
+ var len=st.len>0?st.len:Math.max(36,w),dir=st.dir;
+ function flight(n){var run=(n-1)*tread,h=n*rise,slope=Math.sqrt(h*h+run*run);return {risers:n,treads:n-1,height:h,run:run,slope:slope,boardFt:Math.ceil((slope+6)/24)*2,cut:Math.max(0,rise-(Number(r.treadThickness)||0))}}
+ var lo=flight(k),up=flight(N-k);
+ var landW=dir==='uturn'?2*w:w, landL=dir==='straight'?len:Math.max(len,w);
+ /* footprint measured from the deck edge: out = away from the deck, side = along the deck */
+ var out,side;
+ if(dir==='straight'){out=up.run+landL+lo.run;side=w}
+ else if(dir==='uturn'){out=up.run+landL;side=2*w}
+ else{out=up.run+landL;side=w+lo.run}
+ return {N:N,k:k,rise:rise,tread:tread,w:w,dir:dir,len:len,lo:lo,up:up,landW:landW,landL:landL,landH:lo.height,landFrame:lo.height-(Number(r.deckThickness)||0),out:out,side:side,stringers:r.stringers,deckT:Number(r.deckThickness)||0,treadT:Number(r.treadThickness)||0};
+}
+var DIRS=[['left',['Turns left','Vira à esquerda','Gira a la izquierda']],['right',['Turns right','Vira à direita','Gira a la derecha']],['straight',['Straight','Reto','Recto']],['uturn',['U-turn','Volta (U)','Vuelta (U)']]];
+function landUI(){
+ var card=document.querySelector('#calculatorPage .dbp27-stairs');if(!card)return;
+ var box=$('dbp27Land');
+ if(!box){
+  var anchor=$('stTopLanding');anchor=anchor&&anchor.closest('.fields');if(!anchor)return;
+  box=document.createElement('section');box.id='dbp27Land';anchor.parentNode.insertBefore(box,anchor.nextSibling);
+  box.addEventListener('click',function(e){
+   var b=e.target.closest('[data-l]');if(!b)return;var st=landState(),a=b.getAttribute('data-l'),v=b.getAttribute('data-v');
+   var L=landCalc(lastR)||{};
+   if(a==='on')st.on=v==='1';
+   else if(a==='dir')st.dir=v;
+   else if(a==='k'){var cur=L.k||st.k||2;st.k=cur+(v==='+'?1:-1)}
+   landSave(st);try{window.stairTools()}catch(_){}});
+  box.addEventListener('change',function(e){if(e.target.id==='dbp27LandLen'){var st=landState(),val=0;try{val=typeof window.parseMeasure==='function'?Number(window.parseMeasure(e.target.value)):parseFloat(e.target.value)}catch(_){val=parseFloat(e.target.value)}st.len=val>0?val:0;landSave(st);try{window.stairTools()}catch(_){}}});
+ }
+ var st=landState(),L=landCalc(lastR),h='';
+ h+='<h3>'+esc(T(['Landing (platform)','Patamar (plataforma)','Descanso (plataforma)']))+'</h3><p class="l-sub">'+esc(T(['For stairs that stop on a platform and continue, straight or turning.','Para escada que para numa plataforma e continua, reta ou fazendo curva.','Para escalera que se detiene en una plataforma y continúa, recta o girando.']))+'</p>';
+ h+='<div class="l-seg"><button type="button" data-l="on" data-v="0" class="'+(st.on?'':'on')+'">'+esc(T(['No landing','Sem patamar','Sin descanso']))+'</button><button type="button" data-l="on" data-v="1" class="'+(st.on?'on':'')+'">'+esc(T(['With landing','Com patamar','Con descanso']))+'</button></div>';
+ if(st.on){
+  if(!lastR||!lastR.valid)h+='<p class="l-note">'+esc(T(['Enter the height above first.','Preencha a altura acima primeiro.','Ingrese primero la altura arriba.']))+'</p>';
+  else if(L&&L.tooShort)h+='<p class="l-note warn">'+esc(T(['This stair has only '+L.N+' risers. A landing needs at least 4.','Esta escada tem só '+L.N+' espelhos. Para ter patamar precisa de pelo menos 4.','Esta escalera tiene solo '+L.N+' contrahuellas. Un descanso necesita al menos 4.']))+'</p>';
+  else if(L){
+   h+='<label>'+esc(T(['Risers below the landing','Espelhos abaixo do patamar','Contrahuellas debajo del descanso']))+'</label><div class="l-step"><button type="button" data-l="k" data-v="-"'+(L.k<=2?' disabled':'')+' aria-label="-">−</button><b>'+L.k+'</b><button type="button" data-l="k" data-v="+"'+(L.k>=L.N-2?' disabled':'')+' aria-label="+">+</button><span>'+esc(T(['Landing at ','Patamar a ','Descanso a ']))+'<strong>'+esc(f(L.landH))+'</strong>'+esc(T([' from the ground',' do chão',' del suelo']))+'</span></div>';
+   h+='<label>'+esc(T(['Which way it goes after the landing (going down)','Para que lado segue depois do patamar (descendo)','Hacia dónde sigue después del descanso (bajando)']))+'</label><div class="l-dirs">'+DIRS.map(function(d){return '<button type="button" data-l="dir" data-v="'+d[0]+'" class="'+(L.dir===d[0]?'on':'')+'">'+esc(T(d[1]))+'</button>'}).join('')+'</div>';
+   h+='<label for="dbp27LandLen">'+esc(T(['Landing length (in)','Comprimento do patamar (pol.)','Largo del descanso (pulg.)']))+'</label><input id="dbp27LandLen" type="text" inputmode="text" value="'+esc(String(Math.round(L.len*16)/16))+'"><p class="l-hint">'+esc(T(['Usually at least the stair width.','Normalmente, no mínimo a largura da escada.','Normalmente, al menos el ancho de la escalera.']))+'</p>';
+  }
+ }
+ if(box.__html!==h){var keep=document.activeElement&&document.activeElement.id==='dbp27LandLen';if(!keep){box.innerHTML=h;box.__html=h}}
+ landOut(L);
+}
+function planSvg(L){
+ /* top view: deck edge on top, stair going away from it */
+ var w=L.w,up=L.up.run,lo=L.lo.run,lw=L.landW,ll=L.landL,dir=L.dir,rects=[],minX,maxX,maxY;
+ var ux=0;if(dir==='uturn')ux=0; /* upper flight occupies x 0..w */
+ var U={x:0,y:0,w:w,h:up},P,Lo;
+ if(dir==='straight'){P={x:0,y:up,w:w,h:ll};Lo={x:0,y:up+ll,w:w,h:lo,ax:'v',sign:1}}
+ else if(dir==='uturn'){P={x:0,y:up,w:2*w,h:ll};Lo={x:w,y:up-lo,w:w,h:lo,ax:'v',sign:-1}}
+ else if(dir==='left'){P={x:0,y:up,w:w,h:ll};Lo={x:w,y:up,w:lo,h:ll,ax:'h',sign:1}} /* going down, facing away from the deck, left is +x in this view */
+ else{P={x:0,y:up,w:w,h:ll};Lo={x:-lo,y:up,w:lo,h:ll,ax:'h',sign:-1}}
+ minX=Math.min(U.x,P.x,Lo.x);maxX=Math.max(U.x+U.w,P.x+P.w,Lo.x+Lo.w);var minY=Math.min(0,Lo.y);maxY=Math.max(P.y+P.h,Lo.y+Lo.h);
+ var W=1000,pad=120,sc=Math.min((W-2*pad)/(maxX-minX),560/(maxY-minY+18)),ox=(W-(maxX-minX)*sc)/2-minX*sc,oy=210-minY*sc;
+ var H=Math.round((maxY-minY)*sc+210+110),o=[];
+ function X(v){return ox+v*sc}function Y(v){return oy+v*sc}
+ function txt(x,y,t,size,wgt,anchor,col){o.push('<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-family="Inter,system-ui,sans-serif" font-size="'+size+'" font-weight="'+wgt+'" text-anchor="'+(anchor||'middle')+'" fill="'+(col||'#0F1B2D')+'">'+esc(t)+'</text>')}
+ function rect(R,fill){o.push('<rect x="'+X(R.x).toFixed(1)+'" y="'+Y(R.y).toFixed(1)+'" width="'+(R.w*sc).toFixed(1)+'" height="'+(R.h*sc).toFixed(1)+'" fill="'+fill+'" stroke="#6B4A1F" stroke-width="2.5"/>')}
+ /* deck */
+ var dL=X(minX)-70,dR=X(maxX)+70;o.push('<rect x="'+dL.toFixed(1)+'" y="'+(Y(0)-70).toFixed(1)+'" width="'+(dR-dL).toFixed(1)+'" height="70" fill="#9A5A28" stroke="#4A2A12" stroke-width="2.5"/>');txt((dL+dR)/2,Y(0)-26,T(['DECK','DECK','DECK']),30,800,'middle','#fff');
+ rect(U,'#EBD3A6');rect(P,'#D9C2A0');rect(Lo,'#EBD3A6');
+ /* tread lines */
+ var i;for(i=1;i<=L.up.treads;i++){var yy=Y(i*L.tread);o.push('<line x1="'+X(0).toFixed(1)+'" y1="'+yy.toFixed(1)+'" x2="'+X(w).toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}
+ for(i=1;i<=L.lo.treads;i++){if(Lo.ax==='v'){var y2=Lo.sign>0?Y(Lo.y+i*L.tread):Y(Lo.y+Lo.h-i*L.tread);o.push('<line x1="'+X(Lo.x).toFixed(1)+'" y1="'+y2.toFixed(1)+'" x2="'+X(Lo.x+Lo.w).toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}else{var x2=Lo.sign>0?X(Lo.x+i*L.tread):X(Lo.x+Lo.w-i*L.tread);o.push('<line x1="'+x2.toFixed(1)+'" y1="'+Y(Lo.y).toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+Y(Lo.y+Lo.h).toFixed(1)+'" stroke="#6B4A1F" stroke-width="1.5"/>')}}
+ /* arrows: direction going down */
+ function arrow(x1,y1,x2,y2){var a=Math.atan2(y2-y1,x2-x1),s=16;o.push('<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#E07800" stroke-width="5" stroke-linecap="round"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(x2-s*Math.cos(a-.5)).toFixed(1)+','+(y2-s*Math.sin(a-.5)).toFixed(1)+' '+(x2-s*Math.cos(a+.5)).toFixed(1)+','+(y2-s*Math.sin(a+.5)).toFixed(1)+'" fill="#E07800"/>')}
+ arrow(X(w/2),Y(up*.15),X(w/2),Y(up*.85));
+ if(Lo.ax==='v'){if(Lo.sign>0)arrow(X(Lo.x+w/2),Y(Lo.y+lo*.15),X(Lo.x+w/2),Y(Lo.y+lo*.85));else arrow(X(Lo.x+w/2),Y(Lo.y+lo*.85),X(Lo.x+w/2),Y(Lo.y+lo*.15))}
+ else{if(Lo.sign>0)arrow(X(Lo.x+lo*.15),Y(Lo.y+Lo.h/2),X(Lo.x+lo*.85),Y(Lo.y+Lo.h/2));else arrow(X(Lo.x+lo*.85),Y(Lo.y+Lo.h/2),X(Lo.x+lo*.15),Y(Lo.y+Lo.h/2))}
+ /* numbered parts */
+ function badge(n,x,y){o.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="24" fill="#16243A"/>');txt(x,y+10,n,28,800,'middle','#fff')}
+ badge(1,X(U.x+U.w/2)+ (U.w*sc>120?40:0),Y(U.y+U.h/2));badge(2,X(P.x+P.w/2),Y(P.y+P.h/2));badge(3,X(Lo.x+Lo.w/2)+(Lo.ax==='v'&&Lo.w*sc>120?40:0),Y(Lo.y+Lo.h/2)+(Lo.ax==='h'?-0:0)+(Lo.ax==='h'&&Lo.h*sc>100?34:0));
+ /* overall size */
+ var by=Y(maxY)+46;o.push('<line x1="'+X(minX).toFixed(1)+'" y1="'+by+'" x2="'+X(maxX).toFixed(1)+'" y2="'+by+'" stroke="#0F1B2D" stroke-width="3"/>');txt((X(minX)+X(maxX))/2,by+40,f(maxX-minX),34,800);
+ var bx=X(maxX)+44;o.push('<line x1="'+bx.toFixed(1)+'" y1="'+Y(0).toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+Y(maxY).toFixed(1)+'" stroke="#0F1B2D" stroke-width="3"/>');
+ o.push('<text x="'+(bx+16).toFixed(1)+'" y="'+((Y(0)+Y(maxY))/2).toFixed(1)+'" font-family="Inter,system-ui,sans-serif" font-size="34" font-weight="800" fill="#0F1B2D" transform="rotate(90 '+(bx+16).toFixed(1)+' '+((Y(0)+Y(maxY))/2).toFixed(1)+')" text-anchor="middle">'+esc(f(maxY))+'</text>');
+ txt(40,56,T(['TOP VIEW','VISTA DE CIMA','VISTA SUPERIOR']),34,800,'start');txt(40,92,T(['The arrows show the way down.','As setas mostram o sentido de descida.','Las flechas muestran el sentido de bajada.']),24,500,'start','#475569');
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;width:100%;height:auto;background:#fff" role="img" aria-label="'+esc(T(['Top view of the stair with landing','Vista de cima da escada com patamar','Vista superior de la escalera con descanso']))+'">'+o.join('')+'</svg>';
+}
+function landOut(L){
+ var card=document.querySelector('#calculatorPage .dbp27-stairs');if(!card)return;
+ var on=!!(L&&!L.tooShort);card.classList.toggle('dbp27-land-on',on);
+ var out=$('dbp27LandOut');
+ function hideOld(flag){ /* the rows and headings of the single straight flight give way to the landing results; action buttons stay */
+  if(!out)return;var n=out.nextElementSibling;
+  while(n){if(!n.querySelector('button')&&n.tagName!=='BUTTON')n.classList.toggle('dbp27-land-hide',flag);n=n.nextElementSibling}}
+ if(!on){if(out){out.style.display='none';hideOld(false)}return}
+ if(!out){out=document.createElement('section');out.id='dbp27LandOut';var a=$('dbp27StDraw')||$('stSmartSummary');a.parentNode.insertBefore(out,a.nextSibling)}
+ out.style.display='block';hideOld(true);
+ var sig=JSON.stringify([L.N,L.k,L.rise,L.tread,L.w,L.dir,L.len,L.deckT,L.treadT,L.stringers,lang()]);
+ if(out.__sig===sig)return;out.__sig=sig;
+ function tile(a,b){return '<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>'}
+ function row(a,b,key){return '<div class="lo-row'+(key?' key':'')+'"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>'}
+ var h='<div class="lo-sum"><div class="lo-title">'+esc(T(['Stair with landing','Escada com patamar','Escalera con descanso']))+'</div><div class="lo-grid">'+
+  tile(T(['Risers','Espelhos','Contrahuellas']),String(L.N))+tile(T(['Each riser','Cada espelho','Cada contrahuella']),f(L.rise))+tile(T(['Each tread','Cada pisada','Cada huella']),f(L.tread))+
+  tile(T(['Landing height','Altura do patamar','Altura del descanso']),f(L.landH))+tile(T(['Landing size','Tamanho do patamar','Tamaño del descanso']),f(L.landW)+' × '+f(L.landL))+tile(T(['Space used','Espaço ocupado','Espacio ocupado']),ft(L.side)+' × '+ft(L.out))+'</div></div>';
+ h+='<div class="lo-card"><div id="dbp27LandPlan">'+planSvg(L)+'</div><div class="lo-legend"><div><i>1</i>'+esc(T(['Upper flight: landing to deck','Lance de cima: do patamar ao deck','Tramo superior: del descanso al deck']))+'</div><div><i>2</i>'+esc(T(['Landing','Patamar','Descanso']))+'</div><div><i>3</i>'+esc(T(['Lower flight: ground to landing','Lance de baixo: do chão ao patamar','Tramo inferior: del suelo al descanso']))+'</div></div></div>';
+ function flightCard(title,F){return '<div class="lo-card"><h4>'+esc(title)+'</h4>'+row(T(['Risers','Espelhos','Contrahuellas']),String(F.risers))+row(T(['Treads','Pisadas','Huellas']),String(F.treads))+row(T(['Height of this flight','Altura deste lance','Altura de este tramo']),f(F.height))+row(T(['Run of this flight','Avanço deste lance','Recorrido de este tramo']),f(F.run))+row(T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1)+row(T(['Stringer bottom cut','Corte inferior da longarina','Corte inferior de la zanca']),f(F.cut),1)+row(T(['Stringers','Longarinas','Zancas']),L.stringers+' × 2×12 · '+F.boardFt+' ft')+'</div>'}
+ h+='<div class="lo-card"><h4>'+esc(T(['2 · Landing','2 · Patamar','2 · Descanso']))+'</h4>'+row(T(['Finished height (top of the boards)','Altura acabada (em cima das tábuas)','Altura terminada (sobre las tablas)']),f(L.landH),1)+row(T(['Top of the landing frame','Topo do frame do patamar','Parte superior del frame del descanso']),f(L.landFrame),1)+row(T(['Size','Tamanho','Tamaño']),f(L.landW)+' × '+f(L.landL))+row(T(['Decking area','Área de piso','Área de piso']),(Math.round(L.landW*L.landL/144*10)/10)+' sq ft')+'</div>';
+ h+=flightCard(T(['1 · Upper flight','1 · Lance de cima','1 · Tramo superior']),L.up)+'<div class="lo-draw" id="dbp27LandUp"></div>';
+ h+=flightCard(T(['3 · Lower flight','3 · Lance de baixo','3 · Tramo inferior']),L.lo)+'<div class="lo-draw" id="dbp27LandLo"></div>';
+ h+='<p class="lo-note">'+esc(T(['All risers have the same height, as the code requires. The upper stringers rest on the finished landing. Size the landing posts, beams and footings for your site.','Todos os espelhos têm a mesma altura, como o código exige. As longarinas de cima apoiam sobre o piso pronto do patamar. Dimensione postes, vigas e sapatas do patamar conforme a obra.','Todas las contrahuellas tienen la misma altura, como exige el código. Las zancas superiores se apoyan sobre el piso terminado del descanso. Dimensione postes, vigas y zapatas del descanso según la obra.']))+'</p>';
+ out.innerHTML=h;
+ var R=window.DBProStairRenderers&&window.DBProStairRenderers.official;
+ if(R&&lastR){
+  var base={deckThickness:L.deckT,treadThickness:L.treadT,tread:L.tread,width:L.w,stringers:L.stringers,topLanding:'deck',nosing:lastR.nosing,valid:true};
+  try{R.render(Object.assign({},base,{total:L.up.height,frameHeight:L.up.height-L.deckT,risers:L.up.risers}),{host:$('dbp27LandUp'),uid:'U',title:T(['UPPER FLIGHT — LANDING TO DECK','LANCE DE CIMA — DO PATAMAR AO DECK','TRAMO SUPERIOR — DEL DESCANSO AL DECK']),bottomLabel:T(['Landing (finished)','Patamar (piso pronto)','Descanso (terminado)'])})}catch(e){}
+  try{R.render(Object.assign({},base,{total:L.lo.height,frameHeight:L.lo.height-L.deckT,risers:L.lo.risers}),{host:$('dbp27LandLo'),uid:'L',title:T(['LOWER FLIGHT — GROUND TO LANDING','LANCE DE BAIXO — DO CHÃO AO PATAMAR','TRAMO INFERIOR — DEL SUELO AL DESCANSO']),topLabel:T(['Landing board','Tábua do patamar','Tabla del descanso'])})}catch(e){}
+ }
+}
+function landCutList(L){
+ var pc=T(['pcs','peças','piezas']);
+ function grp(title,F){return {title:title,rows:[[T(['Stringers 2×12','Longarinas 2×12','Zancas 2×12']),L.stringers+' '+pc+' · '+F.boardFt+' ft',1],[T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1],[T(['Bottom cut','Corte inferior','Corte inferior']),f(F.cut),1],[T(['Sloped length','Comprimento inclinado','Longitud inclinada']),ft(F.slope)],[T(['Tread boards 5 1/2″','Tábuas de pisada 5 1/2″','Tablas de huella 5 1/2″']),(F.treads*2)+' '+pc+' × '+f(L.w)],[T(['Riser boards (optional)','Tábuas de espelho (opcional)','Tablas de contrahuella (opcional)']),F.treads+' '+pc+' × '+f(L.w)]]}}
+ sheet(T(['Cut list','Lista de cortes','Lista de cortes']),L.N+' '+T(['risers','espelhos','contrahuellas'])+' · '+T(['with landing','com patamar','con descanso']),[
+  grp(T(['Upper flight · landing to deck','Lance de cima · do patamar ao deck','Tramo superior · del descanso al deck']),L.up),
+  {title:T(['Landing','Patamar','Descanso']),rows:[[T(['Top of the frame','Topo do frame','Parte superior del frame']),f(L.landFrame),1],[T(['Size','Tamanho','Tamaño']),f(L.landW)+' × '+f(L.landL)],[T(['Decking area','Área de piso','Área de piso']),(Math.round(L.landW*L.landL/144*10)/10)+' sq ft']]},
+  grp(T(['Lower flight · ground to landing','Lance de baixo · do chão ao patamar','Tramo inferior · del suelo al descanso']),L.lo)
+ ],T(FOOT));
+}
 var busy=false;
 function wrapTools(){
  if(typeof window.stairTools!=='function'||window.stairTools.__dbp27)return;
  var orig=window.stairTools;
- var w=function(){var r=orig.apply(this,arguments);lastR=r;if(!busy){busy=true;try{build();tidy()}catch(e){}busy=false}return r};
+ var w=function(){var r=orig.apply(this,arguments);lastR=r;if(!busy){busy=true;try{build();tidy();landUI()}catch(e){}busy=false}return r};
  w.__dbp27=true;window.stairTools=w;try{stairTools=w}catch(e){}
 }
 function start(){wrapTools();hookSheets();if(build()){tidy();try{window.stairTools()}catch(e){}}}

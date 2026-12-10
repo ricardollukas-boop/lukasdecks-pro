@@ -54,8 +54,10 @@
     viaMore('calculator','calculator');
     var tries=0;
     (function go(){
-      var row=document.querySelector('#calculatorPage .dbpro-tool-row[data-tool-id="'+id+'"]');
-      if(row&&row.getBoundingClientRect().height>0){row.click();try{window.scrollTo(0,0)}catch(_){}return}
+      /* the original rows are hidden behind the new Tools list (P84.27.13), so they have no height: being in the page is enough */
+      var row=document.querySelector('#dbproCategories .dbpro-tool-row[data-tool-id="'+id+'"]:not(.coming)')||document.querySelector('#calculatorPage .dbpro-tool-row[data-tool-id="'+id+'"]:not(.coming)');
+      var pageOpen=document.getElementById('calculatorPage')&&document.getElementById('calculatorPage').getBoundingClientRect().height>0;
+      if(row&&pageOpen){row.click();try{window.scrollTo(0,0)}catch(_){}setTimeout(function(){try{toolTitle()}catch(_){}},80);return}
       if(++tries<12)setTimeout(go,120);
     })();
   }

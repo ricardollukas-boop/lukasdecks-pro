@@ -34,8 +34,10 @@ function copy(){var L=uiLang(),D={
 var INK='#0F1B2D',MUTED='#475569',LINE='#CBD5E1',BRAND='#E07800',NAVY='#16243A';
 var FONT='Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';
 
-function render(raw){
- var host=$('stPreview');if(!host||!raw||raw.valid===false)return;
+/* opts (optional): {host, title, topLabel, bottomLabel, uid} - used to draw each flight of a stair with a landing */
+function render(raw,opts){
+ opts=opts||{};var uid=opts.uid||'';
+ var host=opts.host||$('stPreview');if(!host||!raw||raw.valid===false)return;
  var core=global.DBProStairConstructionCore;if(!core)return;
  var doc=core.build(raw),I=doc.input,G=doc.geometry,C=copy();
  if(!doc.valid){host.innerHTML='<div style="padding:24px;color:#991b1b;font-weight:700">Invalid stair geometry: '+esc(doc.errors.join(', '))+'</div>';return}
@@ -69,10 +71,10 @@ function render(raw){
    if(I.boardCount===2){mrect(t.x,t.y-I.deckThickness,I.boardWidth,I.deckThickness,BOARD,BOARDS);mrect(t.x+I.boardWidth+I.boardGap,t.y-I.deckThickness,t.width-I.boardWidth-I.boardGap,I.deckThickness,BOARD,BOARDS)}
    else mrect(t.x,t.y-I.deckThickness,t.width,I.deckThickness,BOARD,BOARDS)});
  }
- defs.push('<g id="stM">'+m.join('')+'</g>');
+ defs.push('<g id="stM'+uid+'">'+m.join('')+'</g>');
  function place(ox,gy,s,clipId){ /* draws the model; returns the inch-to-sheet mapping */
   var tr='translate('+n2(ox)+','+n2(gy)+') scale('+n2(mir?-s:s)+','+n2(-s)+')';
-  out.push((clipId?'<g clip-path="url(#'+clipId+')">':'<g>')+'<g transform="'+tr+'" stroke-width="'+n2(2.2/s)+'"><use href="#stM"/></g></g>');
+  out.push((clipId?'<g clip-path="url(#'+clipId+')">':'<g>')+'<g transform="'+tr+'" stroke-width="'+n2(2.2/s)+'"><use href="#stM'+uid+'"/></g></g>');
   return {X:function(x){return ox+(mir?-1:1)*x*s},Y:function(y){return gy-y*s},s:s}}
  var dir=mir?-1:1;
 
@@ -80,7 +82,7 @@ function render(raw){
  var cutRise=G.bottomStructuralRise, nStr=Math.max(2,Math.round(Number(raw.stringers)||0)||Math.ceil(I.width/12)+1);
  var spacing=nStr>1?I.width/(nStr-1):I.width;
  var boardFt=Math.ceil((G.stringerLength+6)/24)*2; /* sloped length plus 6 in of margin, rounded up to stock lengths */
- text(40,62,carp?C.titleC:C.title,38,800);
+ text(40,62,opts.title||(carp?C.titleC:C.title),38,800);
  text(40,104,I.risers+' '+C.risers+' × '+fmt(I.unitRise)+'   ·   '+I.treads+' '+C.treads+' × '+fmt(I.unitRun)+'   ·   '+G.angleDeg.toFixed(1)+'°',26,600,'start',MUTED);
  line(40,126,960,126,3,INK);
 
@@ -118,7 +120,7 @@ function render(raw){
  function detail(x0,title,cxIn,cyIn,sd,shiftX,shiftY,draw,foot){
   out.push('<rect x="'+x0+'" y="'+n2(y)+'" width="'+dW+'" height="'+dH+'" rx="18" fill="#F8FAFC" stroke="'+LINE+'" stroke-width="2"/>');
   text(x0+20,y+40,title,22,800,'start',MUTED);
-  var bx=x0+14,by=y+56,bw=dW-28,bh=dH-70-(foot?44:0),id='stC'+x0;
+  var bx=x0+14,by=y+56,bw=dW-28,bh=dH-70-(foot?44:0),id='stC'+uid+x0;
   defs.push('<clipPath id="'+id+'"><rect x="'+bx+'" y="'+n2(by)+'" width="'+bw+'" height="'+n2(bh)+'" rx="10"/></clipPath>');
   var cx=bx+bw/2+shiftX*dir,cy=by+bh/2+shiftY;
   draw(place(cx-dir*cxIn*sd,cy+cyIn*sd,sd,id),function(tx,ty,v,c){var w=tagW(v,c);tx=Math.max(bx+w/2+4,Math.min(bx+bw-w/2-4,tx));tag(tx,ty,v,c)});
@@ -147,7 +149,8 @@ function render(raw){
  /* ---- legend ---- */
  text(40,y+22,C.legend,22,800,'start',MUTED);y+=44;
  var strItem=[5,C.l5,nStr+' '+C.pcs+' · '+boardFt+' ft'];
- var items=carp?[strItem,[6,C.l6,C.l6b]]:[[1,C.l1,fmt(I.deckThickness)],[2,C.l2,fmt(I.fasciaThickness)],[3,C.l3,C.l3b],[4,C.l4,fmt(I.riserThickness)],strItem,[6,C.l6,C.l6b]];
+ var botItem=[6,opts.bottomLabel||C.l6,C.l6b];
+ var items=carp?[strItem,botItem]:[[1,opts.topLabel||C.l1,fmt(I.deckThickness)],[2,C.l2,fmt(I.fasciaThickness)],[3,C.l3,C.l3b],[4,C.l4,fmt(I.riserThickness)],strItem,botItem];
  items.forEach(function(it){
   out.push('<circle cx="62" cy="'+n2(y+18)+'" r="20" fill="'+NAVY+'"/>');text(62,y+27,it[0],24,800,'middle','#fff');
   out.push('<text x="98" y="'+n2(y+28)+'" font-family="'+FONT+'" font-size="28" font-weight="700" fill="'+INK+'">'+esc(it[1])+'<tspan font-size="26" font-weight="500" fill="'+MUTED+'"> — '+esc(it[2])+'</tspan></text>');y+=52});
