@@ -193,3 +193,33 @@ html.dbp27 body #materialAgendaPage #dbproMaterialNativeBack{display:none!import
 html.dbp27 body #materialAgendaPage .dbpro-material-native-head span,
 html.dbp27 body #paymentsPage #payKicker{display:none!important}
 html.dbp27 body #calculatorPage .dbpro-tool-head p{color:#cbd5e1!important}
+
+/* ================= P84.27.02 — 3D view: large model, controls at the bottom ================= */
+html.dbp27 #dbproSafe3D .safe3d-controls{display:none!important}
+html.dbp27 #dbproSafe3D .safe3d-title{font-size:20px!important;font-weight:800!important;letter-spacing:-.01em;color:var(--dbp-ink)}
+html.dbp27 #dbproSafe3D .safe3d-sub{font-size:12px!important;color:var(--dbp-ink3)!important}
+html.dbp27 #dbproSafe3D:not(.presentation) .safe3d-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden;background:linear-gradient(180deg,#b8dcf8 0%,#d6ecff 30%,#f0f8ff 62%,#ffffff 100%)}
+html.dbp27 #dbproSafe3D:not(.presentation) .safe3d-paper{width:100%;max-width:760px;max-height:100%;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html.dbp27 #dbproSafe3D:not(.presentation) svg[data-orbit-view] .bg{fill:transparent!important}
+html.dbp27 #dbproSafe3D:not(.presentation) .safe3d-paper svg[data-orbit-view]{width:100%;height:auto;max-height:calc(100dvh - 330px)}
+html.dbp27 #dbproSafe3D svg[data-orbit-view] .model-info,
+html.dbp27 #dbproSafe3D svg[data-orbit-view] text.txt,
+html.dbp27 #dbproSafe3D svg[data-orbit-view] text.sub{display:none}
+html.dbp27 #dbproSafe3D.presentation #dbp273d{display:none}
+#dbp273d{flex:0 0 auto;background:#fff;border-top:1px solid var(--dbp-line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-height:52dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#dbp273d .r{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px}
+#dbp273d .r.col{grid-template-columns:1fr;gap:6px}
+#dbp273d .l{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dbp-ink3);line-height:1.15}
+#dbp273d .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--dbp-bg);border:1px solid var(--dbp-line);border-radius:12px}
+html.dbp27 #dbproSafe3D #dbp273d button{appearance:none;min-height:40px;padding:0 8px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--dbp-ink2);font-size:13px;font-weight:700;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:normal}
+html.dbp27 #dbproSafe3D #dbp273d .seg button.on{background:var(--dbp-navy);color:#fff}
+#dbp273d .r.opts{grid-template-columns:repeat(5,1fr);gap:6px}
+#dbp273d .chips{display:flex;flex-wrap:wrap;gap:6px}
+html.dbp27 #dbproSafe3D #dbp273d .opts button,
+html.dbp27 #dbproSafe3D #dbp273d .chips button{border-color:#cbd5e1;background:#fff;color:var(--dbp-ink);min-height:42px;padding:0 10px}
+html.dbp27 #dbproSafe3D #dbp273d .opts button.on,
+html.dbp27 #dbproSafe3D #dbp273d .chips button.on{background:var(--dbp-navy);border-color:var(--dbp-navy);color:#fff}
+#dbp273d .more{display:grid;gap:10px;padding-top:4px;border-top:1px solid #eef2f6}
+#dbp273d .more[hidden]{display:none}
+html.dbp27 #dbproSafe3D .safe3d-head button[data-close]{min-height:42px;border-radius:12px;font-size:14px}
+html.dbp27 body #dbproRailPanel .rp-save,html.dbp27 body #dbproDeckColorPanel .dcp-save,html.dbp27 body #dbproHousePanel button[class*="save"]{background:var(--dbp-brand)!important;border-radius:12px!important;font-size:15px!important;font-weight:700!important;min-height:48px!important;padding:0 16px!important}

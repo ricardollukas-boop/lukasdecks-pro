@@ -13,7 +13,7 @@ var _RL={
 };
 function _rt(k){var l=(document.documentElement.lang||'en').toLowerCase();var loc=l.indexOf('es')===0?'es':l.indexOf('pt')===0?'pt':'en';return (_RL[loc]&&_RL[loc][k])||_RL.en[k]||k;}
 var modal=null,rendering=false,renderToken=0,currentModel=null,raf=0,assemblyTimer=0,walkTimer=0,walkStep=0,openWatchdog=0,lastRenderAt=0;
-var view={yaw:-12,pitch:58,zoom:1,panX:0,panY:0,mode:'structure',exploded:false,house:true,ground:true,connectors:true,realistic:true,presentation:false,constructionStage:0,assemblyPhase:null};
+var view={yaw:168,pitch:58,zoom:1,panX:0,panY:0,mode:'structure',exploded:false,house:true,ground:true,connectors:true,realistic:true,presentation:false,constructionStage:0,assemblyPhase:null};
 var pointers=new Map(),gesture=null;
 
 /* P84.22.73: Deck and railing color config with real market colors */
@@ -577,23 +577,23 @@ function renderNow(){if(!modal||!currentModel||!modal.classList.contains('open')
 function scheduleRender(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;renderNow()})}
 function clearOpenWatchdog(){if(openWatchdog){clearTimeout(openWatchdog);openWatchdog=0}}
 function show3DError(message,err){clearOpenWatchdog();rendering=false;var paper=modal&&modal.querySelector('[data-paper]');if(paper){paper.innerHTML='<div class="safe3d-error"><strong>'+String(message||'Could not generate the structural model.')+'</strong><div class="safe3d-error-actions"><button type="button" data-retry3d>Try again</button><button type="button" data-close3d>Close</button></div></div>';var retry=paper.querySelector('[data-retry3d]'),close=paper.querySelector('[data-close3d]');if(retry)retry.onclick=function(){open3D(true)};if(close)close.onclick=close3D}if(err)console.error('DB Pro 3D structural',err)}
-function resetView(){view.yaw=-12;view.pitch=58;view.zoom=1;view.panX=0;view.panY=0;scheduleRender()}
+function resetView(){view.yaw=168;view.pitch=58;view.zoom=1;view.panX=0;view.panY=0;scheduleRender()}
 function setMode(mode){view.mode=mode||'structure';if(view.mode==='section')view.exploded=false;modal&&modal.querySelectorAll('[data-mode]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-mode')===view.mode)});scheduleRender()}
 function stopAssembly(){if(assemblyTimer){clearInterval(assemblyTimer);assemblyTimer=0}view.assemblyPhase=null;var b=modal&&modal.querySelector('[data-assembly]');if(b){b.classList.remove('active');b.textContent='Assembly'}}
 function toggleAssembly(){if(assemblyTimer){stopAssembly();scheduleRender();return}view.exploded=false;view.constructionStage=0;view.mode='full';view.assemblyPhase=0;setMode('full');var b=modal&&modal.querySelector('[data-assembly]');if(b){b.classList.add('active');b.textContent='Parar montagem'}assemblyTimer=setInterval(function(){view.assemblyPhase++;if(view.assemblyPhase>6){stopAssembly()}scheduleRender()},650);scheduleRender()}
 function toggleExplode(){stopAssembly();view.exploded=!view.exploded;var b=modal&&modal.querySelector('[data-explode]');if(b){b.classList.toggle('active',view.exploded);b.textContent=view.exploded?'Montar estrutura':'Explode Structure'}scheduleRender()}
-function setPreset(name){if(name==='top'){view.yaw=0;view.pitch=90}else if(name==='front'){view.yaw=0;view.pitch=15}else if(name==='side'){view.yaw=90;view.pitch=15}else{view.yaw=-12;view.pitch=58}view.panX=0;view.panY=0;scheduleRender()}
+function setPreset(name){/* P84.27.02: the camera stands in the yard, so the house is behind the deck and Top matches the 2D drawing */if(name==='top'){view.yaw=180;view.pitch=90}else if(name==='front'){view.yaw=180;view.pitch=15}else if(name==='side'){view.yaw=270;view.pitch=15}else{view.yaw=168;view.pitch=58}view.panX=0;view.panY=0;scheduleRender()}
 function midpoint(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function bindOrbit(m){var paper=m.querySelector('[data-paper]');
  paper.addEventListener('pointerdown',function(e){if(!m.classList.contains('open'))return;paper.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){var ar=Array.from(pointers.values());gesture={mid:midpoint(ar[0],ar[1]),dist:distance(ar[0],ar[1]),zoom:view.zoom,panX:view.panX,panY:view.panY}}else gesture=null;e.preventDefault()});
- paper.addEventListener('pointermove',function(e){if(!pointers.has(e.pointerId))return;var old=pointers.get(e.pointerId),dx=e.clientX-old.x,dy=e.clientY-old.y;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){view.yaw+=dx*.55;view.pitch=Math.max(8,Math.min(88,view.pitch-dy*.45))}else if(pointers.size>=2){var ar=Array.from(pointers.values()),mid=midpoint(ar[0],ar[1]),dist=distance(ar[0],ar[1]);if(!gesture)gesture={mid:mid,dist:dist,zoom:view.zoom,panX:view.panX,panY:view.panY};view.zoom=Math.max(.45,Math.min(3.2,gesture.zoom*(dist/Math.max(1,gesture.dist))));view.panX=gesture.panX+(mid.x-gesture.mid.x);view.panY=gesture.panY+(mid.y-gesture.mid.y)}scheduleRender();e.preventDefault()});
+ paper.addEventListener('pointermove',function(e){if(!pointers.has(e.pointerId))return;var old=pointers.get(e.pointerId),dx=e.clientX-old.x,dy=e.clientY-old.y;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){/* P84.27.02: the model follows the finger (drag right turns it right, drag down tilts it toward you) */view.yaw-=dx*.55;view.pitch=Math.max(8,Math.min(88,view.pitch+dy*.45))}else if(pointers.size>=2){var ar=Array.from(pointers.values()),mid=midpoint(ar[0],ar[1]),dist=distance(ar[0],ar[1]);if(!gesture)gesture={mid:mid,dist:dist,zoom:view.zoom,panX:view.panX,panY:view.panY};view.zoom=Math.max(.45,Math.min(3.2,gesture.zoom*(dist/Math.max(1,gesture.dist))));view.panX=gesture.panX+(mid.x-gesture.mid.x);view.panY=gesture.panY+(mid.y-gesture.mid.y)}scheduleRender();e.preventDefault()});
  function end(e){pointers.delete(e.pointerId);if(pointers.size<2)gesture=null}
  paper.addEventListener('pointerup',end);paper.addEventListener('pointercancel',end);
  paper.addEventListener('wheel',function(e){view.zoom=Math.max(.45,Math.min(3.2,view.zoom*(e.deltaY>0?.9:1.1)));scheduleRender();e.preventDefault()},{passive:false});
 }
 function stopWalk(){if(walkTimer){clearInterval(walkTimer);walkTimer=0}var b=modal&&modal.querySelector('[data-walk]');if(b){b.classList.remove('active');b.textContent='Walkthrough'}}
-function toggleWalk(){if(walkTimer){stopWalk();return}stopAssembly();view.mode='full';setMode('full');walkStep=0;var b=modal&&modal.querySelector('[data-walk]');if(b){b.classList.add('active');b.textContent='Parar passeio'}walkTimer=setInterval(function(){walkStep++;view.yaw=-70+walkStep*2.6;view.pitch=24+Math.sin(walkStep/8)*7;view.zoom=1.18+Math.sin(walkStep/11)*.12;view.panX=Math.sin(walkStep/14)*55;view.panY=18+Math.cos(walkStep/13)*16;if(walkStep>70)stopWalk();scheduleRender()},90)}
+function toggleWalk(){if(walkTimer){stopWalk();return}stopAssembly();view.mode='full';setMode('full');walkStep=0;var b=modal&&modal.querySelector('[data-walk]');if(b){b.classList.add('active');b.textContent='Parar passeio'}walkTimer=setInterval(function(){walkStep++;view.yaw=110+walkStep*2.6;view.pitch=24+Math.sin(walkStep/8)*7;view.zoom=1.18+Math.sin(walkStep/11)*.12;view.panX=Math.sin(walkStep/14)*55;view.panY=18+Math.cos(walkStep/13)*16;if(walkStep>70)stopWalk();scheduleRender()},90)}
 function togglePresentation(forceOff){
  if(!modal)return;
  view.presentation=forceOff===true?false:!view.presentation;
@@ -620,7 +620,7 @@ function open3D(force){
   if(token!==renderToken||!modal||!modal.classList.contains('open')){rendering=false;return}
   if(!next){show3DError('No valid perimeter or structural lines were found in the 2D drawing.');return}
   if(!Number.isFinite(next.w)||!Number.isFinite(next.h)||next.w<=0||next.h<=0){show3DError('The 2D drawing dimensions are not valid for generating the 3D model.');return}
-  currentModel=next;view.yaw=-12;view.pitch=58;view.zoom=1;view.panX=0;view.panY=0;view.realistic=true;view.mode='full';view.exploded=false;view.constructionStage=0;
+  currentModel=next;view.yaw=168;view.pitch=58;view.zoom=1;view.panX=0;view.panY=0;view.realistic=true;view.mode='full';view.exploded=false;view.constructionStage=0;
   paper.innerHTML=makeSvg(currentModel);
   lastRenderAt=Date.now();rendering=false;clearOpenWatchdog();
  }catch(err){show3DError('The 2D drawing could not be converted into a structural model.',err)}
