@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.05",
-  "build": "842705",
+  "version": "P84.27.06",
+  "build": "842706",
   "released": "2026-12-09",
-  "label": "DB Pro 1.0.0 P84.27.05",
-  "name": "One typeface (Inter, bundled) and one palette in every screen"
+  "label": "DB Pro 1.0.0 P84.27.06",
+  "name": "Button framing on small phones"
 }

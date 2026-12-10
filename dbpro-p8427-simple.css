@@ -268,3 +268,50 @@ html.dbp27 body #dbproRailPanel .rp-head small,html.dbp27 body #dbproDeckColorPa
 html.dbp27 body #dbproDeckColorPanel button[style*="3px solid"]{border-color:var(--dbp-navy)!important;background:#f4f7fb!important}
 html.dbp27 body #dbproRailPanel .rp-check{background:#f4f7fb!important}
 html.dbp27 body .page:not(#drawingPage) .dbp27-card-h h2,html.dbp27 body #dbp27Sheet .dbp27-card-h h2{font-size:12px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:.08em!important;color:var(--dbp-ink3)!important}
+
+/* ================= P84.27.06 — button framing: nothing cut, nothing touching the edge, same widths ================= */
+/* Projects */
+html.dbp27 body #projectsPage{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html.dbp27 body #projectsPage .projects-premium-head{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;padding:0!important}
+html.dbp27 body #projectsPage .projects-advanced{width:100%!important;max-width:none!important;min-height:48px!important;justify-content:space-between!important;opacity:1!important;border:1px solid #cbd5e1!important;border-radius:12px!important;background:#fff!important;color:var(--dbp-ink)!important;font-size:15px!important;font-weight:700!important;padding:0 14px!important;box-shadow:none!important}
+html.dbp27 body #projectsPage .projects-compact-toolbar{display:grid!important;grid-template-columns:1fr auto!important;gap:8px!important;align-items:center!important}
+html.dbp27 body #projectsPage .projects-search-wrap{position:relative!important}
+html.dbp27 body #projectsPage #projectCompactSearch{width:100%!important;padding-left:40px!important;padding-right:12px!important;text-overflow:ellipsis}
+html.dbp27 body #projectsPage .projects-search-wrap::before,html.dbp27 body #projectsPage .projects-search-wrap::after{left:14px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+html.dbp27 body #projectsPage .projects-result-count{white-space:nowrap!important;padding:8px 12px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:700!important;color:var(--dbp-ink2)!important;background:#fff!important;border:1px solid var(--dbp-line)!important}
+html.dbp27 body #projectsPage .projects-backup-toggle{width:100%!important;justify-content:space-between!important;padding:0 14px!important}
+html.dbp27 body #projectsPage .projects-list-shell{padding:12px!important;border-radius:var(--dbp-radius)!important;border:1px solid var(--dbp-line)!important;background:#fff!important}
+html.dbp27 body #projectsPage .project-filter-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;height:auto!important;margin:0 0 12px!important;overflow:visible!important}
+html.dbp27 body #projectsPage .project-filter{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;padding:0 8px 0 12px!important;border-radius:12px!important;border:1px solid #cbd5e1!important;background:#fff;color:var(--dbp-ink);font-size:13px!important;letter-spacing:-.01em!important;font-weight:700!important;line-height:1.15!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important}
+html.dbp27 body #projectsPage .project-filter .count{position:static!important;flex:0 0 auto!important;min-width:24px!important;width:auto!important;height:24px!important;padding:0 6px!important;border-radius:999px!important;display:grid!important;place-items:center!important;font-size:12.5px!important;font-weight:800!important;background:var(--dbp-bg);color:var(--dbp-ink2);margin:0!important;transform:none!important}
+html.dbp27 body #projectsPage .project-empty-premium button{min-height:48px!important;border-radius:12px!important;padding:0 20px!important;font-size:15px!important;font-weight:700!important;box-shadow:0 4px 12px rgba(224,120,0,.22)!important}
+/* Drawing: every tool visible, nothing under the menu button, equal buttons */
+html.dbp27 body #drawingPage .smart-draw-head{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 6px!important;height:auto!important;min-height:0!important}
+html.dbp27 body #drawingPage .dbpro-v825-menu-btn{position:static!important;flex:0 0 46px!important;width:46px!important;height:46px!important;margin:0!important;transform:none!important}
+html.dbp27 body #drawingPage .dbpro-v826-head-actions{position:static!important;flex:1 1 auto!important;min-width:0!important;display:grid!important;grid-template-columns:auto 1fr 1fr!important;gap:6px!important;margin:0!important;padding:0!important;height:auto!important;align-items:center!important;transform:none!important}
+html.dbp27 body #drawingPage .smart-view-switch{margin:0!important;height:46px!important;padding:3px!important;display:flex!important;gap:2px!important;border-radius:12px!important}
+html.dbp27 body #drawingPage .smart-view-switch button{min-width:44px!important;width:auto!important;height:40px!important;border-radius:9px!important;font-size:14px!important;font-weight:700!important;margin:0!important;padding:0 10px!important}
+html.dbp27 body #drawingPage #dbproStructureButton,html.dbp27 body #drawingPage #dbproPlanButton{width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0 6px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;transform:none!important}
+html.dbp27 body #drawingPage .dbpro-cad-toolbar{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;overflow:visible!important;padding:6px!important;height:auto!important;white-space:normal!important}
+html.dbp27 body #drawingPage .dbpro-cad-toolbar>button{width:100%!important;min-width:0!important;max-width:none!important;height:46px!important;margin:0!important;flex:none!important;border-radius:11px!important}
+html.dbp27 body #drawingPage .smart-quick-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+html.dbp27 body #drawingPage .smart-quick-actions>button{height:auto!important;min-height:52px!important;margin:0!important;padding:6px 10px!important;font-size:15px!important;font-weight:700!important;line-height:1.15!important;border-radius:12px!important;white-space:normal!important}
+/* Payments: four numbers in a 2 x 2 block */
+html.dbp27 body #paymentsPage .pay-kpis{grid-template-columns:1fr 1fr!important;gap:10px!important}
+/* Team tabs, small action buttons: one line, never cut */
+html.dbp27 body #dbpTeam .tabs button{font-size:13px!important;padding:4px 2px!important;line-height:1.15!important}
+html.dbp27 body #materialAgendaPage button:not(.dbpro-mc-add-main){white-space:nowrap!important}
+html.dbp27 body #deckprofitPage .profit-auto .link-btn{white-space:nowrap!important;min-height:36px!important}
+html.dbp27 body #calculatorPage .dbpro-category-toggle{min-height:40px!important;padding:0 4px!important}
+html.dbp27 body #drawingPage .dbpro-detail-toolbar{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;padding:0 6px 6px!important;height:auto!important;overflow:visible!important}
+html.dbp27 body #drawingPage .dbpro-detail-toolbar>*{width:100%!important;min-width:0!important;max-width:none!important;height:46px!important;margin:0!important;border-radius:11px!important;position:static!important;transform:none!important}
+html.dbp27 body #drawingPage #dbproStructureButton,html.dbp27 body #drawingPage #dbproPlanButton{font-size:13px!important;padding:0 4px!important;letter-spacing:-.01em!important}
+html.dbp27 body #drawingPage .smart-view-switch button{min-width:40px!important;padding:0 8px!important}
+html.dbp27 body #projectsPage .project-filter{font-size:12.5px!important;padding:0 8px 0 10px!important;gap:4px!important}
+html.dbp27 body #drawingPage .dbpro-v826-head-actions{grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr)!important}
+html.dbp27 body #drawingPage .smart-view-switch{width:auto!important;min-width:0!important;flex:0 0 auto!important}
+html.dbp27 body #drawingPage .smart-view-switch button{min-width:36px!important;padding:0 7px!important;font-size:13px!important}
+html.dbp27 body #drawingPage #dbproStructureButton,html.dbp27 body #drawingPage #dbproPlanButton{text-overflow:clip!important}
+html.dbp27 body #calculatorPage:not(#_a):not(#_b) .dbpro-tool-head p{color:#cbd5e1!important}
+html.dbp27 body #calculatorPage .dbpro-tool-row .copy small{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3!important}
+html.dbp27 body #calculatorPage .dbpro-tool-row .copy strong{white-space:normal!important}
