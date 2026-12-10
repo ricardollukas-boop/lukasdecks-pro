@@ -387,3 +387,58 @@ html.dbp27 body #dbproStructureModal .dbs-save,html.dbp27 body #dbproPlanModal [
 html.dbp27 body #dbproStructureModal .dbs-cancel{min-height:48px!important;border-radius:12px!important;border:1px solid #cbd5e1!important;background:#fff!important;color:var(--dbp-ink)!important;font-size:15px!important;font-weight:700!important}
 html.dbp27 body #dbproStructureModal select,html.dbp27 body #dbproStructureModal input:not([type=checkbox]):not([type=radio]){min-height:48px!important;border-radius:12px!important;border:1px solid #cbd5e1!important;background-color:#fff!important;font-size:15px!important;color:var(--dbp-ink)!important;text-overflow:ellipsis}
 html.dbp27 body #dbproStructureModal label{font-size:13.5px!important;font-weight:600!important;color:#334155!important}
+
+/* ===== P84.27.12 - Stair calculator: summary, drawing, numbers, actions ===== */
+html.dbp27 body #calculatorPage .dbp27-stairs #stViewDrawing,
+html.dbp27 body #calculatorPage .dbp27-stairs #stShopDrawing[disabled],
+html.dbp27 body #calculatorPage .dbp27-stairs #stSelectedStatus{display:none!important}
+html.dbp27 body #calculatorPage .dbp27-stairs #stSmartSummary{background:var(--dbp-navy)!important;border:0!important;padding:16px!important;margin:16px 0 0!important;min-height:0!important;height:auto!important}
+html.dbp27 body #calculatorPage .dbp27-stairs #stSmartSummary .st-smart-title{color:#fff!important;font-size:16px!important;font-weight:700!important;margin:0 0 12px!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid>div{background:rgba(255,255,255,.08)!important;border:0!important;border-radius:12px!important;padding:10px 8px!important;min-height:0!important;height:auto!important;text-align:center!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid span{display:block!important;color:#B8C4D6!important;font-size:11px!important;font-weight:600!important;line-height:1.25!important;min-height:0!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid b{display:block!important;color:#fff!important;font-size:17px!important;font-weight:800!important;line-height:1.2!important;margin-top:4px!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid b *{color:#fff!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid b small{display:none!important}
+#dbp27StDraw{margin:16px 0 8px;border:1px solid var(--dbp-line);border-radius:var(--dbp-radius);background:#fff;overflow:hidden}
+#dbp27StDraw.empty{display:none}
+#dbp27StDraw .dbp27-st-head{padding:14px 16px 10px}
+#dbp27StDraw .dbp27-st-head b{display:block;font-size:16px;font-weight:700;color:var(--dbp-ink)}
+#dbp27StDraw .dbp27-st-head span{display:block;font-size:13px;color:var(--dbp-muted,#64748b);margin-top:2px;line-height:1.35}
+html.dbp27 body #dbp27StDraw #stPreviewWrap{display:block!important;margin:0!important;padding:0 6px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;cursor:zoom-in}
+html.dbp27 body #dbp27StDraw #stPreview{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:#fff!important}
+#dbp27StDraw .dbp27-st-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--dbp-line)}
+html.dbp27 body #dbp27StDraw .dbp27-st-acts button{margin:0!important;width:100%!important;min-height:44px!important;font-size:14px!important;padding:8px 6px!important}
+html.dbp27 body #dbp27StDraw .dbp27-st-acts #stExpandDrawing{grid-column:1/-1;background:var(--dbp-navy)!important;color:#fff!important;border-color:var(--dbp-navy)!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .btnrow{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:10px 0 0!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .btnrow:empty{display:none!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .btnrow button{margin:0!important;width:100%!important;min-height:48px!important;font-size:14px!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .btnrow #stUseEstimate{grid-column:1/-1}
+html.dbp27 body #calculatorPage .dbp27-stairs .btnrow #stShowCalc:only-child{grid-column:1/-1}
+.dbp27-st-note{display:block;font-size:12px;font-weight:500;color:#64748b;margin-top:2px}
+html.dbp27 body #calculatorPage .dbp27-stairs .st-smart-grid b{white-space:nowrap!important;font-size:16px!important}
+html.dbp27 body #calculatorPage .dbp27-stairs .result b{white-space:nowrap!important}
+html.dbp27 body #calculatorPage .dbp27-stairs #stLandingResult{white-space:normal!important;text-align:right}
+#dbp27StDraw{margin-left:-10px;margin-right:-10px}
+html.dbp27 body #dbp27StDraw #stPreviewWrap{padding:0 2px!important}
+html.dbp27 body #calculatorPage .dbp27-stairs #stSmartCheckBtn{background:#fff!important;color:var(--dbp-navy)!important;border:1.5px solid var(--dbp-navy)!important;box-shadow:none!important}
+#dbp27StSheet{position:fixed;inset:0;z-index:2147483000;background:rgba(15,27,45,.55);display:flex;align-items:flex-end;justify-content:center;font-family:var(--dbp-font)}
+#dbp27StSheet .dbp27-ss-box{background:#fff;width:100%;max-width:520px;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+#dbp27StSheet .dbp27-ss-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 12px;border-bottom:1px solid #E2E8F0}
+#dbp27StSheet .dbp27-ss-top b{display:block;font-size:18px;font-weight:800;color:#0F1B2D}
+#dbp27StSheet .dbp27-ss-top span{display:block;font-size:13px;color:#64748B;margin-top:2px}
+#dbp27StSheet .dbp27-ss-x{flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#0F1B2D;font-size:16px;margin:0;padding:0}
+#dbp27StSheet .dbp27-ss-body{overflow:auto;padding:4px 16px 8px}
+#dbp27StSheet h4{margin:16px 0 6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#475569}
+#dbp27StSheet .dbp27-ss-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid #EEF2F6;font-size:15px;color:#475569}
+#dbp27StSheet .dbp27-ss-row b{color:#0F1B2D;font-weight:700;white-space:nowrap}
+#dbp27StSheet .dbp27-ss-row.key b{color:#B45F00;font-size:17px;font-weight:800}
+#dbp27StSheet .dbp27-ss-foot{margin:14px 0 6px;padding:12px;border-radius:12px;background:#FFF4E5;color:#8A4B00;font-size:13px;line-height:1.4}
+#dbp27StSheet .dbp27-ss-bottom{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #E2E8F0}
+#dbp27StSheet .dbp27-ss-ok{width:100%;min-height:48px;border-radius:12px;border:0;background:#16243A;color:#fff;font-size:15px;font-weight:700;margin:0}
+/* stair viewer: every tool visible with its name, two rows of five */
+html body .dbpro-stair-v3-toolbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;padding:8px!important;background:#fff!important}
+html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-btn{min-width:0!important;width:100%!important;min-height:50px!important;padding:4px 2px!important;display:flex!important;flex-direction:column!important;gap:2px!important;font-size:17px!important;line-height:1!important;border-radius:12px!important;background:#fff!important;color:#16243A!important;border:1px solid #CBD5E1!important;box-shadow:none!important;margin:0!important}
+html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-btn span{display:block!important;font-size:10.5px!important;font-weight:600!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;font-family:var(--dbp-font)!important}
+html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-btn.primary{background:#E07800!important;border-color:#E07800!important;color:#fff!important}
+html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-zoom{flex:none!important;align-self:center!important;font-size:13px!important;color:#16243A!important;font-family:var(--dbp-font)!important}

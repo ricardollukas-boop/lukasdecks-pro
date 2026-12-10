@@ -31,7 +31,7 @@
   function getSvg(){
     try{if(typeof window.stairTools==='function')window.stairTools();}catch(_error){}
     var source=document.querySelector('#stPreview svg');
-    return source?source.cloneNode(true):null;
+    if(!source)return null;var full=source.cloneNode(true);/* P84.27.12: the page shows the drawing only; the viewer, PNG and print get the whole sheet */var fv=full.getAttribute('data-full-viewbox');if(fv)full.setAttribute('viewBox',fv);return full;
   }
 
   function serializeSvg(svg){
@@ -94,6 +94,8 @@
     copy.removeAttribute('width');
     copy.removeAttribute('height');
     copy.style.cssText='display:block;width:100%;height:100%;';
+    var fullBox=copy.getAttribute('data-full-viewbox');
+    if(fullBox){copy.setAttribute('viewBox',fullBox);return copy;} /* the sheet states its own size; measuring would include the hidden parts of the zoomed details */
     try{
       var box=svg.getBBox();
       if(box&&box.width>0&&box.height>0){
@@ -123,16 +125,18 @@
     var vb=(prepared.getAttribute('viewBox')||'0 0 1600 900').trim().split(/[ ,]+/).map(Number);
     var sheets='';
     if(mode==='split'){
-      var overlap=Math.max(20,vb[2]*0.04);
-      var half=(vb[2]+overlap)/2;
-      var left=[vb[0],vb[1],half,vb[3]];
-      var right=[vb[0]+vb[2]-half,vb[1],half,vb[3]];
+      /* P84.27.12: portrait sheet - page 1 is the drawing, page 2 the information table */
+      var overlap=Math.max(20,vb[3]*0.02);
+      var half=(vb[3]+overlap)/2;
+      var left=[vb[0],vb[1],vb[2],half];
+      var right=[vb[0],vb[1]+vb[3]-half,vb[2],half];
+      var cutAt=parseFloat(prepared.getAttribute('data-inline-height'));if(cutAt>0&&cutAt<vb[3]){left=[vb[0],vb[1],vb[2],cutAt];right=[vb[0],vb[1]+cutAt,vb[2],vb[3]-cutAt];}
       sheets='<section class="print-sheet">'+serializePreparedSvg(svg,28,left)+'</section>'+
         '<section class="print-sheet">'+serializePreparedSvg(svg,28,right)+'</section>';
     }else{
       sheets='<section class="print-sheet">'+new XMLSerializer().serializeToString(prepared)+'</section>';
     }
-    var css='@page{size:11in 8.5in;margin:.25in}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font-family:Arial,Helvetica,sans-serif}.print-sheet{width:10.5in;height:8in;display:flex;align-items:center;justify-content:center;page-break-after:always;overflow:hidden;background:#fff}.print-sheet:last-child{page-break-after:auto}.print-sheet svg{display:block;width:100%;height:100%;max-width:none;max-height:none}.print-sheet svg text{fill:#000!important}.print-sheet svg line,.print-sheet svg polyline{stroke:#000!important}@media screen{body{background:#e5e7eb;padding:16px}.print-sheet{margin:0 auto 16px;box-shadow:0 2px 14px rgba(0,0,0,.18)}}@media print{html,body{width:10.5in}.print-sheet{margin:0;box-shadow:none}}';
+    var css='@page{size:8.5in 11in;margin:.25in}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font-family:Arial,Helvetica,sans-serif}.print-sheet{width:8in;height:10.5in;display:flex;align-items:center;justify-content:center;page-break-after:always;overflow:hidden;background:#fff}.print-sheet:last-child{page-break-after:auto}.print-sheet{align-items:flex-start!important}.print-sheet svg{display:block!important;width:100%!important;height:auto!important;max-height:100%!important;overflow:hidden}@media screen{body{background:#e5e7eb;padding:16px}.print-sheet{margin:0 auto 16px;box-shadow:0 2px 14px rgba(0,0,0,.18)}}@media print{html,body{width:8in}.print-sheet{margin:0;box-shadow:none}}';
     var page='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DB Pro - Stair Blueprint</title><style>'+css+'</style></head><body>'+sheets+'<script>window.onload=function(){'+(shouldPrint?'setTimeout(function(){window.print()},450);':'')+'}<\/script></body></html>';
     popup.document.open();
     popup.document.write(page);
@@ -253,7 +257,8 @@
       updatePaperAlignment();
       requestAnimationFrame(function(){
         stage.scrollLeft=Math.max(0,paper.offsetLeft+(paper.offsetWidth-stage.clientWidth)/2);
-        stage.scrollTop=Math.max(0,paper.offsetTop+(paper.offsetHeight-stage.clientHeight)/2);
+        /* P84.27.12: the sheet is portrait now - open at the top (title first), scroll down for the table */
+        stage.scrollTop=paper.offsetHeight>stage.clientHeight?Math.max(0,paper.getBoundingClientRect().top-stage.getBoundingClientRect().top+stage.scrollTop-8):Math.max(0,paper.offsetTop+(paper.offsetHeight-stage.clientHeight)/2);
       });
     }
 
