@@ -573,3 +573,14 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 #dbp27LandOut .lo-each{color:#DCE4EF;font-size:14px;line-height:1.6;margin-top:12px;padding:0 2px}
 #dbp27LandOut .lo-each b{color:#fff;font-weight:800}
 #dbp27Land .l-dirs button:nth-child(3){grid-column:1/-1}
+
+/* P84.27.22 — stair panel in the drawing: one field per row, wide inputs, landing block */
+@media(max-width:680px){
+ #stairConfigPanel .stair-config-grid{grid-template-columns:1fr!important;gap:12px!important}
+}
+#stairConfigPanel .stair-config-grid .stepper{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 48px;gap:8px;align-items:center}
+#stairConfigPanel .stair-config-grid .stepper input{width:100%!important;min-width:0;height:48px;font-size:17px;font-weight:800;color:#0F1B2D;box-sizing:border-box}
+#stairConfigPanel .stair-config-grid .stepper button{width:48px;height:48px;min-width:48px;padding:0;font-size:20px}
+#stairConfigPanel .stair-config-grid select{width:100%;height:48px;font-size:15px}
+#stairConfigPanel .stair-land-box input[readonly]{background:#fff}
+#stairConfigPanel .stair-auto-box>div{grid-template-columns:1fr!important}

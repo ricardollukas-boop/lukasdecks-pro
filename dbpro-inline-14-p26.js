@@ -23,7 +23,7 @@
       segments.push({index:i+1,length:Math.hypot(bx-ax,by-ay)/sc,a:{x:ax,y:ay},b:{x:bx,y:by}});
     });
     let selectedLabel='',selectedKind='none';
-    if(chosen){selectedKind=itemKind(chosen);if(chosen.type==='side')selectedLabel=fmtInches(feet(chosen.a,chosen.b));else if(chosen.type==='stair')selectedLabel=stairSteps(chosen)+' steps';else if(chosen.type==='footing')selectedLabel=(chosen.dia||16)+'\" Ø';}
+    if(chosen){selectedKind=itemKind(chosen);if(chosen.type==='side')selectedLabel=fmtInches(feet(chosen.a,chosen.b));else if(chosen.type==='stair'){const sl=stairLanding(chosen);selectedLabel=sl?tr3(sl.up+' + '+sl.low+' steps',sl.up+' + '+sl.low+' degraus',sl.up+' + '+sl.low+' escalones'):tr3((stairSteps(chosen)+1)+' steps',(stairSteps(chosen)+1)+' degraus',(stairSteps(chosen)+1)+' escalones');}else if(chosen.type==='footing')selectedLabel=(chosen.dia||16)+'\" Ø';}
     return {count:state.items.length,selected:state.selected,selectedKind,selectedLabel,width,depth,area,closed,segments,perimeter:segments.reduce((sum,x)=>sum+x.length,0),mode:state.mode};
   };
   window.__DBPRO_DRAW_STATE=state;
@@ -59,8 +59,31 @@
   function snap(a,p){const mode=($('drawSnap')&&$('drawSnap').value)||'1'; let dx=p.x-a.x,dy=p.y-a.y; if(mode==='0') return p; const len=Math.hypot(dx,dy); if(!len)return p; if(mode==='1'){return Math.abs(dx)>=Math.abs(dy)?{x:p.x,y:a.y}:{x:a.x,y:p.y}} const step=Math.PI/12, ang=Math.round(Math.atan2(dy,dx)/step)*step; return {x:a.x+Math.cos(ang)*len,y:a.y+Math.sin(ang)*len}}
   function point(ev,doSnap=true){const c=canvas(); const r=c.getBoundingClientRect(); const e=(ev.touches&&ev.touches[0])||(ev.changedTouches&&ev.changedTouches[0])||ev; const lw=logicalWidth(c),lh=logicalHeight(c); let x=(e.clientX-r.left)*lw/(r.width||1), y=(e.clientY-r.top)*lh/(r.height||1); x=Math.max(0,Math.min(lw,x)); y=Math.max(0,Math.min(lh,y)); if(doSnap && (($('drawSnap')&&$('drawSnap').value)||'1')==='1'){x=Math.round(x/24)*24;y=Math.round(y/24)*24} return {x,y}}
   function distSeg(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy||1;let t=((p.x-a.x)*dx+(p.y-a.y)*dy)/l2;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy))}
+  /* P84.27.22: stair with a landing. stairType: straight | left | right | both | front.
+     landUp = risers from the deck down to the landing, landLen = landing length in feet. */
+  function tr3(en,pt,es){let l='en';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||localStorage.getItem('dbproLangChoice')||(langPt()?'pt':'en')}catch(_){}return l==='pt'?pt:l==='es'?es:en}
+  /* P84.27.22: inches typed as 129 3/4, 129.75 or 10' 9 3/4" */
+  function parseIn(v){
+    let t=String(v==null?'':v).trim().replace(',','.').replace(/[″"]|pol\.?|in\.?/gi,'').trim();if(!t)return NaN;
+    let ft=0;const fm=t.match(/^(\d+(?:\.\d+)?)\s*['′]\s*(.*)$/);if(fm){ft=parseFloat(fm[1])*12;t=fm[2].trim();if(!t)return ft}
+    let m=t.match(/^(\d+(?:\.\d+)?)\s+(\d+)\s*\/\s*(\d+)$/);if(m&&Number(m[3]))return ft+parseFloat(m[1])+Number(m[2])/Number(m[3]);
+    m=t.match(/^(\d+)\s*\/\s*(\d+)$/);if(m&&Number(m[2]))return ft+Number(m[1])/Number(m[2]);
+    const n=parseFloat(t);return isFinite(n)?ft+n:NaN;
+  }
+  function fracIn(v){const n=Math.round((Number(v)||0)*16);let w=Math.floor(n/16),r=n-w*16,d=16;while(r&&r%2===0){r/=2;d/=2}return r?((w?w+' ':'')+r+'/'+d):String(w)}
+  function inchTxt(v){try{if(typeof formatImperialInches==='function')return formatImperialInches(v)}catch(_){}return (Math.round(v*100)/100)+' in'}
+  function stairLanding(it){
+    const t=it&&it.stairType; if(!t||t==='straight')return null;
+    const R=Math.max(2,Math.round(Number(it.risers)||stairSteps(it)+1)); if(R<4)return null;
+    const up=Math.min(R-2,Math.max(2,Math.round(Number(it.landUp)||Math.round(R/2))));
+    const w=Math.max(.5,Number(it.width)||4), rise=Number(it.rise)||7.5;
+    const len=Math.max(t==='front'?2:w,Number(it.landLen)||Math.max(3,w));
+    return {type:t,R:R,up:up,low:R-up,len:len,rise:rise,landIn:(R-up)*rise};
+  }
+  window.dbproStairLanding=stairLanding;
   function stairGeometry(it){
-    const steps=stairSteps(it), width=Math.max(scale(),(Number(it.width)||4)*scale()), treadPx=Math.max(8,(Number(it.tread)||10.5/12)*scale()), run=Math.max(54,steps*treadPx);
+    const L=stairLanding(it);
+    const steps=stairSteps(it), width=Math.max(scale(),(Number(it.width)||4)*scale()), treadPx=Math.max(8,(Number(it.tread)||10.5/12)*scale()), run=L?(L.up-1)*treadPx:Math.max(54,steps*treadPx);
     let ax=it.x,ay=it.y, ux=1,uy=0, nx=0,ny=1;
     const edge=Number.isInteger(it.attachedEdge)?state.items[it.attachedEdge]:null;
     if(edge&&edge.type==='side'&&it.attachPoint){
@@ -93,9 +116,26 @@
     }
     const p0={x:ax-ux*width/2,y:ay-uy*width/2},p1={x:ax+ux*width/2,y:ay+uy*width/2};
     const p2={x:p1.x+nx*run,y:p1.y+ny*run},p3={x:p0.x+nx*run,y:p0.y+ny*run};
-    return{steps,width,run,ux,uy,nx,ny,attach:{x:ax,y:ay},center:{x:ax+nx*run/2,y:ay+ny*run/2},corners:[p0,p1,p2,p3]};
+    const g={steps,width,run,ux,uy,nx,ny,attach:{x:ax,y:ay},center:{x:ax+nx*run/2,y:ay+ny*run/2},corners:[p0,p1,p2,p3]};
+    if(L){
+      /* lx,ly = left hand of a person walking down the stair */
+      const lx=ny,ly=-nx,h=width/2,ld=L.len*scale(),lowRun=(L.low-1)*treadPx;
+      const P=(d,a)=>({x:ax+nx*d+lx*a,y:ay+ny*d+ly*a});
+      const box=(d0,d1,a0,a1)=>({d0:Math.min(d0,d1),d1:Math.max(d0,d1),a0:Math.min(a0,a1),a1:Math.max(a0,a1),poly:[P(d0,a0),P(d0,a1),P(d1,a1),P(d1,a0)]});
+      const parts=[];
+      const up=box(0,run,-h,h);up.kind='flight';up.treads=L.up-1;up.from=P(0,0);up.to=P(run,0);up.along='d';parts.push(up);
+      const land=box(run,run+ld,-h,h);land.kind='landing';land.center=P(run+ld/2,0);parts.push(land);
+      const mid=run+ld/2;
+      const side=(sg)=>{const b=box(mid-h,mid+h,sg*h,sg*(h+lowRun));b.kind='flight';b.treads=L.low-1;b.from=P(mid,sg*h);b.to=P(mid,sg*(h+lowRun));b.along='a';b.sg=sg;parts.push(b)};
+      if(L.type==='left'||L.type==='both')side(1);
+      if(L.type==='right'||L.type==='both')side(-1);
+      if(L.type==='front'){const b=box(run+ld,run+ld+lowRun,-h,h);b.kind='flight';b.treads=L.low-1;b.from=P(run+ld,0);b.to=P(run+ld+lowRun,0);b.along='d';parts.push(b)}
+      g.landing=L;g.parts=parts;g.lx=lx;g.ly=ly;g.P=P;
+      g.far=L.type==='front'?run+ld+lowRun:run+ld;
+    }
+    return g;
   }
-  function pointInStair(p,g,pad=18){const dx=p.x-g.center.x,dy=p.y-g.center.y;const across=dx*g.ux+dy*g.uy,out=dx*g.nx+dy*g.ny;return Math.abs(across)<=g.width/2+pad&&Math.abs(out)<=g.run/2+pad}
+  function pointInStair(p,g,pad=18){if(g.parts){const qx=p.x-g.attach.x,qy=p.y-g.attach.y,d=qx*g.nx+qy*g.ny,a=qx*g.lx+qy*g.ly;return g.parts.some(b=>d>=b.d0-pad&&d<=b.d1+pad&&a>=b.a0-pad&&a<=b.a1+pad)}const dx=p.x-g.center.x,dy=p.y-g.center.y;const across=dx*g.ux+dy*g.uy,out=dx*g.nx+dy*g.ny;return Math.abs(across)<=g.width/2+pad&&Math.abs(out)<=g.run/2+pad}
   function hit(p){for(let i=state.items.length-1;i>=0;i--){const it=state.items[i]; if(it.type==='footing'){const r=Math.max(18,Number(it.dia||16)/12*scale()/2); if(Math.hypot(p.x-it.x,p.y-it.y)<=r+18)return {i,part:'footing'}; continue} if(it.type==='stair'){if(pointInStair(p,stairGeometry(it)))return {i,part:'stair'};continue} if(it.type!=='side')continue; if(Math.hypot(p.x-it.a.x,p.y-it.a.y)<28)return {i,part:'a'}; if(Math.hypot(p.x-it.b.x,p.y-it.b.y)<28)return {i,part:'b'}; if(distSeg(p,it.a,it.b)<20)return {i,part:'line'}} return null}
   function selected(){const it=state.items[state.selected]; return it&&it.type==='side'?it:null}
   function selectedStair(){const it=state.items[state.selected]; return it&&it.type==='stair'?it:null}
@@ -506,10 +546,34 @@
       ctx.lineWidth=structuralWidth;
       ctx.lineCap='square';
       ctx.lineJoin='miter';
+      if(g.parts){
+        g.parts.forEach(b=>{
+          const q=b.poly;
+          if(b.kind==='landing'){ctx.save();ctx.fillStyle='rgba(22,119,200,.07)';ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let j=1;j<4;j++)ctx.lineTo(q[j].x,q[j].y);ctx.closePath();ctx.fill();ctx.restore()}
+          ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let j=1;j<4;j++)ctx.lineTo(q[j].x,q[j].y);ctx.closePath();ctx.stroke();
+          if(b.kind!=='flight')return;
+          /* tread lines */
+          for(let k=1;k<b.treads;k++){
+            const t=k/b.treads;let s0,s1;
+            if(b.along==='d'){const d=b.d0+(b.d1-b.d0)*t;s0=g.P(d,b.a0);s1=g.P(d,b.a1)}
+            else{const a=b.sg>0?b.a0+(b.a1-b.a0)*t:b.a1-(b.a1-b.a0)*t;s0=g.P(b.d0,a);s1=g.P(b.d1,a)}
+            ctx.beginPath();ctx.moveTo(s0.x,s0.y);ctx.lineTo(s1.x,s1.y);ctx.stroke();
+          }
+          /* arrow pointing down the flight */
+          const vx=b.to.x-b.from.x,vy=b.to.y-b.from.y,vl=Math.hypot(vx,vy)||1,ex=vx/vl,ey=vy/vl;
+          if(vl>26){const a0={x:b.from.x+ex*6,y:b.from.y+ey*6},a1={x:b.to.x-ex*6,y:b.to.y-ey*6},hs=6;
+            ctx.save();ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(a0.x,a0.y);ctx.lineTo(a1.x,a1.y);ctx.moveTo(a1.x-ex*hs-ey*hs*.6,a1.y-ey*hs+ex*hs*.6);ctx.lineTo(a1.x,a1.y);ctx.lineTo(a1.x-ex*hs+ey*hs*.6,a1.y-ey*hs-ex*hs*.6);ctx.stroke();ctx.restore()}
+        });
+        const lp=g.parts[1],lt=tr3('Landing','Patamar','Descanso');
+        ctx.save();ctx.font='800 10px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+        if(ctx.measureText(lt).width<Math.min(g.width,g.landing.len*scale())-6){ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.fillStyle=ink;ctx.strokeText(lt,lp.center.x,lp.center.y);ctx.fillText(lt,lp.center.x,lp.center.y)}
+        ctx.restore();
+      }else{
       ctx.beginPath();ctx.moveTo(C[0].x,C[0].y);for(let j=1;j<C.length;j++)ctx.lineTo(C[j].x,C[j].y);ctx.closePath();ctx.stroke();
       for(let k=1;k<g.steps;k++){
         const d=g.run*k/g.steps;
         ctx.beginPath();ctx.moveTo(C[0].x+g.nx*d,C[0].y+g.ny*d);ctx.lineTo(C[1].x+g.nx*d,C[1].y+g.ny*d);ctx.stroke();
+      }
       }
       /* P84.22.73-v3: stair direction is determined by polygon winding. */
       ctx.restore();
@@ -518,9 +582,11 @@
         const riseIn=Math.round((Number(it.rise)||7.5)*100)/100;
         const treadIn=Math.round((Number(it.tread)||10.5/12)*12*100)/100;
         const totalRunIn=Math.round(g.steps*treadIn*100)/100;
-        const label1=g.steps+' steps · '+widthIn+'" wide · '+riseIn+'" rise';
-        const label2='Run '+totalRunIn+'" · Tread '+treadIn+'"';
-        const lx=g.attach.x+g.nx*(g.run+20),ly=g.attach.y+g.ny*(g.run+20);
+        const GL=g.landing;
+        const label1=GL?tr3(GL.up+' steps to the landing · '+GL.low+' to the ground',GL.up+' degraus até o patamar · '+GL.low+' até o chão',GL.up+' escalones al descanso · '+GL.low+' al suelo'):tr3(g.steps+' steps · '+inchTxt(widthIn)+' wide · '+inchTxt(riseIn)+' rise',g.steps+' degraus · '+inchTxt(widthIn)+' de largura · '+inchTxt(riseIn)+' de altura',g.steps+' escalones · '+inchTxt(widthIn)+' de ancho · '+inchTxt(riseIn)+' de altura');
+        const label2=GL?tr3('Landing '+inchTxt(GL.landIn)+' above the ground · each step '+inchTxt(GL.rise),'Patamar a '+inchTxt(GL.landIn)+' do chão · cada degrau '+inchTxt(GL.rise),'Descanso a '+inchTxt(GL.landIn)+' del suelo · cada escalón '+inchTxt(GL.rise)):tr3('Run '+inchTxt(totalRunIn)+' · Tread '+inchTxt(treadIn),'Comprimento '+inchTxt(totalRunIn)+' · Piso '+inchTxt(treadIn),'Largo '+inchTxt(totalRunIn)+' · Huella '+inchTxt(treadIn));
+        const lblD=(GL?g.far:g.run)+20;
+        const lx=g.attach.x+g.nx*lblD,ly=g.attach.y+g.ny*lblD;
         ctx.save();ctx.font='800 11px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.98)';ctx.fillStyle=ink;
         ctx.strokeText(label1,lx,ly);ctx.fillText(label1,lx,ly);
         ctx.font='750 10px Arial';ctx.strokeText(label2,lx,ly+15);ctx.fillText(label2,lx,ly+15);ctx.restore();
@@ -987,7 +1053,7 @@
       if((it.type==='side'||it.type==='dim')&&it.a&&it.b){pts.push(it.a,it.b);return;}
       if(it.type==='stair'){
         const steps=stairSteps(it), run=Math.max(54,steps*Math.max(8,(Number(it.tread)||10.5/12)*scale())), width=Math.max(scale(),(Number(it.width)||4)*scale());
-        const r=Math.max(run,width)/2;pts.push({x:it.x-r,y:it.y-r},{x:it.x+r,y:it.y+r});return;
+        const r=Math.max(run,width)/2;pts.push({x:it.x-r,y:it.y-r},{x:it.x+r,y:it.y+r});try{const sg=stairGeometry(it);if(sg.parts)sg.parts.forEach(b=>b.poly.forEach(q=>pts.push({x:q.x,y:q.y})))}catch(_){}return;
       }
       if(it.type==='footing'){const r=Math.max(18,Number(it.dia||16)/12*scale()/2);pts.push({x:it.x-r,y:it.y-r},{x:it.x+r,y:it.y+r});}
     });
@@ -1064,39 +1130,102 @@
   function stairPanelShow(){const p=stairPanelEl('stairConfigPanel');if(p){p.hidden=false;p.scrollIntoView({behavior:(window.__DBPRO_IOS_SCROLL_FIX?'auto':'smooth'),block:'nearest'});}}
   function stairPanelHide(){const p=stairPanelEl('stairConfigPanel');if(p)p.hidden=true;pendingStairAttach=null;stairPanelEditing=null;}
   function stairPanelSetRail(v){stairPanelRail=!!v;document.querySelectorAll('#stairConfigPanel [data-rail]').forEach(b=>b.classList.toggle('active',(b.dataset.rail==='yes')===stairPanelRail));}
-  function stairPanelValues(){return {w:parseLen(stairPanelEl('stairPanelWidth')?.value),steps:Math.round(Number(stairPanelEl('stairPanelSteps')?.value||0)),treadIn:parseFloat(String(stairPanelEl('stairPanelTread')?.value||'').replace(',','.')),height:parseFloat(String(stairPanelEl('stairPanelHeight')?.value||'').replace(',','.')),type:stairPanelEl('stairPanelType')?.value||'straight'};}
+  function stairPanelValues(){return {w:parseLen(stairPanelEl('stairPanelWidth')?.value),steps:Math.round(Number(stairPanelEl('stairPanelSteps')?.value||0)),treadIn:parseIn(stairPanelEl('stairPanelTread')?.value),height:parseIn(stairPanelEl('stairPanelHeight')?.value),type:stairPanelEl('stairPanelType')?.value||'straight',landUp:stairPanelLandUp||0,landLen:parseFloat(String(stairPanelEl('stairPanelLandLen')?.value||'').replace(',','.'))||0};}
   function stairAutoControls(){
    const panel=stairPanelEl('stairConfigPanel');if(!panel)return null;
    let box=panel.querySelector('.stair-auto-box');
    if(!box){
     box=document.createElement('div');box.className='stair-auto-box';box.style.cssText='grid-column:1/-1;border:1px solid #cfe0ef;background:#f4f9fd;border-radius:13px;padding:11px 12px;';
-    box.innerHTML='<label style="display:flex;align-items:center;gap:9px;margin:0 0 9px;font-weight:850"><input id="stairPanelAuto" type="checkbox" checked style="width:20px;height:20px"> Calculate steps from height</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><label><span style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">Max riser</span><select id="stairPanelMaxRiser" style="height:42px"><option value="7.75">7 3/4 in</option><option value="7.5">7 1/2 in</option><option value="7.25">7 1/4 in</option><option value="7">7 in</option></select></label><div><span style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">Result</span><div id="stairPanelAutoResult" style="min-height:42px;border-radius:10px;background:#fff;border:1px solid #d9e4ec;padding:7px 9px;font-size:12px;font-weight:850;color:#176b61"></div></div></div>';
+    box.innerHTML='<label style="display:flex;align-items:center;gap:9px;margin:0 0 9px;font-weight:850"><input id="stairPanelAuto" type="checkbox" checked style="width:20px;height:20px"> <span data-at="auto">Calculate steps from height</span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><label><span data-at="max" style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">Max riser</span><select id="stairPanelMaxRiser" style="height:42px"><option value="7.75">7 3/4 in</option><option value="7.5">7 1/2 in</option><option value="7.25">7 1/4 in</option><option value="7">7 in</option></select></label><div><span data-at="res" style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">Result</span><div id="stairPanelAutoResult" style="min-height:42px;border-radius:10px;background:#fff;border:1px solid #d9e4ec;padding:7px 9px;font-size:12px;font-weight:850;color:#176b61"></div></div></div>';
     const grid=panel.querySelector('.stair-config-grid');if(grid)grid.appendChild(box);
     const auto=box.querySelector('#stairPanelAuto'),max=box.querySelector('#stairPanelMaxRiser');auto.addEventListener('change',stairAutoRecalc);max.addEventListener('change',stairAutoRecalc);
     ['stairPanelHeight','stairPanelSteps'].forEach(id=>{const e=stairPanelEl(id);if(e)e.addEventListener('input',function(){if(id==='stairPanelSteps'&&auto.checked&&document.activeElement===e)auto.checked=false;stairAutoRecalc()})});
    }
    return box;
   }
+  let stairPanelLandUp=0;
+  function stairPanelRisers(){
+   const ab=document.querySelector('#stairConfigPanel .stair-auto-box'),auto=!!(ab&&ab.querySelector('#stairPanelAuto')&&ab.querySelector('#stairPanelAuto').checked),maxR=Math.max(4,Number(ab&&ab.querySelector('#stairPanelMaxRiser')&&ab.querySelector('#stairPanelMaxRiser').value)||7.75);
+   const h=parseIn(stairPanelEl('stairPanelHeight')?.value)||0,st=Math.max(1,Math.round(Number(stairPanelEl('stairPanelSteps')?.value)||1));
+   const risers=auto?Math.max(2,Math.ceil(h/maxR)):st+1,height=auto?h:risers*maxR;
+   return {risers:risers,rise:risers?height/risers:0,height:height};
+  }
+  function stairLandControls(){
+   const panel=stairPanelEl('stairConfigPanel');if(!panel)return null;
+   let box=panel.querySelector('.stair-land-box');
+   if(!box){
+    box=document.createElement('div');box.className='stair-land-box';box.style.cssText='grid-column:1/-1;border:1px solid #F3D9B1;background:#FFF9F0;border-radius:13px;padding:12px;display:grid;gap:10px';
+    box.innerHTML='<div data-lt="total" style="font-size:13px;font-weight:800;color:#0F1B2D;line-height:1.35"></div>'
+     +'<label style="margin:0"><span data-lt="up" style="display:block;font-size:12px;font-weight:800;margin-bottom:5px"></span><div class="stepper"><input id="stairPanelLandUp" readonly inputmode="none"><button type="button" data-land="-1">−</button><button type="button" data-land="1">＋</button></div></label>'
+     +'<label style="margin:0"><span data-lt="low" style="display:block;font-size:12px;font-weight:800;margin-bottom:5px"></span><div class="stepper"><input id="stairPanelLandLow" readonly inputmode="none"><button type="button" data-land="1">−</button><button type="button" data-land="-1">＋</button></div></label>'
+     +'<div id="stairPanelLandResult" style="border-radius:10px;background:#fff;border:1px solid #F3D9B1;padding:9px 10px;font-size:13px;font-weight:850;color:#B45F00;line-height:1.35"></div>'
+     +'<label style="margin:0"><span data-lt="len" style="display:block;font-size:12px;font-weight:800;margin-bottom:5px"></span><div class="stepper"><input id="stairPanelLandLen" inputmode="decimal"><button type="button" data-landlen="-0.5">−</button><button type="button" data-landlen="0.5">＋</button></div></label>';
+    const auto=panel.querySelector('.stair-auto-box'),grid=panel.querySelector('.stair-config-grid');
+    if(auto&&auto.parentNode)auto.parentNode.insertBefore(box,auto.nextSibling);else if(grid)grid.appendChild(box);
+    box.querySelectorAll('[data-land]').forEach(b=>b.onclick=()=>{stairPanelLandUp=(stairPanelLandUp||0)+Number(b.dataset.land);stairLandRecalc()});
+    box.querySelectorAll('[data-landlen]').forEach(b=>b.onclick=()=>{const e=stairPanelEl('stairPanelLandLen'),w=parseLen(stairPanelEl('stairPanelWidth')?.value)||4,cur=parseFloat(String(e.value||'').replace(',','.'))||Math.max(3,w);e.value=Math.max(2,Math.round((cur+Number(b.dataset.landlen))*2)/2);stairLandRecalc()});
+    stairPanelEl('stairPanelLandLen').addEventListener('change',stairLandRecalc);
+    const ty=stairPanelEl('stairPanelType');if(ty)ty.addEventListener('change',()=>{stairLandRecalc();const bx=panel.querySelector('.stair-land-box');if(bx&&!bx.hidden)try{bx.scrollIntoView({block:'nearest'})}catch(_){}});
+    const wd=stairPanelEl('stairPanelWidth');if(wd)wd.addEventListener('input',stairLandRecalc);
+   }
+   return box;
+  }
+  function stairPanelTexts(){
+   const ty=stairPanelEl('stairPanelType');
+   if(ty){
+    const want=[['straight',tr3('Straight, no landing','Reta, sem patamar','Recta, sin descanso')],['left',tr3('Landing, turns left','Com patamar, vira à esquerda','Con descanso, gira a la izquierda')],['right',tr3('Landing, turns right','Com patamar, vira à direita','Con descanso, gira a la derecha')],['both',tr3('Landing, to both sides','Com patamar, para os dois lados','Con descanso, a los dos lados')],['front',tr3('Landing, straight ahead','Com patamar, reto para frente','Con descanso, recto al frente')]];
+    const cur=ty.value||'straight';ty.innerHTML='';want.forEach(o=>{const e=document.createElement('option');e.value=o[0];e.textContent=o[1];ty.appendChild(e)});ty.value=cur;if(!ty.value)ty.value='straight';
+    const lab=ty.closest('label'),sp=lab&&lab.querySelector('span');if(lab)lab.style.gridColumn='1/-1';if(sp)sp.textContent=tr3('Stair shape','Formato da escada','Forma de la escalera');
+   }
+   const setLab=(id,t)=>{const e=stairPanelEl(id),l=e&&e.closest('label'),sp=l&&l.querySelector('span');if(sp)sp.textContent=t};
+   ['stairPanelTread','stairPanelHeight'].forEach(id=>{const e=stairPanelEl(id);if(e&&!e.dataset.frac){e.dataset.frac='1';e.setAttribute('inputmode','text');e.setAttribute('autocomplete','off');e.placeholder=id==='stairPanelHeight'?'129 3/4':'10 1/2';if(/^\d+\.\d+$/.test(e.value))e.value=fracIn(parseFloat(e.value));e.addEventListener('blur',()=>{const n=parseIn(e.value);if(isFinite(n)&&n>0)e.value=fracIn(n)})}});
+   setLab('stairPanelSteps',tr3('Treads','Pisadas','Huellas'));
+   setLab('stairPanelWidth',tr3('Stair width (ft)','Largura da escada (pés)','Ancho de la escalera (pies)'));
+   setLab('stairPanelTread',tr3('Tread depth (in) — e.g. 10 1/2','Profundidade do piso (pol.) — ex.: 10 1/2','Profundidad de la huella (pulg.) — ej.: 10 1/2'));
+   setLab('stairPanelHeight',tr3('Deck height from the ground (in) — e.g. 129 3/4','Altura do deck até o chão (pol.) — ex.: 129 3/4','Altura del deck al suelo (pulg.) — ej.: 129 3/4'));
+   const ab=document.querySelector('#stairConfigPanel .stair-auto-box');
+   if(ab){const q=(k)=>ab.querySelector('[data-at="'+k+'"]');if(q('auto'))q('auto').textContent=tr3('Calculate the steps from the height','Calcular os degraus pela altura','Calcular los escalones por la altura');if(q('max'))q('max').textContent=tr3('Tallest step allowed','Altura máxima do degrau','Altura máxima del escalón');if(q('res'))q('res').textContent=tr3('Result','Resultado','Resultado')}
+   const lb=document.querySelector('#stairConfigPanel .stair-land-box');
+   if(lb){const q=(k)=>lb.querySelector('[data-lt="'+k+'"]');q('up').textContent=tr3('Steps from the deck to the landing','Degraus do deck até o patamar','Escalones del deck al descanso');q('low').textContent=tr3('Steps from the landing to the ground','Degraus do patamar até o chão','Escalones del descanso al suelo');q('len').textContent=tr3('Landing length (ft)','Comprimento do patamar (pés)','Largo del descanso (pies)')}
+  }
+  function stairLandRecalc(){
+   const box=stairLandControls();if(!box)return;stairPanelTexts();
+   const ty=stairPanelEl('stairPanelType'),on=!!(ty&&ty.value&&ty.value!=='straight');
+   box.hidden=!on;box.style.display=on?'grid':'none';if(!on)return;
+   const r=stairPanelRisers(),R=r.risers,tot=box.querySelector('[data-lt="total"]'),res=stairPanelEl('stairPanelLandResult'),rows=box.querySelectorAll('label');
+   if(R<4){tot.textContent=tr3('This stair has only '+R+' steps. A landing needs at least 4.','Esta escada tem só '+R+' degraus. Para ter patamar precisa de pelo menos 4.','Esta escalera tiene solo '+R+' escalones. Para tener descanso necesita al menos 4.');rows.forEach(l=>l.style.display='none');res.style.display='none';return}
+   rows.forEach(l=>l.style.display='');res.style.display='';
+   if(!stairPanelLandUp)stairPanelLandUp=Math.round(R/2);
+   stairPanelLandUp=Math.min(R-2,Math.max(2,Math.round(stairPanelLandUp)));
+   const up=stairPanelLandUp,low=R-up,w=parseLen(stairPanelEl('stairPanelWidth')?.value)||4,le=stairPanelEl('stairPanelLandLen');
+   let len=parseFloat(String(le.value||'').replace(',','.'))||0;const minLen=ty.value==='front'?2:w;if(!len)len=Math.max(3,w);if(len<minLen)len=minLen;le.value=Math.round(len*100)/100;
+   stairPanelEl('stairPanelLandUp').value=up;stairPanelEl('stairPanelLandLow').value=low;
+   tot.textContent=tr3('This stair has '+R+' steps of '+inchTxt(r.rise)+'. Choose how to split them.','Esta escada tem '+R+' degraus de '+inchTxt(r.rise)+'. Escolha como dividir.','Esta escalera tiene '+R+' escalones de '+inchTxt(r.rise)+'. Elige cómo dividirlos.');
+   res.textContent=tr3('Landing '+inchTxt(low*r.rise)+' above the ground','Patamar a '+inchTxt(low*r.rise)+' do chão','Descanso a '+inchTxt(low*r.rise)+' del suelo');
+  }
   function stairAutoRecalc(){
+   try{stairAutoRecalcCore()}finally{try{stairLandRecalc()}catch(_){}}
+  }
+  function stairAutoRecalcCore(){
    const box=stairAutoControls(),auto=box&&box.querySelector('#stairPanelAuto'),max=box&&box.querySelector('#stairPanelMaxRiser'),out=box&&box.querySelector('#stairPanelAutoResult'),heightEl=stairPanelEl('stairPanelHeight'),stepsEl=stairPanelEl('stairPanelSteps');
    if(!auto||!max||!out||!heightEl||!stepsEl)return;
    const selectedRise=Math.max(4,Number(max.value)||7.75);
-   let height=Number(heightEl.value||0),steps=Math.max(1,Math.round(Number(stepsEl.value)||1)),risers,rise;
+   let height=parseIn(heightEl.value)||0,steps=Math.max(1,Math.round(Number(stepsEl.value)||1)),risers,rise;
    if(auto.checked){
     risers=Math.max(2,Math.ceil(height/selectedRise));steps=Math.max(1,risers-1);rise=height>0?height/risers:0;
     if(height>0)stepsEl.value=steps;
     stepsEl.disabled=true;heightEl.disabled=false;
-    out.textContent=height>0?(risers+' risers · '+steps+' steps · '+(typeof formatImperialInches==='function'?formatImperialInches(rise):rise.toFixed(2)+' in')+' rise'):'Enter the deck height';
+    out.textContent=height>0?tr3(risers+' steps of '+inchTxt(rise)+' · '+steps+' treads',risers+' degraus de '+inchTxt(rise)+' · '+steps+' pisadas',risers+' escalones de '+inchTxt(rise)+' · '+steps+' huellas'):tr3('Enter the deck height','Digite a altura do deck','Escribe la altura del deck');
    }else{
     risers=steps+1;rise=selectedRise;height=risers*rise;
-    heightEl.value=Math.round(height*100)/100;
+    heightEl.value=fracIn(height);
     stepsEl.disabled=false;heightEl.disabled=true;
-    out.textContent=risers+' risers · '+steps+' steps · deck '+height.toFixed(2)+' in';
+    out.textContent=tr3(risers+' steps · deck at '+inchTxt(height),risers+' degraus · deck a '+inchTxt(height),risers+' escalones · deck a '+inchTxt(height));
    }
   }
-  function stairPanelBind(){const p=stairPanelEl('stairConfigPanel');if(!p||p.dataset.bound)return;p.dataset.bound='1';stairAutoControls();stairPanelEl('stairPanelClose').onclick=stairPanelHide;p.querySelectorAll('[data-stair-adjust]').forEach(b=>b.onclick=()=>{const [key,d]=b.dataset.stairAdjust.split(':'),map={width:'stairPanelWidth',steps:'stairPanelSteps',tread:'stairPanelTread',height:'stairPanelHeight'},e=stairPanelEl(map[key]),nv=Math.max(key==='steps'?1:.5,Number(e.value||0)+Number(d));e.value=key==='steps'?Math.round(nv):Math.round(nv*10)/10;if(key==='steps'){const a=document.getElementById('stairPanelAuto');if(a)a.checked=false}stairAutoRecalc();});p.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>stairPanelSetRail(b.dataset.rail==='yes'));stairPanelEl('stairPanelSave').onclick=stairPanelSave;stairPanelEl('stairPanelDelete').onclick=()=>{if(!stairPanelEditing)return;const ix=state.items.indexOf(stairPanelEditing);if(ix>=0)state.items.splice(ix,1);state.selected=-1;stairPanelHide();render();status(msg('Escada excluída.','Stairs deleted.'));};}
-  function stairPanelOpenForEdit(it){stairPanelBind();stairPanelEditing=it;pendingStairAttach=null;stairPanelEl('stairPanelTitle').textContent=msg('Editar escada','Edit stairs');stairPanelEl('stairPanelHelp').textContent=msg('Ajuste as medidas ou feche o painel e arraste a escada para qualquer posição no perímetro.','Adjust the measurements or close the panel and drag the stairs anywhere along the perimeter.');stairPanelEl('stairPanelWidth').value=it.width||4;stairPanelEl('stairPanelSteps').value=stairSteps(it);stairPanelEl('stairPanelTread').value=Math.round(((it.tread||10.5/12)*12)*10)/10;stairPanelEl('stairPanelHeight').value=it.deckHeight||Math.round(stairSteps(it)*(it.rise||7.5));stairPanelEl('stairPanelType').value=it.stairType||'straight';stairPanelSetRail(!!it.guardrail);stairPanelEl('stairPanelDelete').hidden=false;stairPanelEl('stairPanelSave').textContent=msg('Salvar alterações','Save changes');stairPanelShow();const ab=stairAutoControls(),ac=ab&&ab.querySelector('#stairPanelAuto'),mr=ab&&ab.querySelector('#stairPanelMaxRiser');if(ac)ac.checked=it.autoSteps!==false;if(mr)mr.value=String(it.maxRiser||7.75);stairAutoRecalc();}
-  function stairPanelSave(){const err=stairPanelEl('stairPanelError'),v=stairPanelValues(),ab=stairAutoControls(),auto=!!(ab&&ab.querySelector('#stairPanelAuto')&&ab.querySelector('#stairPanelAuto').checked),maxRiser=Math.max(4,Number(ab&&ab.querySelector('#stairPanelMaxRiser')&&ab.querySelector('#stairPanelMaxRiser').value)||7.75);if(err)err.textContent='';if(!isFinite(v.w)||v.w<=0||!isFinite(v.steps)||v.steps<1||!isFinite(v.treadIn)||v.treadIn<=0||!isFinite(v.height)||v.height<=0){if(err)err.textContent=msg('Confira os valores da escada.','Check the stair values.');return;}const risers=auto?Math.max(2,Math.ceil(v.height/maxRiser)):Math.max(2,Math.round(v.steps)+1),steps=Math.max(1,risers-1),deckHeight=auto?v.height:risers*maxRiser,rise=deckHeight/risers;v.steps=steps;v.height=deckHeight;if(stairPanelEditing){Object.assign(stairPanelEditing,{width:v.w,steps:steps,risers:risers,tread:v.treadIn/12,rise:rise,deckHeight:v.height,maxRiser:maxRiser,autoSteps:auto,stairType:v.type,guardrail:stairPanelRail});if(stairPanelEditing.attachPoint)attachStairAtPoint(stairPanelEditing,stairPanelEditing.attachPoint);state.selected=state.items.indexOf(stairPanelEditing);stairPanelHide();render();status(msg('Escada atualizada.','Stairs updated.'));return;}const c=canvas(),cx=logicalWidth(c)/2,cy=logicalHeight(c)/2;let stair={type:'stair',x:cx,y:cy,width:v.w,steps:steps,risers:risers,tread:v.treadIn/12,rise:rise,deckHeight:v.height,maxRiser:maxRiser,autoSteps:auto,rotation:0,stairType:v.type,guardrail:stairPanelRail};const attach=pendingStairAttach;if(attach&&state.items[attach.edgeIndex]){const edge=state.items[attach.edgeIndex],vec=unitVec(edge.a,edge.b);const rawAp=attach.attachPoint||{x:(edge.a.x+edge.b.x)/2,y:(edge.a.y+edge.b.y)/2},fit=fitStairToEdge(edge,rawAp,stair);let ap=fit.ap;const run=Math.max(54,v.steps*(v.treadIn/12)*scale());
+  function stairPanelBind(){const p=stairPanelEl('stairConfigPanel');if(!p||p.dataset.bound)return;p.dataset.bound='1';stairAutoControls();stairPanelEl('stairPanelClose').onclick=stairPanelHide;p.querySelectorAll('[data-stair-adjust]').forEach(b=>b.onclick=()=>{const [key,d]=b.dataset.stairAdjust.split(':'),map={width:'stairPanelWidth',steps:'stairPanelSteps',tread:'stairPanelTread',height:'stairPanelHeight'},e=stairPanelEl(map[key]),inch=(key==='tread'||key==='height'),nv=Math.max(key==='steps'?1:.5,(inch?(parseIn(e.value)||0):Number(e.value||0))+Number(d));e.value=key==='steps'?Math.round(nv):inch?fracIn(nv):Math.round(nv*10)/10;if(key==='steps'){const a=document.getElementById('stairPanelAuto');if(a)a.checked=false}stairAutoRecalc();});p.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>stairPanelSetRail(b.dataset.rail==='yes'));stairPanelEl('stairPanelSave').onclick=stairPanelSave;stairPanelEl('stairPanelDelete').onclick=()=>{if(!stairPanelEditing)return;const ix=state.items.indexOf(stairPanelEditing);if(ix>=0)state.items.splice(ix,1);state.selected=-1;stairPanelHide();render();status(msg('Escada excluída.','Stairs deleted.'));};}
+  function stairPanelOpenForEdit(it){stairPanelBind();stairPanelEditing=it;pendingStairAttach=null;stairPanelEl('stairPanelTitle').textContent=msg('Editar escada','Edit stairs');stairPanelEl('stairPanelHelp').textContent=msg('Ajuste as medidas ou feche o painel e arraste a escada para qualquer posição no perímetro.','Adjust the measurements or close the panel and drag the stairs anywhere along the perimeter.');stairPanelEl('stairPanelWidth').value=it.width||4;stairPanelEl('stairPanelSteps').value=stairSteps(it);stairPanelEl('stairPanelTread').value=fracIn((it.tread||10.5/12)*12);stairPanelEl('stairPanelHeight').value=fracIn(it.deckHeight||Math.round(stairSteps(it)*(it.rise||7.5)));stairPanelTexts();stairPanelEl('stairPanelType').value=it.stairType||'straight';stairPanelLandUp=Number(it.landUp)||0;stairLandControls();if(stairPanelEl('stairPanelLandLen'))stairPanelEl('stairPanelLandLen').value=it.landLen||'';stairPanelSetRail(!!it.guardrail);stairPanelEl('stairPanelDelete').hidden=false;stairPanelEl('stairPanelSave').textContent=msg('Salvar alterações','Save changes');stairPanelShow();const ab=stairAutoControls(),ac=ab&&ab.querySelector('#stairPanelAuto'),mr=ab&&ab.querySelector('#stairPanelMaxRiser');if(ac)ac.checked=it.autoSteps!==false;if(mr)mr.value=String(it.maxRiser||7.75);stairAutoRecalc();}
+  function stairPanelSave(){const err=stairPanelEl('stairPanelError'),v=stairPanelValues(),ab=stairAutoControls(),auto=!!(ab&&ab.querySelector('#stairPanelAuto')&&ab.querySelector('#stairPanelAuto').checked),maxRiser=Math.max(4,Number(ab&&ab.querySelector('#stairPanelMaxRiser')&&ab.querySelector('#stairPanelMaxRiser').value)||7.75);if(err)err.textContent='';if(!isFinite(v.w)||v.w<=0||!isFinite(v.steps)||v.steps<1||!isFinite(v.treadIn)||v.treadIn<=0||!isFinite(v.height)||v.height<=0){if(err)err.textContent=msg('Confira os valores da escada.','Check the stair values.');return;}const risers=auto?Math.max(2,Math.ceil(v.height/maxRiser)):Math.max(2,Math.round(v.steps)+1),steps=Math.max(1,risers-1),deckHeight=auto?v.height:risers*maxRiser,rise=deckHeight/risers;v.steps=steps;v.height=deckHeight;if(stairPanelEditing){Object.assign(stairPanelEditing,{width:v.w,steps:steps,risers:risers,tread:v.treadIn/12,rise:rise,deckHeight:v.height,maxRiser:maxRiser,autoSteps:auto,stairType:v.type,landUp:v.landUp,landLen:v.landLen,guardrail:stairPanelRail});if(stairPanelEditing.attachPoint)attachStairAtPoint(stairPanelEditing,stairPanelEditing.attachPoint);state.selected=state.items.indexOf(stairPanelEditing);stairPanelHide();render();status(msg('Escada atualizada.','Stairs updated.'));return;}const c=canvas(),cx=logicalWidth(c)/2,cy=logicalHeight(c)/2;let stair={type:'stair',x:cx,y:cy,width:v.w,steps:steps,risers:risers,tread:v.treadIn/12,rise:rise,deckHeight:v.height,maxRiser:maxRiser,autoSteps:auto,rotation:0,stairType:v.type,landUp:v.landUp,landLen:v.landLen,guardrail:stairPanelRail};const attach=pendingStairAttach;if(attach&&state.items[attach.edgeIndex]){const edge=state.items[attach.edgeIndex],vec=unitVec(edge.a,edge.b);const rawAp=attach.attachPoint||{x:(edge.a.x+edge.b.x)/2,y:(edge.a.y+edge.b.y)/2},fit=fitStairToEdge(edge,rawAp,stair);let ap=fit.ap;const run=Math.max(54,v.steps*(v.treadIn/12)*scale());
 /* P84.22.73-v3: Use winding-based outward normal — a guaranteed-correct
    geometric method. Falls back to validated probe only if the edge cannot
    be matched in the polygon. */

@@ -141,7 +141,7 @@ function model(){
  if(!(maxX>minX&&maxY>minY))return null;
  var m_w=(maxX-minX)/sc, m_h=(maxY-minY)/sc;
  function pt(p){return {x:(p.x-minX)/sc,y:(p.y-minY)/sc}}
- var mappedStairs=stairs.map(function(q){/* P84.22.91: preserve the exact 2D stair side in 3D; no horizontal mirroring. */var ap=q.attachPoint&&Number.isFinite(Number(q.attachPoint.x))&&Number.isFinite(Number(q.attachPoint.y))?{x:(n(q.attachPoint.x)-minX)/sc,y:(n(q.attachPoint.y)-minY)/sc}:null;var an=q.attachNormal&&Number.isFinite(Number(q.attachNormal.nx))&&Number.isFinite(Number(q.attachNormal.ny))?{nx:n(q.attachNormal.nx),ny:n(q.attachNormal.ny)}:null;var deckHeight=stairHeightInches(q),maxRiser=clamp(Number.isFinite(Number(q.maxRiser))?Number(q.maxRiser):7.75,4,9),auto=q.autoSteps!==false;var risers=auto?Math.max(2,Math.ceil(deckHeight/maxRiser)):Math.max(2,Math.round(n(q.risers,Math.max(1,n(q.steps,4))+1)));risers=Math.min(24,risers);var steps=Math.max(1,Math.min(23,risers-1)),rise=deckHeight/risers;return {x:(n(q.x)-minX)/sc,y:(n(q.y)-minY)/sc,width:clamp(q.width,.5,12),steps:steps,risers:risers,rise:rise,tread:clamp(q.tread,.25,1.5),rotation:n(q.rotation),deckHeight:deckHeight,maxRiser:maxRiser,autoSteps:auto,attachPoint:ap,attachNormal:an,attachedEdge:q.attachedEdge}});
+ var mappedStairs=stairs.map(function(q){/* P84.22.91: preserve the exact 2D stair side in 3D; no horizontal mirroring. */var ap=q.attachPoint&&Number.isFinite(Number(q.attachPoint.x))&&Number.isFinite(Number(q.attachPoint.y))?{x:(n(q.attachPoint.x)-minX)/sc,y:(n(q.attachPoint.y)-minY)/sc}:null;var an=q.attachNormal&&Number.isFinite(Number(q.attachNormal.nx))&&Number.isFinite(Number(q.attachNormal.ny))?{nx:n(q.attachNormal.nx),ny:n(q.attachNormal.ny)}:null;var deckHeight=stairHeightInches(q),maxRiser=clamp(Number.isFinite(Number(q.maxRiser))?Number(q.maxRiser):7.75,4,9),auto=q.autoSteps!==false;var risers=auto?Math.max(2,Math.ceil(deckHeight/maxRiser)):Math.max(2,Math.round(n(q.risers,Math.max(1,n(q.steps,4))+1)));risers=Math.min(24,risers);var steps=Math.max(1,Math.min(23,risers-1)),rise=deckHeight/risers;return {x:(n(q.x)-minX)/sc,y:(n(q.y)-minY)/sc,width:clamp(q.width,.5,12),steps:steps,risers:risers,rise:rise,tread:clamp(q.tread,.25,1.5),rotation:n(q.rotation),deckHeight:deckHeight,maxRiser:maxRiser,autoSteps:auto,attachPoint:ap,attachNormal:an,attachedEdge:q.attachedEdge,stairType:q.stairType||'straight',landUp:n(q.landUp,0),landLen:n(q.landLen,0)}});
  var mappedPer=per.map(function(q){return {a:pt(q.a),b:pt(q.b)}});
  var mappedJoists=jo.map(function(q){return {a:pt(q.a),b:pt(q.b),size:q.size}});
  // Keep interior joists inside the rim/ledger faces. The 2D side paths represent
@@ -253,7 +253,24 @@ function makeSvg(m){
  if(!m)return '<div class="safe3d-error">Draw a perimeter to generate the model.</div>';
  var stairDeckHeight=(m.stairs&&m.stairs.length)?stairHeightInches(m.stairs[0]):36,deckZ=stairDeckHeight/12,beamZ=Math.max(.35,deckZ-.92),W=820,H=560,groundZ=0,cx=m.w/2,cy=m.h/2;
  var ex=view.exploded?1:0,deckLift=ex*1.65,joistLift=ex*.75,beamDrop=ex*.8;
- var base=Math.min(48,510/Math.max(2,Math.max(m.w,m.h)+6))*view.zoom;
+ /* P84.27.22: the camera frames the deck together with its stairs, so a long stair is not cut off. */
+ var fitSpan=Math.max(m.w,m.h),fitBox={x0:0,y0:0,x1:m.w,y1:m.h};
+ (function(){
+  var x0=0,y0=0,x1=m.w,y1=m.h,any=false;
+  function add(x,y){if(!isFinite(x)||!isFinite(y))return;any=true;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+  (m.stairs||[]).forEach(function(q){
+   var R=Math.max(2,Math.round(Number(q.risers)||q.steps+1)),t=q.stairType,land=t&&t!=='straight'&&R>=4,up=land?Math.min(R-2,Math.max(2,Math.round(Number(q.landUp)||Math.round(R/2)))):0,low=R-up;
+   var run=land?(up-1)*q.tread:q.steps*q.tread,nx=0,ny=1,ax,ay;
+   if(q.attachPoint&&q.attachNormal){var nl=Math.hypot(q.attachNormal.nx,q.attachNormal.ny)||1;nx=q.attachNormal.nx/nl;ny=q.attachNormal.ny/nl;ax=q.attachPoint.x;ay=q.attachPoint.y}
+   else{var ang=(q.rotation||0)*Math.PI/180;nx=-Math.sin(ang);ny=Math.cos(ang);if(q.attachPoint){ax=q.attachPoint.x;ay=q.attachPoint.y}else{ax=q.x-nx*run/2;ay=q.y-ny*run/2}}
+   var lx=ny,ly=-nx,h=q.width/2,len=land?Math.max(t==='front'?2:q.width,Number(q.landLen)||Math.max(3,q.width)):0,lowRun=land?(low-1)*q.tread:0;
+   var far=run+len+(t==='front'?lowRun:0)+.8,sl=(land&&(t==='left'||t==='both'))?lowRun+.8:0,sr=(land&&(t==='right'||t==='both'))?lowRun+.8:0;
+   add(ax+lx*h,ay+ly*h);add(ax-lx*h,ay-ly*h);add(ax+nx*far+lx*(h+sl),ay+ny*far+ly*(h+sl));add(ax+nx*far-lx*(h+sr),ay+ny*far-ly*(h+sr));
+  });
+  if(any){cx=(x0+x1)/2;cy=(y0+y1)/2;fitSpan=Math.max(x1-x0,y1-y0)}
+  fitBox={x0:x0,y0:y0,x1:x1,y1:y1};
+ })();
+ var base=Math.min(48,510/Math.max(2,fitSpan+6))*view.zoom;
  var yaw=view.yaw*Math.PI/180,pitch=view.pitch*Math.PI/180;
  function P(x,y,z){
   var X=x-cx,Y=y-cy,Z=z-3.2;
@@ -408,7 +425,7 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop+.16,z
  var dc=DECK_COLORS[deckColorConfig.deck]||DECK_COLORS.cedar,rc=RAIL_COLORS[deckColorConfig.rail]||RAIL_COLORS.white;
  o.push('<style>.decking.top{fill:'+dc.top+'!important}.decking.side{fill:'+dc.side+'!important}.realistic .decking.top{fill:url(#deckBoardGradientDyn)!important}.realistic .decking.side{fill:'+dc.side+'!important}.stair{fill:'+dc.top+'!important}.riser{fill:'+dc.side+'!important}.stringer{fill:'+dc.side+'!important}.pictureframe.top{fill:'+dc.top+'!important}.pictureframe.side{fill:'+dc.side+'!important}.deckrailpost{stroke:'+rc.post+'!important}.decktoprail{stroke:'+rc.rail+'!important}.deckbaluster{stroke:'+rc.bal+'!important}.deckbottomrail{stroke:'+rc.bal+'!important}.railpost{stroke:'+rc.post+'!important}.handrail{stroke:'+rc.rail+'!important}.baluster{stroke:'+rc.bal+'!important}.stairbottomrail{stroke:'+rc.bal+'!important}.postcap{fill:'+rc.post+'!important}.realistic .deckrailpost{stroke:'+rc.post+'!important}.realistic .decktoprail{stroke:'+rc.rail+'!important}.realistic .deckbaluster{stroke:'+rc.bal+'!important}</style>');
  o.push('<defs><linearGradient id="deckBoardGradientDyn" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="'+dc.grad[0]+'"/><stop offset=".5" stop-color="'+dc.grad[1]+'"/><stop offset="1" stop-color="'+dc.grad[2]+'"/></linearGradient></defs>');
- if(view.ground){var ga=P(-3,-3,groundZ-.7),gb=P(m.w+3,-3,groundZ-.7),gc=P(m.w+3,m.h+4,groundZ-.7),gd=P(-3,m.h+4,groundZ-.7);o.push(path([ga,gb,gc,gd],'ground'));if(view.realistic){var sa=P(-.3,-.3,groundZ-.66),sb=P(m.w+.5,-.3,groundZ-.66),sc=P(m.w+.5,m.h+.7,groundZ-.66),sd=P(-.3,m.h+.7,groundZ-.66);o.push(path([sa,sb,sc,sd],'shadow'))}}
+ if(view.ground){var ga=P(Math.min(-3,fitBox.x0-2),Math.min(-3,fitBox.y0-2),groundZ-.7),gb=P(Math.max(m.w+3,fitBox.x1+2),Math.min(-3,fitBox.y0-2),groundZ-.7),gc=P(Math.max(m.w+3,fitBox.x1+2),Math.max(m.h+4,fitBox.y1+2),groundZ-.7),gd=P(Math.min(-3,fitBox.x0-2),Math.max(m.h+4,fitBox.y1+2),groundZ-.7);o.push(path([ga,gb,gc,gd],'ground'));if(view.realistic){var sa=P(-.3,-.3,groundZ-.66),sb=P(m.w+.5,-.3,groundZ-.66),sc=P(m.w+.5,m.h+.7,groundZ-.66),sd=P(-.3,m.h+.7,groundZ-.66);o.push(path([sa,sb,sc,sd],'shadow'))}}
  if(!m.jo.length&&!m.be.length&&!m.fo.length&&!m.stairs.length)o.push('<text class="sub" x="24" y="75">Somente o perímetro existe no 2D.</text>');
  o.push(houseWall());
  if(showStructure&&showAt(1))m.fo.forEach(function(f){var cTop=P(f.x,f.y,groundZ+.35),cBot=P(f.x,f.y,groundZ-.65),rx=Math.max(8,f.dia/2.2)*view.zoom;o.push('<path class="foot" d="M'+(cTop.x-rx).toFixed(1)+' '+cTop.y.toFixed(1)+' A '+rx.toFixed(1)+' '+(rx*.34).toFixed(1)+' 0 0 0 '+(cTop.x+rx).toFixed(1)+' '+cTop.y.toFixed(1)+' L '+(cBot.x+rx*.82).toFixed(1)+' '+cBot.y.toFixed(1)+' A '+(rx*.82).toFixed(1)+' '+(rx*.29).toFixed(1)+' 0 0 1 '+(cBot.x-rx*.82).toFixed(1)+' '+cBot.y.toFixed(1)+' Z"/>');o.push(post(f.x,f.y,f.post))});
@@ -453,7 +470,34 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop+.16,z
    pfSegs=clipBoardModel(m.w-frameW/2,frameW,m.w-frameW/2,m.h-frameW);for(var ps=0;ps<pfSegs.length;ps++)o.push(box(pfSegs[ps].a,pfSegs[ps].b,deckZ+.125+deckLift,1/12,frameW,'pictureframe'));
   }}
  o.push(deckRailing());
-  if(view.mode!=='wire'&&showAt(6))m.stairs.forEach(function(s){
+  /* P84.27.22: a stair with a landing becomes upper flight + platform + lower flight(s). */
+  function expandStairs(list,topZ,botZ){
+   var out=[];
+   (list||[]).forEach(function(s){
+    var t=s.stairType,R=Math.max(2,Math.round(Number(s.risers)||s.steps+1));
+    if(!t||t==='straight'||R<4){out.push(s);return}
+    var up=Math.min(R-2,Math.max(2,Math.round(Number(s.landUp)||Math.round(R/2)))),low=R-up,W=s.width,T=s.tread;
+    var len=Math.max(t==='front'?2:W,Number(s.landLen)||Math.max(3,W)),run1=(up-1)*T,nx=0,ny=1,ax,ay;
+    if(s.attachPoint&&s.attachNormal){var nl=Math.hypot(s.attachNormal.nx,s.attachNormal.ny)||1;nx=s.attachNormal.nx/nl;ny=s.attachNormal.ny/nl;ax=s.attachPoint.x;ay=s.attachPoint.y}
+    else{var ang=(s.rotation||0)*Math.PI/180;nx=-Math.sin(ang);ny=Math.cos(ang);if(s.attachPoint){ax=s.attachPoint.x;ay=s.attachPoint.y}else{ax=s.x-nx*run1/2;ay=s.y-ny*run1/2}}
+    var lx=ny,ly=-nx,h=W/2,landZ=botZ+(topZ-botZ)*low/R,mid=run1+len/2;
+    function flight(px,py,dx,dy,steps,risers,zt,zb,noPad){return {x:px,y:py,width:W,steps:steps,risers:risers,tread:T,rotation:0,attachPoint:{x:px,y:py},attachNormal:{nx:dx,ny:dy},topZ:zt,botZ:zb,noPad:noPad,sub:true}}
+    out.push(flight(ax,ay,nx,ny,up-1,up,topZ,landZ,true));
+    out.push({landingBox:true,a:{x:ax+nx*run1,y:ay+ny*run1},b:{x:ax+nx*(run1+len),y:ay+ny*(run1+len)},width:W,z:landZ,ground:botZ,lx:lx,ly:ly});
+    if(t==='left'||t==='both')out.push(flight(ax+nx*mid+lx*h,ay+ny*mid+ly*h,lx,ly,low-1,low,landZ,botZ,false));
+    if(t==='right'||t==='both')out.push(flight(ax+nx*mid-lx*h,ay+ny*mid-ly*h,-lx,-ly,low-1,low,landZ,botZ,false));
+    if(t==='front')out.push(flight(ax+nx*(run1+len),ay+ny*(run1+len),nx,ny,low-1,low,landZ,botZ,false));
+   });
+   return out;
+  }
+  if(view.mode!=='wire'&&showAt(6))expandStairs(m.stairs,deckZ+deckLift-.02,groundZ+.02).forEach(function(s){
+  if(s.landingBox){
+   var hw=s.width/2,postH=Math.max(.05,s.z-.72-s.ground);
+   [s.a,s.b].forEach(function(e,ei){[-1,1].forEach(function(sd){var d=ei?-.2:.2,ex=(s.b.x-s.a.x),ey=(s.b.y-s.a.y),el=Math.hypot(ex,ey)||1,px=e.x+ex/el*d+s.lx*sd*(hw-.2),py=e.y+ey/el*d+s.ly*sd*(hw-.2);o.push(box({x:px-.15,y:py},{x:px+.15,y:py},s.z-.72,postH,.3,'post'))})});
+   o.push(box(s.a,s.b,s.z-.1,.62,s.width,'rim'));
+   o.push(box(s.a,s.b,s.z,.1,s.width+.08,'stair'));
+   return;
+  }
   var run=s.steps*s.tread,ux=1,uy=0,nx=0,ny=1,attachX=s.x,attachY=s.y;
   if(s.attachPoint){
    attachX=s.attachPoint.x;attachY=s.attachPoint.y;
@@ -463,7 +507,7 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop+.16,z
    var ang=(s.rotation||0)*Math.PI/180;ux=Math.cos(ang);uy=Math.sin(ang);nx=-Math.sin(ang);ny=Math.cos(ang);attachX=s.x-nx*run/2;attachY=s.y-ny*run/2
   }
   var riserCount=Math.max(2,Math.round(Number(s.risers)||s.steps+1));
-  var groundContactZ=groundZ+.02, deckTopZ=deckZ+deckLift-.02;
+  var groundContactZ=(s.botZ!=null?s.botZ:groundZ+.02), deckTopZ=(s.topZ!=null?s.topZ:deckZ+deckLift-.02);
   var rise=(deckTopZ-groundContactZ)/riserCount;
   var treadDepth=Math.max(.55,s.tread),treadThickness=.14;
   var stringerCount=s.width>=5?4:s.width>=3.5?3:2;
@@ -511,18 +555,18 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop+.16,z
   }
   // Pequeno patamar de apoio no nível do solo, sob o último degrau.
   var padCenter=run+.32,padA={x:attachX+nx*padCenter-ux*(s.width+.35)/2,y:attachY+ny*padCenter-uy*(s.width+.35)/2},padB={x:attachX+nx*padCenter+ux*(s.width+.35)/2,y:attachY+ny*padCenter+uy*(s.width+.35)/2};
-  o.push(box(padA,padB,groundContactZ+.025,.10,.72,'foot'));
+  if(!s.noPad)o.push(box(padA,padB,groundContactZ+.025,.10,.72,'foot'));
 
   // Cabeçalho of ligação da escada ao rim joist.
   var ta={x:attachX-ux*s.width/2,y:attachY-uy*s.width/2},tb={x:attachX+ux*s.width/2,y:attachY+uy*s.width/2};
-  o.push(box(ta,tb,deckZ-.03+deckLift,.48,.22,'beam'));
-  [-1,1].forEach(function(side){var hx=attachX+ux*side*(s.width/2-.18),hy=attachY+uy*side*(s.width/2-.18);o.push(box({x:hx-nx*.04,y:hy-ny*.04},{x:hx+nx*.20,y:hy+ny*.20},deckZ-.10+deckLift,.26,.20,'hanger'))});
+  o.push(box(ta,tb,deckTopZ-.01,.48,.22,'beam'));
+  [-1,1].forEach(function(side){var hx=attachX+ux*side*(s.width/2-.18),hy=attachY+uy*side*(s.width/2-.18);o.push(box({x:hx-nx*.04,y:hy-ny*.04},{x:hx+nx*.20,y:hy+ny*.20},deckTopZ-.08,.26,.20,'hanger'))});
 
   // Railing unificado: a escada usa exatamente o mesmo sistema escolhido para o deck.
   // O topo coincide com as extremidades da abertura do deck, eliminando a quebra visual.
   if(railConfig.enabled){
    [-1,1].forEach(function(side){
-    var openingHalf=Math.max(1.1,(s.width+.30)/2),off=side*openingHalf,topBaseZ=deckZ+deckLift,bot=treadLevels[treadLevels.length-1]||{d:run-.5*treadDepth,z:rise};
+    var openingHalf=Math.max(1.1,(s.width+.30)/2),off=side*openingHalf,topBaseZ=deckTopZ+.02,bot=treadLevels[treadLevels.length-1]||{d:run-.5*treadDepth,z:rise};
     var topX=attachX+ux*off,topY=attachY+uy*off,botX=attachX+nx*bot.d+ux*off,botY=attachY+ny*bot.d+uy*off;
     var topRail=P(topX,topY,topBaseZ+railConfig.height),botRail=P(botX,botY,bot.z+railConfig.height);
     // The top post is already created by the deck railing at the exact opening boundary.
