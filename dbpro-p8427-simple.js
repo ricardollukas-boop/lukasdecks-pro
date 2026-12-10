@@ -216,6 +216,22 @@
       b.insertBefore(o,b.firstChild);b.insertBefore(r,b.firstChild);}
   }
 
+  /* ---------- measurements: fractions to 1/16 in every quick calculator ---------- */
+  function fracIn(v){try{if(typeof window.formatImperialInches==='function')return window.formatImperialInches(v)}catch(_){}return (Math.round(v*16)/16)+'"'}
+  function ftIn(feet){try{if(typeof window.formatFeetInchesFraction==='function')return window.formatFeetInchesFraction(feet*12)}catch(_){}return feet.toFixed(2)+' ft'}
+  function num(id){var e=$(id);if(!e)return 0;var v=0;try{v=typeof window.parseMeasure==='function'?window.parseMeasure(e.value):parseFloat(e.value)}catch(_){}return isFinite(v)?v:0}
+  function setTxt(id,t){var e=$(id);if(e&&e.textContent!==t)e.textContent=t}
+  function fractionOutputs(){
+    var lf=num('lfQty')*num('lfLen');if($('lfTotal'))setTxt('lfTotal',lf?lf.toFixed(2)+' LF · '+ftIn(lf):'0.00');
+    var b=$('cbLf');if(b){var m=/^([\d.]+)\s*LF/.exec(b.textContent||'');if(m&&+m[1]>0&&b.textContent.indexOf('·')<0)b.textContent=m[1]+' LF · '+ftIn(+m[1])}
+    var rise=num('csRise'),target=num('csRiser');if($('csCount')&&rise>0&&target>0){var c=Math.ceil(rise/target-1e-9);setTxt('csCount',c+' × '+fracIn(rise/c))}
+  }
+  function fractionFields(){
+    ['ccDia','ccDepth'].forEach(function(id){var e=$(id);if(e&&e.type==='number'){var v=e.value;e.type='text';e.setAttribute('inputmode','text');e.removeAttribute('step');e.removeAttribute('min');e.value=v;if(!e.placeholder)e.placeholder=id==='ccDia'?'Ex: 12 or 12 1/2':'Ex: 36 or 36 1/2'}});
+    var f=window.deckTools;
+    if(typeof f==='function'&&!f.__dbp27){var w=function(){var r=f.apply(this,arguments);try{fractionOutputs()}catch(_){}return r};w.__dbp27=true;window.deckTools=w}
+  }
+
   /* ---------- wiring ---------- */
   function onClick(e){
     var c=e.target&&e.target.closest&&e.target.closest('[data-close]');
@@ -228,6 +244,7 @@
   function start(){
     document.documentElement.classList.add('dbp27');
     buildBar();renderHome();sync();
+    fractionFields();setTimeout(fractionFields,1500);
     document.addEventListener('click',onClick,true);
     document.addEventListener('click',function(){setTimeout(sync,80)},false);
     document.addEventListener('keydown',function(e){if(e.key==='Escape')hideMore()});
