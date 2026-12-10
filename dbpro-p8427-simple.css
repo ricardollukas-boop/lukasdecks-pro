@@ -1,3 +1,6 @@
+/* DB Pro P84.27.05 — the app's own typeface, shipped with the app so it looks the same on every phone (Inter, SIL Open Font License) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* DB Pro P84.27.00 — Simple navigation: bottom bar, task-first Home, organized More menu, one visual standard. */
 :root{
   --dbp-ink:#0f1b2d;--dbp-ink2:#475569;--dbp-ink3:#64748b;--dbp-line:#e2e8f0;--dbp-bg:#f1f5f9;--dbp-card:#fff;
@@ -223,3 +226,45 @@ html.dbp27 #dbproSafe3D #dbp273d .chips button.on{background:var(--dbp-navy);bor
 #dbp273d .more[hidden]{display:none}
 html.dbp27 #dbproSafe3D .safe3d-head button[data-close]{min-height:42px;border-radius:12px;font-size:14px}
 html.dbp27 body #dbproRailPanel .rp-save,html.dbp27 body #dbproDeckColorPanel .dcp-save,html.dbp27 body #dbproHousePanel button[class*="save"]{background:var(--dbp-brand)!important;border-radius:12px!important;font-size:15px!important;font-weight:700!important;min-height:48px!important;padding:0 16px!important}
+
+/* ================= P84.27.05 — one typeface and one palette, in every corner ================= */
+:root{--dbp-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--dbp-ok:#177a3d;--dbp-ok-soft:#e6f6ec;--dbp-danger:#b42318;--dbp-danger-soft:#fef2f2;--dbp-link:#1d6fd8}
+html.dbp27 body,html.dbp27 body *:not(code):not(pre):not(kbd){font-family:var(--dbp-font)!important}
+html.dbp27 body{color:var(--dbp-ink);-webkit-font-smoothing:antialiased}
+/* navy is one navy */
+html.dbp27 body>header,
+html.dbp27 body #calculatorPage .dbpro-tool-head,
+html.dbp27 body #materialAgendaPage .dbpro-mc-hero,
+html.dbp27 body #materialAgendaPage .dbpro-mc-add-main,
+html.dbp27 body #tutorialsPage .dbpro760-hero,
+html.dbp27 body #dbproDesignerDrawer .drawer-head{background:var(--dbp-navy)!important;background-image:none!important;border-color:var(--dbp-navy)!important}
+/* help, filters, small accents: navy, not a second blue */
+html.dbp27 body .dbpro-p842196-help{color:var(--dbp-navy)!important;border-color:#cbd5e1!important;background:#fff!important;box-shadow:none!important}
+html.dbp27 body #projectsPage .project-filter.active{background:var(--dbp-navy)!important;border-color:var(--dbp-navy)!important;color:#fff!important;box-shadow:none!important}
+html.dbp27 body #projectsPage .project-filter.active .count{color:#fff!important;background:rgba(255,255,255,.18)!important}
+html.dbp27 body #paymentsPage .pay-kpi.month{border-top-color:var(--dbp-navy)!important}
+html.dbp27 body #paymentsPage #payMonthTotal{color:var(--dbp-navy)!important}
+html.dbp27 body #dbproSafeScrollThumb{background:#94a3b8!important;background-image:none!important}
+html.dbp27 body #dbproSafeScrollRail{border-color:#cbd5e1!important}
+html.dbp27 body #calculatorPage .cc-badge{color:var(--dbp-navy)!important}
+html.dbp27 body #calculatorPage #stHeightFormula,
+html.dbp27 body #calculatorPage .st-group-heading,
+html.dbp27 body #calculatorPage .st-smart-title{color:var(--dbp-navy)!important}
+html.dbp27 body #calculatorPage .st-smart-summary{background:#f4f7fb!important;background-image:none!important;border:1px solid var(--dbp-line)!important;border-radius:var(--dbp-radius)!important}
+/* drawing: the same navy for what is switched on, orange for the main action, red outline for delete */
+html.dbp27 body #drawingPage .dbpro-cad-toolbar button.active,
+html.dbp27 body #drawingPage .smart-view-switch button.active{background:var(--dbp-navy)!important;background-image:none!important;border-color:var(--dbp-navy)!important;color:#fff!important;box-shadow:none!important}
+html.dbp27 body #drawingPage .dbpro-detail-btn .dbpro-detail-icon,
+html.dbp27 body #drawingPage #dbproConnectLines,html.dbp27 body #drawingPage #dbproConnectLines span{color:var(--dbp-navy)!important}
+html.dbp27 body #drawingPage #drawNewSideBtn{background:var(--dbp-navy)!important;background-image:none!important;border:1px solid var(--dbp-navy)!important;color:#fff!important;box-shadow:none!important;border-radius:12px!important}
+html.dbp27 body #drawingPage #drawClearAllBtn{background:#fff!important;background-image:none!important;border:1px solid #f3b4ad!important;color:var(--dbp-danger)!important;box-shadow:none!important;border-radius:12px!important}
+html.dbp27 body #dbproGlobalHome{background:var(--dbp-navy)!important;background-image:none!important;border-color:var(--dbp-navy)!important}
+html.dbp27 body #drawingPage .status-item b{color:var(--dbp-navy)!important}
+html.dbp27 body #drawingPage .dbpro-canvas-viewport::-webkit-scrollbar-thumb{background:#94a3b8!important;border-color:#f1f5f9!important}
+html.dbp27 body #drawingPage .dbpro-canvas-range::-webkit-slider-thumb{background:var(--dbp-navy)!important;background-image:none!important;box-shadow:0 2px 6px rgba(15,27,45,.25)!important}
+html.dbp27 body #drawingPage .dbpro-canvas-range::-moz-range-thumb{background:var(--dbp-navy)!important}
+html.dbp27 body input[type=checkbox],html.dbp27 body input[type=radio],html.dbp27 body input[type=range]{accent-color:var(--dbp-navy)}
+html.dbp27 body #dbproRailPanel .rp-head small,html.dbp27 body #dbproDeckColorPanel .dcp-head small,html.dbp27 body #dbproHousePanel small{color:var(--dbp-brand-ink)!important}
+html.dbp27 body #dbproDeckColorPanel button[style*="3px solid"]{border-color:var(--dbp-navy)!important;background:#f4f7fb!important}
+html.dbp27 body #dbproRailPanel .rp-check{background:#f4f7fb!important}
+html.dbp27 body .page:not(#drawingPage) .dbp27-card-h h2,html.dbp27 body #dbp27Sheet .dbp27-card-h h2{font-size:12px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:.08em!important;color:var(--dbp-ink3)!important}
