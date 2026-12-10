@@ -467,3 +467,37 @@ html.dbp27 body #crewtimePage .dbpro-team-back-wrap .dbpro-team-back{display:non
 html.dbp27 body #crewtimePage .dbpro-team-back-wrap{display:flex!important;justify-content:flex-end!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;position:relative!important;z-index:3!important;background:transparent!important;border:0!important}
 html.dbp27 body #crewtimePage .dbpro-team-back-wrap .dbp-help-inline{position:relative!important;top:22px!important;margin:0!important}
 html.dbp27 body #crewtimePage #dbpTeam h1{margin:8px 56px 14px 2px!important;min-height:40px!important;display:flex!important;align-items:center!important;font-weight:800!important}
+
+/* ===== P84.27.15 - First-run guide ===== */
+#dbp27Welcome{position:fixed;inset:0;z-index:2147483200;background:rgba(15,27,45,.72);display:flex;align-items:flex-end;justify-content:center;font-family:var(--dbp-font)}
+#dbp27Welcome .w-box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+#dbp27Welcome .w-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B45F00}
+#dbp27Welcome h2{font-size:22px;font-weight:800;line-height:1.2;color:#0F1B2D;margin:6px 0 14px;padding:0;border:0}
+#dbp27Welcome .w-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #EEF2F6}
+#dbp27Welcome .w-ico{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#EEF2F7;color:#16243A;display:flex;align-items:center;justify-content:center}
+#dbp27Welcome .w-ico svg{width:24px;height:24px}
+#dbp27Welcome .w-row b{display:block;font-size:16px;font-weight:700;color:#0F1B2D}
+#dbp27Welcome .w-row small{display:block;font-size:14px;color:#475569;line-height:1.35;margin-top:1px}
+#dbp27Welcome .w-go{display:block;width:100%;min-height:56px;margin:18px 0 0;border:0;border-radius:14px;background:#E07800;color:#fff;font-size:16px;font-weight:800;padding:8px 12px}
+#dbp27Welcome .w-go small{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}
+#dbp27Welcome .w-skip{display:block;width:100%;min-height:46px;margin:8px 0 0;border:0;background:transparent;color:#475569;font-size:15px;font-weight:700}
+#dbp27TourShade{position:fixed;inset:0;z-index:2147483100;background:transparent}
+#dbp27TourHole{position:fixed;z-index:2147483101;border-radius:16px;box-shadow:0 0 0 9999px rgba(15,27,45,.74),0 0 0 3px #E07800;pointer-events:none;transition:left .22s ease,top .22s ease,width .22s ease,height .22s ease}
+#dbp27TourCard{position:fixed;z-index:2147483102;background:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:var(--dbp-font);max-width:496px;margin:0 auto;transition:top .22s ease}
+#dbp27TourCard .t-count{font-size:12px;font-weight:800;color:#B45F00;letter-spacing:.04em}
+#dbp27TourCard h3{font-size:18px;font-weight:800;color:#0F1B2D;margin:4px 0 4px;line-height:1.25}
+#dbp27TourCard p{font-size:15px;line-height:1.4;color:#334155;margin:0 0 12px}
+#dbp27TourCard .t-acts{display:flex;gap:8px}
+#dbp27TourCard .t-acts button{flex:1 1 0;min-height:46px;border-radius:12px;font-size:15px;font-weight:700;margin:0;padding:6px 10px}
+#dbp27TourCard .t-back{flex:0 0 96px!important;background:#fff;border:1px solid #CBD5E1;color:#16243A}
+#dbp27TourCard .t-next{background:#E07800;border:0;color:#fff}
+#dbp27TourCard .t-done{display:block;width:100%;min-height:36px;margin:6px 0 0;border:0;background:transparent;color:#64748B;font-size:13px;font-weight:600}
+#dbpHelp .dbp27-tipoff{display:block;width:100%;min-height:40px;margin:8px 0 0;border:0;background:transparent;color:#64748B;font-size:13px;font-weight:600;font-family:var(--dbp-font)}
+@media (prefers-reduced-motion:reduce){#dbp27TourHole,#dbp27TourCard{transition:none}}
+.dbp27-qm{width:42px;height:42px;min-height:42px;border-radius:14px;border:2px solid #CBD5E1;background:#fff;color:#16243A;font-size:20px;font-weight:800;font-family:var(--dbp-font);padding:0;margin:0;line-height:1;flex:0 0 42px;box-shadow:none}
+.dbp27-qm-row{display:flex;justify-content:flex-end;height:0;overflow:visible;position:relative;z-index:3}
+.dbp27-qm-row .dbp27-qm{position:relative;top:6px}
+#calculatorPage:has(.dbpro-tool-view.open) > .dbp27-qm-row{display:none}
+#calculatorPage .dbpro-tool-view-head .dbp27-qm{margin-left:auto}
+html.dbp27 body #dbp27ToolsHome h1{margin-right:56px!important}
+#dbpHelp .dbp27-showme{display:block;width:100%;min-height:48px;margin:4px 0 12px;border:0;border-radius:12px;background:#16243A;color:#fff;font-size:15px;font-weight:700;font-family:var(--dbp-font)}

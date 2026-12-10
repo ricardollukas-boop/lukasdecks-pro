@@ -81,6 +81,7 @@
     companies:function(){viaMore('companies','companies')},
     tutorials:function(){viaMore('tutorials','tutorials')},
     feedback:function(){viaMore('feedback','feedback')},
+    tour:function(){if(window.DBPRO_TOUR)window.DBPRO_TOUR.start()},
     about:function(){viaMore('about')},
     legal:function(){viaMore('legal')},
     more:function(){openMore()}
@@ -115,6 +116,7 @@
     profile:['Company profile','Perfil da empresa','Perfil de la empresa'],profileD:['Name, contact and logo used on documents.','Nome, contato e logo usados nos documentos.','Nombre, contacto y logo usados en documentos.'],
     companies:['Companies','Empresas','Empresas'],companiesD:['Other companies you issue invoices for.','Outras empresas para as quais você emite faturas.','Otras empresas para las que emites facturas.'],
     tutorials:['Tutorials','Tutoriais','Tutoriales'],tutorialsD:['Short guided lessons for each part of the app.','Aulas curtas e guiadas de cada parte do app.','Lecciones cortas y guiadas de cada parte de la app.'],
+    tour:['App tour','Passeio pelo app','Recorrido por la app'],tourD:['See again where everything is.','Veja de novo onde fica cada coisa.','Mira otra vez dónde está cada cosa.'],
     feedback:['Send feedback','Enviar opinião','Enviar opinión'],feedbackD:['Tell us what to improve.','Conte o que podemos melhorar.','Cuéntanos qué mejorar.'],
     about:['About DB Pro','Sobre o DB Pro','Acerca de DB Pro'],aboutD:['Version and device check.','Versão e verificação do aparelho.','Versión y revisión del dispositivo.'],
     legal:['Legal & privacy','Termos e privacidade','Legal y privacidad'],legalD:['Terms, privacy and account deletion.','Termos, privacidade e exclusão da conta.','Términos, privacidad y eliminación de cuenta.'],
@@ -195,7 +197,7 @@
       +group(L.gJobs,[row('estimate','estimate',L.estimate,L.estimateD),row('projects','projects',L.projects,L.projectsD),row('drawing','drawing',L.drawing,L.drawingD2),row('invoice','invoice',L.invoice,L.invoiceD2),row('materials','materials',L.materials,L.materialsD)])
       +group(L.gMoney,[row('payments','payments',L.payments,L.paymentsD),row('deckprofit','profit',L.deckprofit,L.deckprofitD),row('actualprofit','profit',L.actualprofit,L.actualprofitD)])
       +group(L.gCompany,[row('profile','company',L.profile,L.profileD),row('companies','companies',L.companies,L.companiesD)])
-      +group(L.gHelp,[row('tutorials','learn',L.tutorials,L.tutorialsD),row('feedback','feedback',L.feedback,L.feedbackD),row('about','about',L.about,L.aboutD),row('legal','legal',L.legal,L.legalD)])
+      +group(L.gHelp,[row('tour','about',L.tour,L.tourD),row('tutorials','learn',L.tutorials,L.tutorialsD),row('feedback','feedback',L.feedback,L.feedbackD),row('about','about',L.about,L.aboutD),row('legal','legal',L.legal,L.legalD)])
       +'</div>';
     return s;
   }
@@ -350,7 +352,7 @@
   }
   function toolTitle(){ /* the same name inside the tool as on the list */
     var t=$('dbproToolTitle');if(!t)return;
-    var open=[].filter.call(document.querySelectorAll('#dbproToolPanelHost > .dbpro-tool-panel'),function(p){return p.style.display!=='none'&&p.getBoundingClientRect().height>0})[0];
+    var open=[].filter.call(document.querySelectorAll('#calculatorPage .dbpro-tool-view .dbpro-tool-panel'),function(p){return p.style.display!=='none'&&p.getBoundingClientRect().height>0})[0];
     if(!open)return;var id=String(open.id||'').replace('dbproPanel-','');if(TTEXT[id]){var n=T(TTEXT[id][0]);if(t.textContent!==n)t.textContent=n}
   }
   [400,1300,3200].forEach(function(ms){setTimeout(function(){renderTools();toolTitle()},ms)});

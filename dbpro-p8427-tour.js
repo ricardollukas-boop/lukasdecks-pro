@@ -1,0 +1,289 @@
+/* DB Pro P84.27.15 - Guided tours for every screen, like the first level of a game.
+   - First time in the app: a welcome, then the tour of Home.
+   - First time on any screen or tool: its tour starts by itself.
+   - Any time later: the "?" at the top right of the screen starts it again.
+   Each step lights up a real button of the screen. Steps whose button is not on
+   screen are skipped. Texts in English, Portuguese and Spanish. */
+(function(){
+'use strict';
+var K_DONE='dbp27TourDoneV1',K_SEEN='dbp27ToursSeenV2',K_OFF='dbp27TipsOffV1';
+function $(id){return document.getElementById(id)}
+function lang(){try{var l=String((window.__dbproLangChoice&&window.__dbproLangChoice())||localStorage.getItem('dbproLangChoice')||'en').toLowerCase();return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'}catch(e){return 'en'}}
+function T(a){return a[{en:0,pt:1,es:2}[lang()]]||a[0]}
+function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function vis(el){if(!el)return false;var r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)return false;var c=getComputedStyle(el);return c.visibility!=='hidden'&&c.display!=='none'}
+function first(sel){var l=document.querySelectorAll(sel),i;for(i=0;i<l.length;i++)if(vis(l[i]))return l[i];return null}
+function gateOpen(){var g=$('trialGate');return !!(g&&vis(g))}
+function page(){var ps=document.querySelectorAll('.page'),i;for(i=0;i<ps.length;i++){if(!ps[i].classList.contains('hidden')&&ps[i].getBoundingClientRect().height>0)return ps[i]}return null}
+function toolId(){var v=document.querySelector('#calculatorPage .dbpro-tool-view.open');if(!v||!vis(v))return '';var p=first('#calculatorPage .dbpro-tool-view .dbpro-tool-panel');if(p)return String(p.id).replace('dbproPanel-','');return vis($('measureCalc'))||first('#calculatorPage .dbpro-measure-card')?'measureCalc':'tool'}
+/* which tour belongs to what is on screen right now */
+function key(){
+ if(vis($('dbproSafe3D')))return 'view3d';
+ if(vis($('stairBlueprintOverlay')))return 'stairViewer';
+ var p=page();if(!p)return '';
+ if(p.id==='calculatorPage'){var t=toolId();return t?'tool:'+t:'tools'}
+ return p.id;
+}
+function svg(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+var IC={
+ estimate:svg('<path d="M6.5 3h8L19 7.5V19.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'),
+ drawing:svg('<path d="M4 20l1.2-4.6L16.6 4a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z"/><path d="m14.5 6 3.5 3.5"/>'),
+ stairs:svg('<path d="M3.5 20h4.5v-4.5h4.5V11H17V6.5h3.5"/><path d="M3.5 20h17"/>'),
+ team:svg('<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.4-3.2 2.8-5 6-5s5.6 1.8 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.5 14.8c2 .6 3.2 2.2 3.5 4.7"/>')
+};
+
+/* ---------- the tours: [selector or null, [title en,pt,es], [text en,pt,es]] ---------- */
+var QM=[null,['The ? button','O botão ?','El botón ?'],['To see this tour again, tap the ? at the top right of the screen.','Para ver este passeio de novo, toque no ? no canto de cima, à direita da tela.','Para ver este recorrido otra vez, toca el ? arriba a la derecha de la pantalla.']];
+var TOURS={
+dashboardPage:[
+ ['#dbp27Home .dbp27-primary',['Start here: New estimate','Comece aqui: Novo orçamento','Empieza aquí: Nuevo presupuesto'],['Answer a few questions and the app builds the price of the job.','Você responde poucas perguntas e o app monta o preço da obra.','Respondes pocas preguntas y la app arma el precio de la obra.']],
+ ['#dbp27Home .dbp27-tile[data-go="drawing"]',['Deck drawing','Desenho do deck','Dibujo del deck'],['Draw the sides with your finger. The app gives the measures, the structure and a 3D view.','Desenhe os lados com o dedo. O app dá as medidas, a estrutura e a vista em 3D.','Dibuja los lados con el dedo. La app da las medidas, la estructura y la vista 3D.']],
+ ['#dbp27Home .dbp27-tile[data-go="stairs"]',['Stairs','Escadas','Escaleras'],['Type the height. You get every riser, the stringer cut, a drawing and the cut list.','Digite a altura. Você recebe cada espelho, o corte da longarina, o desenho e a lista de cortes.','Escribe la altura. Recibes cada contrahuella, el corte de la zanca, el dibujo y la lista de cortes.']],
+ ['#dbp27Home .dbp27-tile[data-go="invoice"]',['Invoice','Invoice','Factura'],['Turn the job into an invoice to charge the client.','Transforme a obra em uma invoice para cobrar o cliente.','Convierte la obra en una factura para cobrar al cliente.']],
+ ['#dbp27Home .dbp27-tile[data-go="team"]',['Team hours','Horas da equipe','Horas del equipo'],['Log who worked each day and see how much to pay each person.','Marque quem trabalhou em cada dia e veja quanto pagar a cada pessoa.','Registra quién trabajó cada día y mira cuánto pagar a cada persona.']],
+ ['#dbp27Bar [data-go="projects"]',['Projects','Projetos','Proyectos'],['Every job you save stays here. Open one to continue where you stopped.','Toda obra que você salva fica aqui. Abra uma para continuar de onde parou.','Cada obra que guardas queda aquí. Abre una para continuar donde lo dejaste.']],
+ ['#dbp27Bar [data-go="tools"]',['Tools','Ferramentas','Herramientas'],['Quick calculators: deck area, boards, joists, concrete and more.','Calculadoras rápidas: área do deck, tábuas, joists, concreto e outras.','Calculadoras rápidas: área del deck, tablas, viguetas, concreto y más.']],
+ ['#dbp27Bar [data-go="more"]',['More','Mais','Más'],['Payments, your company, tutorials and the rest of the app.','Pagamentos, sua empresa, tutoriais e o resto do app.','Pagos, tu empresa, tutoriales y el resto de la app.']],
+ ['#dashboardPage .dbpro-p842196-help',['The ? button','O botão ?','El botón ?'],['Every screen has this ?. Tap it to see the tour of that screen again. The first time you open a screen, the tour starts by itself.','Toda tela tem este ?. Toque nele para ver de novo o passeio daquela tela. Na primeira vez que você abre uma tela, o passeio começa sozinho.','Cada pantalla tiene este ?. Tócalo para ver otra vez el recorrido de esa pantalla. La primera vez que abres una pantalla, empieza solo.']]
+],
+estimatePage:[
+ ['#estimateModeDetailedBtn',['How do you charge?','Como você cobra?','¿Cómo cobras?'],['Choose "By item" to price each service, or "Fixed price" for one closed value.','Escolha "Por item" para dar preço a cada serviço, ou "Preço fechado" para um valor só.','Elige "Por ítem" para poner precio a cada servicio, o "Precio fijo" para un solo valor.']],
+ ['#dbproEstProgress',['Five short steps','Cinco etapas curtas','Cinco pasos cortos'],['Project, deck, services, labor and notes. Tap a number to jump to that step.','Projeto, deck, serviços, mão de obra e notas. Toque num número para pular para a etapa.','Proyecto, deck, servicios, mano de obra y notas. Toca un número para saltar al paso.']],
+ ['#project',['Job and client','Obra e cliente','Obra y cliente'],['Start with the name of the job, the address and the client.','Comece pelo nome da obra, o endereço e o cliente.','Empieza por el nombre de la obra, la dirección y el cliente.']],
+ ['#estimatePage .estimate-summary',['Money summary','Resumo financeiro','Resumen financiero'],['It updates by itself while you fill in. Here you see the total and your profit.','Atualiza sozinho enquanto você preenche. Aqui aparecem o total e o seu lucro.','Se actualiza solo mientras completas. Aquí ves el total y tu ganancia.']],
+ ['#estimatePage button.save-main',['Save the project','Salvar o projeto','Guardar el proyecto'],['Saving sends the job to Projects. From there you make the PDF, the invoice and the payments.','Salvar manda a obra para Projetos. De lá você faz o PDF, a invoice e os pagamentos.','Guardar envía la obra a Proyectos. Desde allí haces el PDF, la factura y los pagos.']],QM
+],
+drawingPage:[
+ ['#dbp27Tools [data-draw-tool="side"]',['Side: draw the deck','Lado: desenhar o deck','Lado: dibujar el deck'],['With this on, drag your finger on the grid to draw each side. Each square is 1 foot.','Com ele ligado, arraste o dedo na grade para desenhar cada lado. Cada quadrado vale 1 pé.','Con esto activo, arrastra el dedo en la cuadrícula para dibujar cada lado. Cada cuadro es 1 pie.']],
+ ['#dbp27Tools [data-draw-tool="edit"]',['Edit','Editar','Editar'],['Tap a line to change its measure, move it or delete it.','Toque numa linha para mudar a medida, mover ou apagar.','Toca una línea para cambiar su medida, moverla o borrarla.']],
+ ['#dbproLedgerTool',['House','Casa','Casa'],['Select the side that touches the house and tap here. That side gets no railing and no fascia.','Selecione o lado que encosta na casa e toque aqui. Esse lado fica sem guarda-corpo e sem fascia.','Selecciona el lado que toca la casa y pulsa aquí. Ese lado queda sin barandilla ni fascia.']],
+ ['#dbp27Tools [data-draw-tool="beam"]',['Beam, footings and stairs','Viga, sapatas e escada','Viga, zapatas y escalera'],['Tap the tool, then tap or drag on the drawing to place it.','Toque na ferramenta e depois toque ou arraste no desenho para colocar.','Toca la herramienta y luego toca o arrastra en el dibujo para colocarla.']],
+ ['#dbp27Tools [data-draw-tool="dimension"]',['Measures','Medidas','Medidas'],['Turns the length of every side on and off.','Liga e desliga o comprimento de todos os lados.','Enciende y apaga el largo de todos los lados.']],
+ ['#dbp27Tools [data-detail="undo"]',['Undo','Desfazer','Deshacer'],['Removes the last thing you placed. Redo brings it back.','Remove a última coisa que você colocou. Refazer traz de volta.','Quita lo último que colocaste. Rehacer lo devuelve.']],
+ ['#dbpro3DSafeButton',['3D','3D','3D'],['See the deck built, turn it with your finger and choose railing and colors.','Veja o deck montado, gire com o dedo e escolha guarda-corpo e cores.','Mira el deck armado, gíralo con el dedo y elige barandilla y colores.']],
+ ['#dbproStructureButton',['Structure','Estrutura','Estructura'],['Joist spacing, beams, posts and footings of this deck.','Espaçamento dos joists, vigas, postes e sapatas deste deck.','Separación de viguetas, vigas, postes y zapatas de este deck.']],
+ ['#dbproPlanButton',['Sheet','Folha','Hoja'],['The technical sheet with all the measures, ready to save or print.','A folha técnica com todas as medidas, pronta para salvar ou imprimir.','La hoja técnica con todas las medidas, lista para guardar o imprimir.']],
+ ['#drawingPage button.primary.compact',['Send to estimate','Enviar para orçamento','Enviar al presupuesto'],['Takes the measures of the drawing to a new estimate.','Leva as medidas do desenho para um novo orçamento.','Lleva las medidas del dibujo a un nuevo presupuesto.']],QM
+],
+view3d:[
+ [null,['Turn the deck','Gire o deck','Gira el deck'],['Drag one finger to turn. Use two fingers to zoom in and out.','Arraste um dedo para girar. Use dois dedos para aproximar e afastar.','Arrastra un dedo para girar. Usa dos dedos para acercar y alejar.']],
+ ['#dbp273d',['What to show','O que mostrar','Qué mostrar'],['Finished, frame only or see-through. Choose the side you look from, the railing and the colors.','Pronto, só a estrutura ou transparente. Escolha de que lado olhar, o guarda-corpo e as cores.','Terminado, solo la estructura o transparente. Elige desde qué lado mirar, la barandilla y los colores.']]
+],
+stairViewer:[
+ ['.dbpro-stair-v3-toolbar [data-action="in"]',['Zoom','Zoom','Zoom'],['Zoom with these buttons or with two fingers. "Fit" shows the whole sheet again.','Amplie com estes botões ou com dois dedos. "Ajustar" mostra a folha inteira de novo.','Amplía con estos botones o con dos dedos. "Ajustar" muestra la hoja entera otra vez.']],
+ ['.dbpro-stair-v3-toolbar [data-action="pdf"]',['Save and print','Salvar e imprimir','Guardar e imprimir'],['Save as PDF, print, send to someone or save as an image.','Salve em PDF, imprima, envie para alguém ou salve como imagem.','Guarda en PDF, imprime, envía a alguien o guarda como imagen.']]
+],
+projectsPage:[
+ ['#projectCompactSearch',['Find a job','Achar uma obra','Buscar una obra'],['Search by job name, client or address.','Busque pelo nome da obra, cliente ou endereço.','Busca por nombre de la obra, cliente o dirección.']],
+ ['#projectsPage .project-filter',['Filters','Filtros','Filtros'],['See only the jobs in progress, finished, paid or pending. The number shows how many.','Veja só as obras em andamento, finalizadas, pagas ou pendentes. O número mostra quantas são.','Mira solo las obras en curso, terminadas, pagadas o pendientes. El número dice cuántas son.']],
+ ['#projectTable',['Your jobs','Suas obras','Tus obras'],['Tap a job to open it: estimate, drawing, invoice, payments and materials of that job.','Toque numa obra para abrir: orçamento, desenho, invoice, pagamentos e materiais dela.','Toca una obra para abrirla: presupuesto, dibujo, factura, pagos y materiales.']],
+ ['#projectsPage .projects-backup-toggle',['Backup','Backup','Respaldo'],['Save a copy of your jobs or export them.','Guarde uma cópia das suas obras ou exporte.','Guarda una copia de tus obras o expórtalas.']],QM
+],
+invoicePage:[
+ ['#invoiceProject',['Choose the job','Escolha a obra','Elige la obra'],['Pick a saved job and the client and values fill in by themselves.','Escolha uma obra salva e o cliente e os valores se preenchem sozinhos.','Elige una obra guardada y el cliente y los valores se completan solos.']],
+ ['#amountPaid',['Amount already paid','Valor já pago','Monto ya pagado'],['Type what the client already paid. The invoice shows what is left.','Digite o que o cliente já pagou. A invoice mostra o que falta.','Escribe lo que el cliente ya pagó. La factura muestra lo que falta.']],
+ ['#invoiceNumber',['Invoice number','Número da invoice','Número de factura'],['Use your own numbering, for example 1001.','Use a sua numeração, por exemplo 1001.','Usa tu numeración, por ejemplo 1001.']],
+ ['#invoicePage .card.no-print button.primary',['Make the PDF','Gerar o PDF','Generar el PDF'],['Creates the invoice with your company data, ready to send.','Cria a invoice com os dados da sua empresa, pronta para enviar.','Crea la factura con los datos de tu empresa, lista para enviar.']],
+ ['#invoicePage .card.no-print button.secondary',['Share','Compartilhar','Compartir'],['Send the invoice by message or email.','Envie a invoice por mensagem ou e-mail.','Envía la factura por mensaje o correo.']],QM
+],
+paymentsPage:[
+ ['#payAddTop',['Record a payment','Registrar pagamento','Registrar pago'],['Each time the client pays, record it here: job, amount and date.','Cada vez que o cliente pagar, registre aqui: obra, valor e data.','Cada vez que el cliente pague, regístralo aquí: obra, monto y fecha.']],
+ ['#payFilter',['Status','Status','Estado'],['See only what is pending, partly paid or paid.','Veja só o que está pendente, parcial ou pago.','Mira solo lo pendiente, parcial o pagado.']],
+ ['#payProjectList',['Job by job','Obra por obra','Obra por obra'],['How much each job is worth, how much came in and how much is left.','Quanto vale cada obra, quanto já entrou e quanto falta.','Cuánto vale cada obra, cuánto entró y cuánto falta.']],QM
+],
+crewtimePage:[
+ ['#dbpTeam .tabs [data-v="mine"]',['My crew','Minha equipe','Mi equipo'],['The people who work with you. You log their hours yourself.','Quem trabalha com você. Você mesmo marca as horas.','Quienes trabajan contigo. Tú registras las horas.']],
+ ['#dbpTeam [data-a="newP"]',['Add a person','Adicionar pessoa','Agregar persona'],['Name and how you pay: by hour or by day. Do this once for each person.','Nome e como você paga: por hora ou por dia. Faça uma vez para cada pessoa.','Nombre y cómo pagas: por hora o por día. Hazlo una vez por persona.']],
+ ['#dbpTeam [data-a="saveDay"]',['Save the hours','Salvar as horas','Guardar las horas'],['Set clock in, lunch and clock out once, uncheck who was absent and save.','Coloque entrada, almoço e saída uma vez, desmarque quem faltou e salve.','Pon entrada, almuerzo y salida una vez, desmarca quien faltó y guarda.']],
+ ['#dbpTeam .tabs [data-v="others"]',['Other crews','Outras equipes','Otros equipos'],['Crews you send to a job without you. The leader sends the hours by a link.','Equipes que você manda para a obra sem você. O líder envia as horas por um link.','Equipos que envías a la obra sin ti. El líder envía las horas por un enlace.']],
+ ['#dbpTeam .tabs [data-v="info"]',['Reports','Relatórios','Informes'],['Hours, days, absences and how much to pay, by week, fortnight or month, with PDF.','Horas, dias, faltas e quanto pagar, por semana, quinzena ou mês, com PDF.','Horas, días, faltas y cuánto pagar, por semana, quincena o mes, con PDF.']],QM
+],
+materialAgendaPage:[
+ ['#dbproMcProject',['Choose the job','Escolha a obra','Elige la obra'],['The material list belongs to one job. Choose it or create a new one.','A lista de materiais é de uma obra. Escolha a obra ou crie uma nova.','La lista de materiales es de una obra. Elígela o crea una nueva.']],
+ ['.dbpro-mc-add-main',['Add','Adicionar','Agregar'],['Add materials, notes or deliveries to this job.','Adicione materiais, anotações ou entregas a esta obra.','Agrega materiales, notas o entregas a esta obra.']],
+ ['[data-action="filter-buy"]',['Shopping list','Lista de compra','Lista de compras'],['Everything that still has to be bought, in one list.','Tudo o que ainda precisa ser comprado, em uma lista.','Todo lo que falta comprar, en una lista.']],
+ ['#dbproMcUpcoming',['Next deliveries','Próximas entregas','Próximas entregas'],['What arrives in the next days, so nothing is missing at the job.','O que chega nos próximos dias, para não faltar nada na obra.','Lo que llega en los próximos días, para que no falte nada.']],QM
+],
+deckprofitPage:[
+ ['#dpLength',['Deck size','Tamanho do deck','Tamaño del deck'],['Type length and width. Fractions work: 12 ft 4 in.','Digite comprimento e largura. Aceita fração: 12 ft 4 in.','Escribe largo y ancho. Acepta fracciones: 12 ft 4 in.']],
+ ['#dpFrameRate',['Your prices','Seus preços','Tus precios'],['How much you charge for each service: frame, decking, fascia, railing, steps and footings.','Quanto você cobra por cada serviço: frame, piso, fascia, guarda-corpo, degraus e sapatas.','Cuánto cobras por cada servicio: estructura, piso, fascia, barandilla, escalones y zapatas.']],
+ ['#dpHelpers',['Your crew','Sua equipe','Tu equipo'],['How many helpers, how much you pay them and how many days the job takes.','Quantos ajudantes, quanto você paga e quantos dias dura a obra.','Cuántos ayudantes, cuánto les pagas y cuántos días dura la obra.']],
+ ['#deckprofitPage .profit-summary',['The result','O resultado','El resultado'],['What you charge, what the crew costs and what is left for you.','Quanto você cobra, quanto custa a equipe e quanto sobra para você.','Lo que cobras, lo que cuesta el equipo y lo que te queda.']],QM
+],
+actualprofitPage:[
+ ['#apRevenue',['What came in','O que entrou','Lo que entró'],['When the job ends, type how much you received.','Quando a obra terminar, digite quanto você recebeu.','Cuando termine la obra, escribe cuánto recibiste.']],
+ ['#apCrewCost',['What it cost','O que custou','Lo que costó'],['Crew, materials, travel and other costs of the job.','Equipe, materiais, deslocamento e outros custos da obra.','Equipo, materiales, traslado y otros costos de la obra.']],
+ ['#apWarning',['Estimated against real','Estimado contra real','Estimado contra real'],['The app compares the profit you expected with the profit you really made.','O app compara o lucro que você esperava com o lucro que realmente teve.','La app compara la ganancia que esperabas con la que realmente tuviste.']],
+ ['#actualprofitPage button.primary',['Save','Salvar','Guardar'],['Saved results stay at the bottom of this screen.','Os resultados salvos ficam no fim desta tela.','Los resultados guardados quedan al final de esta pantalla.']],QM
+],
+profilePage:[
+ ['#profileCompany',['Your company','Sua empresa','Tu empresa'],['Name, phone and address. They appear on every estimate and invoice.','Nome, telefone e endereço. Eles aparecem em todo orçamento e invoice.','Nombre, teléfono y dirección. Aparecen en cada presupuesto y factura.']],
+ ['#profileLogoFile',['Logo','Logo','Logo'],['Choose the image of your logo to put on the PDFs.','Escolha a imagem do seu logo para sair nos PDFs.','Elige la imagen de tu logo para los PDF.']],
+ ['#profileTerms',['Terms','Termos','Términos'],['A text that goes at the end of the estimate: payment terms, warranty, thanks.','Um texto que vai no fim do orçamento: forma de pagamento, garantia, agradecimento.','Un texto al final del presupuesto: forma de pago, garantía, agradecimiento.']],
+ ['#profilePage .card button.primary',['Save','Salvar','Guardar'],['Save once. You can change it whenever you want.','Salve uma vez. Dá para mudar quando quiser.','Guarda una vez. Puedes cambiarlo cuando quieras.']],
+ ['#dbpBk',['Cloud backup','Backup na nuvem','Respaldo en la nube'],['Keeps a copy of your data in your account, in case you change phones.','Guarda uma cópia dos seus dados na sua conta, caso você troque de celular.','Guarda una copia de tus datos en tu cuenta, por si cambias de teléfono.']],QM
+],
+companiesPage:[
+ ['#companyName',['Companies you work for','Empresas para quem você trabalha','Empresas para las que trabajas'],['Register the contractors and companies that hire you.','Cadastre as construtoras e empresas que contratam você.','Registra las constructoras y empresas que te contratan.']],
+ ['#companiesPage button.primary',['Save','Salvar','Guardar'],['After saving, you can choose the company in the estimate and in the invoice.','Depois de salvar, dá para escolher a empresa no orçamento e na invoice.','Después de guardar, puedes elegir la empresa en el presupuesto y en la factura.']],
+ ['#companiesList',['Saved companies','Empresas salvas','Empresas guardadas'],['Tap one to edit or delete it.','Toque em uma para editar ou excluir.','Toca una para editarla o eliminarla.']],QM
+],
+tutorialsPage:[
+ ['#tutorialsPage .rw-pick',['Guided videos','Vídeos guiados','Videos guiados'],['Short demonstrations: build a deck, invoice, estimate and stairs.','Demonstrações curtas: montar deck, invoice, orçamento e escada.','Demostraciones cortas: armar un deck, factura, presupuesto y escalera.']],
+ ['#tutorialsPage .dbpro760-card',['Lessons by subject','Aulas por assunto','Lecciones por tema'],['Tap a subject to see the step by step of that part of the app.','Toque num assunto para ver o passo a passo daquela parte do app.','Toca un tema para ver el paso a paso de esa parte de la app.']],QM
+],
+tools:[
+ ['#dbp27ToolsHome .dbp27-th-card',['Calculators','Calculadoras','Calculadoras'],['They are grouped by subject. Tap one to open it.','Estão separadas por assunto. Toque em uma para abrir.','Están agrupadas por tema. Toca una para abrirla.']],
+ ['#dbp27ToolsHome [data-tool="stairs"]',['The most complete: stairs','A mais completa: escadas','La más completa: escaleras'],['Measures, drawing and cut list of the stairs.','Medidas, desenho e lista de cortes da escada.','Medidas, dibujo y lista de cortes de la escalera.']],QM
+],
+'tool:stairs':[
+ ['#stTotalRiseWhole',['Height','Altura','Altura'],['Measure from the top of the frame to the ground, without the deck board. Whole inches here, the fraction beside it.','Meça do topo do frame até o chão, sem a tábua do deck. Polegadas inteiras aqui, a fração ao lado.','Mide desde arriba del frame hasta el suelo, sin la tabla del deck. Pulgadas enteras aquí, la fracción al lado.']],
+ ['#stDeckThickness',['Deck board','Tábua do deck','Tabla del deck'],['Choose the thickness of the board. The app adds it to the height.','Escolha a espessura da tábua. O app soma na altura.','Elige el espesor de la tabla. La app lo suma a la altura.']],
+ ['#stAutoRisers',['Automatic','Automático','Automático'],['The app chooses how many risers. You can type another number.','O app escolhe quantos espelhos. Você pode digitar outro número.','La app elige cuántas contrahuellas. Puedes escribir otro número.']],
+ ['#stSmartSummary',['Summary','Resumo','Resumen'],['Risers, height of each one, treads, pitch and stringer length.','Espelhos, altura de cada um, pisadas, inclinação e comprimento da longarina.','Contrahuellas, altura de cada una, huellas, inclinación y largo de la zanca.']],
+ ['#dbp27StDraw',['Drawing','Desenho','Dibujo'],['Tap the drawing to enlarge, save as PDF or print.','Toque no desenho para ampliar, salvar em PDF ou imprimir.','Toca el dibujo para ampliar, guardar en PDF o imprimir.']],
+ ['#stCutList',['Cut list','Lista de cortes','Lista de cortes'],['How many stringers, what to mark on the square and how many boards.','Quantas longarinas, o que marcar no esquadro e quantas tábuas.','Cuántas zancas, qué marcar en la escuadra y cuántas tablas.']],
+ ['#stUseEstimate',['Use in estimate','Usar no orçamento','Usar en presupuesto'],['Sends the number of steps to the estimate.','Leva a quantidade de degraus para o orçamento.','Lleva la cantidad de escalones al presupuesto.']],QM
+],
+'tool:measureCalc':[
+ ['#dbproPanel-measureCalc .cc-screen',['Construction calculator','Calculadora de construção','Calculadora de construcción'],['Add and subtract feet, inches and fractions, the way you read the tape.','Some e subtraia pés, polegadas e frações, do jeito que você lê na trena.','Suma y resta pies, pulgadas y fracciones, como lees la cinta.']],
+ ['#dbproPanel-measureCalc .cc-units',['Feet and inches','Pés e polegadas','Pies y pulgadas'],['Type the number and then tap Feet or In. Example: 12, Feet, 4, In.','Digite o número e depois toque em Pés ou Pol. Exemplo: 12, Pés, 4, Pol.','Escribe el número y luego toca Pies o Pulg. Ejemplo: 12, Pies, 4, Pulg.']],
+ ['#dbproPanel-measureCalc .cc-fracs',['Fractions','Frações','Fracciones'],['Tap the fraction to add it to the measure: 1/2, 1/4, 1/8, 1/16.','Toque na fração para juntar à medida: 1/2, 1/4, 1/8, 1/16.','Toca la fracción para sumarla a la medida: 1/2, 1/4, 1/8, 1/16.']],
+ ['#dbproPanel-measureCalc .cc-result',['Result','Resultado','Resultado'],['The answer comes in feet and inches with the fraction, and also in decimal.','A resposta sai em pés e polegadas com a fração, e também em decimal.','La respuesta sale en pies y pulgadas con la fracción, y también en decimal.']],
+ ['#dbproToolBack',['Back','Voltar','Volver'],['Returns to the list of tools.','Volta para a lista de ferramentas.','Vuelve a la lista de herramientas.']],QM
+]
+};
+/* the small calculators share one tour: fill in, read the result, go back */
+var TOOL_INTRO={
+ quickStairs:['Only how many risers and the height of each. For the drawing and the cut list, use the Stair designer.','Só a quantidade de espelhos e a altura de cada um. Para desenho e lista de cortes, use o Projetista de escadas.','Solo cuántas contrahuellas y su altura. Para dibujo y lista de cortes, usa el Diseñador de escaleras.'],
+ deckArea:['Gives the square feet of the deck from length and width.','Dá a metragem quadrada do deck pelo comprimento e largura.','Da los pies cuadrados del deck por largo y ancho.'],
+ boards:['Tells how many deck boards to buy, with gap and waste.','Diz quantas tábuas de piso comprar, com vão e desperdício.','Dice cuántas tablas comprar, con separación y desperdicio.'],
+ joists:['Tells how many joists, from the length and the spacing.','Diz quantos joists, pelo comprimento e pelo espaçamento.','Dice cuántas viguetas, por el largo y la separación.'],
+ railing:['Tells how many railing sections for the length you have.','Diz quantas seções de guarda-corpo para o comprimento que você tem.','Dice cuántas secciones de barandilla para el largo que tienes.'],
+ concrete:['Tells how many 80 lb bags of concrete for the footings.','Diz quantos sacos de 80 lb de concreto para as sapatas.','Dice cuántas bolsas de 80 lb de concreto para las zapatas.'],
+ linear:['Multiplies quantity by length to give the linear feet.','Multiplica quantidade por comprimento para dar os pés lineares.','Multiplica cantidad por largo para dar los pies lineales.'],
+ profit:['Shows the balance of the job after paying the crew.','Mostra o saldo da obra depois de pagar a equipe.','Muestra el saldo de la obra después de pagar al equipo.'],
+ materialPlanner:['The shopping list and the deliveries of each job.','A lista de compras e as entregas de cada obra.','La lista de compras y las entregas de cada obra.']
+};
+function toolTour(id){
+ var name=(($('dbproToolTitle')||{}).textContent||'').trim()||T(['This tool','Esta ferramenta','Esta herramienta']);
+ var intro=TOOL_INTRO[id]||['Fill in the fields and read the result.','Preencha os campos e leia o resultado.','Completa los campos y lee el resultado.'];
+ var P='#dbproPanel-'+id+' ';
+ return [
+  [null,[name,name,name],intro],
+  [P+'input:not([type=hidden]), '+P+'select',['Fill in','Preencha','Completa'],['Type your measures here. Fractions work, like 12 ft 4 1/2 in.','Digite suas medidas aqui. Aceita fração, como 12 ft 4 1/2 in.','Escribe tus medidas aquí. Acepta fracciones, como 12 ft 4 1/2 in.']],
+  [P+'.result, '+P+'.note, '+P+'[id$="Result"]',['Result','Resultado','Resultado'],['The result appears here as soon as you type.','O resultado aparece aqui assim que você digita.','El resultado aparece aquí en cuanto escribes.']],
+  ['#dbproToolBack',['Back','Voltar','Volver'],['Returns to the list of tools.','Volta para a lista de ferramentas.','Vuelve a la lista de herramientas.']],QM];
+}
+function stepsFor(k){if(TOURS[k])return TOURS[k];if(k.indexOf('tool:')===0)return toolTour(k.slice(5));return null}
+
+/* ---------- welcome (first time in the app) ---------- */
+function welcome(){
+ closeAll();
+ var o=document.createElement('div');o.id='dbp27Welcome';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ var rows=[
+  ['estimate',['Estimate','Orçamento','Presupuesto'],['Price a deck and send it to the client.','Calcule o preço do deck e mande para o cliente.','Calcula el precio del deck y envíalo al cliente.']],
+  ['drawing',['Deck drawing','Desenho do deck','Dibujo del deck'],['Draw it with your finger and see it in 3D.','Desenhe com o dedo e veja em 3D.','Dibújalo con el dedo y míralo en 3D.']],
+  ['stairs',['Stairs','Escadas','Escaleras'],['Exact measures, drawing and cut list.','Medidas exatas, desenho e lista de cortes.','Medidas exactas, dibujo y lista de cortes.']],
+  ['team',['Team','Equipe','Equipo'],['Log the crew hours and see what to pay.','Marque as horas da equipe e veja quanto pagar.','Registra las horas del equipo y mira cuánto pagar.']]
+ ];
+ o.innerHTML='<div class="w-box"><div class="w-kicker">DB Pro</div><h2>'+esc(T(['Welcome! Here is what you can do','Bem-vindo! Veja o que dá para fazer','¡Bienvenido! Mira lo que puedes hacer']))+'</h2>'+
+  rows.map(function(r){return '<div class="w-row"><span class="w-ico">'+IC[r[0]]+'</span><span><b>'+esc(T(r[1]))+'</b><small>'+esc(T(r[2]))+'</small></span></div>'}).join('')+
+  '<button type="button" class="w-go">'+esc(T(['Show me where everything is','Mostrar onde fica cada coisa','Muéstrame dónde está cada cosa']))+'<small>'+esc(T(['1 minute','1 minuto','1 minuto']))+'</small></button>'+
+  '<button type="button" class="w-skip">'+esc(T(['Not now','Agora não','Ahora no']))+'</button></div>';
+ o.addEventListener('click',function(e){if(e.target.closest('.w-go')){o.remove();set(K_DONE,'1');markSeen('dashboardPage');run('dashboardPage',true)}else if(e.target.closest('.w-skip')){o.remove();set(K_DONE,'1');markSeen('dashboardPage')}});
+ document.body.appendChild(o);
+}
+
+/* ---------- the tour engine ---------- */
+var TEXT_PAGES={dashboardPage:1,estimatePage:1,crewtimePage:1,deckprofitPage:1,projectsPage:1,drawingPage:1,paymentsPage:1,invoicePage:1,actualprofitPage:1,companiesPage:1,materialAgendaPage:1};
+function hasText(k){return !!TEXT_PAGES[k]&&typeof window.dbproOpenHelp==='function'}
+var cur=null,idx=0,auto=false,onMove=null;
+function closeAll(){['dbp27Welcome','dbp27TourShade','dbp27TourHole','dbp27TourCard'].forEach(function(id){var e=$(id);if(e)e.remove()});if(onMove){window.removeEventListener('resize',onMove);window.removeEventListener('scroll',onMove,true);onMove=null}cur=null}
+function run(k,isAuto){
+ var steps=stepsFor(k);if(!steps)return false;
+ closeAll();var h=$('dbpHelp');if(h)h.remove();
+ cur={key:k,steps:steps.filter(function(s){return !s[0]||first(s[0])})};
+ if(cur.steps.length<2&&!(cur.steps[0]&&cur.steps[0][0])){cur=null;return false}
+ auto=!!isAuto;idx=0;
+ var shade=document.createElement('div');shade.id='dbp27TourShade';
+ var hole=document.createElement('div');hole.id='dbp27TourHole';
+ var card=document.createElement('div');card.id='dbp27TourCard';card.setAttribute('role','dialog');card.setAttribute('aria-live','polite');
+ document.body.appendChild(shade);document.body.appendChild(hole);document.body.appendChild(card);
+ card.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b||!cur)return;var a=b.getAttribute('data-t');
+  if(a==='next'){if(idx>=cur.steps.length-1)closeAll();else{idx++;show()}}
+  else if(a==='back'){if(idx>0){idx--;show()}}
+  else if(a==='off'){set(K_OFF,'1');closeAll()}
+  else if(a==='text'){var pk=cur.key;closeAll();try{window.dbproOpenHelp(pk)}catch(_){}}
+  else closeAll()});
+ onMove=function(){place(false)};window.addEventListener('resize',onMove);window.addEventListener('scroll',onMove,true);
+ setTimeout(show,120);return true;
+}
+function show(){
+ var card=$('dbp27TourCard');if(!card||!cur)return;
+ var s=cur.steps[idx],n=cur.steps.length,last=idx===n-1;
+ card.innerHTML='<div class="t-count">'+(idx+1)+' / '+n+'</div><h3>'+esc(T(s[1]))+'</h3><p>'+esc(T(s[2]))+'</p><div class="t-acts">'+
+  (idx>0?'<button type="button" class="t-back" data-t="back">'+esc(T(['Back','Voltar','Atrás']))+'</button>':'<button type="button" class="t-back" data-t="skip">'+esc(T(['Skip','Pular','Saltar']))+'</button>')+
+  '<button type="button" class="t-next" data-t="next">'+esc(last?T(['Got it','Entendi','Entendido']):T(['Next','Próximo','Siguiente']))+'</button></div>'+
+  (last&&hasText(cur.key)?'<button type="button" class="t-done" data-t="text">'+esc(T(['Read the full explanation','Ler a explicação completa','Leer la explicación completa']))+'</button>':'')+
+  (auto&&idx===0&&cur.key!=='dashboardPage'?'<button type="button" class="t-done" data-t="off">'+esc(T(['Do not start tours by themselves','Não começar passeios sozinho','No empezar recorridos solo']))+'</button>':'');
+ var el=s[0]?first(s[0]):null;
+ if(el){var r=el.getBoundingClientRect(),vh=window.innerHeight;if(r.height>vh*.45){try{el.scrollIntoView({block:'start'});window.scrollBy(0,-110)}catch(e){}}else if(r.top<80||r.bottom>vh-250){try{el.scrollIntoView({block:'center',inline:'nearest'})}catch(e){}}}
+ place();setTimeout(place,260);
+}
+function place(){
+ var hole=$('dbp27TourHole'),card=$('dbp27TourCard');if(!hole||!card||!cur)return;
+ var s=cur.steps[idx],el=s[0]?first(s[0]):null,vh=window.innerHeight,vw=window.innerWidth,ch=card.offsetHeight||190;
+ card.style.left='12px';card.style.right='12px';card.style.bottom='auto';
+ if(!el){hole.style.cssText='left:'+(vw/2)+'px;top:'+(vh*.3)+'px;width:0;height:0;';card.style.top=Math.max(80,(vh-ch)/2)+'px';return}
+ var r=el.getBoundingClientRect(),pad=6,top=Math.max(4,r.top-pad),bot=Math.min(vh-4,r.bottom+pad,r.height>vh*.45?Math.max(4,r.top-pad)+210:1e9), /* a tall block is lit by its top part only, so the text still fits */left=Math.max(4,r.left-pad),right=Math.min(vw-4,r.right+pad);
+ hole.style.cssText='left:'+left+'px;top:'+top+'px;width:'+Math.max(0,right-left)+'px;height:'+Math.max(0,bot-top)+'px;';
+ var below=vh-bot,above=top;
+ if(below>=ch+20)card.style.top=(bot+12)+'px';
+ else if(above>=ch+20)card.style.top=(top-ch-12)+'px';
+ else card.style.top=Math.max(8,vh-ch-10)+'px';
+}
+
+/* ---------- first visit: the tour starts by itself ---------- */
+function seen(){try{return JSON.parse(get(K_SEEN)||'{}')||{}}catch(e){return {}}}
+function markSeen(k){var s=seen();s[k]=1;set(K_SEEN,JSON.stringify(s))}
+function busy(){return !!($('dbp27Welcome')||$('dbp27TourCard')||$('dbpHelp')||$('dbp27StSheet')||gateOpen())}
+var lastKey='',timer=null;
+function watch(){
+ ensureQ();
+ var k=key();if(!k||k===lastKey)return;lastKey=k;clearTimeout(timer);
+ if(get(K_DONE)!=='1'||get(K_OFF)==='1'||seen()[k]||!stepsFor(k))return;
+ timer=setTimeout(function(){if(key()!==k||busy())return;if(run(k,true))markSeen(k)},1000);
+}
+
+/* ---------- the "?" shows the tour again ---------- */
+function ensureQ(){
+ var p=page();if(!p||p.id==='dashboardPage')return;
+ var k=key();if(!stepsFor(k))return;
+ if(p.id==='calculatorPage'&&k.indexOf('tool:')===0){ /* inside a tool: the ? sits beside its title */
+  var head=p.querySelector('.dbpro-tool-view-head');if(head&&!head.querySelector('.dbp27-qm')){var b=mk();head.appendChild(b)}return}
+ if(first('#'+p.id+' .dbpro-p842196-help'))return;
+ if(!p.querySelector(':scope > .dbp27-qm-row')){var row=document.createElement('div');row.className='dbp27-qm-row';row.appendChild(mk());p.insertBefore(row,p.firstChild)}
+}
+function mk(){var b=document.createElement('button');b.type='button';b.className='dbp27-qm';b.setAttribute('aria-label',T(['How to use this screen','Como usar esta tela','Cómo usar esta pantalla']));b.textContent='?';return b}
+/* The ? of every screen starts the tour of that screen. Listening on window, before the app's own handlers. */
+window.addEventListener('click',function(e){
+ var q=e.target.closest&&e.target.closest('.dbp27-qm, .dbpro-p842196-help');if(!q)return;
+ var k=key();if(!stepsFor(k))return; /* no tour for this screen: the app's own help opens as before */
+ e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+ run(k,false);
+},true);
+
+/* ---------- start ---------- */
+function maybeWelcome(){
+ if(get(K_DONE)==='1'||busy())return false;
+ var p=page();if(!p||p.id!=='dashboardPage'||!vis($('dbp27Home')))return false;
+ welcome();return true;
+}
+var tries=0;
+(function wait(){if(get(K_DONE)==='1')return;if(maybeWelcome())return;if(++tries<240)setTimeout(wait,1000)})();
+setInterval(watch,600);
+window.DBPRO_TOUR={start:function(){set(K_OFF,'0');try{window.DBPRO_SIMPLE_NAV.go('home')}catch(e){}setTimeout(welcome,300)},run:run,key:key,keys:function(){return Object.keys(TOURS)},reset:function(){try{localStorage.removeItem(K_DONE);localStorage.removeItem(K_SEEN);localStorage.removeItem(K_OFF)}catch(e){}}};
+})();
