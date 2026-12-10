@@ -116,8 +116,11 @@ function landUI(){
    if(a==='on')st.on=v==='1';
    else if(a==='dir')st.dir=v;
    else if(a==='k'){var cur=L.k||st.k||2;st.k=cur+(v==='+'?1:-1)}
+   else if(a==='up'){var cu=L.k||st.k||2;st.k=cu+(v==='+'?-1:1)} /* one more step above the landing is one less below it */
    landSave(st);try{window.stairTools()}catch(_){}});
-  box.addEventListener('change',function(e){if(e.target.id==='dbp27LandLen'){var st=landState(),val=0;try{val=typeof window.parseMeasure==='function'?Number(window.parseMeasure(e.target.value)):parseFloat(e.target.value)}catch(_){val=parseFloat(e.target.value)}st.len=val>0?val:0;landSave(st);try{window.stairTools()}catch(_){}}});
+  box.addEventListener('change',function(e){
+   if(e.target.id==='dbp27LandH'){var s2=landState(),hv=0;try{hv=typeof window.parseMeasure==='function'?Number(window.parseMeasure(e.target.value)):parseFloat(e.target.value)}catch(_){hv=parseFloat(e.target.value)}if(hv>0&&lastR&&lastR.rise>0){s2.k=Math.round(hv/lastR.rise);landSave(s2);e.target.value='';e.target.blur();try{window.stairTools()}catch(_){}}return}
+   if(e.target.id==='dbp27LandLen'){var st=landState(),val=0;try{val=typeof window.parseMeasure==='function'?Number(window.parseMeasure(e.target.value)):parseFloat(e.target.value)}catch(_){val=parseFloat(e.target.value)}st.len=val>0?val:0;landSave(st);try{window.stairTools()}catch(_){}}});
  }
  var st=landState(),L=landCalc(lastR),h='';
  h+='<h3>'+esc(T(['Landing (platform)','Patamar (plataforma)','Descanso (plataforma)']))+'</h3><p class="l-sub">'+esc(T(['For stairs that stop on a platform and continue, straight or turning.','Para escada que para numa plataforma e continua, reta ou fazendo curva.','Para escalera que se detiene en una plataforma y continúa, recta o girando.']))+'</p>';
@@ -126,12 +129,17 @@ function landUI(){
   if(!lastR||!lastR.valid)h+='<p class="l-note">'+esc(T(['Enter the height above first.','Preencha a altura acima primeiro.','Ingrese primero la altura arriba.']))+'</p>';
   else if(L&&L.tooShort)h+='<p class="l-note warn">'+esc(T(['This stair has only '+L.N+' risers. A landing needs at least 4.','Esta escada tem só '+L.N+' espelhos. Para ter patamar precisa de pelo menos 4.','Esta escalera tiene solo '+L.N+' contrahuellas. Un descanso necesita al menos 4.']))+'</p>';
   else if(L){
-   h+='<label>'+esc(T(['Risers below the landing','Espelhos abaixo do patamar','Contrahuellas debajo del descanso']))+'</label><div class="l-step"><button type="button" data-l="k" data-v="-"'+(L.k<=2?' disabled':'')+' aria-label="-">−</button><b>'+L.k+'</b><button type="button" data-l="k" data-v="+"'+(L.k>=L.N-2?' disabled':'')+' aria-label="+">+</button><span>'+esc(T(['Landing at ','Patamar a ','Descanso a ']))+'<strong>'+esc(f(L.landH))+'</strong>'+esc(T([' from the ground',' do chão',' del suelo']))+'</span></div>';
+   var up=L.N-L.k,stp=function(act,val,minus,plus){return '<div class="l-step"><button type="button" data-l="'+act+'" data-v="-"'+(minus?' disabled':'')+' aria-label="-">−</button><b>'+val+'</b><button type="button" data-l="'+act+'" data-v="+"'+(plus?' disabled':'')+' aria-label="+">+</button></div>'};
+   h+='<p class="l-total">'+esc(T(['This stair has ','Esta escada tem ','Esta escalera tiene ']))+'<strong>'+L.N+' '+esc(T(['steps','degraus','peldaños']))+'</strong>'+esc(T([' of ',' de ',' de ']))+'<strong>'+esc(f(L.rise))+'</strong>. '+esc(T(['Choose how to split them.','Escolha como dividir.','Elija cómo dividirlos.']))+'</p>';
+   h+='<label>'+esc(T(['Steps from the deck down to the landing','Degraus do deck até o patamar','Peldaños del deck al descanso']))+'</label>'+stp('up',up,up<=2,up>=L.N-2);
+   h+='<label>'+esc(T(['Steps from the landing down to the ground','Degraus do patamar até o chão','Peldaños del descanso al suelo']))+'</label>'+stp('k',L.k,L.k<=2,L.k>=L.N-2);
+   h+='<p class="l-res">'+esc(T(['Landing at ','Patamar a ','Descanso a ']))+'<strong>'+esc(f(L.landH))+'</strong>'+esc(T([' from the ground',' do chão',' del suelo']))+'</p>';
+   h+='<label for="dbp27LandH">'+esc(T(['Or type the landing height you want, more or less (in)','Ou digite a altura do patamar que você quer, mais ou menos (pol.)','O escriba la altura del descanso que quiere, más o menos (pulg.)']))+'</label><input id="dbp27LandH" type="text" inputmode="text" placeholder="'+esc(T(['Ex: 48','Ex: 48','Ej: 48']))+'" value=""><p class="l-hint">'+esc(T(['The app moves the landing to the closest step.','O app leva o patamar para o degrau mais próximo.','La app lleva el descanso al peldaño más cercano.']))+'</p>';
    h+='<label>'+esc(T(['Which way it goes after the landing (going down)','Para que lado segue depois do patamar (descendo)','Hacia dónde sigue después del descanso (bajando)']))+'</label><div class="l-dirs">'+DIRS.map(function(d){return '<button type="button" data-l="dir" data-v="'+d[0]+'" class="'+(L.dir===d[0]?'on':'')+'">'+esc(T(d[1]))+'</button>'}).join('')+'</div>';
    h+='<label for="dbp27LandLen">'+esc(T(['Landing length (in)','Comprimento do patamar (pol.)','Largo del descanso (pulg.)']))+'</label><input id="dbp27LandLen" type="text" inputmode="text" value="'+esc(String(Math.round(L.len*16)/16))+'"><p class="l-hint">'+esc(T(['Usually at least the stair width.','Normalmente, no mínimo a largura da escada.','Normalmente, al menos el ancho de la escalera.']))+'</p>';
   }
  }
- if(box.__html!==h){var keep=document.activeElement&&document.activeElement.id==='dbp27LandLen';if(!keep){box.innerHTML=h;box.__html=h}}
+ if(box.__html!==h){var keep=document.activeElement&&(document.activeElement.id==='dbp27LandLen'||document.activeElement.id==='dbp27LandH');if(!keep){box.innerHTML=h;box.__html=h}}
  landOut(L);
 }
 function planSvg(L){
@@ -184,9 +192,13 @@ function landOut(L){
  if(out.__sig===sig)return;out.__sig=sig;
  function tile(a,b){return '<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>'}
  function row(a,b,key){return '<div class="lo-row'+(key?' key':'')+'"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>'}
- var h='<div class="lo-sum"><div class="lo-title">'+esc(T(['Stair with landing','Escada com patamar','Escalera con descanso']))+'</div><div class="lo-grid">'+
-  tile(T(['Risers','Espelhos','Contrahuellas']),String(L.N))+tile(T(['Each riser','Cada espelho','Cada contrahuella']),f(L.rise))+tile(T(['Each tread','Cada pisada','Cada huella']),f(L.tread))+
-  tile(T(['Landing height','Altura do patamar','Altura del descanso']),f(L.landH))+tile(T(['Landing size','Tamanho do patamar','Tamaño del descanso']),f(L.landW)+' × '+f(L.landL))+tile(T(['Space used','Espaço ocupado','Espacio ocupado']),ft(L.side)+' × '+ft(L.out))+'</div></div>';
+ function big(n,a,b,c){return '<div class="lo-line"><i>'+n+'</i><div><span>'+esc(a)+'</span><b>'+esc(b)+'</b>'+(c?'<small>'+esc(c)+'</small>':'')+'</div></div>'}
+ var stepW=T(['steps','degraus','peldaños']),tw2=function(n){return n+' '+T(['treads','pisadas','huellas'])+' + '};
+ var h='<div class="lo-sum"><div class="lo-title">'+esc(T(['Your stair, from the deck down','Sua escada, do deck para baixo','Su escalera, del deck hacia abajo']))+'</div>'+
+  big(1,T(['From the deck to the landing','Do deck até o patamar','Del deck al descanso']),L.up.risers+' '+stepW,tw2(L.up.treads)+T(['the landing','o patamar','el descanso']))+
+  big(2,T(['Landing height','Altura do patamar','Altura del descanso']),f(L.landH),T(['Top of its frame: ','Topo do frame: ','Parte superior del frame: '])+f(L.landFrame)+' · '+T(['size ','tamanho ','tamaño '])+f(L.landW)+' × '+f(L.landL))+
+  big(3,T(['From the landing to the ground','Do patamar até o chão','Del descanso al suelo']),L.lo.risers+' '+stepW,tw2(L.lo.treads)+T(['the ground','o chão','el suelo']))+
+  '<div class="lo-each">'+esc(T(['Every step: ','Cada degrau: ','Cada peldaño: ']))+'<b>'+esc(f(L.rise))+'</b>'+esc(T([' high × ',' de altura × ',' de alto × ']))+'<b>'+esc(f(L.tread))+'</b>'+esc(T([' deep',' de pisada',' de huella']))+'<br>'+esc(T(['Space used: ','Espaço ocupado: ','Espacio ocupado: ']))+'<b>'+esc(ft(L.side)+' × '+ft(L.out))+'</b></div></div>';
  h+='<div class="lo-card"><div id="dbp27LandPlan">'+planSvg(L)+'</div><div class="lo-legend"><div><i>1</i>'+esc(T(['Upper flight: landing to deck','Lance de cima: do patamar ao deck','Tramo superior: del descanso al deck']))+'</div><div><i>2</i>'+esc(T(['Landing','Patamar','Descanso']))+'</div><div><i>3</i>'+esc(T(['Lower flight: ground to landing','Lance de baixo: do chão ao patamar','Tramo inferior: del suelo al descanso']))+'</div></div></div>';
  function flightCard(title,F){return '<div class="lo-card"><h4>'+esc(title)+'</h4>'+row(T(['Risers','Espelhos','Contrahuellas']),String(F.risers))+row(T(['Treads','Pisadas','Huellas']),String(F.treads))+row(T(['Height of this flight','Altura deste lance','Altura de este tramo']),f(F.height))+row(T(['Run of this flight','Avanço deste lance','Recorrido de este tramo']),f(F.run))+row(T(['Mark on the square (rise × run)','Marcar no esquadro (espelho × pisada)','Marcar en la escuadra']),f(L.rise)+' × '+f(L.tread),1)+row(T(['Stringer bottom cut','Corte inferior da longarina','Corte inferior de la zanca']),f(F.cut),1)+row(T(['Stringers','Longarinas','Zancas']),L.stringers+' × 2×12 · '+F.boardFt+' ft')+'</div>'}
  h+='<div class="lo-card"><h4>'+esc(T(['2 · Landing','2 · Patamar','2 · Descanso']))+'</h4>'+row(T(['Finished height (top of the boards)','Altura acabada (em cima das tábuas)','Altura terminada (sobre las tablas)']),f(L.landH),1)+row(T(['Top of the landing frame','Topo do frame do patamar','Parte superior del frame del descanso']),f(L.landFrame),1)+row(T(['Size','Tamanho','Tamaño']),f(L.landW)+' × '+f(L.landL))+row(T(['Decking area','Área de piso','Área de piso']),(Math.round(L.landW*L.landL/144*10)/10)+' sq ft')+'</div>';

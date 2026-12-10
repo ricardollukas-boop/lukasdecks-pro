@@ -560,3 +560,15 @@ html.dbp27 body #calculatorPage .dbp27-land-on .dbp27-land-hide{display:none!imp
 /* P84.27.19: the tool title already says "Stair designer"; with a landing the top is always the deck */
 html.dbp27 body #calculatorPage .dbp27-stairs > h2:first-child{display:none!important}
 html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding){display:none!important}
+/* P84.27.20: landing - the answer first, counted from the deck down */
+#dbp27Land .l-total{font-size:15px;color:var(--dbp-ink);margin:14px 0 0;line-height:1.4}
+#dbp27Land .l-total strong{font-weight:800}
+#dbp27Land .l-res{font-size:15px;color:#475569;margin:12px 0 0;padding:10px 12px;background:#FFF4E5;border-radius:10px}
+#dbp27Land .l-res strong{color:#B45F00;font-weight:800;font-size:17px}
+#dbp27LandOut .lo-line{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-top:8px}
+#dbp27LandOut .lo-line i{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#E07800;color:#fff;font-style:normal;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+#dbp27LandOut .lo-line span{display:block;color:#B8C4D6;font-size:13px;font-weight:600}
+#dbp27LandOut .lo-line b{display:block;color:#fff;font-size:22px;font-weight:800;line-height:1.2;margin-top:2px}
+#dbp27LandOut .lo-line small{display:block;color:#B8C4D6;font-size:12.5px;line-height:1.35;margin-top:3px}
+#dbp27LandOut .lo-each{color:#DCE4EF;font-size:14px;line-height:1.6;margin-top:12px;padding:0 2px}
+#dbp27LandOut .lo-each b{color:#fff;font-weight:800}
