@@ -442,3 +442,22 @@ html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-btn{min-width:0!important;widt
 html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-btn span{display:block!important;font-size:10.5px!important;font-weight:600!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;font-family:var(--dbp-font)!important}
 html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-btn.primary{background:#E07800!important;border-color:#E07800!important;color:#fff!important}
 html body .dbpro-stair-v3-toolbar .dbpro-stair-v3-zoom{flex:none!important;align-self:center!important;font-size:13px!important;color:#16243A!important;font-family:var(--dbp-font)!important}
+
+/* ===== P84.27.13 - Tools: one flat list ===== */
+html.dbp27 body #calculatorPage .dbpro-secondary-actionbar{display:none!important}
+html.dbp27 body #calculatorPage .dbpro-tool-home.dbp27-tools-on > :not(#dbp27ToolsHome){display:none!important}
+#dbp27ToolsHome{font-family:var(--dbp-font);padding:4px 0 8px}
+html.dbp27 body #dbp27ToolsHome h1{font-size:24px!important;font-weight:800!important;color:var(--dbp-ink)!important;margin:6px 2px 2px!important;letter-spacing:-.01em;text-transform:none!important}
+#dbp27ToolsHome .dbp27-th-sub{font-size:14px;color:#64748B;margin:0 2px 6px}
+html.dbp27 body #dbp27ToolsHome h2{font-size:12px!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#475569!important;margin:18px 4px 8px!important;padding:0!important;border:0!important}
+#dbp27ToolsHome .dbp27-th-card{background:#fff;border:1px solid var(--dbp-line);border-radius:16px;overflow:hidden}
+html.dbp27 body #dbp27ToolsHome .dbp27-th-row{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:66px!important;margin:0!important;padding:10px 12px!important;background:#fff!important;border:0!important;border-bottom:1px solid #EEF2F6!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;color:var(--dbp-ink)!important}
+html.dbp27 body #dbp27ToolsHome .dbp27-th-row:last-child{border-bottom:0!important}
+html.dbp27 body #dbp27ToolsHome .dbp27-th-row:active{background:#F1F5F9!important}
+#dbp27ToolsHome .dbp27-th-ico{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#EEF2F7;color:var(--dbp-navy);display:flex;align-items:center;justify-content:center}
+#dbp27ToolsHome .dbp27-th-ico svg{width:24px;height:24px}
+#dbp27ToolsHome .dbp27-th-txt{flex:1 1 auto;min-width:0;display:block}
+#dbp27ToolsHome .dbp27-th-txt b{display:block;font-size:16px;font-weight:700;line-height:1.25;color:var(--dbp-ink)}
+#dbp27ToolsHome .dbp27-th-txt small{display:block;font-size:13px;font-weight:400;line-height:1.3;color:#64748B;margin-top:2px}
+#dbp27ToolsHome .dbp27-th-chev{flex:0 0 18px;color:#94A3B8;display:flex}
+#dbp27ToolsHome .dbp27-th-chev svg{width:18px;height:18px}

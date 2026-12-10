@@ -350,7 +350,7 @@ window.__MAT_L=function(en,pt,es){return _ml==='pt'||_ml==='pt-PT'?pt:_ml==='es'
         const guarded=function(page){ return page==='materials' ? oldOpenMore.call(this,'projects') : oldOpenMore.apply(this,arguments); };
         guarded.__dbproMaterialsGuard=true; window.openMorePage=guarded;
       }
-      document.title='DB Pro v207';
+      document.title='DB Pro';
       document.querySelectorAll('#appVersionBadge').forEach(b=>{if((b.textContent||'').match(/v19[0-9]|v20[0-9]/))b.textContent=window.DBPRO_CONFIG.version});
       const meta=document.querySelector('meta[name="dbpro-build"]'); if(meta)meta.setAttribute('content',BUILD);
     }catch(e){}

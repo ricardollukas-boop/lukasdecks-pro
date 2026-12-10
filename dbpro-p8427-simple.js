@@ -291,6 +291,71 @@
     window.addEventListener('pageshow',function(){lastHome='';sync()});
     [300,1200,3000].forEach(function(ms){setTimeout(sync,ms)});
   }
-  window.DBPRO_SIMPLE_NAV={go:run,refresh:function(){lastHome='';sync()}};
+  /* ---------- P84.27.13 Tools: one flat list, four groups, one icon style ----------
+     Replaces the hero, search, "continue", "recent", favourites and six collapsible
+     categories. Each line opens the app's own tool. */
+  var TI={
+    stairs:I.stairs,
+    quickStairs:svg('<path d="M4 19h5v-5h5V9h5"/><path d="M18 4v0M19 5l-2-2-2 2M17 3v4"/>'),
+    deckArea:svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 9.7h16M4 14.3h16"/>'),
+    boards:svg('<rect x="3.5" y="5" width="17" height="4" rx="1"/><rect x="3.5" y="10" width="17" height="4" rx="1"/><rect x="3.5" y="15" width="17" height="4" rx="1"/>'),
+    joists:svg('<path d="M4 6h16M4 18h16"/><path d="M7 6v12M12 6v12M17 6v12"/>'),
+    railing:svg('<path d="M3.5 7h17M3.5 17h17"/><path d="M5 4.5V20M19 4.5V20M9.7 7v10M14.3 7v10"/>'),
+    materialPlanner:svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.2 1.2L12 9M8.5 15l1.2 1.2L12 14M14 10.5h2M14 15.5h2"/>'),
+    concrete:svg('<path d="M9 4h6v8H9z"/><path d="M6 12h12l1.5 5h-15z"/><path d="M3.5 20h17"/>'),
+    linear:svg('<rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M7 8.5v3M11 8.5v2M15 8.5v3M19 8.5v2"/>'),
+    measureCalc:svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12.5h2M10 11.5v2M13.5 12.5h2M9 16.5h2M13.5 16h2M13.5 17.5h2"/>'),
+    regular:I.tools,
+    profit:I.profit
+  };
+  var TGROUPS=[
+    {name:['Stairs','Escadas','Escaleras'],ids:['stairs','quickStairs']},
+    {name:['Deck','Deck','Deck'],ids:['deckArea','boards','joists','railing']},
+    {name:['Materials','Materiais','Materiales'],ids:['materialPlanner','concrete','linear']},
+    {name:['Measures and money','Medidas e contas','Medidas y cuentas'],ids:['measureCalc','profit']}
+  ];
+  var TTEXT={
+    stairs:[['Stair designer','Projetista de escadas','Diseñador de escaleras'],['Measures, drawing and cut list','Medidas, desenho e lista de cortes','Medidas, dibujo y lista de cortes']],
+    quickStairs:[['Quick riser count','Espelhos rápidos','Contrahuellas rápidas'],['Only how many risers and their height','Só a quantidade e a altura dos espelhos','Solo la cantidad y la altura']],
+    deckArea:[['Deck area','Área do deck','Área del deck'],['Square feet of the deck','Metragem quadrada (sq ft)','Pies cuadrados del deck']],
+    boards:[['Deck boards','Tábuas do piso','Tablas del piso'],['Quantity, gap and waste','Quantidade, vão e desperdício','Cantidad, separación y desperdicio']],
+    joists:[['Joists','Joists','Viguetas'],['Quantity by spacing','Quantidade pelo espaçamento','Cantidad según la separación']],
+    railing:[['Railing','Guarda-corpo','Barandilla'],['Sections for the railing run','Seções para o comprimento do guarda-corpo','Secciones para el largo de la barandilla']],
+    materialPlanner:[['Material list','Lista de materiais','Lista de materiales'],['Build the shopping list for the job','Monte a lista de compras da obra','Arme la lista de compras de la obra']],
+    concrete:[['Footing concrete','Concreto das sapatas','Concreto de zapatas'],['80 lb bags for the footings','Sacos de 80 lb para as sapatas','Bolsas de 80 lb para las zapatas']],
+    linear:[['Linear feet','Pés lineares','Pies lineales'],['Quantity × length','Quantidade × comprimento','Cantidad × longitud']],
+    measureCalc:[['Construction calculator','Calculadora de construção','Calculadora de construcción'],['Add feet, inches and fractions','Some pés, polegadas e frações','Sume pies, pulgadas y fracciones']],
+    regular:[['Calculator','Calculadora','Calculadora'],['Everyday math','Contas do dia a dia','Cuentas del día a día']],
+    profit:[['Job profit','Lucro da obra','Ganancia de la obra'],['Job balance and crew cost','Saldo da obra e custo da equipe','Saldo de la obra y costo del equipo']]
+  };
+  function toolRow(id){return document.querySelector('#dbproCategories .dbpro-tool-row[data-tool-id="'+id+'"]:not(.coming)')||document.querySelector('#calculatorPage .dbpro-tool-row[data-tool-id="'+id+'"]:not(.coming)')}
+  var lastTools='';
+  function renderTools(){
+    var home=document.querySelector('#calculatorPage .dbpro-tool-home');if(!home)return;
+    var box=$('dbp27ToolsHome');
+    var avail=[];TGROUPS.forEach(function(g){g.ids.forEach(function(id){if(toolRow(id))avail.push(id)})});
+    var sig=lang()+'|'+avail.join(',');
+    if(box&&sig===lastTools)return;
+    if(!avail.length)return;
+    if(!box){box=document.createElement('div');box.id='dbp27ToolsHome';home.insertBefore(box,home.firstChild);
+      box.addEventListener('click',function(e){var b=e.target.closest('[data-tool]');if(!b)return;var r=toolRow(b.getAttribute('data-tool'));if(r){r.click();setTimeout(toolTitle,60);setTimeout(toolTitle,400)}})}
+    lastTools=sig;home.classList.add('dbp27-tools-on');
+    var h='<h1>'+esc(T(['Tools','Ferramentas','Herramientas']))+'</h1><p class="dbp27-th-sub">'+esc(T(['Calculators for the job site.','Calculadoras para a obra.','Calculadoras para la obra.']))+'</p>';
+    TGROUPS.forEach(function(g){
+      var ids=g.ids.filter(function(id){return avail.indexOf(id)>=0});if(!ids.length)return;
+      h+='<h2>'+esc(T(g.name))+'</h2><div class="dbp27-th-card">';
+      ids.forEach(function(id){var t=TTEXT[id];h+='<button type="button" class="dbp27-th-row" data-tool="'+id+'"><span class="dbp27-th-ico">'+(TI[id]||I.tools)+'</span><span class="dbp27-th-txt"><b>'+esc(T(t[0]))+'</b><small>'+esc(T(t[1]))+'</small></span><span class="dbp27-th-chev">'+I.chev+'</span></button>'});
+      h+='</div>'});
+    box.innerHTML=h;
+  }
+  function toolTitle(){ /* the same name inside the tool as on the list */
+    var t=$('dbproToolTitle');if(!t)return;
+    var open=[].filter.call(document.querySelectorAll('#dbproToolPanelHost > .dbpro-tool-panel'),function(p){return p.style.display!=='none'&&p.getBoundingClientRect().height>0})[0];
+    if(!open)return;var id=String(open.id||'').replace('dbproPanel-','');if(TTEXT[id]){var n=T(TTEXT[id][0]);if(t.textContent!==n)t.textContent=n}
+  }
+  [400,1300,3200].forEach(function(ms){setTimeout(function(){renderTools();toolTitle()},ms)});
+  document.addEventListener('click',function(){setTimeout(function(){renderTools();toolTitle()},250)},true);
+
+  window.DBPRO_SIMPLE_NAV={go:run,refresh:function(){lastHome='';sync()},toast:toast};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
