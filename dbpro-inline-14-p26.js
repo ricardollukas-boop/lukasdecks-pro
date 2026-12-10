@@ -125,8 +125,10 @@
     }
   }
   function fmtInches(ft){
-    const neg=ft<0; let total=Math.round(Math.abs(ft)*12); let f=Math.floor(total/12), inch=total%12;
-    return (neg?'-':'')+String(f)+"'-"+String(inch)+'"';
+    /* P84.27.04: dimensions to the nearest 1/16 in (12'-7 3/16"), the way they are read on a tape */
+    const neg=ft<0; let six=Math.round(Math.abs(ft)*12*16); let f=Math.floor(six/192); six-=f*192; let inch=Math.floor(six/16), fr=six%16, frac='';
+    if(fr){const g=(a,b)=>b?g(b,a%b):a,d=g(fr,16);frac=' '+(fr/d)+'/'+(16/d)}
+    return (neg?'-':'')+String(f)+"'-"+String(inch)+frac+'"';
   }
   function unitVec(a,b){const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return{ux:dx/l,uy:dy/l,nx:-dy/l,ny:dx/l,len:l}}
   function deckCentroid(){const sides=state.items.filter(q=>q&&q.type==='side'&&!q.beam&&!q.dimension&&!q.joist);let x=0,y=0,n=0;sides.forEach(q=>{x+=q.a.x+q.b.x;y+=q.a.y+q.b.y;n+=2});const c=canvas();return n?{x:x/n,y:y/n}:{x:logicalWidth(c)/2,y:logicalHeight(c)/2}}
@@ -636,7 +638,7 @@
        meet. The rectangular preview value is safe and already available. */
     const area=(overallW&&overallD)?overallW*overallD:0;
     const sizeText=(overallW&&overallD)?fmtInches(overallW)+' × '+fmtInches(overallD):'—';
-    const ids=[['drawTotalLf',total.toFixed(2)+' LF'],['drawFasciaLf',fas.toFixed(2)+' LF'],['drawRailingLf',rail.toFixed(2)+' LF'],['drawStairCount',stairs+' steps'],['drawAreaSqft',area.toFixed(1)+' sq ft'],['drawOverallSize',sizeText],['drawStruct',beams+' beams • '+footings+' footings • '+dims+' dims']]; ids.forEach(([id,val])=>{const e=$(id);if(e)e.textContent=val}); updateSmartPanels(); updateBeamQuickPanel(); }
+    const ids=[['drawTotalLf',total.toFixed(2)+' LF'+(typeof formatFeetInchesFraction==='function'?' · '+formatFeetInchesFraction(total*12):'')],['drawFasciaLf',fas.toFixed(2)+' LF'+(typeof formatFeetInchesFraction==='function'?' · '+formatFeetInchesFraction(fas*12):'')],['drawRailingLf',rail.toFixed(2)+' LF'+(typeof formatFeetInchesFraction==='function'?' · '+formatFeetInchesFraction(rail*12):'')],['drawStairCount',stairs+' steps'],['drawAreaSqft',area.toFixed(1)+' sq ft'],['drawOverallSize',sizeText],['drawStruct',beams+' beams • '+footings+' footings • '+dims+' dims']]; ids.forEach(([id,val])=>{const e=$(id);if(e)e.textContent=val}); updateSmartPanels(); updateBeamQuickPanel(); }
 
   function itemKind(it){if(!it)return 'none';if(it.type==='stair')return 'stair';if(it.type==='footing')return 'footing';if(it.type==='dim'||it.dimension)return 'dimension';if(it.type==='side'&&it.beam)return 'beam';if(it.type==='side'&&it.joist)return 'joist';if(it.type==='side')return 'side';return 'none'}
   function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -1079,7 +1081,7 @@
     risers=Math.max(2,Math.ceil(height/selectedRise));steps=Math.max(1,risers-1);rise=height>0?height/risers:0;
     if(height>0)stepsEl.value=steps;
     stepsEl.disabled=true;heightEl.disabled=false;
-    out.textContent=height>0?(risers+' risers · '+steps+' steps · '+rise.toFixed(2)+' in rise'):'Enter the deck height';
+    out.textContent=height>0?(risers+' risers · '+steps+' steps · '+(typeof formatImperialInches==='function'?formatImperialInches(rise):rise.toFixed(2)+' in')+' rise'):'Enter the deck height';
    }else{
     risers=steps+1;rise=selectedRise;height=risers*rise;
     heightEl.value=Math.round(height*100)/100;

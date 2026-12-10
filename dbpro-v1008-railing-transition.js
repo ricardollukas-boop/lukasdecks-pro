@@ -76,7 +76,7 @@ function openHousePanel(){
 
 function n(v,d){v=Number(v);return Number.isFinite(v)&&Math.abs(v)<=100000?v:(d||0)}
 function clamp(v,a,b){v=n(v,a);return Math.max(a,Math.min(b,v))}
-function fmt(v){v=Math.max(0,n(v));var f=Math.floor(v+1e-7),inch=Math.round((v-f)*12);if(inch===12){f++;inch=0}return f+"'-"+inch+'"'}
+function fmt(v){/* P84.27.04: nearest 1/16 in */var six=Math.round(Math.max(0,Number(v)||0)*192),f=Math.floor(six/192),r=six-f*192,inch=Math.floor(r/16),q=r%16,fr='';if(q){var d=q%2?1:q%4?2:q%8?4:8;fr=' '+(q/d)+'/'+(16/d)}return f+"'-"+inch+fr+'"'}
 function lumberDepth(size,def){var m=String(size||'').match(/2x(\d+)/i);return m?Math.max(.3,Number(m[1])/12):def}
 function lumberThick(){return 1.5/12}
 function state(){return window.__DBPRO_DRAW_STATE||null}

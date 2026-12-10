@@ -74,7 +74,7 @@ function generateFootings(keepOpen){var st=state();if(!st||!Array.isArray(st.ite
 }
 
 function ft(value){return Math.round(value*10)/10}
-function fmtFt(value){var n=Number(value)||0,whole=Math.floor(n),inch=Math.round((n-whole)*12);if(inch===12){whole++;inch=0}return whole+"'-"+inch+'"'}
+function fmtFt(value){/* P84.27.04: nearest 1/16 in */var six=Math.round(Math.max(0,Number(value)||0)*192),f=Math.floor(six/192),r=six-f*192,inch=Math.floor(r/16),q=r%16,fr='';if(q){var d=q%2?1:q%4?2:q%8?4:8;fr=' '+(q/d)+'/'+(16/d)}return f+"'-"+inch+fr+'"'}
 function totalPerimeter(items){return items.reduce(function(sum,it){var dx=Number(it.b.x)-Number(it.a.x),dy=Number(it.b.y)-Number(it.a.y);return sum+Math.hypot(dx,dy)/scale()},0)}
 function ensurePlanPanel(){
  var page=document.getElementById('drawingPage');if(!page)return null;

@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.03",
-  "build": "842703",
+  "version": "P84.27.04",
+  "build": "842704",
   "released": "2026-12-09",
-  "label": "DB Pro 1.0.0 P84.27.03",
-  "name": "Fractions to 1/16 in the quick calculators"
+  "label": "DB Pro 1.0.0 P84.27.04",
+  "name": "Fractions to 1/16 in drawing dimensions, stair designer and technical sheet"
 }

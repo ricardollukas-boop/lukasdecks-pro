@@ -2,7 +2,7 @@
  'use strict';
  var ID='dbproV835Calc';
  function el(id){return document.getElementById(id)}
- function fmtFt(v){v=Math.max(0,Number(v)||0);var inches=Math.round(v*12),f=Math.floor(inches/12),i=inches%12;return f+"'-"+i+'\"'}
+ function fmtFt(v){v=Math.max(0,Number(v)||0);/* P84.27.04: nearest 1/16 in */var six=Math.round(v*12*16),f=Math.floor(six/192),r=six-f*192,i=Math.floor(r/16),q=r%16,fr='';if(q){var d=q%2?1:q%4?2:q%8?4:8;fr=' '+(q/d)+'/'+(16/d)}return f+"'-"+i+fr+'"'}
  function n(v,d){return (Number(v)||0).toFixed(d==null?1:d)}
  function ensure(){
   var page=el('drawingPage'); if(!page)return null;
