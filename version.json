@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.22",
+  "version": "P84.27.23",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.22",
-  "name": "Deck drawing: stairs with a landing in 2D, 3D and on the plan sheet"
+  "label": "DB Pro 1.0.0 P84.27.23",
+  "name": "Invoice rebuilt: line items, deposit, due date, payment status, how to pay, client language"
 }
