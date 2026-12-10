@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.24",
+  "version": "P84.27.25",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.24",
-  "name": "Estimate: client proposal with scope, exclusions, payment schedule, validity and on-screen signature"
+  "label": "DB Pro 1.0.0 P84.27.25",
+  "name": "Team hours: overtime, hours per job, paid marks, per-person summary, CSV, new PDF, missed-day reminder"
 }

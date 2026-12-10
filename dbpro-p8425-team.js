@@ -31,6 +31,12 @@
   function legacy(){try{if(typeof window.ctRender==='function')window.ctRender()}catch(_){}}
   function toast(m,k){if(typeof window.dbproToast==='function')window.dbproToast(m,k)}
 
+  /* ---------- P84.27.25: overtime, paid marks, week helpers ---------- */
+  var OTK='dbp27TeamOvertimeV1',PAIDK='dbp27TeamPaidV1';
+  function obj(k){try{var v=JSON.parse(localStorage.getItem(k)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(_){return {}}}
+  function ot(){var o=obj(OTK);return {on:!!o.on,limit:Number(o.limit)||40,mult:Number(o.mult)||1.5}}
+  function mondayOf(s){var d=parse(s),day=d.getDay();d.setDate(d.getDate()+(day===0?-6:1-day));return ymd(d)}
+  function paidKey(w,id){return w[0]+'|'+w[1]+'|'+id}
   /* ---------- data ---------- */
   function crews(){return load(CK)}
   function helpers(){
@@ -216,6 +222,14 @@
     var all=helpers(),ps=crewPeople(MINE,all).sort(function(a,b){return (a.status==='inactive')-(b.status==='inactive')||String(a.name).localeCompare(String(b.name))});
     var w=weekRange(0),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]});
     var h='<p class="intro">'+T('The crew that works with you. You log their hours here.','A equipe que trabalha com você. Você marca as horas aqui.','El equipo que trabaja contigo. Tú registras las horas aquí.')+'</p>';
+    try{
+      var actv=ps.filter(function(p){return p.status!=='inactive'}),allE=entries(),mineIds={};ps.forEach(function(p){mineIds[p.id]=1});
+      if(actv.length&&allE.some(function(e){return mineIds[e.helperId]})){
+        var td=ymd(new Date()),miss=[],d0=parse(w[0]);
+        for(var di=0;di<5;di++){var dd=new Date(d0);dd.setDate(d0.getDate()+di);var ds=ymd(dd);if(ds>=td)break;if(!es.some(function(e){return e.date===ds&&mineIds[e.helperId]}))miss.push(ds)}
+        if(miss.length)h+='<div class="card" style="border-color:#f3d9b1;background:#fff9f0"><h2 style="font-size:15px">'+T('Days of this week with no hours','Dias desta semana sem horas marcadas','Días de esta semana sin horas')+'</h2><p class="hint">'+T('Tap a day to log it now. If nobody worked, ignore it.','Toque no dia para marcar agora. Se ninguém trabalhou, ignore.','Toca un día para registrarlo ahora. Si nadie trabajó, ignóralo.')+'</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+miss.map(function(m){return '<button class="btn sm soft" data-a="goDay" data-v="'+m+'">'+esc(fshort(m))+'</button>'}).join('')+'</div></div>';
+      }
+    }catch(_){}
     h+=logCard(MINE);
     if(ps.length){ /* with nobody yet, the card above already asks for the first person: no second identical button */
     h+='<div class="card"><h2>'+T('People in my crew','Pessoas da minha equipe','Personas de mi equipo')+' ('+ps.length+')</h2><div style="height:6px"></div>';
@@ -326,28 +340,41 @@
   function info(){
     var w=range(),all=helpers(),cs=[{id:MINE,name:crewName(MINE)}].concat(crews());
     var es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]&&hoursOf(e)>0}).sort(function(a,b){return a.date.localeCompare(b.date)});
-    var out=[],TH=0,TP=0,TD=0;
+    var out=[],TH=0,TP=0,TD=0,TPaid=0,TOT=0,JB={},O=ot(),PD=obj(PAIDK);
     cs.forEach(function(c){
       var ps=crewPeople(c.id,all),ids={};ps.forEach(function(p){ids[p.id]=p});
       var ce=es.filter(function(e){return ids[e.helperId]}),dates={};ce.forEach(function(e){dates[e.date]=1});
       var dl=Object.keys(dates).sort(),ch=0,cp=0,cd=0;
       var people=ps.map(function(p){
-        var mine=ce.filter(function(e){return String(e.helperId)===String(p.id)}),pd={},hh=0,pay=0;
-        mine.forEach(function(e){hh+=hoursOf(e);pay+=payOf(e,p);pd[e.date]=1});
+        var mine=ce.filter(function(e){return String(e.helperId)===String(p.id)}),pd={},hh=0,pay=0,wk={},oth=0,otp=0;
+        mine.forEach(function(e){var eh=hoursOf(e),ep=payOf(e,p);hh+=eh;pay+=ep;pd[e.date]=1;var m=mondayOf(e.date);wk[m]=(wk[m]||0)+eh;
+          var jn=String(e.project||'').trim(),jk=jn.toLowerCase();if(!JB[jk])JB[jk]={name:jn,h:0,pay:0};JB[jk].h+=eh;JB[jk].pay+=ep});
+        if(O.on&&p.payType!=='daily'){Object.keys(wk).forEach(function(m){if(wk[m]>O.limit)oth+=wk[m]-O.limit});otp=oth*(Number(p.rate)||0)*(O.mult-1);pay+=otp}
         var worked=Object.keys(pd).length,absent=p.status==='inactive'?[]:dl.filter(function(d){return !pd[d]});
-        ch+=hh;cp+=pay;cd+=worked;
-        return {p:p,h:hh,pay:pay,days:worked,absent:absent,rows:mine}}).filter(function(x){return x.p.status!=='inactive'||x.rows.length});
+        var pk=PD[paidKey(w,p.id)]||null;if(pk&&mine.length)TPaid+=pay;
+        ch+=hh;cp+=pay;cd+=worked;TOT+=oth;
+        return {p:p,h:hh,pay:pay,days:worked,absent:absent,rows:mine,ot:oth,otPay:otp,paid:(pk&&mine.length)?pk:null}}).filter(function(x){return x.p.status!=='inactive'||x.rows.length});
       people.sort(function(a,b){return (b.p.isLeader?1:0)-(a.p.isLeader?1:0)||String(a.p.name).localeCompare(String(b.p.name))});
       TH+=ch;TP+=cp;TD+=cd;
       out.push({c:c,people:people,h:ch,pay:cp,days:dl.length,pdays:cd,dates:dl})});
-    return {w:w,crews:out,h:TH,pay:TP,pdays:TD,n:es.length};
+    var jl=Object.keys(JB).map(function(k){return JB[k]}).sort(function(a,b){return b.h-a.h});
+    return {w:w,crews:out,h:TH,pay:TP,pdays:TD,n:es.length,paid:TPaid,ot:TOT,jobs:jl,O:O};
   }
   function vInfo(){
     var d=info(),h='';
     h+='<div class="card"><div class="tabs" style="margin-bottom:12px">'+[['week',T('Week','Semana','Semana')],['fortnight',T('2 weeks','Quinzena','Quincena')],['month',T('Month','Mês','Mes')]].map(function(p){return '<button data-a="period" data-v="'+p[0]+'"'+(S.period===p[0]?' class="on"':'')+'>'+p[1]+'</button>'}).join('')+'</div>';
     h+='<div class="week"><button data-a="wkPrev" aria-label="Previous">‹</button><b>'+esc(fdate(d.w[0]))+' – '+esc(fdate(d.w[1]))+(periodName()?'<br><small style="font-weight:400;color:#64748b">'+periodName()+'</small>':'')+'</b><button data-a="wkNext" aria-label="Next"'+(S.off>=0?' disabled style="opacity:.35"':'')+'>›</button></div>';
-    h+='<div class="preview" style="margin:0 0 12px"><div class="kpi"><span>'+T('Hours','Horas','Horas')+'</span><b>'+fh(d.h)+'</b></div><div class="kpi"><span>'+T('Days worked','Dias trabalhados','Días trabajados')+'</span><b>'+d.pdays+'</b></div><div class="kpi pay"><span>'+T('To pay','A pagar','A pagar')+'</span><b>'+money(d.pay)+'</b></div></div>';
-    h+='<button class="btn" data-a="pdf"'+(d.n?'':' disabled')+'>'+T('Report (PDF)','Relatório (PDF)','Informe (PDF)')+'</button></div>';
+    h+='<div class="preview" style="margin:0 0 12px"><div class="kpi"><span>'+T('Hours','Horas','Horas')+'</span><b>'+fh(d.h)+'</b></div><div class="kpi"><span>'+T('Days worked','Dias trabalhados','Días trabajados')+'</span><b>'+d.pdays+'</b></div><div class="kpi pay"><span>'+(d.paid>0?T('Still to pay','Falta pagar','Falta pagar'):T('To pay','A pagar','A pagar'))+'</span><b>'+money(Math.max(0,d.pay-d.paid))+'</b></div></div>';
+    if(d.paid>0)h+='<p class="hint" style="margin:-4px 0 10px">'+T('Already paid','Já pago','Ya pagado')+': <b>'+money(d.paid)+'</b> '+T('of','de','de')+' '+money(d.pay)+'</p>';
+    if(d.O.on&&d.ot>0)h+='<p class="hint" style="margin:-4px 0 10px">'+T('Overtime in this period','Hora extra neste período','Horas extra en este período')+': <b>'+fh(d.ot)+'</b></p>';
+    h+='<div class="row2"><button class="btn" data-a="pdf"'+(d.n?'':' disabled')+'>'+T('Report (PDF)','Relatório (PDF)','Informe (PDF)')+'</button><button class="btn soft" data-a="csv"'+(d.n?'':' disabled')+'>'+T('Spreadsheet (CSV)','Planilha (CSV)','Hoja (CSV)')+'</button></div>';
+    h+='<label data-a="ot" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;cursor:pointer;font-weight:600;font-size:13.5px;line-height:1.4;color:#152238"><span style="flex:none;width:24px;height:24px;border-radius:7px;border:2px solid '+(d.O.on?'#e07800':'#94a3b8')+';background:'+(d.O.on?'#e07800':'#fff')+';color:#fff;display:grid;place-items:center;font-size:15px">'+(d.O.on?'✓':'')+'</span><span>'+T('Pay overtime: above '+d.O.limit+' h in the week (Mon to Sun), the hour is worth '+d.O.mult+'×. Only for people paid by the hour.','Pagar hora extra: acima de '+d.O.limit+' h na semana (segunda a domingo), a hora vale '+String(d.O.mult).replace('.',',')+'×. Só para quem recebe por hora.','Pagar horas extra: por encima de '+d.O.limit+' h en la semana (lunes a domingo), la hora vale '+String(d.O.mult).replace('.',',')+'×. Solo para quien cobra por hora.')+'</span></label></div>';
+    /* hours and labor cost per job */
+    if(d.jobs.length&&(d.jobs.length>1||d.jobs[0].name)){
+      h+='<div class="card"><h2>'+T('Hours per job','Horas por obra','Horas por obra')+'</h2><p class="hint">'+T('How much labor each job used in this period.','Quanto de mão de obra cada obra usou neste período.','Cuánta mano de obra usó cada obra en este período.')+'</p>';
+      d.jobs.forEach(function(j,i){h+='<div class="item'+(i===0?' first':'')+'"><div class="main"><b>'+esc(j.name||T('No job name','Sem nome de obra','Sin nombre de obra'))+'</b></div><div class="amt"><b>'+fh(j.h)+'</b><small>'+money(j.pay)+'</small></div></div>'});
+      h+='</div>';
+    }
     /* totals per crew */
     h+='<div class="card"><h2>'+T('Hours per crew','Horas por equipe','Horas por equipo')+'</h2><div style="height:6px"></div>';
     d.crews.forEach(function(x,i){h+='<div class="item'+(i===0?' first':'')+'"><div class="main"><b>'+esc(x.c.name)+'</b><small>'+T('worked on','trabalhou em','trabajó en')+' '+nDays(x.days)+' · '+x.people.length+' '+T('people','pessoas','personas')+'</small></div><div class="amt"><b>'+fh(x.h)+'</b><small>'+money(x.pay)+'</small></div></div>'});
@@ -365,25 +392,62 @@
       h+='<div class="card"><div class="crewhead"><h2>'+esc(x.c.name)+'</h2><div class="tot">'+nDays(x.days)+'<b>'+fh(x.h)+'</b></div></div><p class="hint">'+T('Tap a name to see each day.','Toque no nome para ver cada dia.','Toca un nombre para ver cada día.')+'</p>';
       if(!x.people.length)h+='<div class="empty">'+T('No people in this crew.','Sem pessoas nesta equipe.','Sin personas en este equipo.')+'</div>';
       x.people.forEach(function(q,i){var op=S.open[q.p.id];
-        h+='<div class="item'+(i===0?' first':'')+'" data-a="openP" data-id="'+esc(q.p.id)+'" style="cursor:pointer"><div class="ava">'+esc(String(q.p.name||'?').charAt(0).toUpperCase())+'</div><div class="main"><b>'+esc(q.p.name)+(q.p.isLeader?'<span class="tag lead">'+T('leader','líder','líder')+'</span>':'')+'</b><small>'+nDays(q.days)+' · '+fh(q.h)+(q.absent.length?' · <span style="color:#b42318;font-weight:600">'+q.absent.length+' '+(q.absent.length===1?T('absence','falta','falta'):T('absences','faltas','faltas'))+'</span>':'')+' '+(op?'▴':'▾')+'</small></div><div class="amt"><b style="color:#15803d">'+money(q.pay)+'</b></div></div>';
+        h+='<div class="item'+(i===0?' first':'')+'" data-a="openP" data-id="'+esc(q.p.id)+'" style="cursor:pointer"><div class="ava">'+esc(String(q.p.name||'?').charAt(0).toUpperCase())+'</div><div class="main"><b>'+esc(q.p.name)+(q.p.isLeader?'<span class="tag lead">'+T('leader','líder','líder')+'</span>':'')+'</b><small>'+nDays(q.days)+' · '+fh(q.h)+(q.absent.length?' · <span style="color:#b42318;font-weight:600">'+q.absent.length+' '+(q.absent.length===1?T('absence','falta','falta'):T('absences','faltas','faltas'))+'</span>':'')+(q.ot>0?' · '+T('overtime','hora extra','extra')+' '+fh(q.ot):'')+' '+(op?'▴':'▾')+'</small></div><div class="amt"><b style="color:#15803d">'+money(q.pay)+'</b>'+(q.paid?'<small><span class="tag ok">'+T('paid','pago','pagado')+'</span></small>':'')+'</div></div>';
         if(op){h+='<div class="detail">';
           var byDate={};q.rows.forEach(function(e){(byDate[e.date]=byDate[e.date]||[]).push(e)});
           x.dates.forEach(function(dt){if(byDate[dt])byDate[dt].forEach(function(e){h+='<div><span>'+esc(fshort(dt))+(e.project?' · '+esc(e.project):'')+'</span><b>'+fh(hoursOf(e))+'</b></div>'});else if(q.absent.indexOf(dt)>=0)h+='<div class="abs"><span>'+esc(fshort(dt))+'</span><b>'+T('absent','faltou','faltó')+'</b></div>'});
           if(!x.dates.length)h+='<div><span>'+T('No hours in this period.','Sem horas neste período.','Sin horas en este período.')+'</span></div>';
-          h+='</div>'}});
+          if(q.ot>0)h+='<div><span>'+T('Overtime','Hora extra','Horas extra')+' '+fh(q.ot)+'</span><b>+'+money(q.otPay)+'</b></div>';
+          if(q.paid)h+='<div><span style="color:#15803d;font-weight:600">'+T('Paid on','Pago em','Pagado el')+' '+esc(fdate(q.paid.date))+'</span><b>'+money(q.paid.amt)+'</b></div>';
+          h+='</div>';
+          if(q.rows.length)h+='<div class="row2" style="margin:0 0 12px"><button class="btn sm soft" style="width:100%" data-a="sendP" data-id="'+esc(q.p.id)+'">'+T('Send to this person','Enviar para a pessoa','Enviar a la persona')+'</button>'+(q.paid?'<button class="btn sm soft" style="width:100%" data-a="unPaid" data-id="'+esc(q.p.id)+'">'+T('Undo paid','Desfazer pago','Deshacer pago')+'</button>':'<button class="btn sm" style="width:100%;background:#15803d;color:#fff" data-a="markPaid" data-id="'+esc(q.p.id)+'">'+T('Mark as paid','Marcar como pago','Marcar como pagado')+'</button>')+'</div>'}});
       h+='</div>'});
     h+='<p class="intro" style="font-size:12px">'+T('An absence is counted when the crew worked on a day and the person has no hours on it.','A falta é contada quando a equipe trabalhou no dia e a pessoa não tem horas nele.','Se cuenta una falta cuando el equipo trabajó ese día y la persona no tiene horas.')+'</p>';
     return h;
   }
-  function pdf(){
-    var d=info();if(!d.n)return;
-    var body=d.crews.map(function(x){return '<h2>'+esc(x.c.id===MINE?'My crew':x.c.name)+' <span>'+x.days+' day(s) · '+fhEn(x.h)+' · '+money(x.pay)+'</span></h2><table><thead><tr><th>Person</th><th>Days worked</th><th>Absences</th><th>Hours</th><th>Pay</th></tr></thead><tbody>'+
-      x.people.map(function(q){return '<tr><td>'+esc(q.p.name)+(q.p.isLeader?' (leader)':'')+'</td><td>'+q.days+'</td><td>'+(q.absent.length?q.absent.length+' ('+q.absent.map(function(a){return a.slice(5)}).join(', ')+')':'0')+'</td><td>'+fhEn(q.h)+'</td><td>'+money(q.pay)+'</td></tr>'}).join('')+'</tbody></table>'}).join('');
-    var html='<!doctype html><html><head><meta charset="utf-8"><title>Crew Report '+d.w[0]+'</title><style>body{font:13px/1.4 Arial,Helvetica,sans-serif;color:#111;margin:28px}h1{font-size:20px;margin:0}p{margin:2px 0 6px;color:#555}h2{font-size:15px;margin:22px 0 6px;border-bottom:2px solid #12365a;padding-bottom:4px}h2 span{font-weight:normal;color:#555;font-size:12px;margin-left:8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#f3f4f6;font-size:11px;text-transform:uppercase;letter-spacing:.04em}td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right;white-space:nowrap}.tot{margin-top:20px;display:flex;gap:28px;justify-content:flex-end;font-size:15px}.tot b{font-size:18px}@media print{body{margin:12mm}}</style></head><body><h1>Crew Report</h1><p>'+(S.period==='month'?'Month':S.period==='fortnight'?'Half-month':'Week')+' · '+esc(d.w[0])+' to '+esc(d.w[1])+'</p>'+body+'<div class="tot"><div>Total hours <b>'+fhEn(d.h)+'</b></div><div>Days worked <b>'+d.pdays+'</b></div><div>Total to pay <b>'+money(d.pay)+'</b></div></div><script>window.onload=function(){setTimeout(function(){window.print()},200)}<\/script></body></html>';
-    var w=window.open('','_blank');
-    if(!w){toast(T('Allow pop-ups to open the report.','Permita pop-ups para abrir o relatório.','Permite las ventanas emergentes para abrir el informe.'),'warn');return}
-    w.document.open();w.document.write(html);w.document.close();
+  function sendPerson(id){
+    var d=info(),q=null,cn='';d.crews.forEach(function(x){x.people.forEach(function(y){if(String(y.p.id)===String(id)){q=y;cn=x.c.name}})});
+    if(!q)return;
+    var L=[q.p.name,fdate(d.w[0])+' – '+fdate(d.w[1]),''];
+    q.rows.forEach(function(e){L.push(fshort(e.date)+': '+fh(hoursOf(e))+(e.project?' · '+e.project:''))});
+    L.push('');L.push(T('Days worked','Dias trabalhados','Días trabajados')+': '+q.days);L.push(T('Total hours','Total de horas','Total de horas')+': '+fh(q.h));
+    if(q.ot>0)L.push(T('Overtime','Hora extra','Horas extra')+': '+fh(q.ot)+' (+'+money(q.otPay)+')');
+    L.push(T('Total','Total','Total')+': '+money(q.pay)+(q.paid?' — '+T('paid on','pago em','pagado el')+' '+fdate(q.paid.date):''));
+    var text=L.join('\n');window.__dbp27LastTeamText=text;
+    if(navigator.share){navigator.share({title:q.p.name,text:text}).catch(function(){});return}
+    try{navigator.clipboard.writeText(text);toast(T('Copied. Paste it in a message.','Copiado. Cole em uma mensagem.','Copiado. Pégalo en un mensaje.'))}catch(_){fallbackCopy(text)}
   }
+  function csv(){
+    var d=info();if(!d.n)return;
+    function c(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+    var rows=[[T('Date','Data','Fecha'),T('Crew','Equipe','Equipo'),T('Person','Pessoa','Persona'),T('Job','Obra','Obra'),T('In','Entrada','Entrada'),T('Out','Saída','Salida'),T('Lunch (min)','Almoço (min)','Almuerzo (min)'),T('Hours','Horas','Horas'),T('Pay','Valor','Pago')]];
+    d.crews.forEach(function(x){x.people.forEach(function(q){q.rows.forEach(function(e){rows.push([e.date,x.c.name,q.p.name,e.project||'',e.clockIn||'',e.clockOut||'',Number(e.lunch)||0,(Math.round(hoursOf(e)*100)/100).toFixed(2),(Math.round(payOf(e,q.p)*100)/100).toFixed(2)])});
+      if(q.ot>0)rows.push([d.w[1],x.c.name,q.p.name,T('Overtime premium','Adicional de hora extra','Adicional de horas extra'),'','','',(Math.round(q.ot*100)/100).toFixed(2),(Math.round(q.otPay*100)/100).toFixed(2)])})});
+    rows.push([]);rows.push([T('Total','Total','Total'),'','','','','','',(Math.round(d.h*100)/100).toFixed(2),(Math.round(d.pay*100)/100).toFixed(2)]);
+    var text='\ufeff'+rows.map(function(r){return r.map(c).join(',')}).join('\r\n');window.__dbp27LastTeamCsv=text;
+    try{var b=new Blob([text],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='DBPro-'+T('hours','horas','horas')+'-'+d.w[0]+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){try{document.body.removeChild(a);URL.revokeObjectURL(u)}catch(_){}} ,800);toast(T('Spreadsheet saved to your downloads','Planilha salva nos seus downloads','Hoja guardada en tus descargas'))}catch(_){toast(T('Could not save the file here.','Não consegui salvar o arquivo aqui.','No pude guardar el archivo aquí.'),'warn')}
+  }
+  function pdfDone(){document.body.classList.remove('dbp27-team-print');['dbp27TeamPrint','dbp27TeamPrintCss'].forEach(function(i){var e=document.getElementById(i);if(e&&e.parentNode)e.parentNode.removeChild(e)})}
+  function pdfPrep(){
+    var d=info();if(!d.n)return false;pdfDone();
+    var pr={};try{pr=(typeof getProfile==='function'?getProfile():{})||{}}catch(_){}
+    var body=d.crews.filter(function(x){return x.people.length}).map(function(x){return '<h2>'+esc(x.c.name)+' <span>'+nDays(x.days)+' · '+fh(x.h)+' · '+money(x.pay)+'</span></h2><table><thead><tr><th>'+T('Person','Pessoa','Persona')+'</th><th>'+T('Days','Dias','Días')+'</th><th>'+T('Absences','Faltas','Faltas')+'</th><th>'+T('Hours','Horas','Horas')+'</th>'+(d.O.on?'<th>'+T('Overtime','Hora extra','Extra')+'</th>':'')+'<th>'+T('Pay','Valor','Pago')+'</th></tr></thead><tbody>'+
+      x.people.map(function(q){return '<tr><td>'+esc(q.p.name)+(q.p.isLeader?' ('+T('leader','líder','líder')+')':'')+(q.paid?' ✓ '+T('paid','pago','pagado'):'')+'</td><td>'+q.days+'</td><td>'+(q.absent.length?q.absent.length+' ('+q.absent.map(function(a){return fdate(a)}).join(', ')+')':'0')+'</td><td>'+fh(q.h)+'</td>'+(d.O.on?'<td>'+(q.ot>0?fh(q.ot):'—')+'</td>':'')+'<td>'+money(q.pay)+'</td></tr>'}).join('')+'</tbody></table>'}).join('');
+    var jobs=(d.jobs.length&&(d.jobs.length>1||d.jobs[0].name))?'<h2>'+T('Hours per job','Horas por obra','Horas por obra')+'</h2><table><thead><tr><th>'+T('Job','Obra','Obra')+'</th><th>'+T('Hours','Horas','Horas')+'</th><th>'+T('Labor cost','Custo de mão de obra','Costo de mano de obra')+'</th></tr></thead><tbody>'+d.jobs.map(function(j){return '<tr><td>'+esc(j.name||T('No job name','Sem nome de obra','Sin nombre de obra'))+'</td><td>'+fh(j.h)+'</td><td>'+money(j.pay)+'</td></tr>'}).join('')+'</tbody></table>':'';
+    var el=document.createElement('div');el.id='dbp27TeamPrint';
+    el.innerHTML='<h1>'+esc(pr.company||'')+(pr.company?' — ':'')+T('Crew hours report','Relatório de horas da equipe','Informe de horas del equipo')+'</h1><p>'+(S.period==='month'?T('Month','Mês','Mes'):S.period==='fortnight'?T('Half-month','Quinzena','Quincena'):T('Week','Semana','Semana'))+' · '+esc(fdate(d.w[0]))+' – '+esc(fdate(d.w[1]))+'</p>'+body+jobs+'<div class="tot"><div>'+T('Total hours','Total de horas','Total de horas')+' <b>'+fh(d.h)+'</b></div><div>'+T('Days worked','Dias trabalhados','Días trabajados')+' <b>'+d.pdays+'</b></div><div>'+T('Total','Total','Total')+' <b>'+money(d.pay)+'</b></div>'+(d.paid>0?'<div>'+T('Still to pay','Falta pagar','Falta pagar')+' <b>'+money(Math.max(0,d.pay-d.paid))+'</b></div>':'')+'</div>';
+    document.body.appendChild(el);
+    var st=document.createElement('style');st.id='dbp27TeamPrintCss';
+    st.textContent='@media screen{#dbp27TeamPrint{display:none}}@page{size:8.5in 11in!important;margin:.6in!important}@media print{html,body{background:#fff!important;height:auto!important;overflow:visible!important}body.dbp27-team-print>*:not(#dbp27TeamPrint):not(style){display:none!important}#dbp27TeamPrint{display:block!important;visibility:visible!important;font:13px/1.4 Arial,Helvetica,sans-serif;color:#111}#dbp27TeamPrint *{visibility:visible!important}#dbp27TeamPrint h1{font-size:19px;margin:0}#dbp27TeamPrint p{margin:2px 0 6px;color:#555}#dbp27TeamPrint h2{font-size:15px;margin:20px 0 6px;border-bottom:2px solid #16243A;padding-bottom:4px}#dbp27TeamPrint h2 span{font-weight:normal;color:#555;font-size:12px;margin-left:8px}#dbp27TeamPrint table{width:100%;border-collapse:collapse}#dbp27TeamPrint th,#dbp27TeamPrint td{display:table-cell!important;border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}#dbp27TeamPrint tr{display:table-row!important}#dbp27TeamPrint thead{display:table-header-group!important}#dbp27TeamPrint th{background:#f3f4f6;font-size:11px;text-transform:uppercase;letter-spacing:.04em;-webkit-print-color-adjust:exact;print-color-adjust:exact}#dbp27TeamPrint td:last-child,#dbp27TeamPrint th:last-child{text-align:right;white-space:nowrap}#dbp27TeamPrint tr{break-inside:avoid}#dbp27TeamPrint .tot{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:flex-end;font-size:14px}#dbp27TeamPrint .tot b{font-size:17px}}';
+    document.body.appendChild(st);document.body.classList.add('dbp27-team-print');return true;
+  }
+  function pdf(){
+    if(!pdfPrep())return;
+    var once=function(){window.removeEventListener('afterprint',once);pdfDone()};
+    window.addEventListener('afterprint',once);
+    setTimeout(function(){try{window.print()}catch(_){pdfDone()}},80);
+  }
+  window.DBPRO_TEAM_REPORT={prep:pdfPrep,done:pdfDone};
 
   /* ---------- render + actions ---------- */
   function root(){return document.getElementById('dbpTeam')}
@@ -469,6 +533,15 @@
       case 'period':S.period=v;S.off=0;S.open={};try{localStorage.setItem('dbproTeamV2Period',v)}catch(_){}render();break;
       case 'openP':S.open[id]=!S.open[id];render();break;
       case 'pdf':pdf();break;
+      case 'csv':csv();break;
+      case 'ot':var oo=ot();oo.on=!oo.on;try{localStorage.setItem(OTK,JSON.stringify(oo))}catch(_){}render();break;
+      case 'markPaid':case 'unPaid':
+        var di=info(),qq=null;di.crews.forEach(function(x){x.people.forEach(function(q){if(String(q.p.id)===String(id))qq=q})});
+        if(!qq)break;var pdm=obj(PAIDK),kk=paidKey(di.w,id);
+        if(a==='markPaid'){pdm[kk]={amt:Math.round(qq.pay*100)/100,date:ymd(new Date())};toast(T('Marked as paid','Marcado como pago','Marcado como pagado'))}else delete pdm[kk];
+        try{localStorage.setItem(PAIDK,JSON.stringify(pdm))}catch(_){}render();break;
+      case 'sendP':sendPerson(id);break;
+      case 'goDay':if(v){if(v!==S.date){S.out={};S.exc={};S.excOpen=null}S.date=v;render()}break;
     }
   }
   function onClick(ev){var r=root(),el=ev.target.closest('[data-a]');if(!el||!r.contains(el))return;if(el.disabled)return;ev.preventDefault();act(el.getAttribute('data-a'),el)}
