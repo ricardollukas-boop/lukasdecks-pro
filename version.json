@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.23",
+  "version": "P84.27.24",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.23",
-  "name": "Invoice rebuilt: line items, deposit, due date, payment status, how to pay, client language"
+  "label": "DB Pro 1.0.0 P84.27.24",
+  "name": "Estimate: client proposal with scope, exclusions, payment schedule, validity and on-screen signature"
 }
