@@ -81,7 +81,7 @@
   }catch(e){}
 })();
 </script>
-<script src="dbpro-config.js?v=P84.27.13"></script><link rel="stylesheet" href="dbpro-v730-estimate.css?v=730"/><link rel="stylesheet" href="dbpro-v764-package-estimate.css?v=764"/><link rel="stylesheet" href="dbpro-v772-package-rebuild.css?v=831"/><link rel="stylesheet" href="dbpro-v782-help-actions.css?v=784"/><link rel="stylesheet" href="dbpro-v732-team.css?v=732"/><link rel="stylesheet" href="dbpro-v733-profit.css?v=733"/><link rel="stylesheet" href="dbpro-v734-more.css?v=734"/><link rel="stylesheet" href="dbpro-v735-secondary.css?v=735"/><link rel="stylesheet" href="dbpro-v738-ux.css?v=738"/><link rel="stylesheet" href="dbpro-p8421210-more-tools-back-fix.css?v=8421210"/><link rel="stylesheet" href="dbpro-v741-time-entry.css?v=741"/><link rel="stylesheet" href="dbpro-v924-live-shifts.css?v=92531"/><link rel="stylesheet" href="dbpro-v742-notifications.css?v=742"/><link rel="stylesheet" href="dbpro-v743-history.css?v=743"/><link rel="stylesheet" href="dbpro-v744-payments.css?v=744"/><link rel="stylesheet" href="dbpro-v745-projects.css?v=745"/><link rel="stylesheet" href="dbpro-v746-invoice.css?v=746"/><link rel="stylesheet" href="dbpro-v757-projects-compact.css?v=757"/><meta content="no-cache" http-equiv="Cache-Control"/><meta content="rc12-p84.22.27-dashboard-final-polish" name="dbpro-build"/>
+<script src="dbpro-config.js?v=P84.27.14"></script><link rel="stylesheet" href="dbpro-v730-estimate.css?v=730"/><link rel="stylesheet" href="dbpro-v764-package-estimate.css?v=764"/><link rel="stylesheet" href="dbpro-v772-package-rebuild.css?v=831"/><link rel="stylesheet" href="dbpro-v782-help-actions.css?v=784"/><link rel="stylesheet" href="dbpro-v732-team.css?v=732"/><link rel="stylesheet" href="dbpro-v733-profit.css?v=733"/><link rel="stylesheet" href="dbpro-v734-more.css?v=734"/><link rel="stylesheet" href="dbpro-v735-secondary.css?v=735"/><link rel="stylesheet" href="dbpro-v738-ux.css?v=738"/><link rel="stylesheet" href="dbpro-p8421210-more-tools-back-fix.css?v=8421210"/><link rel="stylesheet" href="dbpro-v741-time-entry.css?v=741"/><link rel="stylesheet" href="dbpro-v924-live-shifts.css?v=92531"/><link rel="stylesheet" href="dbpro-v742-notifications.css?v=742"/><link rel="stylesheet" href="dbpro-v743-history.css?v=743"/><link rel="stylesheet" href="dbpro-v744-payments.css?v=744"/><link rel="stylesheet" href="dbpro-v745-projects.css?v=745"/><link rel="stylesheet" href="dbpro-v746-invoice.css?v=746"/><link rel="stylesheet" href="dbpro-v757-projects-compact.css?v=757"/><meta content="no-cache" http-equiv="Cache-Control"/><meta content="rc12-p84.22.27-dashboard-final-polish" name="dbpro-build"/>
 <meta charset="utf-8"/>
 <style id="dbpro-p842182-english-safe-css">
 #languageSelect,.lang-label,#dbproLangTrigger,#dbproLangModal,[data-language-selector],.language-selector,.language-switcher,.dbpro-language-picker{display:none!important}
@@ -2698,7 +2698,7 @@ button{font-size:14px}
 html body #drawingPage button small,html body #drawingPage .dbpro-cad-toolbar button small,html body #drawingPage button.dbpro-detail-btn small,html body #drawingPage .dbpro-cad-toolbar button.dbpro-detail-btn small{font-size:8.5px!important;letter-spacing:0!important;overflow:visible!important;text-overflow:clip!important}
 </style>
 <style id="dbpro-p8424-palette">
-/* P84.27.13 — generic assistant robot removed from secondary pages; the "?" explains each screen */
+/* P84.27.14 — generic assistant robot removed from secondary pages; the "?" explains each screen */
 .dbpro-page-assistant{display:none!important}
 
 /* P84.24.10 — one colour system + one icon set for the main navigation */
@@ -2734,7 +2734,7 @@ html body #dbproV898CrewsToggle:not(#_):not(#_) strong,html body #dbproV892Emplo
 html body #dbproV718TeamSearchWrap:not(#_):not(#_){position:relative!important}
 html body #dbproV718TeamSearchWrap:not(#_):not(#_) .dbpro-v718-search-icon{position:absolute!important;right:14px!important;top:50%!important;transform:translateY(-50%)!important;pointer-events:none!important;margin:0!important;line-height:1!important}
 html body #dbproV718TeamSearchWrap:not(#_):not(#_) input{padding-right:44px!important}
-/* P84.27.13 — official logo in the header and on the sign-in card */
+/* P84.27.14 — official logo in the header and on the sign-in card */
 html body header .brand>b{display:inline-flex!important;align-items:center!important;gap:9px!important}
 html body header .brand>b::before{content:""!important;display:inline-block!important;width:30px!important;height:30px!important;flex:0 0 30px!important;background:url(logo-180.png?v=p842602) center/contain no-repeat!important;border-radius:7px!important}
 html body #trialGate #trialTitle::before{content:""!important;display:block!important;width:92px!important;height:92px!important;margin:0 auto 10px!important;background:url(logo-180.png?v=p842602) center/contain no-repeat!important}
@@ -6448,7 +6448,7 @@ window.addEventListener('resize',function(){clearTimeout(window.__v379resize);wi
 (function(){
  'use strict';
  var lastSignature='', emptyReads=0, timer=null;
- function fmt(ft){if(!isFinite(ft)||ft<=0)return '—';/* P84.27.13: nearest 1/16 in */var six=Math.round(ft*12*16),f=Math.floor(six/192),r=six-f*192,i=Math.floor(r/16),q=r%16,fr='';if(q){var d=q%2?1:q%4?2:q%8?4:8;fr=' '+(q/d)+'/'+(16/d)}return f+"'-"+i+fr+'"'}
+ function fmt(ft){if(!isFinite(ft)||ft<=0)return '—';/* P84.27.14: nearest 1/16 in */var six=Math.round(ft*12*16),f=Math.floor(six/192),r=six-f*192,i=Math.floor(r/16),q=r%16,fr='';if(q){var d=q%2?1:q%4?2:q%8?4:8;fr=' '+(q/d)+'/'+(16/d)}return f+"'-"+i+fr+'"'}
  function ensure(){
   var page=document.getElementById('drawingPage');if(!page)return null;
   page.querySelectorAll('.dbpro-smart-status-v390,.dbpro-smart-status-v391,.dbpro-smart-status-v394').forEach(function(x){x.remove()});
@@ -15009,17 +15009,17 @@ body.trial-locked #trialExpiredBox .paywall-refresh{margin-top:9px!important;fon
 <script src="dbpro-p8424-i18n.js?v=p842420"></script>
 <script src="dbpro-p8424-language-choice.js?v=p842408"></script>
 <script src="dbpro-p842412-save-feedback.js?v=p842422"></script>
-<script src="dbpro-p8425-team.js?v=p842609"></script>
+<script src="dbpro-p8425-team.js?v=p842714"></script>
 <script src="dbpro-p8426-portal-time.js?v=p842606"></script>
-<script src="dbpro-p8426-help.js?v=p842700"></script>
+<script src="dbpro-p8426-help.js?v=p842714"></script>
 <script src="dbpro-p8426-cloud-backup.js?v=p842610"></script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="dbpro-p8427-simple.css?v=p842713"/>
-<script src="dbpro-p8427-simple.js?v=p842713"></script>
+<link rel="stylesheet" href="dbpro-p8427-simple.css?v=p842714"/>
+<script src="dbpro-p8427-simple.js?v=p842714"></script>
 <script src="dbpro-p8427-3d.js?v=p842702"></script>
 <script src="dbpro-p8427-stairs.js?v=p842712"></script>
 <script id="dbpro-p8426-auto-update">
-/* P84.27.13 — when a newer build is published, load it automatically (no more stale screens) */
+/* P84.27.14 — when a newer build is published, load it automatically (no more stale screens) */
 (function(){
   var K='dbproUpdTried';
   function busy(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}

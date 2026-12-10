@@ -217,9 +217,11 @@
     var w=weekRange(0),es=entries().filter(function(e){return e.date>=w[0]&&e.date<=w[1]});
     var h='<p class="intro">'+T('The crew that works with you. You log their hours here.','A equipe que trabalha com você. Você marca as horas aqui.','El equipo que trabaja contigo. Tú registras las horas aquí.')+'</p>';
     h+=logCard(MINE);
-    h+='<div class="card"><h2>'+T('People in my crew','Pessoas da minha equipe','Personas de mi equipo')+' ('+ps.length+')</h2><div style="height:10px"></div><button class="btn" data-a="newP" data-v="'+MINE+'">+ '+T('Add person','Adicionar pessoa','Agregar persona')+'</button><div style="height:6px"></div>';
+    if(ps.length){ /* with nobody yet, the card above already asks for the first person: no second identical button */
+    h+='<div class="card"><h2>'+T('People in my crew','Pessoas da minha equipe','Personas de mi equipo')+' ('+ps.length+')</h2><div style="height:6px"></div>';
     ps.forEach(function(p,i){h+=personRow(p,es,i===0)});
-    h+='</div>';
+    h+='<div style="height:12px"></div><button class="btn soft" data-a="newP" data-v="'+MINE+'">+ '+T('Add person','Adicionar pessoa','Agregar persona')+'</button></div>';
+    }
     return h;
   }
   /* ---------- tab: other crews ---------- */
@@ -305,7 +307,7 @@
     h+='<button class="btn" data-a="newC">+ '+T('New crew','Nova equipe','Nuevo equipo')+'</button><div style="height:14px"></div>';
     if(pend.length)h+='<div class="notice">'+pend.length+' '+T('submission(s) from leaders waiting for your approval','envio(s) de líder aguardando sua aprovação','envío(s) de líder esperando tu aprobación')+'</div>';
     if(orphan.length){h+='<div class="card"><h2>'+T('Received from other links','Recebidos de outros links','Recibidos de otros enlaces')+'</h2>';orphan.forEach(function(r){h+='<p class="hint">'+esc(r.team_name||'')+'</p>'+subBox(r)});h+='</div>'}
-    if(!cs.length)h+='<div class="card"><div class="empty">'+T('No other crews yet.','Nenhuma outra equipe ainda.','Aún no hay otros equipos.')+'</div></div>';
+    if(!cs.length)h+='<div class="card"><div class="empty">'+T('No other crews yet. Create one to log its hours or to send a link to the leader.','Nenhuma outra equipe ainda. Crie uma para lançar as horas dela ou mandar um link para o líder.','Aún no hay otros equipos. Crea uno para registrar sus horas o enviar un enlace al líder.')+'</div></div>';
     cs.forEach(function(c){
       var ps=crewPeople(c.id,all).sort(function(a,b){return (b.isLeader?1:0)-(a.isLeader?1:0)||String(a.name).localeCompare(String(b.name))}),cc=S.confirm==='c:'+c.id;
       var th=0;es.forEach(function(e){if(ps.some(function(p){return String(p.id)===String(e.helperId)}))th+=hoursOf(e)});
@@ -316,8 +318,8 @@
       h+=linkBlock(c);
       h+='<div class="acts" style="margin-top:12px"><button class="btn soft sm" data-a="editC" data-id="'+esc(c.id)+'">'+T('Edit crew','Editar equipe','Editar equipo')+'</button>'+(cc?'<button class="btn danger sm" data-a="delC2" data-id="'+esc(c.id)+'">'+T('Confirm: delete crew and its people','Confirmar: excluir equipe e pessoas','Confirmar: eliminar equipo y personas')+'</button>':'<button class="btn soft sm" data-a="delC" data-id="'+esc(c.id)+'">'+T('Delete crew','Excluir equipe','Eliminar equipo')+'</button>')+'</div></div>';
     });
-    h+='<button class="btn soft" data-a="inboxRefresh">'+(S.inbox.loading?T('Checking…','Verificando…','Verificando…'):T('Check for hours sent by leaders','Verificar horas enviadas pelos líderes','Verificar horas enviadas por los líderes'))+'</button>';
-    if(!S.inbox.auth)h+='<p class="hint" style="margin-top:8px">'+T('Sign in to your account to receive the hours sent by leaders.','Entre na sua conta para receber as horas enviadas pelos líderes.','Inicia sesión para recibir las horas enviadas por los líderes.')+'</p>';
+    if(cs.length||pend.length)h+='<button class="btn soft" data-a="inboxRefresh">'+(S.inbox.loading?T('Checking…','Verificando…','Verificando…'):T('Check for hours sent by leaders','Verificar horas enviadas pelos líderes','Verificar horas enviadas por los líderes'))+'</button>';
+    if(!S.inbox.auth&&(cs.length||pend.length))h+='<p class="hint" style="margin-top:8px">'+T('Sign in to your account to receive the hours sent by leaders.','Entre na sua conta para receber as horas enviadas pelos líderes.','Inicia sesión para recibir las horas enviadas por los líderes.')+'</p>';
     return h;
   }
   /* ---------- tab: information ---------- */
@@ -391,7 +393,7 @@
     if(page)page.setAttribute('data-dbp-link',S.showLink?'1':'0');
     if(page)page.setAttribute('data-dbp-tab',S.tab==='others'&&!S.person&&!S.crewForm&&!S.logCrew?'others':S.tab==='others'?'others-form':S.tab);
     var act=document.activeElement,key=act&&r.contains(act)?(act.getAttribute('data-f')?'data-f':act.getAttribute('data-p')?'data-p':act.getAttribute('data-c')?'data-c':''):'',keep=key?{k:key,v:act.getAttribute(key),s:act.selectionStart,e:act.selectionEnd}:null;
-    var tabs=[['others',T('Other crews','Outras equipes','Otros equipos')],['mine',T('My crew','Minha equipe','Mi equipo')],['info',T('Information','Informações','Información')]];
+    /* P84.27.14: your own crew first; the third tab is the reports, so it says so */var tabs=[['mine',T('My crew','Minha equipe','Mi equipo')],['others',T('Other crews','Outras equipes','Otros equipos')],['info',T('Reports','Relatórios','Informes')]];
     r.innerHTML='<h1>'+T('Team','Equipe','Equipo')+'</h1><div class="tabs">'+tabs.map(function(t){return '<button data-a="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+(S.tab==='others'?vOthers():S.tab==='info'?vInfo():vMine());
     if(keep){var el=r.querySelector('['+keep.k+'="'+keep.v+'"]');if(el){try{el.focus({preventScroll:true});if(keep.s!=null&&el.setSelectionRange&&/text|tel/.test(el.type))el.setSelectionRange(keep.s,keep.e)}catch(_){}}}
   }
