@@ -141,6 +141,7 @@
     if(document.documentElement.classList.contains('dbp27-drawing')!==draw)document.documentElement.classList.toggle('dbp27-drawing',draw);
     if(id==='dashboardPage')renderHome();
     if(id==='estimatePage')estimateChoice();
+    if(id==='drawingPage')drawTools();
   }
 
   /* ---------- home ---------- */
@@ -230,6 +231,22 @@
     ['ccDia','ccDepth'].forEach(function(id){var e=$(id);if(e&&e.type==='number'){var v=e.value;e.type='text';e.setAttribute('inputmode','text');e.removeAttribute('step');e.removeAttribute('min');e.value=v;if(!e.placeholder)e.placeholder=id==='ccDia'?'Ex: 12 or 12 1/2':'Ex: 36 or 36 1/2'}});
     var f=window.deckTools;
     if(typeof f==='function'&&!f.__dbp27){var w=function(){var r=f.apply(this,arguments);try{fractionOutputs()}catch(_){}return r};w.__dbp27=true;window.deckTools=w}
+  }
+
+  /* ---------- drawing: two tidy rows of tools, the rest behind "More" ---------- */
+  var LM=['More','Mais','Más'];
+  function drawTools(){
+    var pg=$('drawingPage');if(!pg)return;
+    var cad=pg.querySelector('.dbpro-cad-toolbar'),det=pg.querySelector('.dbpro-detail-toolbar');if(!cad||!det)return;
+    var w=$('dbp27Tools');
+    if(!w){w=document.createElement('div');w.id='dbp27Tools';cad.parentNode.insertBefore(w,cad);
+      var m=document.createElement('button');m.type='button';m.id='dbp27ToolsMore';m.setAttribute('aria-expanded','false');
+      m.innerHTML='<span aria-hidden="true">⋯</span><small>'+esc(T(LM))+'</small>';
+      m.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var on=!w.classList.contains('more');w.classList.toggle('more',on);m.classList.toggle('on',on);m.setAttribute('aria-expanded',on?'true':'false')});
+      w.appendChild(m);}
+    if(cad.parentNode!==w)w.insertBefore(cad,w.firstChild);
+    if(det.parentNode!==w)w.insertBefore(det,$('dbp27ToolsMore'));
+    var house=$('dbproLedgerTool');if(house&&house.parentNode!==w)w.insertBefore(house,$('dbp27ToolsMore'));
   }
 
   /* ---------- wiring ---------- */
