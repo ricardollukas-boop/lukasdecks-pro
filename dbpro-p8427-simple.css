@@ -357,3 +357,8 @@ html.dbp27 body #drawingPage #dbp27Tools [data-detail="width"]>small,html.dbp27 
 #dbp27Toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-12px);z-index:2147483600;max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:var(--dbp-navy);color:#fff;font:600 14px/1.35 var(--dbp-font);box-shadow:0 12px 30px rgba(15,27,45,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center}
 #dbp27Toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#dbp27Toast{transition:none}}
+/* P84.27.09 — "Cotas" and "Medir" switched the very same setting; one button is enough */
+html.dbp27 body #drawingPage #dbp27Tools #dbproDimToggle#dbproDimToggle,html.dbp27 body #drawingPage #dbproDimToggle#dbproDimToggle#dbproDimToggle{display:none!important}
+html.dbp27 body #drawingPage #dbp27Tools [data-draw-tool="dimension"]>small{display:none!important}
+html.dbp27 body #drawingPage #dbp27Tools [data-draw-tool="dimension"]::after{content:attr(data-dbp27-label);font-size:10px;font-weight:700;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+html.dbp27 body #drawingPage #dbp27Tools #dbproConnectLines>span{font-size:8.4px!important;letter-spacing:-.04em!important}

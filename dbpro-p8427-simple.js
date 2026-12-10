@@ -247,6 +247,7 @@
     if(cad.parentNode!==w)w.insertBefore(cad,w.firstChild);
     if(det.parentNode!==w)w.insertBefore(det,$('dbp27ToolsMore'));
     var house=$('dbproLedgerTool');if(house&&house.parentNode!==w)w.insertBefore(house,$('dbp27ToolsMore'));
+    var ms=w.querySelector('[data-draw-tool="dimension"]');if(ms&&!ms.getAttribute('data-dbp27-label'))ms.setAttribute('data-dbp27-label',T(['Measures','Medidas','Medidas']));
   }
 
   /* ---------- small on-screen message ---------- */

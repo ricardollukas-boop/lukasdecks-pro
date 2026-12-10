@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.08",
-  "build": "842708",
+  "version": "P84.27.09",
+  "build": "842709",
   "released": "2026-12-09",
-  "label": "DB Pro 1.0.0 P84.27.08",
-  "name": "Drawing buttons checked: House and Beam fixed"
+  "label": "DB Pro 1.0.0 P84.27.09",
+  "name": "Measure and Dims merged into one button"
 }
