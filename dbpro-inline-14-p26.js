@@ -1550,6 +1550,8 @@ stair.x=ap.x+nx*run/2;stair.y=ap.y+ny*run/2;stair.rotation=Math.atan2(-nx,ny)*18
     ctx.restore();
   }
   try{if(window.DBPRO_STRUCT)window.DBPRO_STRUCT.inspect=structInspect}catch(_){}
+  /* footings placed by the code get the diameter the footing table asks for, not a fixed 16 in */
+  try{if(window.DBPRO_STRUCT&&!window.DBPRO_STRUCT.__footFix){const _ap=window.DBPRO_STRUCT.apply;window.DBPRO_STRUCT.__footFix=1;window.DBPRO_STRUCT.apply=function(){const r=_ap.apply(this,arguments);try{const i=structInspect();if(i.ok&&i.footing){state.items.forEach(q=>{if(q&&q.type==='footing'&&q.code&&Number(q.dia)<i.footing[2])q.dia=i.footing[2]});render()}}catch(_){}return r}}}catch(_){}
   window.DBPRO_DECKPREP={cfg:prepCfg,save:prepSave,plan:prepPlan,
     /* the same plan in feet from the top-left corner of the deck, for the 3D and the lists */
     planFt:function(){const p=prepPlan(),f=q=>({x:(q.x-p.x0)/p.sc,y:(q.y-p.y0)/p.sc}),S=l=>l.map(s=>({a:f(s.a),b:f(s.b)}));
