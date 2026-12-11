@@ -82,6 +82,7 @@ function railCodeLines(){
 }
 function openRailPanel(){
  var old=document.getElementById('dbproRailPanel');if(old)old.remove();
+ var selPost=railConfig.post||'auto',selCap=railConfig.cap||'flat',selMount=railConfig.mount||'top';
  var sel=railConfig.type,hIn=Math.round(railConfig.height*12)>=40?42:36,sp=[4,6,8].indexOf(Number(railConfig.postSpacing))>=0?Number(railConfig.postSpacing):6;
  var d=document.createElement('div');d.id='dbproRailPanel';
  function chips(attr,list,cur,fmt){return list.map(function(v){return '<button type="button" '+attr+'="'+v+'" class="rp-chip'+(v===cur?' on':'')+'" translate="no">'+fmt(v)+'</button>'}).join('')}
@@ -91,6 +92,9 @@ function openRailPanel(){
   '<div class="rp-lab">'+_r3('Type','Tipo','Tipo')+'</div><div class="rp-types">'+types+'</div>'+
   '<div class="rp-lab">'+_r3('Height','Altura','Altura')+'</div><div class="rp-row">'+chips('data-rh',[36,42],hIn,function(v){return v+'″'+(v===36?' · '+_r3('code minimum','mínimo do código','mínimo del código'):'')})+'</div>'+
   '<div class="rp-lab">'+_r3('Distance between posts','Distância entre postes','Distancia entre postes')+'</div><div class="rp-row">'+chips('data-rs',[4,6,8],sp,function(v){return v+'′'})+'</div><p class="rp-note">'+_r3('6′ is the usual limit for wood posts. Use 8′ only if the maker of the system allows it.','6′ é o limite usual para poste de madeira. Use 8′ só se o fabricante do sistema permitir.','6′ es el límite usual para poste de madera. Usa 8′ solo si el fabricante lo permite.')+'</p>'+
+  '<div class="rp-lab">'+_r3('Post','Poste','Poste')+'</div><div class="rp-row">'+[['auto',_r3('Automatic','Automático','Automático')],['m25',_r3('Metal 2 1/2″','Metal 2 1/2″','Metal 2 1/2″')],['m3',_r3('Metal 3″','Metal 3″','Metal 3″')],['w4',_r3('Wood 4×4','Madeira 4×4','Madera 4×4')],['s4',_r3('Sleeve over 4×4','Capa sobre 4×4','Funda sobre 4×4')],['w6',_r3('Wood 6×6','Madeira 6×6','Madera 6×6')]].map(function(o){return '<button type="button" data-rp="'+o[0]+'" class="rp-chip'+(o[0]===selPost?' on':'')+'" translate="no">'+o[1]+'</button>'}).join('')+'</div><p class="rp-note">'+_r3('Automatic picks the usual post for the type: 4×4 for wood, sleeve for composite and vinyl, metal for the others.','Automático escolhe o poste usual do tipo: 4×4 na madeira, capa no composite e no vinyl, metal nos outros.','Automático elige el poste usual del tipo: 4×4 en madera, funda en composite y vinilo, metal en los demás.')+'</p>'+
+  '<div class="rp-lab">'+_r3('Post cap','Tampa do poste','Tapa del poste')+'</div><div class="rp-row">'+[['flat',_r3('Flat','Reta','Plana')],['pyr',_r3('Pyramid','Pirâmide','Pirámide')],['ball',_r3('Ball','Bola','Bola')],['light',_r3('With light','Com luz','Con luz')]].map(function(o){return '<button type="button" data-rc="'+o[0]+'" class="rp-chip'+(o[0]===selCap?' on':'')+'">'+o[1]+'</button>'}).join('')+'</div><p class="rp-note">'+_r3('Metal posts always get a flat cap.','Poste de metal fica sempre com tampa reta.','El poste de metal siempre lleva tapa plana.')+'</p>'+
+  '<div class="rp-lab">'+_r3('How the post is fixed','Como o poste é preso','Cómo se fija el poste')+'</div><div class="rp-row">'+[['top',_r3('On top of the deck','Por cima do piso','Sobre el piso')],['fascia',_r3('On the side (fascia)','Na lateral (fascia)','En el lateral (fascia)')]].map(function(o){return '<button type="button" data-rm="'+o[0]+'" class="rp-chip'+(o[0]===selMount?' on':'')+'">'+o[1]+'</button>'}).join('')+'</div><p class="rp-note">'+_r3('Either way the post needs blocking in the frame under it. Do not notch a 4×4 post.','Nos dois casos o poste pede bloqueio na estrutura embaixo dele. Não faça entalhe em poste 4×4.','En ambos casos el poste pide bloqueo en la estructura debajo. No hagas muesca en un poste 4×4.')+'</p>'+
   '<label class="rp-check rp-gate"><input type="checkbox" data-rgate '+(railConfig.gate?'checked':'')+'> '+_r3('Gate at the top of the stairs','Portão no topo da escada','Puerta en lo alto de la escalera')+'</label>'+
   '<div class="rp-code"><b>'+_r3('Safety code (IRC R312 and R311.7.8)','Código de segurança (IRC R312 e R311.7.8)','Código de seguridad (IRC R312 y R311.7.8)')+'</b><ul>'+railCodeLines().map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+_r3('The 3D already draws it this way: balusters with a 3 3/4″ gap, cables every 3″, rods every 4″ and the stair rail at 36″.','O 3D já desenha assim: balaústres com vão de 3 3/4″, cabos a cada 3″, barras a cada 4″ e o da escada a 36″.','El 3D ya lo dibuja así: balaustres con 3 3/4″ de espacio, cables cada 3″, barras cada 4″ y el de la escalera a 36″.')+'</p></div>'+
   '<button class="rp-save" type="button" data-rsave>'+_r3('Apply','Aplicar','Aplicar')+'</button></div>';
@@ -99,11 +103,15 @@ function openRailPanel(){
  function pick(attr,cls,b){d.querySelectorAll('['+attr+']').forEach(function(x){x.classList.toggle('on',x===b)})}
  d.addEventListener('click',function(ev){var t=ev.target.closest('[data-rt]');if(t){sel=t.getAttribute('data-rt');pick('data-rt','on',t);return}
   var h=ev.target.closest('[data-rh]');if(h){hIn=Number(h.getAttribute('data-rh'));pick('data-rh','on',h);return}
+  var rp=ev.target.closest('[data-rp]');if(rp){selPost=rp.getAttribute('data-rp');pick('data-rp','on',rp);return}
+  var rcp=ev.target.closest('[data-rc]');if(rcp){selCap=rcp.getAttribute('data-rc');pick('data-rc','on',rcp);return}
+  var rm=ev.target.closest('[data-rm]');if(rm){selMount=rm.getAttribute('data-rm');pick('data-rm','on',rm);return}
   var s=ev.target.closest('[data-rs]');if(s){sp=Number(s.getAttribute('data-rs'));pick('data-rs','on',s)}});
  function close(){d.remove();st.remove()}d.querySelector('.rp-back').onclick=close;d.querySelector('[data-rclose]').onclick=close;
  d.querySelector('[data-rsave]').onclick=function(){
   railConfig.enabled=d.querySelector('[data-renabled]').checked;
   if(sel!==railConfig.type){var def=null;RAIL_TYPES.forEach(function(t){if(t.k===sel)def=t.c});if(def&&RAIL_COLORS[def]){deckColorConfig.rail=def;saveDeckColors()}}
+  railConfig.post=selPost;railConfig.cap=selCap;railConfig.mount=selMount;
   railConfig.type=sel;railConfig.height=hIn/12;railConfig.postSpacing=sp;railConfig.gate=d.querySelector('[data-rgate]').checked;saveRailConfig();close();scheduleRender()};
 }
 
@@ -475,6 +483,24 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
  /* P84.27.33: one railing builder for deck, landing and stairs. Sizes follow the real parts and the code:
     balusters with a 3 3/4 in clear gap (limit 4 in), cables every 3 in, rods every 4 in, bottom gap under 4 in. */
  var RS=({wood:{kind:'bal',post:3.5,top:3.5,bal:1.5},composite:{kind:'bal',post:4.5,top:3.5,bal:1.4},vinyl:{kind:'bal',post:4,top:3.5,bal:1.25},aluminum:{kind:'bal',post:2.5,top:2,bal:.75},cable:{kind:'cable',post:2.5,top:2,bal:.19},rod:{kind:'rod',post:2.5,top:2,bal:.5},mesh:{kind:'mesh',post:3.5,top:3.5,bal:.2},glass:{kind:'glass',post:2.5,top:2,bal:0}})[railConfig.type]||{kind:'bal',post:4,top:3.5,bal:1.25};
+ /* P84.27.35: railing posts drawn as real posts (size, cap and mounting chosen in the panel), not as a thin line */
+ var RPK=railConfig.post&&railConfig.post!=='auto'?railConfig.post:({wood:'w4',mesh:'w4',composite:'s4',vinyl:'s4'})[railConfig.type]||'m25';
+ var RP=({m25:{w:2.5,up:0,metal:1},m3:{w:3,up:0,metal:1},w4:{w:3.5,up:3},s4:{w:5,up:3},w6:{w:5.5,up:3}})[RPK]||{w:3.5,up:3};
+ function shadeHex(hex,f){var m=/^#?([0-9a-f]{6})$/i.exec(String(hex||''));if(!m)return hex;var v=parseInt(m[1],16),r=Math.round(((v>>16)&255)*f),g=Math.round(((v>>8)&255)*f),b=Math.round((v&255)*f);return '#'+((1<<24)+(Math.min(255,r)<<16)+(Math.min(255,g)<<8)+Math.min(255,b)).toString(16).slice(1)}
+ function prism(x,y,w,zb,zt,fill){
+  var hw=w/2,c=[[x-hw,y-hw],[x+hw,y-hw],[x+hw,y+hw],[x-hw,y+hw]],T=c.map(function(q){return P(q[0],q[1],zt)}),B=c.map(function(q){return P(q[0],q[1],zb)}),f=[],k;
+  for(k=0;k<4;k++){var j=(k+1)%4;f.push({d:(T[k].depth+T[j].depth+B[k].depth+B[j].depth)/4,s:'<path d="M'+[T[k],T[j],B[j],B[k]].map(function(q){return q.x.toFixed(1)+' '+q.y.toFixed(1)}).join('L')+'Z" fill="'+shadeHex(fill,k%2?.72:.86)+'" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>'})}
+  f.sort(function(m1,m2){return m2.d-m1.d});
+  return f.map(function(q){return q.s}).join('')+'<path d="M'+T.map(function(q){return q.x.toFixed(1)+' '+q.y.toFixed(1)}).join('L')+'Z" fill="'+fill+'" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>';
+ }
+ function railPost(x,y,z0,h,stairRun){
+  var w=RP.w/12,col=(RAIL_COLORS[deckColorConfig.rail]||RAIL_COLORS.white).post,top=z0+h+RP.up/12,zb=z0-((railConfig.mount==='fascia'&&!stairRun)?.9:.06),s=prism(x,y,w,zb,top,col),cap=RP.metal?'flat':(railConfig.cap||'flat'),cw=w+.1;
+  if(cap==='light')s+=prism(x,y,w+.02,top-.16,top-.04,'#fde68a');
+  s+=prism(x,y,cw,top,top+.06,col);
+  if(cap==='pyr'){var ap=P(x,y,top+.06+cw*.42),hc=cw/2,cc=[[x-hc,y-hc],[x+hc,y-hc],[x+hc,y+hc],[x-hc,y+hc]].map(function(q){return P(q[0],q[1],top+.06)}),tf=[];for(var k=0;k<4;k++){var j=(k+1)%4;tf.push({d:(cc[k].depth+cc[j].depth)/2,s:'<path d="M'+cc[k].x.toFixed(1)+' '+cc[k].y.toFixed(1)+'L'+cc[j].x.toFixed(1)+' '+cc[j].y.toFixed(1)+'L'+ap.x.toFixed(1)+' '+ap.y.toFixed(1)+'Z" fill="'+shadeHex(col,k%2?.78:.92)+'" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>'})}tf.sort(function(m1,m2){return m2.d-m1.d});s+=tf.map(function(q){return q.s}).join('')}
+  if(cap==='ball'){var r=w*.42,bc=P(x,y,top+.06+r*.9);s+='<circle cx="'+bc.x.toFixed(1)+'" cy="'+bc.y.toFixed(1)+'" r="'+Math.max(2,r*base).toFixed(1)+'" fill="'+col+'" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>'}
+  return s;
+ }
  function guardRun(a,b,za,zb,h,skipA,skipB,stairRun){
   var dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<.3)return '';
   var out=[],count=Math.max(1,Math.ceil(L/Math.max(3,railConfig.postSpacing)-1e-6)),br=stairRun?.34:.28,top=h-.1,i,t,z;
@@ -483,8 +509,8 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
   else if(RS.kind==='cable'||RS.kind==='rod'){var stepH=(RS.kind==='cable'?3:4)/12,nl=Math.max(1,Math.ceil(h/stepH)-1);for(i=1;i<=nl;i++){z=h*i/(nl+1);out.push(line(rp(0,z),rp(1,z),RS.kind==='cable'?'railcable':'railrod'))}}
   else if(RS.kind==='mesh'){var g=4/12,nv=Math.min(400,Math.floor(L/g));for(i=1;i<=nv;i++){t=i*g/L;if(t<1)out.push(line(rp(t,br),rp(t,top),'railmesh'))}for(z=br+g;z<top-.05;z+=g)out.push(line(rp(0,z),rp(1,z),'railmesh'));out.push(line(rp(0,br),rp(1,br),'deckbottomrail'));out.push(line(rp(0,top),rp(1,top),'deckbottomrail'))}
   else{var ctr=(RS.bal+3.75)/12,nb=Math.min(400,Math.max(1,Math.ceil(L/ctr)));for(i=1;i<nb;i++){t=i/nb;out.push(line(rp(t,br),rp(t,top),'deckbaluster'))}out.push(line(rp(0,br),rp(1,br),'deckbottomrail'))}
-  var cw=Math.max(3.5,(RS.post+1.2)/12*base);
-  for(i=0;i<=count;i++){if((i===0&&skipA)||(i===count&&skipB))continue;t=i/count;var pc=rp(t,h+.05);out.push(line(rp(t,-.08),rp(t,h),'deckrailpost'));out.push('<rect class="postcap" x="'+(pc.x-cw/2).toFixed(1)+'" y="'+(pc.y-cw*.3).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+(cw*.6).toFixed(1)+'" rx="1.2"/>')}
+
+  for(i=0;i<=count;i++){if((i===0&&skipA)||(i===count&&skipB))continue;t=i/count;out.push(railPost(a.x+dx*t,a.y+dy*t,za+(zb-za)*t,h,stairRun))}
   out.push(line(rp(0,h),rp(1,h),'decktoprail'));
   return out.join('');
  }
