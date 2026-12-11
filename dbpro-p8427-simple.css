@@ -777,3 +777,29 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 #dbp27Mat .mt-actions{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom));background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 0 calc(14px + env(safe-area-inset-bottom));margin-bottom:calc(-14px - env(safe-area-inset-bottom));border-top:1px solid #E2E8F0}
 #dbp27Mat .mt-actions button{min-height:50px;border-radius:13px;border:1px solid #CBD5E1;background:#fff;color:#16243A;font:800 15px Inter,system-ui,sans-serif}
 #dbp27Mat .mt-actions button.p{background:#E07800;border-color:#E07800;color:#fff}
+
+/* P84.27.28 — Carpentry calculators */
+#dbp27OwnTools .dbp27-th-chev{font-size:20px;color:#94A3B8}
+#dbp27Carp{position:fixed;inset:0;z-index:2147483000;background:#EEF2F7;display:grid;grid-template-rows:auto minmax(0,1fr);font-family:Inter,system-ui,sans-serif;color:#0F1B2D}
+#dbp27Carp .cp-bar{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#16243A;color:#fff;font-size:17px;font-weight:800}
+#dbp27Carp .cp-bar button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:20px}
+#dbp27Carp .cp-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;display:grid;gap:12px;align-content:start}
+#dbp27Carp .cp-card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:14px;display:grid;gap:12px}
+#dbp27Carp label{display:grid;gap:6px;margin:0}
+#dbp27Carp label span{font-size:13px;font-weight:700}
+#dbp27Carp label small,#dbp27Carp .cp-hint{font-size:12.5px;color:#64748B;line-height:1.45;margin:0}
+#dbp27Carp input,#dbp27Carp select{width:100%;box-sizing:border-box;height:52px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;padding:0 12px;font:800 18px Inter,system-ui,sans-serif;color:#0F1B2D;margin:0}
+#dbp27Carp select{font-size:15.5px;font-weight:700}
+#dbp27Carp #cpOut{display:grid;gap:12px}
+#dbp27Carp .cp-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dbp27Carp .cp-res.one{grid-template-columns:1fr}
+#dbp27Carp .cp-res div{background:#fff;border:1px solid #F3D9B1;border-radius:14px;padding:12px 10px;text-align:center}
+#dbp27Carp .cp-res small{display:block;font-size:11.5px;font-weight:700;color:#64748B;line-height:1.25}
+#dbp27Carp .cp-res b{display:block;font-size:22px;font-weight:800;color:#B45F00;margin-top:4px}
+#dbp27Carp .cp-res.one b{font-size:30px}
+#dbp27Carp .cp-note{margin:0;font-size:13.5px;color:#475569;line-height:1.45}
+#dbp27Carp .cp-err{margin:0;font-size:14px;font-weight:600;color:#B91C1C}
+#dbp27Carp .cp-t{font-size:15.5px;font-weight:800}
+#dbp27Carp .cp-marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+#dbp27Carp .cp-marks li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #E2E8F0;font-size:15px}
+#dbp27Carp .cp-marks span{color:#64748B;font-weight:600}

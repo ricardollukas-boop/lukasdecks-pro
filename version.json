@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.27",
+  "version": "P84.27.28",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.27",
-  "name": "Stairs: code check panel. Drawing: material list rebuilt"
+  "label": "DB Pro 1.0.0 P84.27.28",
+  "name": "Tools: baluster spacing and squaring by the diagonal"
 }
