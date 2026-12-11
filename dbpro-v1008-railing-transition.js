@@ -532,14 +532,18 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
  if(showStructure&&showAt(3))m.be.forEach(function(q){var plyW=lumberThick();for(var pi=0;pi<Math.max(1,q.plies);pi++){var dx=q.b.x-q.a.x,dy=q.b.y-q.a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,off=(pi-(q.plies-1)/2)*plyW;o.push(box({x:q.a.x+nx*off,y:q.a.y+ny*off},{x:q.b.x+nx*off,y:q.b.y+ny*off},beamZ-beamDrop,lumberDepth(q.size,.8),plyW*.96,'beam'))}});if(view.connectors&&view.mode!=='wire'&&showStructure&&showAt(4))m.be.forEach(function(b){var mid={x:(b.a.x+b.b.x)/2,y:(b.a.y+b.b.y)/2};o.push(box({x:mid.x-.12,y:mid.y},{x:mid.x+.12,y:mid.y},beamZ-beamDrop+.18,.18,.28,'connector'))});
  if(showStructure&&showAt(3))m.be.forEach(function(q){var aa=P(q.a.x,q.a.y,beamZ-beamDrop+.02),bb=P(q.b.x,q.b.y,beamZ-beamDrop+.02);o.push('<circle cx="'+aa.x.toFixed(1)+'" cy="'+aa.y.toFixed(1)+'" r="4.5" fill="#495057"/><circle cx="'+bb.x.toFixed(1)+'" cy="'+bb.y.toFixed(1)+'" r="4.5" fill="#495057"/>')});
  /* P84.27.31: when no joists were drawn in 2D, the 3D shows them at the spacing chosen in Structure (out from the house), so the frame is not empty. */
+ var prep3=null;try{prep3=window.DBPRO_DECKPREP?window.DBPRO_DECKPREP.planFt():null}catch(e){prep3=null}
  var joList=m.jo;
  if(!joList.length&&m.per.length>=3&&m.be.length){joList=[];try{var sc=(window.DBPRO_STRUCT&&window.DBPRO_STRUCT.cfg)||{};if(typeof sc==='function')sc=sc();var jsp=Math.max(1,Number(sc.spacing)||16)/12,jsz=sc.joist||'2x10';
   for(var jx=jsp;jx<m.w-.2&&joList.length<200;jx+=jsp){var ys=[];m.per.forEach(function(e){var x0=e.a.x,x1=e.b.x;if((x0>jx)===(x1>jx))return;ys.push(e.a.y+(jx-x0)*(e.b.y-e.a.y)/(x1-x0))});ys.sort(function(c,d){return c-d});
    for(var yi=0;yi+1<ys.length;yi+=2)if(ys[yi+1]-ys[yi]>.3)joList.push({a:{x:jx,y:ys[yi]},b:{x:jx,y:ys[yi+1]},size:jsz})}}catch(e){joList=m.jo}}
+ if(showStructure&&showAt(4)&&prep3&&!prep3.empty){var pjz=deckZ-.08+joistLift,pjd=lumberDepth((joList[0]||{}).size,.75);
+  prep3.joists.concat(prep3.lines,prep3.blocks).forEach(function(q){o.push(box(q.a,q.b,pjz,pjd,lumberThick(),'joist'))});
+  prep3.corners.forEach(function(q){o.push(box(q.a,q.b,pjz,.125,.46,'joist'))})}
  if(showStructure&&showAt(4))joList.forEach(function(q){o.push(box(q.a,q.b,deckZ-.08+joistLift,lumberDepth(q.size,.75),lumberThick(),'joist'))});
  if((showStructure||view.mode==='decking'||view.mode==='full'||view.mode==='xray')&&showAt(4))m.per.forEach(function(q){o.push(box(q.a,q.b,deckZ+joistLift,.83,lumberThick(),'rim'))});
  if(showAt(4))m.per.forEach(function(q){o.push(line(P(q.a.x,q.a.y,deckZ+.06),P(q.b.x,q.b.y,deckZ+.06),'outline'))});
- if(showDecking&&showAt(5)){var smartDeck=window.DBPRO_DESIGNER_DECKING||{},boardW=5.5/12,gap=clamp((Number(smartDeck.boardGap)||.1875)/12,.008,.042),step=boardW+gap,pf=(smartDeck.pictureFrame!==undefined?!!smartDeck.pictureFrame:railConfig.pictureFrame),frameW=pf?boardW:0,deckDir=smartDeck.deckDirection||'auto';if(deckDir==='auto'){var firstJo=m.jo&&m.jo[0],jdx=firstJo?Math.abs(firstJo.b.x-firstJo.a.x):0,jdy=firstJo?Math.abs(firstJo.b.y-firstJo.a.y):0;deckDir=jdy>=jdx?'horizontal':'vertical'}var usableH=Math.max(0,m.h-frameW*2),count=Math.min(100,Math.max(1,Math.floor(usableH/step)));
+ if(showDecking&&showAt(5)){var smartDeck=window.DBPRO_DESIGNER_DECKING||{},boardW=5.5/12,gap=clamp((Number(smartDeck.boardGap)||.1875)/12,.008,.042),step=boardW+gap,pf=(smartDeck.pictureFrame!==undefined?!!smartDeck.pictureFrame:railConfig.pictureFrame);if(prep3)pf=false;var frameW=pf?boardW:0,deckDir=smartDeck.deckDirection||'auto';if(deckDir==='auto'){var firstJo=m.jo&&m.jo[0],jdx=firstJo?Math.abs(firstJo.b.x-firstJo.a.x):0,jdy=firstJo?Math.abs(firstJo.b.y-firstJo.a.y):0;deckDir=jdy>=jdx?'horizontal':'vertical'}var usableH=Math.max(0,m.h-frameW*2),count=Math.min(100,Math.max(1,Math.floor(usableH/step)));
   /* P84.22.73: clip decking boards to deck perimeter polygon (L/U/T) */
   function clipBoardModel(ax,ay,bx,by){
    if(m.per.length<3)return [{a:{x:ax,y:ay},b:{x:bx,y:by}}];
@@ -575,6 +579,8 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
    pfSegs=clipBoardModel(frameW/2,frameW,frameW/2,m.h-frameW);for(var ps=0;ps<pfSegs.length;ps++)o.push(box(pfSegs[ps].a,pfSegs[ps].b,deckZ+.125+deckLift,1/12,frameW,'pictureframe'));
    pfSegs=clipBoardModel(m.w-frameW/2,frameW,m.w-frameW/2,m.h-frameW);for(var ps=0;ps<pfSegs.length;ps++)o.push(box(pfSegs[ps].a,pfSegs[ps].b,deckZ+.125+deckLift,1/12,frameW,'pictureframe'));
   }}
+ /* P84.27.34: border (picture frame) and breaker boards chosen in Structure > Decking, on top of the field boards; they follow any deck shape */
+ if(showDecking&&showAt(5)&&prep3&&!prep3.empty){var pz=deckZ+.13+deckLift;prep3.strips.forEach(function(st){o.push(path(st.map(function(q){return P(q.x,q.y,pz)}),'pictureframe top'))});prep3.breakers.forEach(function(b){o.push(box(b.a,b.b,pz+.005,1/12,5.5/12,'pictureframe'))})}
  o.push(deckRailing());
   /* P84.27.22: a stair with a landing becomes upper flight + platform + lower flight(s). */
   function expandStairs(list,topZ,botZ){

@@ -844,3 +844,9 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 #dbp27StructSheet .sx-note{background:#F8FAFC;border-radius:14px;padding:12px;display:grid;gap:6px}
 #dbp27StructSheet .sx-note b{font-size:13.5px}
 #dbp27StructSheet .sx-note ul{color:#475569;font-size:13px}
+
+/* P84.27.34: decking pattern sheet */
+#dbp27StructSheet .sx-chips{display:flex;gap:8px;flex-wrap:wrap}
+#dbp27StructSheet .sx-chips button{min-height:46px;padding:0 14px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;font:700 14.5px/1.2 Inter,system-ui,sans-serif;color:#0F1B2D}
+#dbp27StructSheet .sx-chips button.on{border-color:#E07800;background:#FFF4E5;color:#B45F00}
+#dbp27Struct button{padding:0 9px}

@@ -676,6 +676,7 @@
     }
     state.items.forEach((it,i)=>{if(it.type==='side'&&it.joist)paintClippedJoist(it,i);else if(it.type==='side'&&it.beam)paintClippedBeam(it,i);else if(it.type==='side'||it.type==='dim'||it.dimension)paintLine(it,i,false);});
     /* P32: joist measurements are shown in the properties panel, never over the plan. */
+    paintDeckPrep(ctx);
     state.items.forEach((it,i)=>{if(it.type==='footing')paintFooting(it,i);}); state.items.forEach((it,i)=>{if(it.type==='stair')paintStair(it,i);}); if(state.preview)paintLine(state.preview,-1,true);
 
     /* v812: automatic overall blueprint dimensions. These are presentation-only
@@ -1442,6 +1443,82 @@ stair.x=ap.x+nx*run/2;stair.y=ap.y+ny*run/2;stair.rotation=Math.atan2(-nx,ny)*18
       state.redo=[];state.selected=-1;render();return true;
     }
   };
+  /* P84.27.34: framing that the decking pattern needs - picture frame (border) and breaker board (divider).
+     Nothing is stored in the drawing: it is worked out from the outline every time, so it always follows the deck.
+     Detail used (maker guides): where the border runs along the joists, two extra joists side by side under the seam
+     (one under the inner edge of the border, one under the ends of the field boards) and blocks every 16 in back to the rim;
+     where the border crosses the joists at an angle, blocking between the joists under the seam; a flat block under each mitre.
+     Breaker board: two extra joists 6 in apart with blocks every 16 in between them. */
+  const PREP_KEY='dbp27DeckPrepV1';
+  function prepCfg(){const d={pf:0,div:0};try{const v=JSON.parse(localStorage.getItem(PREP_KEY)||'{}');[['pf'],['div']].forEach(k=>{const n=Number(v[k[0]]);if(n===0||n===1||n===2)d[k[0]]=n})}catch(_){}return d}
+  function prepSave(v){const c=prepCfg();if(v){['pf','div'].forEach(k=>{const n=Number(v[k]);if(n===0||n===1||n===2)c[k]=n})}try{localStorage.setItem(PREP_KEY,JSON.stringify(c))}catch(_){}try{render()}catch(_){}return c}
+  function prepPlan(){
+    const c=prepCfg(),sides=structOutline(),sc=scale();
+    const out={cfg:c,empty:true,sc:sc,x0:0,y0:0,joists:[],blocks:[],lines:[],corners:[],strips:[],breakers:[],tot:{joists:0,joistFt:0,joistMax:0,blocks:0,lineFt:0,corners:0,pfFt:0,divFt:0,divs:0}};
+    if(sides.length<3)return out;
+    let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;sides.forEach(q=>[q.a,q.b].forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)}));
+    out.x0=x0;out.y0=y0;out.w=(x1-x0)/sc;out.d=(y1-y0)/sc;
+    if(!c.pf&&!c.div)return out;
+    out.empty=false;
+    const js=state.items.filter(q=>q&&q.type==='side'&&q.joist&&q.a&&q.b);let v=0,h=0;js.forEach(q=>{if(Math.abs(q.a.x-q.b.x)<=Math.abs(q.a.y-q.b.y))v++;else h++});
+    const vert=!(h>v);out.vert=vert;
+    const IN=sc/12;
+    function inside(p){let cr=0;sides.forEach(q=>{if((q.a.y>p.y)!==(q.b.y>p.y)){const ix=q.a.x+(p.y-q.a.y)*(q.b.x-q.a.x)/((q.b.y-q.a.y)||1e-9);if(ix>p.x)cr++}});return cr%2===1}
+    function clip(a,b){const rx=b.x-a.x,ry=b.y-a.y,ts=[0,1];sides.forEach(q=>{const sx=q.b.x-q.a.x,sy=q.b.y-q.a.y,den=rx*sy-ry*sx;if(Math.abs(den)<1e-9)return;const dx=q.a.x-a.x,dy=q.a.y-a.y,t=(dx*sy-dy*sx)/den,u=(dx*ry-dy*rx)/den;if(t>-1e-7&&t<1+1e-7&&u>-1e-7&&u<1+1e-7)ts.push(Math.max(0,Math.min(1,t)))});
+      ts.sort((m,n)=>m-n);const segs=[];for(let i=0;i<ts.length-1;i++){const t0=ts[i],t1=ts[i+1];if(t1-t0<1e-6)continue;const tm=(t0+t1)/2;if(inside({x:a.x+rx*tm,y:a.y+ry*tm})){const s={a:{x:a.x+rx*t0,y:a.y+ry*t0},b:{x:a.x+rx*t1,y:a.y+ry*t1}};const p=segs[segs.length-1];if(p&&Math.hypot(p.b.x-s.a.x,p.b.y-s.a.y)<.5)p.b=s.b;else segs.push(s)}}return segs}
+    function ft(s){return Math.hypot(s.b.x-s.a.x,s.b.y-s.a.y)/sc}
+    function addJoist(a,b){clip(a,b).forEach(s=>{const L=ft(s);if(L<.4)return;out.joists.push(s);out.tot.joists++;out.tot.joistFt+=L;out.tot.joistMax=Math.max(out.tot.joistMax,L)})}
+    if(c.pf){
+      const BW=5.5*IN,seam=(5.5*c.pf+.19*(c.pf-1)-1)*IN;
+      sides.forEach(q=>{
+        const dx=q.b.x-q.a.x,dy=q.b.y-q.a.y,L=Math.hypot(dx,dy);if(L<2)return;
+        if(Math.abs(q.a.y-y0)<2&&Math.abs(q.b.y-y0)<2)return; /* house edge: no border there */
+        let nx=-dy/L,ny=dx/L;const mid={x:(q.a.x+q.b.x)/2,y:(q.a.y+q.b.y)/2};if(!inside({x:mid.x+nx*2,y:mid.y+ny*2})){nx=-nx;ny=-ny}
+        out.tot.pfFt+=L/sc*c.pf;
+        for(let r=0;r<c.pf;r++){const o0=(r*5.69-1)*IN,o1=o0+BW;out.strips.push([{x:q.a.x+nx*o0,y:q.a.y+ny*o0},{x:q.b.x+nx*o0,y:q.b.y+ny*o0},{x:q.b.x+nx*o1,y:q.b.y+ny*o1},{x:q.a.x+nx*o1,y:q.a.y+ny*o1}])}
+        const along=vert?Math.abs(dx)<L*.02:Math.abs(dy)<L*.02,across=vert?Math.abs(dy)<L*.02:Math.abs(dx)<L*.02;
+        if(across)return; /* the border crosses every joist here: already supported */
+        function off(o){return [{x:q.a.x+nx*o,y:q.a.y+ny*o},{x:q.b.x+nx*o,y:q.b.y+ny*o}]}
+        if(along){
+          [seam-1*IN,seam+1*IN].forEach(o=>{const e=off(o);addJoist(e[0],e[1])});
+          const step=16*IN,inner=seam-1.75*IN;if(inner>1.5*IN)for(let s=step/2;s<L;s+=step){const p={x:q.a.x+dx*s/L,y:q.a.y+dy*s/L};const b0={x:p.x+nx*.75*IN,y:p.y+ny*.75*IN},b1={x:p.x+nx*inner,y:p.y+ny*inner};if(inside({x:(b0.x+b1.x)/2,y:(b0.y+b1.y)/2})){out.blocks.push({a:b0,b:b1});out.tot.blocks++}}
+        }else{
+          const e=off(seam);clip(e[0],e[1]).forEach(s=>{const l=ft(s);if(l<.3)return;out.lines.push(s);out.tot.lineFt+=l});
+        }
+      });
+      /* one flat block under each corner of the border (not on the house edge) */
+      const seen=[];sides.forEach(q=>[q.a,q.b].forEach(p=>{if(Math.abs(p.y-y0)<2)return;if(seen.some(s=>Math.hypot(s.x-p.x,s.y-p.y)<2))return;seen.push(p);
+        let cx=0,cy=0;[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(d=>{if(inside({x:p.x+d[0]*3*IN,y:p.y+d[1]*3*IN})){cx+=d[0];cy+=d[1]}});const cl=Math.hypot(cx,cy);if(cl<.5)return;
+        out.corners.push({a:{x:p.x,y:p.y},b:{x:p.x+cx/cl*9*IN*c.pf,y:p.y+cy/cl*9*IN*c.pf}});out.tot.corners++}));
+    }
+    if(c.div){
+      for(let k=1;k<=c.div;k++){
+        const f=k/(c.div+1),A=vert?{x:x0+(x1-x0)*f,y:y0-10}:{x:x0-10,y:y0+(y1-y0)*f},B=vert?{x:A.x,y:y1+10}:{x:x1+10,y:A.y},ox=vert?3*IN:0,oy=vert?0:3*IN;
+        addJoist({x:A.x-ox,y:A.y-oy},{x:B.x-ox,y:B.y-oy});addJoist({x:A.x+ox,y:A.y+oy},{x:B.x+ox,y:B.y+oy});
+        clip(A,B).forEach(s=>{const l=ft(s);if(l<.4)return;out.breakers.push(s);out.tot.divFt+=l;const n=Math.max(1,Math.floor(l*12/16));
+          for(let i=0;i<n;i++){const t=(i+.5)/n,p={x:s.a.x+(s.b.x-s.a.x)*t,y:s.a.y+(s.b.y-s.a.y)*t};out.blocks.push({a:{x:p.x-(vert?2.25*IN:0),y:p.y-(vert?0:2.25*IN)},b:{x:p.x+(vert?2.25*IN:0),y:p.y+(vert?0:2.25*IN)}});out.tot.blocks++}});
+        out.tot.divs++;
+      }
+    }
+    return out;
+  }
+  function paintDeckPrep(ctx){
+    let p;try{p=prepPlan()}catch(_){return}
+    if(!p||p.empty)return;
+    ctx.save();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(224,120,0,.13)';
+    p.strips.forEach(s=>{ctx.beginPath();ctx.moveTo(s[0].x,s[0].y);for(let i=1;i<4;i++)ctx.lineTo(s[i].x,s[i].y);ctx.closePath();ctx.fill()});
+    const bw=2.75*p.sc/12;p.breakers.forEach(s=>{const dx=s.b.x-s.a.x,dy=s.b.y-s.a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L*bw,ny=dx/L*bw;ctx.beginPath();ctx.moveTo(s.a.x+nx,s.a.y+ny);ctx.lineTo(s.b.x+nx,s.b.y+ny);ctx.lineTo(s.b.x-nx,s.b.y-ny);ctx.lineTo(s.a.x-nx,s.a.y-ny);ctx.closePath();ctx.fill()});
+    ctx.strokeStyle='#E07800';ctx.lineCap='butt';
+    ctx.lineWidth=1.3;p.joists.forEach(s=>{ctx.beginPath();ctx.moveTo(s.a.x,s.a.y);ctx.lineTo(s.b.x,s.b.y);ctx.stroke()});
+    ctx.lineWidth=1;p.blocks.concat(p.corners).forEach(s=>{ctx.beginPath();ctx.moveTo(s.a.x,s.a.y);ctx.lineTo(s.b.x,s.b.y);ctx.stroke()});
+    ctx.setLineDash([4,3]);ctx.lineWidth=1.3;p.lines.forEach(s=>{ctx.beginPath();ctx.moveTo(s.a.x,s.a.y);ctx.lineTo(s.b.x,s.b.y);ctx.stroke()});
+    ctx.restore();
+  }
+  window.DBPRO_DECKPREP={cfg:prepCfg,save:prepSave,plan:prepPlan,
+    /* the same plan in feet from the top-left corner of the deck, for the 3D and the lists */
+    planFt:function(){const p=prepPlan(),f=q=>({x:(q.x-p.x0)/p.sc,y:(q.y-p.y0)/p.sc}),S=l=>l.map(s=>({a:f(s.a),b:f(s.b)}));
+      return {cfg:p.cfg,empty:p.empty,joists:S(p.joists),blocks:S(p.blocks),lines:S(p.lines),corners:S(p.corners),breakers:S(p.breakers),strips:p.strips.map(s=>s.map(f)),tot:p.tot}}};
   window.drawSideCount=function(){return state.items.filter(q=>q.type==='side'&&!q.dimension&&!q.joist&&!q.auto&&!q.autoStructure&&!q.beam).length};
   window.drawZoomBy=function(dir){
     const btn=document.querySelector('#drawingPage .dbpro-canvas-nav [data-act="'+(Number(dir)>0?'plus':'minus')+'"]');

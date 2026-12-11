@@ -43,17 +43,18 @@
     if(card&&s===sig){card.style.display='';return}
     sig=s;
     if(!card){card=document.createElement('div');card.id='dbp27Struct';tools.parentNode.insertBefore(card,tools.nextSibling);
-      card.addEventListener('click',function(ev){var b=ev.target.closest('[data-st]');if(!b)return;var a=b.getAttribute('data-st');if(a==='open')sheet();if(a==='apply')apply()})}
+      card.addEventListener('click',function(ev){var b=ev.target.closest('[data-st]');if(!b)return;var a=b.getAttribute('data-st');if(a==='open')sheet();if(a==='apply')apply();if(a==='deck')deckSheet()})}
     card.style.display='';card.className=st;
     var h='';
     /* P84.27.31: one compact row, so the drawing keeps the screen; the details are in the sheet. */
+    var DK='<button type="button" data-st="deck">'+T('Decking','Piso','Piso')+'</button>';
     var nb=need+' '+T('beam'+(need===1?'':'s'),'viga'+(need===1?'':'s'),'viga'+(need===1?'':'s'));
     if(st==='none'){
-      h='<b>'+T('Needs '+nb,'Precisa de '+nb,'Necesita '+nb)+'</b><button type="button" class="p" data-st="apply">'+T('Place','Colocar','Colocar')+'</button><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>'
+      h='<b>'+T('Needs '+nb,'Precisa de '+nb,'Necesita '+nb)+'</b><button type="button" class="p" data-st="apply">'+T('Place','Colocar','Colocar')+'</button><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>'+DK
     }else if(st==='ok'){
-      h='<b>✓ '+T('Frame passes the code','Estrutura confere com o código','Estructura cumple el código')+'</b><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>';
+      h='<b>✓ '+T('Frame passes the code','Estrutura confere com o código','Estructura cumple el código')+'</b><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>'+DK;
     }else{
-      h='<b>✕ '+T('Frame fails the code','Estrutura não passa','Estructura no cumple')+'</b><button type="button" class="p" data-st="apply">'+T('Fix','Corrigir','Corregir')+'</button><button type="button" data-st="open">'+T('Why','Por quê','Por qué')+'</button>';
+      h='<b>✕ '+T('Frame fails the code','Estrutura não passa','Estructura no cumple')+'</b><button type="button" class="p" data-st="apply">'+T('Fix','Corrigir','Corregir')+'</button><button type="button" data-st="open">'+T('Why','Por quê','Por qué')+'</button>'+DK;
     }
     card.innerHTML=h;
   }
@@ -119,7 +120,45 @@
       +'<li>'+T('Your town may use another edition or its own rules. The permit office has the final word.','A sua cidade pode usar outra edição ou regras próprias. A palavra final é do departamento de permit.','Tu ciudad puede usar otra edición o reglas propias. La última palabra es de la oficina de permisos.')+'</li></ul></div></div>';
     var sc=w.querySelector('.sx-card'),top=sc?sc.scrollTop:0;w.innerHTML=h;var s2=w.querySelector('.sx-card');if(s2)s2.scrollTop=top;
   }
-  window.DBPRO_STRUCT_UI={sync:sync,sheet:sheet};
+  /* P84.27.34: decking pattern - picture frame and breaker board - and the framing each one needs */
+  function D(){return window.DBPRO_DECKPREP}
+  function deckSheet(){
+    closeSheet();if(!D())return;
+    var w=document.createElement('div');w.id='dbp27StructSheet';document.body.appendChild(w);
+    w.addEventListener('click',function(ev){if(ev.target===w||ev.target.closest('#sxClose')||ev.target.closest('[data-dkdone]')){closeSheet();return}
+      var b=ev.target.closest('[data-pf],[data-dv]');if(!b)return;var v={};if(b.hasAttribute('data-pf'))v.pf=Number(b.getAttribute('data-pf'));else v.div=Number(b.getAttribute('data-dv'));D().save(v);paintDeck()});
+    paintDeck();
+  }
+  function paintDeck(){
+    var w=$('dbp27StructSheet');if(!w||!D())return;
+    var p=D().plan(),c=p.cfg,t=p.tot;
+    function chips(attr,cur,list){return '<div class="sx-chips">'+list.map(function(o){return '<button type="button" '+attr+'="'+o[0]+'"'+(o[0]===cur?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'}
+    var none=T('None','Sem','Sin');
+    var h='<div class="sx-card"><div class="sx-head"><b>'+T('Decking: border and divider','Piso: moldura e divisor','Piso: marco y divisor')+'</b><button type="button" id="sxClose" aria-label="'+T('Close','Fechar','Cerrar')+'">✕</button></div>';
+    h+='<p class="sx-p">'+T('Choose the pattern of the deck boards. The app shows the extra framing each one needs, so it is built before the boards go on.','Escolha o desenho do piso. O app mostra a estrutura extra que cada um pede, para ela ser feita antes de pôr as tábuas.','Elige el diseño del piso. La app muestra la estructura extra que cada uno pide, para hacerla antes de poner las tablas.')+'</p>';
+    h+='<div class="sx-zone"><b>'+T('Border (picture frame)','Moldura (picture frame)','Marco (picture frame)')+'</b>'+chips('data-pf',c.pf,[[0,none],[1,T('1 board','1 tábua','1 tabla')],[2,T('2 boards','2 tábuas','2 tablas')]])+'</div>';
+    h+='<div class="sx-zone"><b>'+T('Divider (breaker board)','Divisor (breaker board)','Divisor (breaker board)')+'</b>'+chips('data-dv',c.div,[[0,none],[1,T('1 in the middle','1 no meio','1 en el medio')],[2,T('2 (in thirds)','2 (em terços)','2 (en tercios)')]]);
+    if(!c.div&&p.w>20)h+='<p>'+T('This deck is '+ft(p.w)+' wide. The longest boards are 20 ft, so without a divider the boards need butt joints.','Este deck tem '+ft(p.w)+' de largura. As tábuas mais longas têm 20 pés; sem divisor o piso fica com emendas.','Este deck tiene '+ft(p.w)+' de ancho. Las tablas más largas son de 20 pies; sin divisor el piso queda con empalmes.')+'</p>';
+    h+='</div>';
+    if(!p.empty){
+      var L=[];
+      if(t.joists)L.push(T(t.joists+' extra joist'+(t.joists===1?'':'s')+', the longest '+ft(t.joistMax)+' ('+Math.ceil(t.joistFt)+' lin ft in all)',t.joists+' vigota'+(t.joists===1?'':'s')+' extra'+(t.joists===1?'':'s')+', a maior com '+ft(t.joistMax)+' ('+Math.ceil(t.joistFt)+' pés lineares no total)',t.joists+' vigueta'+(t.joists===1?'':'s')+' extra'+(t.joists===1?'':'s')+', la mayor de '+ft(t.joistMax)+' ('+Math.ceil(t.joistFt)+' pies lineales en total)'));
+      if(t.blocks)L.push(T(t.blocks+' blocks, one every 16″',t.blocks+' blocos, um a cada 16″',t.blocks+' bloques, uno cada 16″'));
+      if(t.lineFt>0)L.push(T(Math.ceil(t.lineFt)+' lin ft of blocking between the joists under the angled border',Math.ceil(t.lineFt)+' pés lineares de bloqueio entre as vigotas, embaixo da moldura inclinada',Math.ceil(t.lineFt)+' pies lineales de bloqueo entre las viguetas, bajo el marco inclinado'));
+      if(t.corners)L.push(T(t.corners+' flat blocks, one under each corner of the border',t.corners+' blocos deitados, um embaixo de cada canto da moldura',t.corners+' bloques planos, uno bajo cada esquina del marco'));
+      var B=[];
+      if(t.pfFt>0)B.push(T('Border boards: '+Math.ceil(t.pfFt)+' lin ft','Tábuas da moldura: '+Math.ceil(t.pfFt)+' pés lineares','Tablas del marco: '+Math.ceil(t.pfFt)+' pies lineales'));
+      if(t.divFt>0)B.push(T('Divider boards: '+Math.ceil(t.divFt)+' lin ft','Tábuas do divisor: '+Math.ceil(t.divFt)+' pés lineares','Tablas del divisor: '+Math.ceil(t.divFt)+' pies lineales'));
+      h+='<div class="sx-zone good"><b>'+T('Extra framing to build','Estrutura extra para fazer','Estructura extra por hacer')+'</b><ul>'+L.concat(B).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p>'+T('It is drawn in orange on the plan and shows in the 3D.','Aparece em laranja no desenho e também no 3D.','Aparece en naranja en el dibujo y también en el 3D.')+'</p></div>';
+      h+='<div class="sx-note"><b>'+T('How the app frames it','Como o app monta','Cómo lo arma la app')+'</b><ul>'
+        +(c.pf?'<li>'+T('Border along the joists: two extra joists side by side under the seam (one holds the inner edge of the border, the other holds the ends of the field boards) and blocks every 16″ back to the rim.','Moldura no sentido das vigotas: duas vigotas extras lado a lado embaixo da junta (uma segura a beirada de dentro da moldura, a outra segura as pontas das tábuas do meio) e blocos a cada 16″ até a rim.','Marco en el sentido de las viguetas: dos viguetas extra lado a lado bajo la junta (una sostiene el borde interior del marco, la otra las puntas de las tablas del centro) y bloques cada 16″ hasta la rim.')+'</li><li>'+T('Border across the joists (front): the joists already hold it. Angled border: blocking between the joists under the seam.','Moldura atravessando as vigotas (frente): as vigotas já seguram. Moldura inclinada: bloqueio entre as vigotas embaixo da junta.','Marco cruzando las viguetas (frente): las viguetas ya lo sostienen. Marco inclinado: bloqueo entre las viguetas bajo la junta.')+'</li>':'')
+        +(c.div?'<li>'+T('Divider: two extra joists 6″ apart, with blocks every 16″ between them. The divider sits on the blocks and the board ends sit on the joists.','Divisor: duas vigotas extras a 6″ uma da outra, com blocos a cada 16″ entre elas. O divisor apoia nos blocos e as pontas das tábuas apoiam nas vigotas.','Divisor: dos viguetas extra a 6″ una de otra, con bloques cada 16″ entre ellas. El divisor apoya en los bloques y las puntas de las tablas en las viguetas.')+'</li>':'')
+        +'<li>'+T('No border on the house side. Follow the guide of the maker of your deck boards: some ask for closer blocking.','Sem moldura no lado da casa. Siga o guia do fabricante do seu piso: alguns pedem bloqueio mais perto.','Sin marco en el lado de la casa. Sigue la guía del fabricante de tu piso: algunos piden bloqueo más cerca.')+'</li></ul></div>';
+    }
+    h+='<button type="button" class="sx-ok" data-dkdone>'+T('Done','Pronto','Listo')+'</button></div>';
+    var sc=w.querySelector('.sx-card'),top=sc?sc.scrollTop:0;w.innerHTML=h;var s2=w.querySelector('.sx-card');if(s2)s2.scrollTop=top;
+  }
+  window.DBPRO_STRUCT_UI={sync:sync,sheet:sheet,deckSheet:deckSheet};
   function init(){setInterval(function(){try{sync()}catch(_){}} ,900)}
   if(document.readyState==='complete')setTimeout(init,0);else window.addEventListener('load',function(){setTimeout(init,0)});
 })();
