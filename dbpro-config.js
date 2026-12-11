@@ -1,1 +1,1 @@
-window.DBPRO_CONFIG={version:'1.0.0',build:'P84.27.44',label:'DB Pro',developerEmails:['ricardo.llukas@gmail.com']};
+window.DBPRO_CONFIG={version:'1.0.0',build:'P84.27.45',label:'DB Pro',developerEmails:['ricardo.llukas@gmail.com']};
