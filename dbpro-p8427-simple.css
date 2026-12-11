@@ -850,3 +850,33 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 #dbp27StructSheet .sx-chips button{min-height:46px;padding:0 14px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;font:700 14.5px/1.2 Inter,system-ui,sans-serif;color:#0F1B2D}
 #dbp27StructSheet .sx-chips button.on{border-color:#E07800;background:#FFF4E5;color:#B45F00}
 #dbp27Struct button{padding:0 9px}
+
+/* P84.27.36: plan sheets screen - same look as the rest of the app, fits the phone */
+#dbproPlanModal .dbp-toolbar{position:relative!important;display:grid!important;grid-template-columns:1fr!important;grid-template-areas:none!important;gap:10px!important;padding:12px 14px!important;font-family:Inter,system-ui,sans-serif!important;align-items:start!important}
+#dbproPlanModal .dbp-toolbar h2{grid-area:auto!important;width:auto!important;margin:0!important;padding-right:56px;min-height:44px;display:flex;align-items:center;font:800 20px/1.2 Inter,system-ui,sans-serif!important;color:#0F1B2D!important}
+#dbproPlanModal .dbp-fields{grid-area:auto!important;display:none!important;width:100%!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#dbproPlanModal .dbp-toolbar.fields-open .dbp-fields{display:grid!important}
+#dbproPlanModal .dbp-fields label{display:grid!important;gap:4px;min-width:0!important;font:700 12.5px/1.2 Inter,system-ui,sans-serif!important;color:#475569!important;text-transform:none!important;letter-spacing:0!important;grid-column:auto!important;padding:0!important;border:0!important;background:none!important}
+#dbproPlanModal .dbp-fields .dbp-field-address,#dbproPlanModal .dbp-fields .dbp-check{grid-column:1 / -1!important}
+#dbproPlanModal .dbp-fields input:not([type=checkbox]),#dbproPlanModal .dbp-fields select{width:100%!important;height:46px!important;min-height:46px!important;margin:0!important;box-sizing:border-box!important;border:1px solid #CBD5E1!important;border-radius:11px!important;padding:0 10px!important;background:#fff!important;font:600 15px Inter,system-ui,sans-serif!important;color:#0F1B2D!important}
+#dbproPlanModal .dbp-fields .dbp-check{display:flex!important;align-items:center;gap:10px;min-height:46px;white-space:normal!important;font-size:14.5px!important;color:#0F1B2D!important}
+#dbproPlanModal .dbp-fields .dbp-check input{width:22px!important;height:22px!important;flex:none}
+#dbproPlanModal .dbp-actions{grid-area:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important}
+#dbproPlanModal .dbp-actions button{width:100%!important;height:auto!important;min-height:46px!important;padding:6px 6px!important;border-radius:12px!important;border:1px solid #CBD5E1!important;background:#fff!important;color:#16243A!important;font:800 14px/1.2 Inter,system-ui,sans-serif!important;grid-column:auto!important;justify-self:stretch!important}
+#dbproPlanModal .dbp-actions .dbp-more{grid-column:1 / -1!important;text-align:left!important;padding:6px 12px!important;background:#F8FAFC!important;border-color:#E2E8F0!important;font-weight:700!important}
+#dbproPlanModal .dbp-actions .dbp-refresh{display:none!important}
+#dbproPlanModal .dbp-actions .dbp-share{background:#E07800!important;border-color:#E07800!important;color:#fff!important}
+#dbproPlanModal .dbp-actions .dbp-close{position:absolute!important;top:12px;right:14px;width:44px!important;min-height:44px!important;height:44px!important;padding:0!important;font-size:22px!important;color:#475569!important;background:#F1F5F9!important;border-color:#E2E8F0!important}
+#dbproPlanModal .dbp-zoomhint{display:none}
+#dbproPlanModal .dbp-page-nav{font-family:Inter,system-ui,sans-serif}
+#dbproPlanModal .dbp-page-nav button{min-height:44px;height:auto;font:700 14px/1.2 Inter,system-ui,sans-serif}
+#dbproPlanModal .dbp-page-count{color:#B45F00!important;text-align:center}
+@media(max-width:900px){
+ #dbproPlanModal .dbp-stage{padding:8px!important}
+ #dbproPlanModal .dbp-page-nav{min-width:0!important;width:100%!important;box-sizing:border-box;grid-template-columns:1fr auto 1fr!important;gap:8px!important;padding:8px!important;margin:0 0 8px!important}
+ #dbproPlanModal .dbp-page-nav .dbp-next{grid-column:3!important}
+ #dbproPlanModal .dbp-sheet.dbp-sheet-set,#dbproPlanModal .dbp-sheet{min-width:0!important;width:100%!important;gap:12px!important}
+ #dbproPlanModal.dbp-zoomed .dbp-sheet.dbp-sheet-set,#dbproPlanModal.dbp-zoomed .dbp-sheet{min-width:1000px!important}
+ #dbproPlanModal .dbp-zoomhint{display:block;width:100%;min-height:40px;margin:0 0 8px;border:0;border-radius:10px;background:#FFF4E5;color:#B45F00;font:700 13.5px/1.2 Inter,system-ui,sans-serif}
+}
+#dbproPlanModal .dbp-actions .dbp-save,#dbproPlanModal .dbp-actions .dbp-print{background:#fff!important;border-color:#CBD5E1!important;color:#16243A!important}
