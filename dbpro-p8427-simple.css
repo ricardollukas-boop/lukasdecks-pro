@@ -805,16 +805,12 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 #dbp27Carp .cp-marks span{color:#64748B;font-weight:600}
 
 /* P84.27.30 — Frame by the code */
-#dbp27Struct{border-radius:16px;padding:12px 14px;margin:0 0 12px;display:grid;gap:6px;font-family:Inter,system-ui,sans-serif;border:1px solid #F3D9B1;background:#FFF9F0;color:#0F1B2D}
+#dbp27Struct{border-radius:14px;padding:5px 6px 5px 12px;margin:0 0 8px;display:flex;align-items:center;gap:6px;font-family:Inter,system-ui,sans-serif;border:1px solid #F3D9B1;background:#FFF9F0;color:#0F1B2D}
 #dbp27Struct.ok{border-color:#BBF7D0;background:#F0FDF4}
 #dbp27Struct.bad{border-color:#FECACA;background:#FEF2F2}
-#dbp27Struct>b{font-size:15.5px;font-weight:800;line-height:1.3}
+#dbp27Struct>b{flex:1;min-width:0;font-size:13.5px;font-weight:800;line-height:1.25}
 #dbp27Struct.ok>b{color:#15803D}#dbp27Struct.bad>b{color:#B91C1C}
-#dbp27Struct p{margin:0;font-size:13.5px;color:#475569;line-height:1.4}
-#dbp27Struct ul{margin:2px 0;padding-left:18px;font-size:13.5px;line-height:1.45;color:#0F1B2D}
-#dbp27Struct .sx-btns{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:4px}
-#dbp27Struct .sx-btns.one{grid-template-columns:1fr}
-#dbp27Struct button{min-height:46px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#16243A;font:800 14px/1.2 Inter,system-ui,sans-serif;padding:6px 8px}
+#dbp27Struct button{flex:none;min-height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#16243A;font:800 13px/1.2 Inter,system-ui,sans-serif;padding:0 11px}
 #dbp27Struct button.p{background:#E07800;border-color:#E07800;color:#fff}
 #dbp27StructSheet,#dbp27StructConfirm{position:fixed;inset:0;z-index:2147483000;background:rgba(15,27,45,.55);display:grid;align-items:end;font-family:Inter,system-ui,sans-serif;color:#0F1B2D}
 #dbp27StructConfirm{z-index:2147483200;align-items:center;padding:16px}

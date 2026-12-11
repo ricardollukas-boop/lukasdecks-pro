@@ -46,14 +46,14 @@
       card.addEventListener('click',function(ev){var b=ev.target.closest('[data-st]');if(!b)return;var a=b.getAttribute('data-st');if(a==='open')sheet();if(a==='apply')apply()})}
     card.style.display='';card.className=st;
     var h='';
+    /* P84.27.31: one compact row, so the drawing keeps the screen; the details are in the sheet. */
+    var nb=need+' '+T('beam'+(need===1?'':'s'),'viga'+(need===1?'':'s'),'viga'+(need===1?'':'s'));
     if(st==='none'){
-      h='<b>'+T('Frame: this deck needs '+need+' beam'+(need===1?'':'s'),'Estrutura: este deck precisa de '+need+' viga'+(need===1?'':'s'),'Estructura: este deck necesita '+need+' viga'+(need===1?'':'s'))+'</b><p>'+T('Calculated by the building code from the size of the deck.','Calculado pelo código de construção a partir do tamanho do deck.','Calculado por el código de construcción según el tamaño del deck.')+'</p><div class="sx-btns"><button type="button" class="p" data-st="apply">'+T('Place beams and posts','Colocar vigas e postes','Colocar vigas y postes')+'</button><button type="button" data-st="open">'+T('See the calculation','Ver o cálculo','Ver el cálculo')+'</button></div>';
+      h='<b>'+T('Needs '+nb,'Precisa de '+nb,'Necesita '+nb)+'</b><button type="button" class="p" data-st="apply">'+T('Place','Colocar','Colocar')+'</button><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>'
     }else if(st==='ok'){
-      h='<b>✓ '+T('Frame passes the code check','Estrutura confere com o código','La estructura cumple el código')+'</b><div class="sx-btns one"><button type="button" data-st="open">'+T('See the calculation','Ver o cálculo','Ver el cálculo')+'</button></div>';
+      h='<b>✓ '+T('Frame passes the code','Estrutura confere com o código','Estructura cumple el código')+'</b><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>';
     }else{
-      var list=chk.issues.slice(0,3).map(function(i){return '<li>'+esc(issueText(i,chk.cfg))+'</li>'}).join('');
-      if(chk.angled)list+='<li>'+T('A beam is drawn at an angle: it cannot be checked.','Há uma viga inclinada: não dá para conferir.','Hay una viga inclinada: no se puede revisar.')+'</li>';
-      h='<b>'+T('Frame: does not pass the code','Estrutura: não passa no código','Estructura: no cumple el código')+'</b><ul>'+list+'</ul><p>'+T('This deck needs '+need+' beam'+(need===1?'':'s')+'.','Este deck precisa de '+need+' viga'+(need===1?'':'s')+'.','Este deck necesita '+need+' viga'+(need===1?'':'s')+'.')+'</p><div class="sx-btns"><button type="button" class="p" data-st="apply">'+T('Fix it by the code','Corrigir pelo código','Corregir por el código')+'</button><button type="button" data-st="open">'+T('See the calculation','Ver o cálculo','Ver el cálculo')+'</button></div>';
+      h='<b>✕ '+T('Frame fails the code','Estrutura não passa','Estructura no cumple')+'</b><button type="button" class="p" data-st="apply">'+T('Fix','Corrigir','Corregir')+'</button><button type="button" data-st="open">'+T('Why','Por quê','Por qué')+'</button>';
     }
     card.innerHTML=h;
   }
