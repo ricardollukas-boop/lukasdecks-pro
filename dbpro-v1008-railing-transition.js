@@ -368,7 +368,7 @@ function makeSvg(m){
    if(q.attachPoint&&q.attachNormal){var nl=Math.hypot(q.attachNormal.nx,q.attachNormal.ny)||1;nx=q.attachNormal.nx/nl;ny=q.attachNormal.ny/nl;ax=q.attachPoint.x;ay=q.attachPoint.y}
    else{var ang=(q.rotation||0)*Math.PI/180;nx=-Math.sin(ang);ny=Math.cos(ang);if(q.attachPoint){ax=q.attachPoint.x;ay=q.attachPoint.y}else{ax=q.x-nx*run/2;ay=q.y-ny*run/2}}
    var lx=ny,ly=-nx,h=q.width/2,len=land?Math.max(t==='front'?2:q.width,Number(q.landLen)||Math.max(3,q.width)):0,lowRun=land?(low-1)*q.tread:0;
-   var far=run+len+(t==='front'?lowRun:0)+.8,sl=(land&&(t==='left'||t==='both'))?lowRun+.8:0,sr=(land&&(t==='right'||t==='both'))?lowRun+.8:0;
+   var far=run+len+(t==='front'?lowRun:0)+.8,sl=(land&&(t==='right'||t==='both'))?lowRun+.8:0,sr=(land&&(t==='left'||t==='both'))?lowRun+.8:0;
    add(ax+lx*h,ay+ly*h);add(ax-lx*h,ay-ly*h);add(ax+nx*far+lx*(h+sl),ay+ny*far+ly*(h+sl));add(ax+nx*far-lx*(h+sr),ay+ny*far-ly*(h+sr));
   });
   if(any){cx=(x0+x1)/2;cy=(y0+y1)/2;fitSpan=Math.max(x1-x0,y1-y0)}
@@ -622,8 +622,8 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
     function flight(px,py,dx,dy,steps,risers,zt,zb,noPad){return {x:px,y:py,width:W,steps:steps,risers:risers,tread:T,rotation:0,attachPoint:{x:px,y:py},attachNormal:{nx:dx,ny:dy},topZ:zt,botZ:zb,noPad:noPad,sub:true}}
     out.push(flight(ax,ay,nx,ny,up-1,up,topZ,landZ,true));
     out.push({landingBox:true,a:{x:ax+nx*run1,y:ay+ny*run1},b:{x:ax+nx*(run1+len),y:ay+ny*(run1+len)},width:W,z:landZ,ground:botZ,lx:lx,ly:ly,t:t});
-    if(t==='left'||t==='both')out.push(flight(ax+nx*mid+lx*h,ay+ny*mid+ly*h,lx,ly,low-1,low,landZ,botZ,false));
-    if(t==='right'||t==='both')out.push(flight(ax+nx*mid-lx*h,ay+ny*mid-ly*h,-lx,-ly,low-1,low,landZ,botZ,false));
+    if(t==='right'||t==='both')out.push(flight(ax+nx*mid+lx*h,ay+ny*mid+ly*h,lx,ly,low-1,low,landZ,botZ,false));
+    if(t==='left'||t==='both')out.push(flight(ax+nx*mid-lx*h,ay+ny*mid-ly*h,-lx,-ly,low-1,low,landZ,botZ,false));
     if(t==='front')out.push(flight(ax+nx*(run1+len),ay+ny*(run1+len),nx,ny,low-1,low,landZ,botZ,false));
    });
    return out;
@@ -640,7 +640,7 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
     var gh=Math.min(railConfig.height,3.5),ex2=s.b.x-s.a.x,ey2=s.b.y-s.a.y,el2=Math.hypot(ex2,ey2)||1,fx=ex2/el2,fy=ey2/el2,T2=s.t,W2=s.width;
     function lp(d,sd){return {x:s.a.x+fx*d+s.lx*sd*hw,y:s.a.y+fy*d+s.ly*sd*hw}}
     if(T2!=='front')o.push(guardRun(lp(el2,1),lp(el2,-1),s.z,s.z,gh));
-    [1,-1].forEach(function(sd){var open=(sd===1&&(T2==='left'||T2==='both'))||(sd===-1&&(T2==='right'||T2==='both'));
+    [1,-1].forEach(function(sd){var open=(sd===1&&(T2==='right'||T2==='both'))||(sd===-1&&(T2==='left'||T2==='both'));
      if(!open){o.push(guardRun(lp(0,sd),lp(el2,sd),s.z,s.z,gh));return}
      var lo=el2/2-W2/2-.15,hi=el2/2+W2/2+.15;if(lo>.5)o.push(guardRun(lp(0,sd),lp(lo,sd),s.z,s.z,gh));if(el2-hi>.5)o.push(guardRun(lp(hi,sd),lp(el2,sd),s.z,s.z,gh))});
    }

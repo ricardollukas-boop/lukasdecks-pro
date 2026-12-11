@@ -127,8 +127,8 @@
       const land=box(run,run+ld,-h,h);land.kind='landing';land.center=P(run+ld/2,0);parts.push(land);
       const mid=run+ld/2;
       const side=(sg)=>{const b=box(mid-h,mid+h,sg*h,sg*(h+lowRun));b.kind='flight';b.treads=L.low-1;b.from=P(mid,sg*h);b.to=P(mid,sg*(h+lowRun));b.along='a';b.sg=sg;parts.push(b)};
-      if(L.type==='left'||L.type==='both')side(1);
-      if(L.type==='right'||L.type==='both')side(-1);
+      /* P84.27.40: left/right as seen from the yard, looking at the deck (before it was as seen walking down, so 'right' went to the left) */if(L.type==='left'||L.type==='both')side(-1);
+      if(L.type==='right'||L.type==='both')side(1);
       if(L.type==='front'){const b=box(run+ld,run+ld+lowRun,-h,h);b.kind='flight';b.treads=L.low-1;b.from=P(run+ld,0);b.to=P(run+ld+lowRun,0);b.along='d';parts.push(b)}
       g.landing=L;g.parts=parts;g.lx=lx;g.ly=ly;g.P=P;
       g.far=L.type==='front'?run+ld+lowRun:run+ld;

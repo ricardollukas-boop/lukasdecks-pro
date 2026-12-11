@@ -23,8 +23,8 @@ function stairData(i){
   function Q(d,a){return {x:ax+nx*d+lx*a,y:ay+ny*d+ly*a}}
   out.push({landing:true,poly:[Q(run,-h),Q(run,h),Q(run+ld,h),Q(run+ld,-h)],lines:[],center:Q(mid,0)});
   function side(sg){var L=[];for(var k=1;k<LD.low-1;k++)L.push([Q(mid-h,sg*(h+k*tp)),Q(mid+h,sg*(h+k*tp))]);out.push({poly:[Q(mid-h,sg*h),Q(mid+h,sg*h),Q(mid+h,sg*(h+lowRun)),Q(mid-h,sg*(h+lowRun))],lines:L})}
-  if(LD.type==='left'||LD.type==='both')side(1);
-  if(LD.type==='right'||LD.type==='both')side(-1);
+  if(LD.type==='left'||LD.type==='both')side(-1);
+  if(LD.type==='right'||LD.type==='both')side(1);
   if(LD.type==='front'){var L2=[];for(var k=1;k<LD.low-1;k++)L2.push([Q(run+ld+k*tp,-h),Q(run+ld+k*tp,h)]);out.push({poly:[Q(run+ld,-h),Q(run+ld,h),Q(run+ld+lowRun,h),Q(run+ld+lowRun,-h)],lines:L2})}
   return out;
  })()}
