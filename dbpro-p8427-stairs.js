@@ -188,7 +188,7 @@ function landOut(L){
  var out=$('dbp27LandOut');
  function hideOld(flag){ /* the rows and headings of the single straight flight give way to the landing results; action buttons stay */
   if(!out)return;var n=out.nextElementSibling;
-  while(n){if(!n.querySelector('button')&&n.tagName!=='BUTTON')n.classList.toggle('dbp27-land-hide',flag);n=n.nextElementSibling}}
+  while(n){if(n.id!=='dbp27StCode'&&!n.querySelector('button')&&n.tagName!=='BUTTON')n.classList.toggle('dbp27-land-hide',flag);n=n.nextElementSibling}}
  if(!on){if(out){out.style.display='none';hideOld(false)}return}
  if(!out){out=document.createElement('section');out.id='dbp27LandOut';var a=$('dbp27StDraw')||$('stSmartSummary');a.parentNode.insertBefore(out,a.nextSibling)}
  out.style.display='block';hideOld(true);
@@ -226,11 +226,37 @@ function landCutList(L){
   grp(L.loCount>1?T(['Lower flights (2) · ground to landing','Lances de baixo (2) · do chão ao patamar','Tramos inferiores (2) · del suelo al descanso']):T(['Lower flight · ground to landing','Lance de baixo · do chão ao patamar','Tramo inferior · del suelo al descanso']),L.lo,L.loCount)
  ],T(FOOT));
 }
+/* P84.27.27: code check panel (IRC R311.7 / R312, the residential code most US towns adopt) */
+function codeCheck(){
+ var r=lastR,sum=$('stSmartSummary');if(!sum)return;
+ var box=$('dbp27StCode');
+ if(!r||!r.valid){if(box)box.style.display='none';return}
+ if(!box){box=document.createElement('section');box.id='dbp27StCode';var dr=$('dbp27StDraw');(dr||sum).parentNode.insertBefore(box,(dr||sum).nextSibling)}
+ box.style.display='';
+ var L=null;try{L=landCalc(r)}catch(e){}
+ if(L&&(L.tooShort||!L.up||!L.lo))L=null;box.classList.remove('dbp27-land-hide');
+ var rise=Number(r.rise)||0,tread=Number(r.tread)||0,width=Number(r.width)||0,total=Number(r.total)||0,rows=[],bad=0,warn=0;
+ function row(st,title,detail){if(st==='bad')bad++;if(st==='warn')warn++;rows.push('<div class="cc-row '+st+'"><i>'+(st==='ok'?'✓':st==='bad'?'✕':'!')+'</i><div><b>'+title+'</b><small>'+detail+'</small></div></div>')}
+ row(rise<=7.75+1e-6?'ok':'bad',T(['Step height: ','Altura do degrau: ','Altura del escalón: '])+f(rise),rise<=7.75+1e-6?T(['Within the limit of 7 3/4″.','Dentro do limite de 7 3/4″.','Dentro del límite de 7 3/4″.']):T(['Above the limit of 7 3/4″. Add one more step.','Acima do limite de 7 3/4″. Coloque um degrau a mais.','Por encima del límite de 7 3/4″. Agrega un escalón más.']));
+ row(tread>=10-1e-6?'ok':'bad',T(['Tread depth: ','Profundidade do piso: ','Profundidad de la huella: '])+f(tread),tread>=10-1e-6?T(['At least 10″, as required.','Pelo menos 10″, como exigido.','Al menos 10″, como se exige.']):T(['Below the minimum of 10″.','Abaixo do mínimo de 10″.','Por debajo del mínimo de 10″.']));
+ row(width>=36-1e-6?'ok':'bad',T(['Stair width: ','Largura da escada: ','Ancho de la escalera: '])+f(width),width>=36-1e-6?T(['At least 36″, as required.','Pelo menos 36″, como exigido.','Al menos 36″, como se exige.']):T(['Below the minimum of 36″.','Abaixo do mínimo de 36″.','Por debajo del mínimo de 36″.']));
+ var maxFlight=L?Math.max(L.up.height,L.lo.height):total;
+ row(maxFlight<=151+1e-6?'ok':'bad',T(['Height without a landing: ','Altura sem patamar: ','Altura sin descanso: '])+f(maxFlight),maxFlight<=151+1e-6?T(['A flight can rise up to 12′ 7″ before it needs a landing.','Um lance pode subir até 12′ 7″ antes de precisar de patamar.','Un tramo puede subir hasta 12′ 7″ antes de necesitar descanso.']):T(['Above 12′ 7″: this stair needs a landing. Turn on "With landing" above.','Acima de 12′ 7″: esta escada precisa de patamar. Ligue "Com patamar" acima.','Por encima de 12′ 7″: esta escalera necesita descanso. Activa "Con descanso" arriba.']));
+ var throat=11.25-(rise*tread)/Math.sqrt(rise*rise+tread*tread);
+ row(throat>=3.5?'ok':'warn',T(['Wood left in the 2×12 stringer: ','Madeira que sobra na longarina 2×12: ','Madera que queda en la zanca 2×12: '])+f(throat),throat>=3.5?T(['At least 3 1/2″ after the cuts.','Pelo menos 3 1/2″ depois dos cortes.','Al menos 3 1/2″ después de los cortes.']):T(['Less than 3 1/2″ after the cuts: the stringer gets weak. Use a shallower tread or a lower step.','Menos de 3 1/2″ depois dos cortes: a longarina fica fraca. Use um piso menor ou um degrau mais baixo.','Menos de 3 1/2″ después de los cortes: la zanca queda débil. Usa una huella menor o un escalón más bajo.']));
+ var comfort=rise+tread;
+ row(comfort>=17&&comfort<=18.5?'ok':'warn',T(['Comfort: step + tread = ','Conforto: degrau + piso = ','Comodidad: escalón + huella = '])+f(comfort),comfort>=17&&comfort<=18.5?T(['Between 17″ and 18″ feels natural to walk.','Entre 17″ e 18″ é confortável de subir.','Entre 17″ y 18″ es cómodo de subir.']):T(['Outside 17″ to 18″: it works, but it feels steep or stretched.','Fora de 17″ a 18″: funciona, mas fica íngreme ou esticada.','Fuera de 17″ a 18″: funciona, pero se siente empinada o estirada.']));
+ if(Number(r.risers)>=4)row('info',T(['Handrail needed','Precisa de corrimão','Necesita pasamanos']),T(['Stairs with 4 or more steps need a handrail 34″ to 38″ high.','Escada com 4 degraus ou mais precisa de corrimão entre 34″ e 38″ de altura.','Una escalera con 4 escalones o más necesita pasamanos de 34″ a 38″ de altura.']));
+ if(total>30)row('info',T(['Guard needed on the open sides','Precisa de guarda-corpo nos lados abertos','Necesita baranda en los lados abiertos']),T(['The stair rises more than 30″ above the ground.','A escada sobe mais de 30″ acima do chão.','La escalera sube más de 30″ sobre el suelo.']));
+ var head=bad?T(['Needs attention before building','Precisa de atenção antes de construir','Necesita atención antes de construir']):warn?T(['Passes the code. See the notes.','Passa no código. Veja as observações.','Pasa el código. Mira las notas.']):T(['Passes the code checks','Passa na conferência do código','Pasa la revisión del código']);
+ box.className=bad?'bad':warn?'warn':'ok';
+ box.innerHTML='<div class="cc-head"><b>'+T(['Code check','Conferência do código','Revisión del código'])+'</b><span>'+head+'</span></div>'+rows.join('')+'<p class="cc-foot">'+T(['Based on the IRC (R311.7 and R312), the residential code most US towns use. Your town may be stricter: confirm with the local inspector.','Baseado no IRC (R311.7 e R312), o código residencial usado na maioria das cidades dos EUA. A sua cidade pode ser mais exigente: confirme com o inspetor local.','Basado en el IRC (R311.7 y R312), el código residencial que usa la mayoría de las ciudades de EE. UU. Tu ciudad puede ser más estricta: confirma con el inspector local.'])+'</p>';
+}
 var busy=false;
 function wrapTools(){
  if(typeof window.stairTools!=='function'||window.stairTools.__dbp27)return;
  var orig=window.stairTools;
- var w=function(){var r=orig.apply(this,arguments);lastR=r;if(!busy){busy=true;try{build();tidy();landUI()}catch(e){}busy=false}return r};
+ var w=function(){var r=orig.apply(this,arguments);lastR=r;if(!busy){busy=true;try{build();tidy();landUI()}catch(e){}try{codeCheck()}catch(e2){}busy=false}return r};
  w.__dbp27=true;window.stairTools=w;try{stairTools=w}catch(e){}
 }
 function start(){wrapTools();hookSheets();if(build()){tidy();try{window.stairTools()}catch(e){}}}
