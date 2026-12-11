@@ -406,7 +406,7 @@
   function tick(ctx,x,y,nx,ny,sz){ctx.beginPath();ctx.moveTo(x-nx*sz,y-ny*sz);ctx.lineTo(x+nx*sz,y+ny*sz);ctx.stroke()}
   function drawDim(ctx,a,b,off,label,sel){const v=unitVec(a,b),ox=v.nx*off,oy=v.ny*off,c=canvas(),W=logicalWidth(c),H=logicalHeight(c),pad=18;let A={x:a.x+ox,y:a.y+oy},B={x:b.x+ox,y:b.y+oy};const horizontal=Math.abs(b.x-a.x)>=Math.abs(b.y-a.y);if(horizontal){const yy=Math.max(pad,Math.min(H-pad,(A.y+B.y)/2));A.y=B.y=yy;A.x=Math.max(pad,Math.min(W-pad,A.x));B.x=Math.max(pad,Math.min(W-pad,B.x));}else{const xx=Math.max(pad,Math.min(W-pad,(A.x+B.x)/2));A.x=B.x=xx;A.y=Math.max(pad,Math.min(H-pad,A.y));B.y=Math.max(pad,Math.min(H-pad,B.y));}ctx.save();ctx.strokeStyle='#1d4ed8';ctx.fillStyle='#1d4ed8';ctx.lineWidth=sel?2.4:1.8;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();ctx.beginPath();ctx.moveTo(Math.max(pad,Math.min(W-pad,a.x)),Math.max(pad,Math.min(H-pad,a.y)));ctx.lineTo(A.x,A.y);ctx.moveTo(Math.max(pad,Math.min(W-pad,b.x)),Math.max(pad,Math.min(H-pad,b.y)));ctx.lineTo(B.x,B.y);ctx.stroke();tick(ctx,A.x,A.y,v.nx,v.ny,8);tick(ctx,B.x,B.y,v.nx,v.ny,8);const txt=label||fmtInches(feet(a,b));ctx.font='800 14px Arial, Helvetica, sans-serif';const tw=ctx.measureText(txt).width+12;let mx=(A.x+B.x)/2,my=(A.y+B.y)/2;mx=Math.max(pad+tw/2,Math.min(W-pad-tw/2,mx));my=Math.max(pad+11,Math.min(H-pad-11,my));ctx.fillStyle='#ffffff';ctx.fillRect(mx-tw/2,my-11,tw,20);ctx.fillStyle='#1d4ed8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,mx,my);ctx.restore();}
   function beamLabel(it){const t=(it.beamType||'flush')==='drop'?'Drop':'Flush';const pl=Math.max(1,Number(it.plies)||3);return (pl>1?pl+'×':'')+(it.size||'2x8')+' '+t}
-  function beamNumber(it){const beams=state.items.filter(q=>q&&q.type==='side'&&q.beam);const n=Math.max(0,beams.indexOf(it))+1;return 'B'+n}
+  function beamNumber(it){const beams=state.items.filter(q=>q&&q.type==='side'&&q.beam);let ix=beams.indexOf(it);if(ix<0&&it&&it.a&&it.b){const my=(it.a.y+it.b.y)/2,mx=(it.a.x+it.b.x)/2;ix=beams.findIndex(q=>q.a&&q.b&&Math.abs((q.a.y+q.b.y)/2-my)<3&&mx>=Math.min(q.a.x,q.b.x)-3&&mx<=Math.max(q.a.x,q.b.x)+3)}const n=Math.max(0,ix)+1;return 'B'+n}
   function beamProjection(beam,p){const v=unitVec(beam.a,beam.b); return ((p.x-beam.a.x)*v.ux+(p.y-beam.a.y)*v.uy)/scale()}
   function rebuildBeamDimensions(beam){
     if(!beam||!beam.a||!beam.b)return;
@@ -433,7 +433,7 @@
     for(let k=0;k<postCount;k++){const d=(end+(spacing*k))*scale(); const x=it.a.x+v.ux*d+v.nx*below, y=it.a.y+v.uy*d+v.ny*below; state.redo=[];state.items.push({type:'footing',x,y,dia:16,depth:36,post:'6x6',label:'#'+(state.items.filter(q=>q.type==='footing').length+1),auto:true,beamRef:it});}
     rebuildBeamDimensions(it);
   }
-  function render(){const c=canvas(); if(!c)return; const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); ctx.textBaseline='middle'; ctx.lineCap='square'; ctx.lineJoin='miter';
+  function render(){const c=canvas(); if(!c)return; const ctx=c.getContext('2d'); /* P84.27.30: clear the whole canvas whatever the zoom, so nothing old stays painted */ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.restore(); ctx.textBaseline='middle'; ctx.lineCap='square'; ctx.lineJoin='miter';
     ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1; const g=24; for(let x=0;x<c.width;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()} for(let y=0;y<c.height;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()} ctx.restore();
     function paintFooting(it,i){const footingSelected=(i===state.selected);const sel=i===state.selected;ctx.save();if(footingSelected){ctx.beginPath();ctx.arc(it.x,it.y,Math.max(22,Number(it.dia||16)/12*scale()/2)+8,0,Math.PI*2);ctx.strokeStyle='rgba(18,137,255,.9)';ctx.lineWidth=4;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);}
       const marker=sel?7:5;ctx.beginPath();ctx.arc(it.x,it.y,marker,0,Math.PI*2);ctx.fillStyle=sel?'#f97316':'#dc2626';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
@@ -1312,6 +1312,135 @@ stair.x=ap.x+nx*run/2;stair.y=ap.y+ny*run/2;stair.rotation=Math.atan2(-nx,ny)*18
     state.redo=[];
     for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];state.items.push({type:'side',a:{x:x+a[0],y:y+a[1]},b:{x:x+b[0],y:y+b[1]},fascia:true,rail:false})}
     state.selected=-1;render();return true;
+  };
+  /* ================= P84.27.30: deck frame by the code =================
+     Spans from the 2021 IRC: Table R507.6 (joists and their cantilever) and Table R507.5(1) (beams),
+     40 psf live + 10 psf dead load, No. 2 lumber, wet service. Values in inches.
+     Assumptions, stated to the user: the house is on the top edge with a ledger; joists run out from the house. */
+  const SPAN_J={ /* [12 in, 16 in, 24 in on centre] */
+    SP:{'2x6':[119,108,91],'2x8':[157,142,116],'2x10':[194,168,137],'2x12':[216,198,160]},
+    DF:{'2x6':[114,100,82],'2x8':[150,133,109],'2x10':[188,163,133],'2x12':[216,189,154]}};
+  const CANT_J={ /* max cantilever by joist back span 4,6,8,10,12,14,16,18 ft; 0 = not permitted */
+    SP:{'2x6':[12,18,17,0,0,0,0,0],'2x8':[12,18,24,30,27,0,0,0],'2x10':[12,18,24,30,36,40,40,0],'2x12':[12,18,24,30,36,42,48,49]},
+    DF:{'2x6':[12,18,16,0,0,0,0,0],'2x8':[12,18,24,27,24,0,0,0],'2x10':[12,18,24,30,36,39,0,0],'2x12':[12,18,24,30,36,42,47,47]}};
+  const SPAN_B={ /* max beam span between posts by effective joist span 6,8,10,12,14,16,18 ft */
+    SP:{'2-2x8':[105,91,81,74,69,64,60],'2-2x10':[124,108,96,88,81,76,72],'2-2x12':[146,127,113,103,96,89,84],'3-2x8':[131,114,102,93,86,80,76],'3-2x10':[156,134,120,110,102,95,90],'3-2x12':[183,159,142,129,120,112,106]},
+    DF:{'2-2x8':[98,85,76,69,62,56,52],'2-2x10':[120,103,93,84,78,72,66],'2-2x12':[139,120,107,98,91,85,80],'3-2x8':[123,106,95,87,80,75,71],'3-2x10':[150,130,116,106,98,92,86],'3-2x12':[174,151,135,123,114,107,101]}};
+  const STRUCT_KEY='dbp27StructureV1';
+  function structCfg(){const d={species:'SP',joist:'2x10',spacing:16,beam:'2-2x10'};try{const v=JSON.parse(localStorage.getItem(STRUCT_KEY)||'{}');Object.keys(d).forEach(k=>{if(v[k]!=null)d[k]=v[k]})}catch(_){}
+    if(!SPAN_J[d.species])d.species='SP';if(!SPAN_J[d.species][d.joist])d.joist='2x10';if([12,16,24].indexOf(Number(d.spacing))<0)d.spacing=16;if(!SPAN_B[d.species][d.beam])d.beam='2-2x10';d.spacing=Number(d.spacing);return d}
+  function structSave(c){try{localStorage.setItem(STRUCT_KEY,JSON.stringify(c))}catch(_){}}
+  function maxJoistFt(c){return SPAN_J[c.species][c.joist][[12,16,24].indexOf(c.spacing)]/12}
+  /* cantilever allowed past the last beam for a given back span (ft): table column at or below the back span, never more than 1/4 of it */
+  function maxCantFt(c,back){if(!(back>0))return 0;const t=CANT_J[c.species][c.joist];let v;if(back<4)v=back*12/4;else{const i=Math.min(7,Math.floor((back-4)/2+1e-9));v=t[i];if(!v)return 0;const up=t[Math.min(7,i+1)];if(back>4+i*2+1e-9&&!up)return 0}return Math.min(v,back*12/4)/12}
+  /* beam span between posts for an effective joist span (ft): next table column up, so it is never optimistic */
+  function maxBeamFt(c,je){const t=SPAN_B[c.species][c.beam];if(je>18+1e-9)return 0;const i=Math.max(0,Math.min(6,Math.ceil((je-6)/2-1e-9)));return t[i]/12}
+  function structOutline(){
+    let sides=state.items.filter(q=>q&&q.type==='side'&&!q.beam&&!q.dimension&&!q.joist&&!q.auto&&!q.autoStructure&&q.a&&q.b).map(q=>({a:{x:q.a.x,y:q.a.y},b:{x:q.b.x,y:q.b.y}}));
+    try{if(typeof window.dbproUnionOutline==='function'){const u=window.dbproUnionOutline(sides);if(u&&u.merged&&u.sides.length>=3)sides=u.sides}}catch(_){}
+    return sides;
+  }
+  /* depth zones: stretches of the width where the deck runs the same distance out from the house */
+  function structZones(){
+    const sides=structOutline(),sc=scale();if(sides.length<3)return null;
+    let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;sides.forEach(q=>[q.a,q.b].forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)}));
+    const square=sides.every(q=>Math.abs(q.a.x-q.b.x)<3||Math.abs(q.a.y-q.b.y)<3);
+    let xs=[x0,x1];sides.forEach(q=>{xs.push(q.a.x,q.b.x)});xs.sort((a,b)=>a-b);xs=xs.filter((v,i)=>i===0||v-xs[i-1]>3);
+    const zones=[];
+    for(let i=0;i<xs.length-1;i++){
+      const xm=(xs[i]+xs[i+1])/2,ys=[];
+      sides.forEach(q=>{if((q.a.x>xm)!==(q.b.x>xm)){ys.push(q.a.y+(xm-q.a.x)*(q.b.y-q.a.y)/((q.b.x-q.a.x)||1e-9))}});
+      ys.sort((a,b)=>a-b);if(ys.length<2)continue;
+      const top=ys[0],bot=ys[ys.length-1]; /* outer limits; an inner courtyard is ignored */
+      const z={xa:(xs[i]-x0)/sc,xb:(xs[i+1]-x0)/sc,top:(top-y0)/sc,depth:(bot-top)/sc};
+      const p=zones[zones.length-1];
+      if(p&&Math.abs(p.top-z.top)<.05&&Math.abs(p.depth-z.depth)<.05&&Math.abs(p.xb-z.xa)<.05)p.xb=z.xb;else zones.push(z);
+    }
+    return {zones:zones,x0:x0,y0:y0,w:(x1-x0)/sc,d:(y1-y0)/sc,square:square,closed:zones.length>0};
+  }
+  function postLayout(len,S){ /* posts along a beam of length len (ft) with max spacing S (ft); beam may overhang its end post by 1/4 of the span */
+    if(!(S>0)||!(len>0))return {n:0,s:0,e:0};
+    let e=Math.min(1,len/6),n=Math.max(2,Math.ceil((len-2*e)/S-1e-9)+1),s=(len-2*e)/(n-1);
+    if(e>s/4+1e-9){e=len/(4*(n-1)+2);s=(len-2*e)/(n-1)}
+    return {n:n,s:s,e:e};
+  }
+  window.DBPRO_STRUCT={
+    cfg:structCfg,save:structSave,
+    tables:{joist:SPAN_J,beam:SPAN_B},
+    maxJoist:()=>maxJoistFt(structCfg()),
+    plan:function(){
+      const c=structCfg(),g=structZones();if(!g||!g.zones.length)return null;
+      const mj=maxJoistFt(c),out={cfg:c,maxJoist:mj,geo:g,zones:[],ok:true,notes:[]};
+      g.zones.forEach(z=>{
+        const D=z.depth,attached=z.top<.2,first=attached?0:Math.min(1,D/6); /* a part that does not touch the house gets a beam at its start */
+        const reach=D-first;let n=1,J=reach,cant=0;
+        /* fewest beams that keep every joist span within the table, using the cantilever the code allows (2 ft at most) */
+        for(n=1;n<=12;n++){
+          cant=Math.min(2,reach/5);
+          for(let k=0;k<6;k++){const J2=(reach-cant)/n,c2=Math.min(2,maxCantFt(c,J2),J2/4);if(c2>=cant-1e-6)break;cant=c2}
+          cant=Math.floor(cant*4+1e-9)/4;if(reach<=1.01)cant=0;
+          J=(reach-cant)/n;if(J<=mj+1e-6)break;
+        }
+        const beams=[];if(!attached)beams.push({at:first,start:true});
+        for(let i=1;i<=n;i++)beams.push({at:first+J*i});
+        beams.forEach((b,i)=>{
+          const prev=i===0?(attached?0:null):beams[i-1].at,next=i<beams.length-1?beams[i+1].at:null;
+          const left=prev==null?0:b.at-prev,right=next==null?0:next-b.at,last=next==null;
+          let je=(left?.66*left:0)+(right?.66*right:0);
+          if(last&&cant>0&&left)je=left; /* joists that cantilever past this beam: the full back span counts */
+          b.je=je;b.S=maxBeamFt(c,Math.max(je,.01));b.len=z.xb-z.xa;
+          b.posts=postLayout(b.len,b.S);b.ok=b.S>0;if(!b.ok)out.ok=false;
+        });
+        out.zones.push({xa:z.xa,xb:z.xb,top:z.top,depth:D,attached:attached,span:J,cant:cant,beams:beams});
+      });
+      if(!g.square)out.notes.push('angled');
+      return out;
+    },
+    /* compare the beams that are drawn with the limits */
+    check:function(){
+      const c=structCfg(),g=structZones();if(!g||!g.zones.length)return null;
+      const sc=scale(),mj=maxJoistFt(c),beams=state.items.filter(q=>q&&q.type==='side'&&q.beam&&q.a&&q.b);
+      const res={cfg:c,maxJoist:mj,beams:beams.length,issues:[],angled:false,zones:[]};
+      const hb=[];beams.forEach(b=>{if(Math.abs(b.a.y-b.b.y)>4){res.angled=true;return}hb.push({y:((b.a.y+b.b.y)/2-g.y0)/sc,xa:(Math.min(b.a.x,b.b.x)-g.x0)/sc,xb:(Math.max(b.a.x,b.b.x)-g.x0)/sc,ref:b})});
+      g.zones.forEach(z=>{
+        const mid=(z.xa+z.xb)/2,inz=hb.filter(b=>b.xa<=mid+.01&&b.xb>=mid-.01&&b.y>z.top-.2&&b.y<z.top+z.depth+.2).map(b=>b.y-z.top).sort((a,b)=>a-b);
+        const attached=z.top<.2,pts=(attached?[0]:[]).concat(inz),zr={xa:z.xa,xb:z.xb,depth:z.depth,spans:[],cant:0};
+        if(!inz.length){res.issues.push({k:'nobeam',xa:z.xa,xb:z.xb,depth:z.depth});res.zones.push(zr);return}
+        if(!attached&&inz[0]>1.5)res.issues.push({k:'nostart',xa:z.xa,xb:z.xb});
+        for(let i=1;i<pts.length;i++){const sp=pts[i]-pts[i-1];zr.spans.push(sp);if(sp>mj+.02)res.issues.push({k:'span',xa:z.xa,xb:z.xb,span:sp,max:mj})}
+        const last=pts[pts.length-1],cant=z.depth-last,back=pts.length>1?last-pts[pts.length-2]:0,allow=Math.max(maxCantFt(c,back),0);zr.cant=cant;
+        if(cant>allow+.08&&cant>.34)res.issues.push({k:'cant',xa:z.xa,xb:z.xb,cant:cant,allow:allow,back:back});
+        res.zones.push(zr);
+      });
+      /* posts along each drawn beam */
+      hb.forEach(b=>{
+        const fs=state.items.filter(q=>q&&q.type==='footing'&&Math.abs(((q.y-g.y0)/sc)-b.y)<3.2&&(q.x-g.x0)/sc>=b.xa-.3&&(q.x-g.x0)/sc<=b.xb+.3).map(q=>(q.x-g.x0)/sc).sort((x,y)=>x-y);
+        if(fs.length<2){res.issues.push({k:'posts',n:fs.length});return}
+        let gap=0;for(let i=1;i<fs.length;i++)gap=Math.max(gap,fs[i]-fs[i-1]);
+        /* effective joist span is not known per beam here without the zone, so use the worst zone span under this beam */
+        let je=0;res.zones.forEach(z=>{if(z.xa<b.xb&&z.xb>b.xa){const w=Math.max.apply(null,z.spans.concat([0]));je=Math.max(je,z.cant>0?w:w*.66)}});
+        const S=maxBeamFt(c,Math.max(je,.01));
+        if(S>0&&gap>S+.08)res.issues.push({k:'postgap',gap:gap,max:S});
+        if(!(S>0))res.issues.push({k:'beamsize'});
+      });
+      res.ok=!res.issues.length&&!res.angled&&beams.length>0;
+      return res;
+    },
+    /* put the planned beams and posts in the drawing, replacing the beams that are there */
+    apply:function(){
+      const pl=window.DBPRO_STRUCT.plan();if(!pl)return false;
+      const sc=scale(),g=pl.geo,old=state.items.filter(q=>q&&q.type==='side'&&q.beam);
+      state.items=state.items.filter(q=>!(q&&((q.type==='side'&&q.beam)||((q.type==='footing'||q.type==='dim')&&q.auto&&old.indexOf(q.beamRef)>=0)||(q.type==='footing'&&q.code))));
+      const parts=pl.cfg.beam.split('-'),plies=Number(parts[0]),size=parts[1];
+      pl.zones.forEach(z=>z.beams.forEach(b=>{
+        if(!(b.len>=1.5))return;
+        const y=g.y0+(z.top+b.at)*sc,xa=g.x0+z.xa*sc,xb=g.x0+z.xb*sc;
+        const beam={type:'side',a:{x:xa,y:y},b:{x:xb,y:y},beam:true,fascia:false,rail:false,size:size,plies:plies,beamType:'drop',autoDetailed:true,code:true};
+        state.items.push(beam);
+        for(let k=0;k<b.posts.n;k++){const x=xa+(b.posts.e+b.posts.s*k)*sc;state.items.push({type:'footing',x:x,y:y,dia:16,depth:36,post:'6x6',label:'#'+(state.items.filter(q=>q.type==='footing').length+1),auto:true,code:true,beamRef:beam})}
+      }));
+      state.redo=[];state.selected=-1;render();return true;
+    }
   };
   window.drawSideCount=function(){return state.items.filter(q=>q.type==='side'&&!q.dimension&&!q.joist&&!q.auto&&!q.autoStructure&&!q.beam).length};
   window.drawZoomBy=function(dir){
