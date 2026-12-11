@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.40",
+  "version": "P84.27.41",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.40",
-  "name": "Stair landing: left and right as seen looking at the deck"
+  "label": "DB Pro 1.0.0 P84.27.41",
+  "name": "Audit fixes: tape-measure fractions, joist count, stair height label, Spanish material planner, app dialogs"
 }

@@ -47,12 +47,12 @@
       if(/stripe-portal|not find|not found|404|function/i.test(msg)){
         // Edge function not deployed yet — guide the user
         if(window.dbproNotify){
-          window.dbproNotify.show('To manage or cancel your subscription, check the confirmation email from Stripe or contact support.',{title:'Manage Subscription',variant:'info'});
+          window.dbproNotify.show(({'en': 'To manage or cancel your subscription, check the confirmation email from Stripe or contact support.', 'pt': 'Para gerenciar ou cancelar a assinatura, veja o e-mail de confirmação da Stripe ou fale com o suporte.', 'es': 'Para gestionar o cancelar la suscripción, revisa el correo de confirmación de Stripe o contacta a soporte.'})[(function(){var l='';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||''}catch(e){}return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'})()],{title:({en:'Manage subscription',pt:'Assinatura',es:'Suscripción'})[(function(){var l='';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||''}catch(e){}return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'})()],variant:'info'});
         }else{
-          alert('To manage or cancel your subscription, check the confirmation email from Stripe or contact support.');
+          alert(({'en': 'To manage or cancel your subscription, check the confirmation email from Stripe or contact support.', 'pt': 'Para gerenciar ou cancelar a assinatura, veja o e-mail de confirmação da Stripe ou fale com o suporte.', 'es': 'Para gestionar o cancelar la suscripción, revisa el correo de confirmación de Stripe o contacta a soporte.'})[(function(){var l='';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||''}catch(e){}return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'})()]);
         }
       }else{
-        alert('Could not open subscription management. Please try again or check your Stripe confirmation email.');
+        alert(({'en': 'Could not open subscription management. Please try again or check your Stripe confirmation email.', 'pt': 'Não foi possível abrir a assinatura. Tente de novo ou veja o e-mail de confirmação da Stripe.', 'es': 'No se pudo abrir la suscripción. Inténtalo de nuevo o revisa el correo de confirmación de Stripe.'})[(function(){var l='';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||''}catch(e){}return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'})()]);
       }
     }
   }

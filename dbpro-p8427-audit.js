@@ -1,0 +1,73 @@
+/* DB Pro P84.27.41 — fixes from the full app audit (Dec 2026).
+   1. Fraction lists follow the tape measure: 1/16 steps only (no 1/3, 1/6, 2/3, 5/6).
+   2. Messages use the app's own dialog instead of the browser's plain alert box.
+   3. Material planner in Spanish (it showed English).
+   4. Joist calculator: no joist count while the width is empty; Portuguese name "vigotas".
+   5. Small text fixes: linear feet example, legal page language note. */
+(function(){
+  'use strict';
+  if(window.__DBP27_AUDIT__)return;window.__DBP27_AUDIT__=true;
+  function lang(){var l='';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||''}catch(e){}if(!l)l=document.documentElement.lang||'en';l=String(l).toLowerCase();return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'}
+  function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
+
+  /* 1 fractions */
+  var BAD={'0.1666666667':1,'0.3333333333':1,'0.6666666667':1,'0.8333333333':1};
+  function cleanFractions(root){
+    (root.querySelectorAll?root:document).querySelectorAll('select option').forEach(function(o){if(BAD[o.value]){var s=o.parentNode;var was=o.selected;o.remove();if(was&&s){s.value='0';s.dispatchEvent(new Event('change',{bubbles:true}))}}});
+  }
+
+  /* 2 alert */
+  var nativeAlert=window.alert;
+  window.alert=function(msg){try{if(typeof window.appAlert==='function'){window.appAlert(String(msg==null?'':msg));return}}catch(e){}return nativeAlert.call(window,msg)};
+
+  /* 3 + 4 + 5 text map, applied only inside the given screens */
+  var ES={
+    'No active project':'Ninguna obra creada','Nenhuma obra criada':'Ninguna obra creada','+ New Project':'+ Nueva obra','+ Nova obra':'+ Nueva obra','New Project':'Nueva obra','Nova obra':'Nueva obra',
+    'DAILY ASSISTANT':'ASISTENTE DIARIO','ASSISTENTE DIÁRIO':'ASISTENTE DIARIO','What needs attention?':'¿Qué necesita atención?','O que precisa de atenção?':'¿Qué necesita atención?',
+    'Nothing requires attention.':'Nada requiere atención.','Share':'Compartir','Compartilhar':'Compartir','Add':'Agregar','Adicionar':'Agregar',
+    'Materials, notes, or copy from another project':'Materiales, notas o copiar otra obra','Materiais, anotações ou copiar outra obra':'Materiales, notas o copiar otra obra',
+    'What do I need to do today?':'¿Qué tengo que hacer hoy?','O que preciso fazer hoje?':'¿Qué tengo que hacer hoy?',
+    'Only what requires your attention now.':'Solo lo que necesita tu atención ahora.','Somente o que exige sua atenção agora.':'Solo lo que necesita tu atención ahora.',
+    'Create a project to get started.':'Crea una obra para empezar.','Crie uma obra para começar.':'Crea una obra para empezar.','Create Project':'Crear obra','Criar obra':'Crear obra',
+    'Shopping List':'Lista de compras','Lista de compra':'Lista de compras','No pending items to purchase.':'Nada pendiente por comprar.','Nenhum item pendente para compra.':'Nada pendiente por comprar.',
+    'Open List':'Abrir lista','Abrir lista':'Abrir lista','To Purchase':'Comprar','Comprar':'Comprar','Ordered':'Pedido','Encomendado':'Pedido','Delivered':'Entregado','Entregue':'Entregado','On Site':'En la obra','Na obra':'En la obra',
+    'Notes':'Notas','Anotações':'Notas','Important project notes.':'Notas importantes de la obra.','Lembretes importantes da obra.':'Notas importantes de la obra.',
+    'No notes have been added yet.':'Aún no hay notas.','Nenhuma anotação registrada.':'Aún no hay notas.','+ Add Note':'+ Agregar nota','+ Nova':'+ Agregar nota',
+    'Upcoming Deliveries':'Próximas entregas','Próximas entregas':'Próximas entregas','View All':'Ver todo','Ver tudo':'Ver todo',
+    'Scheduled material deliveries for the next 7 days.':'Entregas de material de los próximos 7 días.','Materiais previstos para os próximos sete dias.':'Entregas de material de los próximos 7 días.',
+    'No deliveries are scheduled for the next few days.':'No hay entregas para los próximos días.','Nenhum material agendado para os próximos dias.':'No hay entregas para los próximos días.',
+    'Material Planner':'Planificador de materiales','Planejador de materiais':'Planificador de materiales','CURRENT PROJECT':'OBRA ACTUAL','PROJETO ATUAL':'OBRA ACTUAL','OBRA ATUAL':'OBRA ACTUAL',
+    'Project name':'Nombre de la obra','Client':'Cliente','Address':'Dirección','Cancel':'Cancelar','Save':'Guardar'
+  };
+  var PT={'Joists':'Vigotas','Calculadora de joists':'Calculadora de vigotas','Joists estimados':'Vigotas estimadas','Joist Calculator':'Calculadora de vigotas','Estimated joists':'Vigotas estimadas'};
+  function mapText(root,map){
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];while(n=tw.nextNode())list.push(n);
+    list.forEach(function(n){var v=n.nodeValue,t=v.trim();if(!t)return;var r=map[t];if(r&&r!==t)n.nodeValue=v.replace(t,r)});
+    root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(e){var r=map[e.placeholder];if(r)e.placeholder=r});
+  }
+  function fixTexts(){
+    var l=lang();
+    if(l==='es'){var mp=document.getElementById('materialAgendaPage');if(mp)mapText(mp,ES);document.querySelectorAll('.dbpro-material-modal,.dbpro-mc-modal,[class*="material-agenda"]').forEach(function(e){mapText(e,ES)})}
+    if(l==='pt'){document.querySelectorAll('#calculatorPage,#dbp27ToolsHome').forEach(function(e){mapText(e,PT)})}
+    var lf=document.getElementById('lfLen');if(lf)lf.placeholder=T('Ex: 5 3/8 or 5.5','Ex.: 5 3/8 ou 5,5','Ej.: 5 3/8 o 5,5');
+    var lg=document.getElementById('dbp27LegalLang');
+    if(l!=='en'){var host=document.getElementById('legalModalBody');if(host&&!host.getBoundingClientRect().height)host=null;
+      if(!lg&&host){lg=document.createElement('p');lg.id='dbp27LegalLang';lg.setAttribute('style','margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF4E5;color:#7C3F00;font:600 14px/1.4 Inter,system-ui,sans-serif');host.insertBefore(lg,host.firstChild)}
+      if(lg)lg.textContent=T('','Os termos e a política de privacidade valem na versão em inglês, abaixo.','Los términos y la política de privacidad valen en su versión en inglés, abajo.')}
+    else if(lg)lg.remove();
+  }
+
+  /* 4 joist count with empty width */
+  function fixJoists(){
+    var w=document.getElementById('cjWidth'),c=document.getElementById('cjCount');if(!w||!c)return;
+    var v=parseFloat(String(w.value).replace(',','.'));if(!(v>0)&&c.textContent!=='0')c.textContent='0';
+  }
+  document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='cjWidth')setTimeout(fixJoists,0)},true);
+
+  var busy=false;
+  function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists()}catch(e){}busy=false}
+  var tm=null;
+  new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;run()},120)}).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  setTimeout(run,1500);
+})();
