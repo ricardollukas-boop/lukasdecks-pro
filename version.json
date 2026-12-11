@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.36",
+  "version": "P84.27.37",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.36",
-  "name": "Plan sheets: one language, fits the phone, all four sheets rebuilt, real deck size and area"
+  "label": "DB Pro 1.0.0 P84.27.37",
+  "name": "Plan sheet: side lengths, beam distance from the house, post spacing, stair run"
 }

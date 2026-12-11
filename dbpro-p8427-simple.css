@@ -880,3 +880,4 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
  #dbproPlanModal .dbp-zoomhint{display:block;width:100%;min-height:40px;margin:0 0 8px;border:0;border-radius:10px;background:#FFF4E5;color:#B45F00;font:700 13.5px/1.2 Inter,system-ui,sans-serif}
 }
 #dbproPlanModal .dbp-actions .dbp-save,#dbproPlanModal .dbp-actions .dbp-print{background:#fff!important;border-color:#CBD5E1!important;color:#16243A!important}
+html body #dbproPlanModal .dbp-toolbar .dbp-actions button.dbp-save,html body #dbproPlanModal .dbp-toolbar .dbp-actions button.dbp-print{background:#fff!important;border:1px solid #CBD5E1!important;color:#16243A!important}
