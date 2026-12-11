@@ -87,6 +87,7 @@
     function row(name,qty,kind,note){return {n:name,q:qty,k:kind,note:note||''}}
     var ft=T('ft','pés','pies'),pcs=T('pcs','peças','piezas');
     var dp=null;try{var dpp=window.DBPRO_DECKPREP&&window.DBPRO_DECKPREP.plan();if(dpp&&!dpp.empty)dp=dpp.tot}catch(e){dp=null}
+    var ins=null;try{ins=window.DBPRO_STRUCT&&window.DBPRO_STRUCT.inspect?window.DBPRO_STRUCT.inspect():null;if(ins&&!ins.ok)ins=null}catch(e){ins=null}
     sec(T('Decking and trim','Piso e acabamento','Piso y acabado'),[
       row(T('Deck boards '+m.stock+' ft','Tábuas do piso de '+m.stock+' pés','Tablas del piso de '+m.stock+' pies'),m.boards+' '+pcs,m.closed?ES:ES,T(r1(m.deckLf)+' lin ft with '+c.waste+'% waste',r1(m.deckLf)+' pés lineares com '+c.waste+'% de sobra',r1(m.deckLf)+' pies lineales con '+c.waste+'% de sobra')),
       row(T('Fascia boards 12 ft','Tábuas de fascia de 12 pés','Tablas de fascia de 12 pies'),m.fasciaBoards+' '+pcs,ES,r1(m.fasciaLf)+' '+T('lin ft','pés lineares','pies lineales')),
@@ -104,9 +105,12 @@
       row(T('Concrete bags','Sacos de concreto','Sacos de concreto'),String(m.bags),m.footDrawn?EX:ES,c.concretePerFooting+' '+T('per footing','por sapata','por zapata')),
       m.stairs?row(T('Stair stringers 2×12','Longarinas da escada 2×12','Zancas de la escalera 2×12'),m.stringers+' '+pcs,ES,T('One every 16″ of stair width','Uma a cada 16″ de largura da escada','Una cada 16″ de ancho de la escalera')):null]);
     sec(T('Hardware','Ferragens','Herrajes'),[
-      row(T('Joist hangers','Suportes de vigota (joist hangers)','Soportes de vigueta (joist hangers)'),String(m.hangers),ES,T('One per joist at the ledger','Um por vigota, no ledger','Uno por vigueta, en el ledger')),
+      row(T('Joist hangers','Suportes de vigota (joist hangers)','Soportes de vigueta (joist hangers)'),String(ins&&ins.hangers?ins.hangers:m.hangers),ins&&ins.joistsDrawn?EX:ES,T('One per joist at the ledger','Um por vigota, no ledger','Uno por vigueta, en el ledger')),
+      (ins&&ins.ties)?row(T('Hurricane ties (joist to beam)','Hurricane ties (vigota na viga)','Hurricane ties (vigueta a viga)'),String(ins.ties),ins.joistsDrawn?EX:ES,T('One per joist on each beam','Um por vigota em cada viga','Uno por vigueta en cada viga')):null,
+      (ins&&ins.posts)?row(T('Post caps and post bases','Post caps e post bases','Post caps y post bases'),ins.posts+' + '+ins.posts,EX,T('One cap and one base per post','Um cap e uma base por poste','Un cap y una base por poste')):null,
+      (ins&&ins.lateral)?row(T('Lateral hold-down ties, 1,500 lb','Tirantes laterais (hold-down) de 1.500 lb','Tensores laterales (hold-down) de 1.500 lb'),String(ins.lateral),EX,T('One near each end of the deck','Um perto de cada ponta do deck','Uno cerca de cada extremo del deck')):null,
       row(T('Deck screws','Parafusos do piso','Tornillos del piso'),'≈ '+m.screws,ES,T('2 per board at every joist','2 por tábua em cada vigota','2 por tabla en cada vigueta')),
-      m.ledgerBolts?row(T('Ledger structural screws','Parafusos estruturais do ledger','Tornillos estructurales del ledger'),'≈ '+m.ledgerBolts,ES,T('2 rows, one every 16″','2 fileiras, um a cada 16″','2 filas, uno cada 16″')):null]);
+      (ins&&ins.ledger)?row(T('Ledger fasteners, 1/2″','Fixadores do ledger, 1/2″','Fijadores del ledger, 1/2″'),ins.ledger.nLag+' lag / '+ins.ledger.nBolt+' bolts',EX,T('Lag screws every '+ins.ledger.lag+'″ or through-bolts every '+ins.ledger.bolt+'″, in 2 staggered rows, with washers','Lag screws a cada '+ins.ledger.lag+'″ ou bolts passantes a cada '+ins.ledger.bolt+'″, em 2 fileiras alternadas, com arruelas','Lag screws cada '+ins.ledger.lag+'″ o pernos pasantes cada '+ins.ledger.bolt+'″, en 2 filas alternadas, con arandelas')):(m.ledgerBolts?row(T('Ledger structural screws','Parafusos estruturais do ledger','Tornillos estructurales del ledger'),'≈ '+m.ledgerBolts,ES,T('2 rows, one every 16″','2 fileiras, um a cada 16″','2 filas, uno cada 16″')):null)]);
     if(m.railLf>0)sec(T('Railing','Guarda-corpo','Baranda'),[
       row(T('Railing length','Comprimento do guarda-corpo','Largo de la baranda'),r1(m.railLf)+' '+T('lin ft','pés lineares','pies lineales'),EX),
       row(T('6 ft sections','Seções de 6 pés','Secciones de 6 pies'),String(m.railSections),ES),

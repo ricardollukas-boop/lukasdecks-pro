@@ -43,18 +43,18 @@
     if(card&&s===sig){card.style.display='';return}
     sig=s;
     if(!card){card=document.createElement('div');card.id='dbp27Struct';tools.parentNode.insertBefore(card,tools.nextSibling);
-      card.addEventListener('click',function(ev){var b=ev.target.closest('[data-st]');if(!b)return;var a=b.getAttribute('data-st');if(a==='open')sheet();if(a==='apply')apply();if(a==='deck')deckSheet()})}
+      card.addEventListener('click',function(ev){var b=ev.target.closest('[data-st]');if(!b)return;var a=b.getAttribute('data-st');if(a==='open')sheet();if(a==='apply')apply();if(a==='deck')deckSheet();if(a==='inspect')inspectSheet()})}
     card.style.display='';card.className=st;
     var h='';
     /* P84.27.31: one compact row, so the drawing keeps the screen; the details are in the sheet. */
-    var DK='<button type="button" data-st="deck">'+T('Decking','Piso','Piso')+'</button>';
+    var DK='<button type="button" data-st="deck">'+T('Boards','Piso','Piso')+'</button><button type="button" data-st="inspect">'+T('Inspect','Inspeção','Inspección')+'</button>';
     var nb=need+' '+T('beam'+(need===1?'':'s'),'viga'+(need===1?'':'s'),'viga'+(need===1?'':'s'));
     if(st==='none'){
-      h='<b>'+T('Needs '+nb,'Precisa de '+nb,'Necesita '+nb)+'</b><button type="button" class="p" data-st="apply">'+T('Place','Colocar','Colocar')+'</button><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>'+DK
+      h='<b>'+T('Needs '+nb,'Precisa de '+nb,'Necesita '+nb)+'</b><button type="button" class="p" data-st="apply">'+T('Place','Colocar','Colocar')+'</button><button type="button" data-st="open">'+T('Calc','Cálculo','Cálculo')+'</button>'+DK
     }else if(st==='ok'){
-      h='<b>✓ '+T('Frame passes the code','Estrutura confere com o código','Estructura cumple el código')+'</b><button type="button" data-st="open">'+T('Calculation','Cálculo','Cálculo')+'</button>'+DK;
+      h='<b>✓ '+T('Frame OK','Estrutura OK','Estructura OK')+'</b><button type="button" data-st="open">'+T('Calc','Cálculo','Cálculo')+'</button>'+DK;
     }else{
-      h='<b>✕ '+T('Frame fails the code','Estrutura não passa','Estructura no cumple')+'</b><button type="button" class="p" data-st="apply">'+T('Fix','Corrigir','Corregir')+'</button><button type="button" data-st="open">'+T('Why','Por quê','Por qué')+'</button>'+DK;
+      h='<b>✕ '+T('Frame fails','Não passa','No cumple')+'</b><button type="button" class="p" data-st="apply">'+T('Fix','Corrigir','Corregir')+'</button><button type="button" data-st="open">'+T('Why','Por quê','Por qué')+'</button>'+DK;
     }
     card.innerHTML=h;
   }
@@ -158,7 +158,95 @@
     h+='<button type="button" class="sx-ok" data-dkdone>'+T('Done','Pronto','Listo')+'</button></div>';
     var sc=w.querySelector('.sx-card'),top=sc?sc.scrollTop:0;w.innerHTML=h;var s2=w.querySelector('.sx-card');if(s2)s2.scrollTop=top;
   }
-  window.DBPRO_STRUCT_UI={sync:sync,sheet:sheet,deckSheet:deckSheet};
+  /* P84.27.38: inspection checklist - what the inspector looks at, with the numbers of this deck (2021 IRC R507) */
+  var INS_KEY='dbp27InspectV1';
+  function insGet(){try{return JSON.parse(localStorage.getItem(INS_KEY)||'{}')||{}}catch(e){return {}}}
+  function insSet(o){try{localStorage.setItem(INS_KEY,JSON.stringify(o))}catch(e){}}
+  function insData(){
+    var r=null;try{r=S().inspect()}catch(e){}
+    if(!r||!r.ok)return null;
+    var G=[],L=r.ledger,F=r.footing,sq=Math.round(r.maxTrib);
+    /* 1 footings */
+    var a=[];
+    if(r.posts&&F)a.push(['f1',T('Largest area on one post: about '+sq+' sq ft. Footing at least '+F[2]+'″ round or '+F[1]+'″ square, '+F[3]+'″ thick (soil of 1,500 psf).','Maior área em um poste: cerca de '+sq+' ft². Sapata de no mínimo '+F[2]+'″ redonda ou '+F[1]+'″ quadrada, com '+F[3]+'″ de espessura (solo de 1.500 psf).','Mayor área en un poste: unos '+sq+' ft². Zapata de mínimo '+F[2]+'″ redonda o '+F[1]+'″ cuadrada, de '+F[3]+'″ de espesor (suelo de 1.500 psf).')]);
+    else if(r.tribOver)a.push(['f1',T('One post carries more than 160 sq ft. That is outside the code table: add posts or get an engineer.','Um poste carrega mais de 160 ft². Isso está fora da tabela do código: ponha mais postes ou chame um engenheiro.','Un poste carga más de 160 ft². Está fuera de la tabla del código: agrega postes o llama a un ingeniero.')]);
+    else a.push(['f1',T('Place the beams and posts first (Structure) and the app works out the footing size.','Coloque as vigas e os postes primeiro (Estrutura) e o app calcula o tamanho da sapata.','Coloca primero las vigas y los postes (Estructura) y la app calcula el tamaño de la zapata.')]);
+    a.push(['f2',T('Bottom of the footing below the local frost line, on undisturbed soil. Ask the inspector for the depth in your town.','Fundo da sapata abaixo da linha de gelo local, em solo firme e não mexido. Pergunte ao inspetor a fundura na sua cidade.','Fondo de la zapata bajo la línea de helada local, en suelo firme. Pregunta al inspector la profundidad en tu ciudad.')]);
+    a.push(['f3',T('The hole is inspected open, before the concrete. Do not pour before the inspector sees it.','O buraco é inspecionado aberto, antes do concreto. Não concrete antes de o inspetor ver.','El hoyo se inspecciona abierto, antes del concreto. No vacíes antes de que el inspector lo vea.')]);
+    a.push(['f4',T('Post held to the footing by a metal post base, or set 12″ into the ground or concrete.','Poste preso na sapata por base metálica (post base), ou com 12″ dentro do solo ou do concreto.','Poste fijado a la zapata con base metálica (post base), o 12″ dentro del suelo o concreto.')]);
+    G.push({t:T('1. Footings','1. Sapatas','1. Zapatas'),i:a});
+    /* 2 ledger */
+    a=[];
+    if(r.ledgerFt>0){
+      if(L)a.push(['l1',T('Ledger of '+ft(r.ledgerFt)+' with joists of '+ft(r.firstSpan)+': 1/2″ lag screws every '+L.lag+'″ ('+L.nLag+' screws), or 1/2″ through-bolts every '+L.bolt+'″ ('+L.nBolt+' bolts). With up to 1″ of sheathing behind the ledger: bolts every '+L.bolt1+'″ ('+L.nBolt1+').','Ledger de '+ft(r.ledgerFt)+' com vigotas de '+ft(r.firstSpan)+': lag screws de 1/2″ a cada '+L.lag+'″ ('+L.nLag+' parafusos), ou bolts passantes de 1/2″ a cada '+L.bolt+'″ ('+L.nBolt+' bolts). Com até 1″ de chapa atrás do ledger: bolts a cada '+L.bolt1+'″ ('+L.nBolt1+').','Ledger de '+ft(r.ledgerFt)+' con viguetas de '+ft(r.firstSpan)+': lag screws de 1/2″ cada '+L.lag+'″ ('+L.nLag+' tornillos), o pernos pasantes de 1/2″ cada '+L.bolt+'″ ('+L.nBolt+' pernos). Con hasta 1″ de tablero detrás del ledger: pernos cada '+L.bolt1+'″ ('+L.nBolt1+').')]);
+      else a.push(['l1',T('The joists span more than 18 ft to the first beam. That is outside the ledger table: move the beam or get an engineer.','As vigotas vencem mais de 18 pés até a primeira viga. Isso está fora da tabela do ledger: mude a viga ou chame um engenheiro.','Las viguetas salvan más de 18 pies hasta la primera viga. Está fuera de la tabla del ledger: mueve la viga o llama a un ingeniero.')]);
+      a.push(['l2',T('Two rows, staggered up and down. At least 2″ from the top and from the ends, 3/4″ from the bottom, rows 1 5/8″ to 5″ apart. Washer on every bolt.','Duas fileiras, alternando em cima e embaixo. No mínimo 2″ do topo e das pontas, 3/4″ de baixo, fileiras com 1 5/8″ a 5″ entre elas. Arruela em todo bolt.','Dos filas, alternando arriba y abajo. Mínimo 2″ del borde superior y de los extremos, 3/4″ del inferior, filas a 1 5/8″–5″. Arandela en cada perno.')]);
+      a.push(['l3',T('Lag screw: the tip must pass through the house band joist. Never nails or deck screws alone.','Lag screw: a ponta tem de atravessar a band joist da casa. Nunca só pregos ou parafusos de deck.','Lag screw: la punta debe atravesar la band joist de la casa. Nunca solo clavos o tornillos de deck.')]);
+      a.push(['l4',T('Ledger at least 2×8 and as deep as the joists. Fixed to the wood band joist of the house: not to brick veneer, not to an overhanging floor.','Ledger de no mínimo 2×8 e da altura das vigotas. Preso na band joist de madeira da casa: não em tijolo de revestimento, não em piso em balanço.','Ledger mínimo 2×8 y de la altura de las viguetas. Fijado a la band joist de madera de la casa: no a ladrillo de revestimiento ni a un piso en voladizo.')]);
+      a.push(['l5',T('Siding removed and flashing behind and over the ledger, so water cannot reach the house.','Siding retirado e flashing atrás e por cima do ledger, para a água não chegar na casa.','Siding retirado y flashing detrás y sobre el ledger, para que el agua no llegue a la casa.')]);
+      a.push(['l6',T('Lateral load: 2 hold-down ties of 1,500 lb, each within 24″ of an end of the deck, tying a deck joist to a house joist. Or 4 ties of 750 lb.','Carga lateral: 2 tirantes (hold-down) de 1.500 lb, cada um a até 24″ de uma ponta do deck, ligando uma vigota do deck a uma vigota da casa. Ou 4 tirantes de 750 lb.','Carga lateral: 2 tensores (hold-down) de 1.500 lb, cada uno a máx. 24″ de un extremo del deck, uniendo una vigueta del deck a una de la casa. O 4 tensores de 750 lb.')]);
+    }else a.push(['l0',T('No ledger found on the top side of the drawing. A deck that stands alone needs a beam near the house and bracing.','Não achei ledger no lado de cima do desenho. Deck solto da casa precisa de viga perto da casa e de travamento.','No encontré ledger en el lado superior del dibujo. Un deck separado necesita viga cerca de la casa y arriostramiento.')]);
+    G.push({t:T('2. Ledger (fixing to the house)','2. Ledger (fixação na casa)','2. Ledger (fijación a la casa)'),i:a});
+    /* 3 joists */
+    a=[];
+    if(r.hangers)a.push(['j1',T(r.hangers+' joist hangers at the ledger, sized for the joist ('+r.cfg.joist+'). Every hole filled with the nail or screw the maker lists. No deck screws, no roofing nails.',r.hangers+' joist hangers no ledger, do tamanho da vigota ('+r.cfg.joist+'). Todos os furos preenchidos com o prego ou parafuso que o fabricante indica. Nada de parafuso de deck nem prego de telhado.',r.hangers+' joist hangers en el ledger, del tamaño de la vigueta ('+r.cfg.joist+'). Todos los agujeros con el clavo o tornillo que indica el fabricante. Nada de tornillos de deck ni clavos de techo.')]);
+    if(r.ties)a.push(['j2',T(r.ties+' hurricane ties: one at every joist where it sits on a beam.',r.ties+' hurricane ties: um em cada vigota, onde ela apoia na viga.',r.ties+' hurricane ties: uno en cada vigueta, donde apoya en la viga.')]);
+    a.push(['j3',T('Joist that frames into the side of a beam: joist hanger there too.','Vigota que chega na lateral de uma viga: joist hanger ali também.','Vigueta que llega al costado de una viga: joist hanger ahí también.')]);
+    a.push(['j4',T('Rim joist or blocking at the ends, so the joists cannot roll over.','Rim joist ou bloqueio nas pontas, para as vigotas não tombarem.','Rim joist o bloqueo en los extremos, para que las viguetas no se vuelquen.')]);
+    a.push(['j5',T('Spans and cantilever as in Structure > Calculation.','Vãos e balanço conforme Estrutura > Cálculo.','Luces y voladizo según Estructura > Cálculo.')]);
+    G.push({t:T('3. Joists','3. Vigotas','3. Viguetas'),i:a});
+    /* 4 beams and posts */
+    a=[];
+    a.push(['b1',T('Beam plies nailed together: 2 rows of 10d nails every 16″ along each edge.','Tábuas da viga pregadas entre si: 2 fileiras de pregos 10d a cada 16″ em cada borda.','Tablas de la viga clavadas entre sí: 2 filas de clavos 10d cada 16″ en cada borde.')]);
+    a.push(['b2',T('Beam joints only over a post. The beam sits fully on the post (at least 1 1/2″ of bearing).','Emenda de viga só em cima de poste. A viga apoia inteira no poste (no mínimo 1 1/2″ de apoio).','Empalme de viga solo sobre un poste. La viga apoya completa en el poste (mínimo 1 1/2″ de apoyo).')]);
+    if(r.posts)a.push(['b3',T(r.posts+' post caps (post to beam) and '+r.posts+' post bases (post to footing). Or a 6×6 post notched for the beam with two 1/2″ bolts and washers.',r.posts+' post caps (poste na viga) e '+r.posts+' post bases (poste na sapata). Ou poste 6×6 entalhado para a viga, com dois bolts de 1/2″ e arruelas.',r.posts+' post caps (poste a viga) y '+r.posts+' post bases (poste a zapata). O poste 6×6 con muesca para la viga, con dos pernos de 1/2″ y arandelas.')]);
+    a.push(['b4',T('Post size by height: 4×4 only for short posts with small loads (up to about 8 ft); 6×6 for the rest, up to 14 ft. Check Table R507.4 for your case.','Bitola do poste pela altura: 4×4 só para poste baixo e pouca carga (até cerca de 8 pés); 6×6 para o resto, até 14 pés. Confira a Tabela R507.4 para o seu caso.','Sección del poste por altura: 4×4 solo para postes bajos y poca carga (hasta unos 8 pies); 6×6 para el resto, hasta 14 pies. Revisa la Tabla R507.4.')]);
+    G.push({t:T('4. Beams and posts','4. Vigas e postes','4. Vigas y postes'),i:a});
+    /* 5 metal */
+    a=[];
+    a.push(['m1',T('Every connector, bolt, nail and screw hot-dip galvanized or stainless steel. Treated wood eats plain steel.','Toda ferragem, bolt, prego e parafuso galvanizado a fogo (hot-dip) ou de aço inox. Madeira tratada corrói aço comum.','Todo herraje, perno, clavo y tornillo galvanizado en caliente (hot-dip) o inoxidable. La madera tratada corroe el acero común.')]);
+    a.push(['m2',T('Lumber stamped for the use: ground contact where it touches the ground or concrete.','Madeira com o selo certo: ground contact onde encosta no solo ou no concreto.','Madera con el sello correcto: ground contact donde toca el suelo o el concreto.')]);
+    G.push({t:T('5. Hardware and wood','5. Ferragens e madeira','5. Herrajes y madera')+'',i:a});
+    /* 6 stairs and guards */
+    a=[];
+    a.push(['s1',T('Stairs: riser up to 7 3/4″, tread at least 10″, all steps equal within 3/8″, width at least 36″. The app checks these in the stair tool.','Escada: espelho até 7 3/4″, piso de no mínimo 10″, degraus iguais com diferença de até 3/8″, largura mínima de 36″. O app confere isso na ferramenta da escada.','Escalera: contrahuella hasta 7 3/4″, huella mínimo 10″, escalones iguales con hasta 3/8″ de diferencia, ancho mínimo 36″. La app lo revisa en la herramienta de escalera.')]);
+    a.push(['s2',T('Stringers fixed to the deck with metal connectors, and sitting on a solid pad or footing at the bottom.','Longarinas presas no deck com ferragem metálica, e apoiadas em base firme ou sapata embaixo.','Zancas fijadas al deck con herraje metálico, y apoyadas en base firme o zapata abajo.')]);
+    a.push(['s3',T('Guard at least 36″ high when the floor is more than 30″ above the ground'+(r.deckIn?(r.deckIn>30?' (yours is '+Math.round(r.deckIn)+'″: required)':' (yours is '+Math.round(r.deckIn)+'″: not required)'):'')+'. No opening that lets a 4″ ball pass. Top holds 200 lb.','Guarda-corpo de no mínimo 36″ quando o piso fica a mais de 30″ do chão'+(r.deckIn?(r.deckIn>30?' (o seu está a '+Math.round(r.deckIn)+'″: obrigatório)':' (o seu está a '+Math.round(r.deckIn)+'″: não é exigido)'):'')+'. Nenhuma abertura que passe uma bola de 4″. O topo aguenta 200 lb.','Baranda de mínimo 36″ cuando el piso está a más de 30″ del suelo'+(r.deckIn?(r.deckIn>30?' (el tuyo está a '+Math.round(r.deckIn)+'″: obligatoria)':' (el tuyo está a '+Math.round(r.deckIn)+'″: no se exige)'):'')+'. Ninguna abertura que deje pasar una bola de 4″. La parte superior soporta 200 lb.')]);
+    a.push(['s4',T('Handrail on stairs with 4 or more risers, 34″ to 38″ high, easy to grip.','Corrimão em escada com 4 ou mais espelhos, a 34″–38″ de altura, fácil de segurar.','Pasamanos en escaleras con 4 o más contrahuellas, a 34″–38″ de altura, fácil de agarrar.')]);
+    G.push({t:T('6. Stairs and railing','6. Escada e guarda-corpo','6. Escalera y baranda'),i:a});
+    return {r:r,groups:G};
+  }
+  function insText(){
+    var d=insData();if(!d)return '';var done=insGet(),o=[T('DECK INSPECTION CHECKLIST','CHECKLIST DE INSPEÇÃO DO DECK','LISTA DE INSPECCIÓN DEL DECK'),ft(d.r.w)+' × '+ft(d.r.d),''];
+    d.groups.forEach(function(g){o.push(g.t.toUpperCase());g.i.forEach(function(it){o.push((done[it[0]]?'[x] ':'[ ] ')+it[1])});o.push('')});
+    o.push(T('Based on the 2021 IRC, section R507. Confirm with your local inspector.','Baseado no IRC 2021, seção R507. Confirme com o inspetor local.','Basado en el IRC 2021, sección R507. Confirma con el inspector local.'));
+    return o.join('\n');
+  }
+  function inspectSheet(){
+    closeSheet();var w=document.createElement('div');w.id='dbp27StructSheet';document.body.appendChild(w);
+    w.addEventListener('click',function(ev){
+      if(ev.target===w||ev.target.closest('#sxClose')||ev.target.closest('[data-insdone]')){closeSheet();return}
+      if(ev.target.closest('[data-insreset]')){insSet({});paintInspect();return}
+      if(ev.target.closest('[data-inssend]')){var txt=insText();try{if(navigator.share){navigator.share({text:txt}).catch(function(){});return}}catch(e){}try{navigator.clipboard.writeText(txt);var b=ev.target.closest('[data-inssend]');b.textContent=T('Copied','Copiado','Copiado')}catch(e){}return}
+    });
+    w.addEventListener('change',function(ev){var c=ev.target.closest('input[data-ins]');if(!c)return;var o=insGet();if(c.checked)o[c.getAttribute('data-ins')]=1;else delete o[c.getAttribute('data-ins')];insSet(o);var n=w.querySelector('.sx-count');if(n)n.textContent=insCount()});
+    paintInspect();
+  }
+  function insCount(){var d=insData();if(!d)return '';var done=insGet(),n=0,t=0;d.groups.forEach(function(g){g.i.forEach(function(it){t++;if(done[it[0]])n++})});return T(n+' of '+t+' checked',n+' de '+t+' conferidos',n+' de '+t+' revisados')}
+  function paintInspect(){
+    var w=$('dbp27StructSheet');if(!w)return;var d=insData(),done=insGet();
+    var h='<div class="sx-card"><div class="sx-head"><b>'+T('Inspection and hardware','Inspeção e ferragens','Inspección y herrajes')+'</b><button type="button" id="sxClose" aria-label="'+T('Close','Fechar','Cerrar')+'">✕</button></div>';
+    if(!d){h+='<p class="sx-p">'+T('Draw the deck first.','Desenhe o deck primeiro.','Dibuja el deck primero.')+'</p>'}
+    else{
+      h+='<p class="sx-p">'+T('What the inspector looks at, with the numbers of this deck. Tick each item as you check it on the job.','O que o inspetor olha, com os números deste deck. Marque cada item conforme conferir na obra.','Lo que mira el inspector, con los números de este deck. Marca cada punto al revisarlo en la obra.')+'</p><p class="sx-count">'+insCount()+'</p>';
+      d.groups.forEach(function(g){h+='<div class="sx-zone"><b>'+esc(g.t)+'</b>'+g.i.map(function(it){return '<label class="sx-ins"><input type="checkbox" data-ins="'+it[0]+'"'+(done[it[0]]?' checked':'')+'><span>'+esc(it[1])+'</span></label>'}).join('')+'</div>'});
+      h+='<div class="sx-note"><b>'+T('Usual inspections','Inspeções de costume','Inspecciones habituales')+'</b><ul><li>'+T('Footings: holes open, before the concrete.','Sapatas: buracos abertos, antes do concreto.','Zapatas: hoyos abiertos, antes del concreto.')+'</li><li>'+T('Framing: before the deck boards hide the ledger and the hardware.','Estrutura: antes de o piso esconder o ledger e as ferragens.','Estructura: antes de que el piso tape el ledger y los herrajes.')+'</li><li>'+T('Final: stairs, railing and everything finished.','Final: escada, guarda-corpo e tudo pronto.','Final: escalera, baranda y todo terminado.')+'</li></ul><p>'+T('Numbers from the 2021 IRC, section R507 (40 psf live load, 1,500 psf soil), the residential code in Pennsylvania and Philadelphia. Your town can have its own rules, and snow above 40 psf changes the tables. The inspector has the last word.','Números do IRC 2021, seção R507 (carga de 40 psf, solo de 1.500 psf), o código residencial da Pensilvânia e de Philadelphia. Sua cidade pode ter regras próprias, e neve acima de 40 psf muda as tabelas. A palavra final é do inspetor.','Números del IRC 2021, sección R507 (carga de 40 psf, suelo de 1.500 psf), el código residencial de Pensilvania y Filadelfia. Tu ciudad puede tener reglas propias, y nieve sobre 40 psf cambia las tablas. El inspector tiene la última palabra.')+'</p></div>';
+      h+='<div class="sx-row2"><button type="button" class="sx-sec" data-inssend>'+T('Send the list','Enviar a lista','Enviar la lista')+'</button><button type="button" class="sx-sec" data-insreset>'+T('Clear the ticks','Limpar as marcas','Borrar las marcas')+'</button></div>';
+    }
+    h+='<button type="button" class="sx-ok" data-insdone>'+T('Done','Pronto','Listo')+'</button></div>';
+    var sc=w.querySelector('.sx-card'),top=sc?sc.scrollTop:0;w.innerHTML=h;var s2=w.querySelector('.sx-card');if(s2)s2.scrollTop=top;
+  }
+  window.DBPRO_STRUCT_UI={sync:sync,sheet:sheet,deckSheet:deckSheet,inspectSheet:inspectSheet,inspectText:insText};
   function init(){setInterval(function(){try{sync()}catch(_){}} ,900)}
   if(document.readyState==='complete')setTimeout(init,0);else window.addEventListener('load',function(){setTimeout(init,0)});
 })();

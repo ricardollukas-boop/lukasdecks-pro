@@ -881,3 +881,15 @@ html.dbp27 body #calculatorPage .dbp27-land-on .fields > div:has(> #stTopLanding
 }
 #dbproPlanModal .dbp-actions .dbp-save,#dbproPlanModal .dbp-actions .dbp-print{background:#fff!important;border-color:#CBD5E1!important;color:#16243A!important}
 html body #dbproPlanModal .dbp-toolbar .dbp-actions button.dbp-save,html body #dbproPlanModal .dbp-toolbar .dbp-actions button.dbp-print{background:#fff!important;border:1px solid #CBD5E1!important;color:#16243A!important}
+
+/* P84.27.38: inspection checklist */
+#dbp27Struct{flex-wrap:wrap}
+#dbp27Struct>b{flex:1 1 92px}
+#dbp27Struct button{padding:0 8px;font-size:12.5px}
+#dbp27StructSheet .sx-ins{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #E2E8F0;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#0F1B2D}
+#dbp27StructSheet .sx-ins:first-of-type{border-top:0}
+#dbp27StructSheet .sx-ins input{flex:none;width:24px;height:24px;margin:0;accent-color:#E07800}
+#dbp27StructSheet .sx-ins input:checked+span{color:#64748B}
+#dbp27StructSheet .sx-count{margin:0 0 10px;font:800 13.5px/1.2 Inter,system-ui,sans-serif;color:#B45F00}
+#dbp27StructSheet .sx-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#dbp27StructSheet .sx-sec{min-height:46px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;font:700 14px/1.2 Inter,system-ui,sans-serif;color:#16243A}

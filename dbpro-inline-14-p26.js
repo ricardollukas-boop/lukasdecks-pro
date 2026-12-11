@@ -1449,6 +1449,40 @@ stair.x=ap.x+nx*run/2;stair.y=ap.y+ny*run/2;stair.rotation=Math.atan2(-nx,ny)*18
      (one under the inner edge of the border, one under the ends of the field boards) and blocks every 16 in back to the rim;
      where the border crosses the joists at an angle, blocking between the joists under the seam; a flat block under each mitre.
      Breaker board: two extra joists 6 in apart with blocks every 16 in between them. */
+  /* P84.27.38: inspection numbers taken from the drawing (2021 IRC R507, 40 psf live + 10 psf dead, 1,500 psf soil).
+     Ledger fastener spacing: Table R507.9.1.3(1), joist span up to 6, 8, 10, 12, 14, 16, 18 ft.
+     Footing size: Table R507.3.1 rows [tributary sq ft, square side, round diameter, thickness], inches. */
+  const LEDGER_SP={lag:[30,23,18,15,13,11,10],bolt:[36,36,34,29,24,21,19],bolt1:[36,36,29,24,21,18,16]};
+  const FOOT_TB=[[5,7,8,6],[20,10,12,6],[40,14,16,6],[60,17,19,6],[80,20,22,7],[100,22,25,8],[120,24,27,9],[140,26,29,10],[160,28,31,11]];
+  function structInspect(){
+    const sides=structOutline(),sc=scale(),cfg=structCfg(),out={ok:false,cfg:cfg};
+    if(sides.length<3)return out;
+    let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;sides.forEach(q=>[q.a,q.b].forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)}));
+    const W=(x1-x0)/sc,D=(y1-y0)/sc,eps=sc*.15;
+    function depthAt(x){let m=y0;sides.forEach(q=>{if((q.a.x>x)!==(q.b.x>x)){const y=q.a.y+(x-q.a.x)*(q.b.y-q.a.y)/((q.b.x-q.a.x)||1e-9);if(y>m)m=y}});return m}
+    let ledger=0;sides.forEach(q=>{if(Math.abs(q.a.y-y0)<eps&&Math.abs(q.b.y-y0)<eps)ledger+=Math.abs(q.b.x-q.a.x)/sc});
+    const beams=state.items.filter(q=>q&&q.type==='side'&&q.beam&&q.a&&q.b).map(q=>({xa:Math.min(q.a.x,q.b.x),xb:Math.max(q.a.x,q.b.x),y:(q.a.y+q.b.y)/2,flat:Math.abs(q.a.y-q.b.y)<=Math.abs(q.a.x-q.b.x)})).filter(b=>b.flat);
+    const foots=state.items.filter(q=>q&&q.type==='footing'&&isFinite(q.x)&&isFinite(q.y));
+    const jdrawn=state.items.filter(q=>q&&q.type==='side'&&q.joist&&q.a&&q.b),sp=Math.max(8,Number((jdrawn[0]||{}).spacingIn)||Number(cfg.spacing)||16);
+    const joists=jdrawn.length?jdrawn.length+2:Math.max(2,Math.round(W*12/sp)+1);
+    let ties=0;beams.forEach(b=>{ties+=jdrawn.length?jdrawn.filter(j=>{const x=(j.a.x+j.b.x)/2;return x>b.xa-eps&&x<b.xb+eps&&Math.min(j.a.y,j.b.y)<b.y+eps&&Math.max(j.a.y,j.b.y)>b.y-eps}).length+2:Math.max(2,Math.round((b.xb-b.xa)/sc*12/sp)+1)});
+    const first=beams.length?Math.min.apply(null,beams.map(b=>(b.y-y0)/sc)):D;
+    /* deck area carried by each post: half way to the next post each side (plus the beam overhang) x half way back to the house or previous beam plus half way to the next beam, or all of the cantilever */
+    let maxTrib=0;const tribs=[];
+    foots.forEach(f=>{let b=null;beams.forEach(q=>{if(Math.abs(f.y-q.y)<sc*.5&&f.x>q.xa-sc*.5&&f.x<q.xb+sc*.5)b=q});if(!b)return;
+      const row=foots.filter(g=>Math.abs(g.y-b.y)<sc*.5&&g.x>b.xa-sc*.5&&g.x<b.xb+sc*.5).map(g=>g.x).sort((m,n)=>m-n),i=row.indexOf(f.x);
+      const left=i>0?(f.x-row[i-1])/2:Math.max(0,f.x-b.xa),right=i<row.length-1?(row[i+1]-f.x)/2:Math.max(0,b.xb-f.x);
+      let prev=y0,next=null;beams.forEach(q=>{if(q===b||f.x<q.xa-eps||f.x>q.xb+eps)return;if(q.y<b.y-eps&&q.y>prev)prev=q.y;if(q.y>b.y+eps&&(next===null||q.y<next))next=q.y});
+      const back=(b.y-prev)/2,front=next!==null?(next-b.y)/2:Math.max(0,depthAt(f.x)-b.y),a=((left+right)/sc)*((back+front)/sc);tribs.push(a);if(a>maxTrib)maxTrib=a});
+    let foot=null;if(maxTrib>0){for(let i=0;i<FOOT_TB.length;i++){if(maxTrib<=FOOT_TB[i][0]+1e-6){foot=FOOT_TB[i];break}}}
+    const si=first<=6?0:first<=8?1:first<=10?2:first<=12?3:first<=14?4:first<=16?5:first<=18?6:-1;
+    function cnt(k){return si<0||ledger<=0?0:Math.max(2,Math.ceil(ledger*12/LEDGER_SP[k][si])+1)}
+    const stairs=state.items.filter(q=>q&&q.type==='stair');let deckIn=0;stairs.forEach(s=>{const h=Number(s.deckHeight)||0;if(h>deckIn)deckIn=h});
+    return {ok:true,cfg:cfg,w:W,d:D,ledgerFt:ledger,firstSpan:first,spanOver:si<0,
+      ledger:si<0?null:{lag:LEDGER_SP.lag[si],bolt:LEDGER_SP.bolt[si],bolt1:LEDGER_SP.bolt1[si],nLag:cnt('lag'),nBolt:cnt('bolt'),nBolt1:cnt('bolt1')},
+      joists:joists,joistsDrawn:jdrawn.length>0,hangers:ledger>0?joists:0,ties:ties,beams:beams.length,posts:foots.length,
+      maxTrib:maxTrib,footing:foot,tribOver:maxTrib>160,deckIn:deckIn,stairs:stairs.length,lateral:ledger>0?2:0};
+  }
   const PREP_KEY='dbp27DeckPrepV1';
   function prepCfg(){const d={pf:0,div:0};try{const v=JSON.parse(localStorage.getItem(PREP_KEY)||'{}');[['pf'],['div']].forEach(k=>{const n=Number(v[k[0]]);if(n===0||n===1||n===2)d[k[0]]=n})}catch(_){}return d}
   function prepSave(v){const c=prepCfg();if(v){['pf','div'].forEach(k=>{const n=Number(v[k]);if(n===0||n===1||n===2)c[k]=n})}try{localStorage.setItem(PREP_KEY,JSON.stringify(c))}catch(_){}try{render()}catch(_){}return c}
@@ -1515,6 +1549,7 @@ stair.x=ap.x+nx*run/2;stair.y=ap.y+ny*run/2;stair.rotation=Math.atan2(-nx,ny)*18
     ctx.setLineDash([4,3]);ctx.lineWidth=1.3;p.lines.forEach(s=>{ctx.beginPath();ctx.moveTo(s.a.x,s.a.y);ctx.lineTo(s.b.x,s.b.y);ctx.stroke()});
     ctx.restore();
   }
+  try{if(window.DBPRO_STRUCT)window.DBPRO_STRUCT.inspect=structInspect}catch(_){}
   window.DBPRO_DECKPREP={cfg:prepCfg,save:prepSave,plan:prepPlan,
     /* the same plan in feet from the top-left corner of the deck, for the 3D and the lists */
     planFt:function(){const p=prepPlan(),f=q=>({x:(q.x-p.x0)/p.sc,y:(q.y-p.y0)/p.sc}),S=l=>l.map(s=>({a:f(s.a),b:f(s.b)}));
