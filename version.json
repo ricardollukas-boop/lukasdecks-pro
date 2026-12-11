@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.28",
+  "version": "P84.27.29",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.28",
-  "name": "Tools: baluster spacing and squaring by the diagonal"
+  "label": "DB Pro 1.0.0 P84.27.29",
+  "name": "3D: shapes that touch are one deck (no railing across the middle, floor complete)"
 }

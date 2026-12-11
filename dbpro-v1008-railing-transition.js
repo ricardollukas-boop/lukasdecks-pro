@@ -122,6 +122,58 @@ function subtractOpening(j,ap,ux,uy,nx,ny,half,run){
  return out;
 }
 
+/* P84.27.29: a deck drawn as two or more closed shapes that touch or overlap (for example a big
+   rectangle plus a smaller one beside it) is one deck. This returns the outline of the union, so the
+   3D does not put a railing across the middle or leave part of the floor open. Rectangular (square-corner)
+   drawings get an exact union; drawings with angled sides only lose the sides that fall inside another shape. */
+function unionOutline(sides){
+ var TOL=2.5,out={sides:sides,area:0,merged:false};
+ if(!sides||sides.length<6)return out;
+ function near(p,q){return Math.abs(p.x-q.x)<=TOL&&Math.abs(p.y-q.y)<=TOL}
+ var left=sides.slice(),loops=[],loose=[];
+ while(left.length){
+  var first=left.shift(),pts=[first.a,first.b],used=[first],cur=first.b,guard=0,closed=false;
+  while(guard++<400){
+   if(pts.length>3&&near(cur,pts[0])){closed=true;break}
+   var hit=-1,rev=false;
+   for(var i=0;i<left.length;i++){if(near(left[i].a,cur)){hit=i;break}if(near(left[i].b,cur)){hit=i;rev=true;break}}
+   if(hit<0)break;var q=left.splice(hit,1)[0];used.push(q);cur=rev?q.a:q.b;pts.push(cur);
+  }
+  if(closed){pts.pop();loops.push({pts:pts,sides:used})}else loose=loose.concat(used);
+ }
+ if(loops.length<2)return out;
+ function inside(L,x,y){var c=false,p=L.pts;for(var i=0,j=p.length-1;i<p.length;j=i++){if((p[i].y>y)!==(p[j].y>y)&&x<(p[j].x-p[i].x)*(y-p[i].y)/((p[j].y-p[i].y)||1e-9)+p[i].x)c=!c}return c}
+ var ortho=loops.every(function(L){return L.sides.every(function(q){return Math.abs(q.a.x-q.b.x)<=TOL||Math.abs(q.a.y-q.b.y)<=TOL})});
+ if(!ortho){
+  /* angled drawing: drop the sides whose middle lies inside another shape */
+  var keep=[];
+  loops.forEach(function(L,li){L.sides.forEach(function(q){var mx=(q.a.x+q.b.x)/2,my=(q.a.y+q.b.y)/2,dx=q.b.y-q.a.y,dy=-(q.b.x-q.a.x),l=Math.hypot(dx,dy)||1,ex=dx/l*3,ey=dy/l*3;
+   var hid=loops.some(function(M,mi){return mi!==li&&inside(M,mx+ex,my+ey)&&inside(M,mx-ex,my-ey)});if(!hid)keep.push(q)})});
+  return {sides:keep.concat(loose),area:0,merged:keep.length!==sides.length-loose.length};
+ }
+ function uniq(vals){vals.sort(function(a,b){return a-b});var r=[];vals.forEach(function(v){if(!r.length||v-r[r.length-1]>TOL)r.push(v)});return r}
+ var xs=[],ys=[];loops.forEach(function(L){L.pts.forEach(function(p){xs.push(p.x);ys.push(p.y)})});xs=uniq(xs);ys=uniq(ys);
+ if(xs.length<2||ys.length<2||xs.length*ys.length>40000)return out;
+ var nx=xs.length-1,ny=ys.length-1,cell=[],area=0;
+ for(var j=0;j<ny;j++){cell[j]=[];for(var i2=0;i2<nx;i2++){var cx=(xs[i2]+xs[i2+1])/2,cy=(ys[j]+ys[j+1])/2,inn=loops.some(function(L){return inside(L,cx,cy)});cell[j][i2]=inn;if(inn)area+=(xs[i2+1]-xs[i2])*(ys[j+1]-ys[j])}}
+ function at(i,j){return i>=0&&j>=0&&i<nx&&j<ny&&cell[j][i]}
+ var segs=[];
+ /* horizontal boundary runs */
+ for(var jy=0;jy<=ny;jy++){var start=null;for(var ix=0;ix<=nx;ix++){var b=ix<nx&&(at(ix,jy-1)!==at(ix,jy));if(b&&start===null)start=ix;if((!b||ix===nx)&&start!==null){segs.push({a:{x:xs[start],y:ys[jy]},b:{x:xs[ix],y:ys[jy]}});start=null}
+   /* break a run where the inside flips side, so corners stay corners */
+   if(b&&start!==null&&ix+1<nx&&(at(ix+1,jy-1)!==at(ix+1,jy))&&(at(ix,jy)!==at(ix+1,jy))){segs.push({a:{x:xs[start],y:ys[jy]},b:{x:xs[ix+1],y:ys[jy]}});start=ix+1}}}
+ for(var kx=0;kx<=nx;kx++){var st2=null;for(var ky=0;ky<=ny;ky++){var b2=ky<ny&&(at(kx-1,ky)!==at(kx,ky));if(b2&&st2===null)st2=ky;if((!b2||ky===ny)&&st2!==null){segs.push({a:{x:xs[kx],y:ys[st2]},b:{x:xs[kx],y:ys[ky]}});st2=null}
+   if(b2&&st2!==null&&ky+1<ny&&(at(kx-1,ky+1)!==at(kx,ky+1))&&(at(kx,ky)!==at(kx,ky+1))){segs.push({a:{x:xs[kx],y:ys[st2]},b:{x:xs[kx],y:ys[ky+1]}});st2=ky+1}}}
+ /* a run must also stop where a perpendicular boundary crosses it (T corners) */
+ function split(list){var res=[];list.forEach(function(q){var hor=Math.abs(q.a.y-q.b.y)<1e-6,cuts=[];
+   list.forEach(function(o){var oh=Math.abs(o.a.y-o.b.y)<1e-6;if(oh===hor)return;[o.a,o.b].forEach(function(p){if(hor){if(Math.abs(p.y-q.a.y)<1e-6&&p.x>Math.min(q.a.x,q.b.x)+1e-6&&p.x<Math.max(q.a.x,q.b.x)-1e-6)cuts.push(p.x)}else{if(Math.abs(p.x-q.a.x)<1e-6&&p.y>Math.min(q.a.y,q.b.y)+1e-6&&p.y<Math.max(q.a.y,q.b.y)-1e-6)cuts.push(p.y)}})});
+   if(!cuts.length){res.push(q);return}
+   cuts.sort(function(a,b){return a-b});var prev=hor?Math.min(q.a.x,q.b.x):Math.min(q.a.y,q.b.y),end=hor?Math.max(q.a.x,q.b.x):Math.max(q.a.y,q.b.y);
+   cuts.concat([end]).forEach(function(c){if(c-prev>1e-6)res.push(hor?{a:{x:prev,y:q.a.y},b:{x:c,y:q.a.y}}:{a:{x:q.a.x,y:prev},b:{x:q.a.x,y:c}});prev=c})});return res}
+ segs=split(segs);
+ return {sides:segs.concat(loose),area:area,merged:true};
+}
+window.dbproUnionOutline=unionOutline;
 function model(){
  var st=state(),items=st&&Array.isArray(st.items)?st.items:[],sc=scale();
  var per=[],jo=[],be=[],fo=[],stairs=[];
@@ -135,6 +187,7 @@ function model(){
   else if(it.beam)be.push({a:a,b:b,size:it.size||'2x10',plies:Math.max(1,Math.min(6,Math.round(n(it.plies,2)))),type:it.beamType||'drop',ref:it});
   else if(!it.dimension&&it.type!=='dim')per.push({a:a,b:b});
  });
+ try{var un=unionOutline(per);if(un&&un.merged&&un.sides.length>=3)per=un.sides}catch(_){}
  var pts=[];per.forEach(function(q){pts.push(q.a,q.b)});if(!pts.length){jo.concat(be).forEach(function(q){pts.push(q.a,q.b)})}
  if(!pts.length)return null;
  var minX=Math.min.apply(null,pts.map(function(p){return p.x})),maxX=Math.max.apply(null,pts.map(function(p){return p.x})),minY=Math.min.apply(null,pts.map(function(p){return p.y})),maxY=Math.max.apply(null,pts.map(function(p){return p.y}));

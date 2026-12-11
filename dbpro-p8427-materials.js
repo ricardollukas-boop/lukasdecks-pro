@@ -40,6 +40,8 @@
         if(hit<0)break;var q=left.splice(hit,1)[0];cur=rev?q.a:q.b;pts.push(cur)}
       if(!left.length&&Math.hypot(cur.x-pts[0].x,cur.y-pts[0].y)<=tol){closed=true;var s=0;for(var j=0;j<pts.length-1;j++)s+=pts[j].x*pts[j+1].y-pts[j+1].x*pts[j].y;area=Math.abs(s)/2/(sc*sc)}
     }
+    /* two or more shapes that touch count as one deck */
+    if(!closed&&typeof window.dbproUnionOutline==='function'){try{var un=window.dbproUnionOutline(sides.map(function(q){return {a:{x:q.a.x,y:q.a.y},b:{x:q.b.x,y:q.b.y},rail:q.rail,fascia:q.fascia}}));if(un&&un.merged&&un.area>0){area=un.area/(sc*sc);closed=true;sides=un.sides.map(function(q){return {a:q.a,b:q.b,fascia:true,rail:false}})}}catch(_){}}
     if(!closed)area=w*d;
     var perim=sides.reduce(function(n,q){return n+len(q)},0);
     var railLf=sides.filter(function(q){return q.rail}).reduce(function(n,q){return n+len(q)},0);
