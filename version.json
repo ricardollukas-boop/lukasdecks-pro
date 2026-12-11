@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.30",
+  "version": "P84.27.31",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.30",
-  "name": "Deck frame by the code: beams and posts from the IRC span tables"
+  "label": "DB Pro 1.0.0 P84.27.31",
+  "name": "3D: correct paint order, house wall to the ground, frame-only stairs, joists shown"
 }
