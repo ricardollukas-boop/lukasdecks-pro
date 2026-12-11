@@ -56,12 +56,55 @@ function openDeckColorPanel(){
 
 var railConfig=(function(){try{return Object.assign({enabled:true,type:'vinyl',height:3,postSpacing:6,gate:false,pictureFrame:true,boardGap:.025},JSON.parse(localStorage.getItem('dbproRail3D')||'{}'))}catch(e){return {enabled:true,type:'vinyl',height:3,postSpacing:6,gate:false,pictureFrame:true,boardGap:.025}}})();
 function saveRailConfig(){try{localStorage.setItem('dbproRail3D',JSON.stringify(railConfig))}catch(e){}}
+/* P84.27.33: railing options found on the market + the safety code, in the app language */
+var RAIL_TYPES=[
+ {k:'wood',n:['Pressure-treated wood','Madeira tratada','Madera tratada'],d:['Lowest cost. Needs sealer or stain.','Menor custo. Pede selador ou stain.','Menor costo. Pide sellador o tinte.'],c:'wood'},
+ {k:'composite',n:['Composite','Composite','Composite'],d:['Low upkeep. Thicker balusters.','Pouca manutenção. Balaústre mais grosso.','Poco mantenimiento. Balaustre más grueso.'],c:'brown'},
+ {k:'vinyl',n:['Vinyl (PVC)','Vinyl (PVC)','Vinilo (PVC)'],d:['Low upkeep. Classic white.','Pouca manutenção. Branco clássico.','Poco mantenimiento. Blanco clásico.'],c:'white'},
+ {k:'aluminum',n:['Aluminum','Alumínio','Aluminio'],d:['Does not rust. Thin balusters.','Não enferruja. Balaústre fino.','No se oxida. Balaustre fino.'],c:'black'},
+ {k:'cable',n:['Stainless cable','Cabo de aço inox','Cable de acero inox'],d:['Open view. Cables every 3 in.','Vista livre. Cabos a cada 3″.','Vista libre. Cables cada 3″.'],c:'black'},
+ {k:'rod',n:['Horizontal rods','Barras horizontais','Barras horizontales'],d:['Modern look. Rigid metal rods.','Visual moderno. Barras rígidas de metal.','Estilo moderno. Barras rígidas de metal.'],c:'black'},
+ {k:'mesh',n:['Wire mesh panel','Tela metálica (hog wire)','Malla metálica (hog wire)'],d:['Welded wire panel in a frame.','Painel de arame soldado no quadro.','Panel de alambre soldado en marco.'],c:'black'},
+ {k:'glass',n:['Tempered glass','Vidro temperado','Vidrio templado'],d:['Full view. Highest cost.','Vista total. Maior custo.','Vista total. Mayor costo.'],c:'black'}
+];
+function _r3(en,pt,es){var l='';try{l=(window.__dbproLangChoice&&window.__dbproLangChoice())||''}catch(e){}if(!l)l=(document.documentElement.lang||'en');l=String(l).toLowerCase();return l.indexOf('pt')===0?pt:l.indexOf('es')===0?es:en}
+function railCodeLines(){
+ var hIn=null;try{if(currentModel&&currentModel.stairs&&currentModel.stairs.length)hIn=Math.round(stairHeightInches(currentModel.stairs[0]))}catch(e){}
+ var L=[];
+ if(hIn!=null)L.push('<b>'+(hIn>30?_r3('Your deck is '+hIn+'″ above the ground: a guard is required.','Seu deck está a '+hIn+'″ do chão: guarda-corpo obrigatório.','Tu deck está a '+hIn+'″ del suelo: baranda obligatoria.'):_r3('Your deck is '+hIn+'″ above the ground: the code does not require a guard, but if you build one it must be strong.','Seu deck está a '+hIn+'″ do chão: o código não exige guarda-corpo, mas se fizer ele tem de ser firme.','Tu deck está a '+hIn+'″ del suelo: el código no exige baranda, pero si la haces debe ser firme.'))+'</b>');
+ L.push(_r3('Required when the floor is more than 30″ above the ground.','Obrigatório quando o piso fica a mais de 30″ do chão.','Obligatoria cuando el piso está a más de 30″ del suelo.'));
+ L.push(_r3('Height: at least 36″ on the deck. On stairs: 34″ to 38″ above the line of the step edges.','Altura: no mínimo 36″ no deck. Na escada: 34″ a 38″ acima da linha da ponta dos degraus.','Altura: mínimo 36″ en el deck. En la escalera: 34″ a 38″ sobre la línea del borde de los escalones.'));
+ L.push(_r3('Openings: a 4″ ball must not pass (4 3/8″ on the side of stairs; 6″ in the triangle under the bottom rail of a stair).','Aberturas: uma bola de 4″ não pode passar (4 3/8″ na lateral da escada; 6″ no triângulo embaixo do trilho da escada).','Aberturas: una bola de 4″ no debe pasar (4 3/8″ en el lado de la escalera; 6″ en el triángulo bajo el riel de la escalera).'));
+ L.push(_r3('Handrail: required on stairs with 4 or more risers, 34″ to 38″ high, with a round grip of 1 1/4″ to 2″.','Corrimão: obrigatório em escada com 4 ou mais espelhos, a 34″–38″ de altura, com pegada redonda de 1 1/4″ a 2″.','Pasamanos: obligatorio en escaleras con 4 o más contrahuellas, a 34″–38″ de altura, con agarre redondo de 1 1/4″ a 2″.'));
+ L.push(_r3('Strength: the top must hold 200 lb pushed in any direction.','Resistência: o topo tem de aguentar 200 lb empurrando em qualquer direção.','Resistencia: la parte superior debe soportar 200 lb en cualquier dirección.'));
+ L.push(_r3('Some cities and all commercial jobs ask for 42″. Confirm with the local inspector.','Algumas cidades e toda obra comercial pedem 42″. Confirme com o inspetor local.','Algunas ciudades y toda obra comercial piden 42″. Confirma con el inspector local.'));
+ return L;
+}
 function openRailPanel(){
  var old=document.getElementById('dbproRailPanel');if(old)old.remove();
- var d=document.createElement('div');d.id='dbproRailPanel';d.innerHTML='<div class="rp-back"></div><div class="rp-card"><div class="rp-head"><div><small>'+_rt('railLabel')+'</small><h2>'+_rt('railTitle')+'</h2></div><button type="button" data-rclose>×</button></div><label class="rp-check"><input type="checkbox" data-renabled '+(railConfig.enabled?'checked':'')+'> '+_rt('showRail')+'</label><div class="rp-grid"><label>'+_rt('model')+'<select data-rtype><option value="vinyl">Vinyl</option><option value="wood">'+_rt('wood')+'</option><option value="aluminum">'+_rt('aluminum')+'</option><option value="cable">'+_rt('cable')+'</option><option value="glass">'+_rt('glass')+'</option></select></label><label>'+_rt('height')+'<input type="number" min="2.5" max="4" step="0.1" data-rheight value="'+railConfig.height+'"></label><label>'+_rt('postSpacing')+'<input type="number" min="3" max="8" step="0.5" data-rspacing value="'+railConfig.postSpacing+'"></label><label class="rp-inline"><input type="checkbox" data-rgate '+(railConfig.gate?'checked':'')+'> '+_rt('gate')+'</label></div><button class="rp-save" type="button" data-rsave>'+_rt('apply')+'</button></div>';
- var st=document.createElement('style');st.textContent='#dbproRailPanel{position:fixed;inset:0;z-index:2147483001}.rp-back{position:absolute;inset:0;background:rgba(15,23,42,.48)}.rp-card{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,540px);max-height:88dvh;overflow:auto;background:#fff;border-radius:24px;padding:20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.3);font-family:Arial,sans-serif;color:#1f2937}.rp-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.rp-head small{font-weight:900;color:#1786d8;letter-spacing:1px}.rp-head h2{font-size:23px;margin:5px 0 14px}.rp-head button{width:48px;height:48px;border:0;border-radius:15px;background:#eef2f6;font-size:30px;color:#526170}.rp-check{display:flex!important;align-items:center;gap:10px;background:#eef8ff;padding:14px;border-radius:14px;font-weight:800;margin-bottom:14px}.rp-check input,.rp-inline input{width:22px;height:22px}.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rp-grid label{font-size:14px;font-weight:800}.rp-grid input,.rp-grid select{width:100%;box-sizing:border-box;margin-top:7px;padding:13px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;font-size:16px;font-weight:700}.rp-inline{display:flex!important;align-items:center;gap:10px;padding-top:23px}.rp-inline input{width:22px!important;margin:0!important}.rp-save{width:100%;margin-top:18px;padding:15px;border:0;border-radius:15px;background:#168eea;color:#fff;font-size:17px;font-weight:900}@media(max-width:520px){.rp-grid{grid-template-columns:1fr}.rp-card{padding:17px}.rp-inline{padding-top:4px}}';document.head.appendChild(st);document.body.appendChild(d);
- d.querySelector('[data-rtype]').value=railConfig.type;
- function close(){d.remove();st.remove()}d.querySelector('.rp-back').onclick=close;d.querySelector('[data-rclose]').onclick=close;d.querySelector('[data-rsave]').onclick=function(){railConfig.enabled=d.querySelector('[data-renabled]').checked;railConfig.type=d.querySelector('[data-rtype]').value;railConfig.height=clamp(d.querySelector('[data-rheight]').value,2.5,4);railConfig.postSpacing=clamp(d.querySelector('[data-rspacing]').value,3,8);railConfig.gate=d.querySelector('[data-rgate]').checked;var rf=d.querySelector('[data-rframe]'),rg=d.querySelector('[data-rgap]');if(rf)railConfig.pictureFrame=rf.checked;if(rg)railConfig.boardGap=clamp(rg.value/12,.008,.042);saveRailConfig();close();scheduleRender()};
+ var sel=railConfig.type,hIn=Math.round(railConfig.height*12)>=40?42:36,sp=[4,6,8].indexOf(Number(railConfig.postSpacing))>=0?Number(railConfig.postSpacing):6;
+ var d=document.createElement('div');d.id='dbproRailPanel';
+ function chips(attr,list,cur,fmt){return list.map(function(v){return '<button type="button" '+attr+'="'+v+'" class="rp-chip'+(v===cur?' on':'')+'" translate="no">'+fmt(v)+'</button>'}).join('')}
+ var types=RAIL_TYPES.map(function(t){return '<button type="button" class="rp-type'+(t.k===sel?' on':'')+'" data-rt="'+t.k+'"><b translate="no">'+_r3(t.n[0],t.n[1],t.n[2])+'</b><span>'+_r3(t.d[0],t.d[1],t.d[2])+'</span></button>'}).join('');
+ d.innerHTML='<div class="rp-back"></div><div class="rp-card"><div class="rp-head"><div><small>'+_r3('RAILING','GUARDA-CORPO','BARANDA')+'</small><h2>'+_r3('Type, height and safety code','Tipo, altura e código de segurança','Tipo, altura y código de seguridad')+'</h2></div><button type="button" data-rclose aria-label="Close">×</button></div>'+
+  '<label class="rp-check"><input type="checkbox" data-renabled '+(railConfig.enabled?'checked':'')+'> '+_r3('Show the railing','Mostrar o guarda-corpo','Mostrar la baranda')+'</label>'+
+  '<div class="rp-lab">'+_r3('Type','Tipo','Tipo')+'</div><div class="rp-types">'+types+'</div>'+
+  '<div class="rp-lab">'+_r3('Height','Altura','Altura')+'</div><div class="rp-row">'+chips('data-rh',[36,42],hIn,function(v){return v+'″'+(v===36?' · '+_r3('code minimum','mínimo do código','mínimo del código'):'')})+'</div>'+
+  '<div class="rp-lab">'+_r3('Distance between posts','Distância entre postes','Distancia entre postes')+'</div><div class="rp-row">'+chips('data-rs',[4,6,8],sp,function(v){return v+'′'})+'</div><p class="rp-note">'+_r3('6′ is the usual limit for wood posts. Use 8′ only if the maker of the system allows it.','6′ é o limite usual para poste de madeira. Use 8′ só se o fabricante do sistema permitir.','6′ es el límite usual para poste de madera. Usa 8′ solo si el fabricante lo permite.')+'</p>'+
+  '<label class="rp-check rp-gate"><input type="checkbox" data-rgate '+(railConfig.gate?'checked':'')+'> '+_r3('Gate at the top of the stairs','Portão no topo da escada','Puerta en lo alto de la escalera')+'</label>'+
+  '<div class="rp-code"><b>'+_r3('Safety code (IRC R312 and R311.7.8)','Código de segurança (IRC R312 e R311.7.8)','Código de seguridad (IRC R312 y R311.7.8)')+'</b><ul>'+railCodeLines().map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+_r3('The 3D already draws it this way: balusters with a 3 3/4″ gap, cables every 3″, rods every 4″ and the stair rail at 36″.','O 3D já desenha assim: balaústres com vão de 3 3/4″, cabos a cada 3″, barras a cada 4″ e o da escada a 36″.','El 3D ya lo dibuja así: balaustres con 3 3/4″ de espacio, cables cada 3″, barras cada 4″ y el de la escalera a 36″.')+'</p></div>'+
+  '<button class="rp-save" type="button" data-rsave>'+_r3('Apply','Aplicar','Aplicar')+'</button></div>';
+ var st=document.createElement('style');st.textContent='#dbproRailPanel{position:fixed;inset:0;z-index:2147483001}.rp-back{position:absolute;inset:0;background:rgba(15,23,42,.48)}.rp-card{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,540px);max-height:88dvh;overflow:auto;background:#fff;border-radius:22px;padding:16px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.3);font-family:Inter,system-ui,sans-serif;color:#0F1B2D}.rp-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.rp-head small{font-weight:800;color:#B45F00;letter-spacing:.8px;font-size:12px}.rp-head h2{font-size:19px;line-height:1.25;margin:4px 0 12px}.rp-head button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#eef2f6;font-size:26px;color:#475569}.rp-check{display:flex!important;align-items:center;gap:10px;background:#f4f7fb;padding:12px;border-radius:12px;font-weight:700;font-size:15px}.rp-check input{width:22px;height:22px;flex:none}.rp-gate{margin-top:12px}.rp-lab{font-size:12.5px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px}.rp-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rp-type{text-align:left;min-height:64px;padding:9px 10px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;display:grid;gap:2px;align-content:start;font-family:inherit;color:#0F1B2D}.rp-type b{font-size:14px;line-height:1.2}.rp-type span{font-size:12px;line-height:1.3;color:#64748B}.rp-type.on{border-color:#E07800;background:#FFF4E5}.rp-row{display:flex;gap:8px;flex-wrap:wrap}.rp-chip{min-height:44px;padding:0 14px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;font:700 14.5px/1.2 Inter,system-ui,sans-serif;color:#0F1B2D}.rp-chip.on{border-color:#E07800;background:#FFF4E5;color:#B45F00}.rp-note{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#64748B}.rp-code{margin-top:14px;border:1px solid #E2E8F0;border-radius:12px;padding:12px;background:#F8FAFC}.rp-code>b{font-size:14px}.rp-code ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13.5px;line-height:1.4}.rp-code p{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#475569}.rp-save{width:100%;min-height:50px;margin-top:14px;border:0;border-radius:12px;background:#E07800;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif}';
+ document.head.appendChild(st);document.body.appendChild(d);
+ function pick(attr,cls,b){d.querySelectorAll('['+attr+']').forEach(function(x){x.classList.toggle('on',x===b)})}
+ d.addEventListener('click',function(ev){var t=ev.target.closest('[data-rt]');if(t){sel=t.getAttribute('data-rt');pick('data-rt','on',t);return}
+  var h=ev.target.closest('[data-rh]');if(h){hIn=Number(h.getAttribute('data-rh'));pick('data-rh','on',h);return}
+  var s=ev.target.closest('[data-rs]');if(s){sp=Number(s.getAttribute('data-rs'));pick('data-rs','on',s)}});
+ function close(){d.remove();st.remove()}d.querySelector('.rp-back').onclick=close;d.querySelector('[data-rclose]').onclick=close;
+ d.querySelector('[data-rsave]').onclick=function(){
+  railConfig.enabled=d.querySelector('[data-renabled]').checked;
+  if(sel!==railConfig.type){var def=null;RAIL_TYPES.forEach(function(t){if(t.k===sel)def=t.c});if(def&&RAIL_COLORS[def]){deckColorConfig.rail=def;saveDeckColors()}}
+  railConfig.type=sel;railConfig.height=hIn/12;railConfig.postSpacing=sp;railConfig.gate=d.querySelector('[data-rgate]').checked;saveRailConfig();close();scheduleRender()};
 }
 
 var houseConfig=(function(){try{return Object.assign({enabled:true,height:9,finish:'vinyl',doors:1,doorType:'sliding',windows:1,windowType:'double'},JSON.parse(localStorage.getItem('dbproHouse3D')||'{}'))}catch(e){return {enabled:true,height:9,finish:'vinyl',doors:1,doorType:'sliding',windows:1,windowType:'double'}}})();
@@ -429,40 +472,42 @@ function houseWall(){
  return out;
 }
 function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumberDepth((m.be[0]||{}).size,.8)+.01,z0=.05,q=[{x:x-w/2,y:y-w/2},{x:x+w/2,y:y-w/2},{x:x+w/2,y:y+w/2},{x:x-w/2,y:y+w/2}],top=q.map(function(p){return P(p.x,p.y,z1)}),bot=q.map(function(p){return P(p.x,p.y,z0)});return path(top,'post top')+path([top[1],top[2],bot[2],bot[1]],'post side')+path([top[2],top[3],bot[3],bot[2]],'post side')}
+ /* P84.27.33: one railing builder for deck, landing and stairs. Sizes follow the real parts and the code:
+    balusters with a 3 3/4 in clear gap (limit 4 in), cables every 3 in, rods every 4 in, bottom gap under 4 in. */
+ var RS=({wood:{kind:'bal',post:3.5,top:3.5,bal:1.5},composite:{kind:'bal',post:4.5,top:3.5,bal:1.4},vinyl:{kind:'bal',post:4,top:3.5,bal:1.25},aluminum:{kind:'bal',post:2.5,top:2,bal:.75},cable:{kind:'cable',post:2.5,top:2,bal:.19},rod:{kind:'rod',post:2.5,top:2,bal:.5},mesh:{kind:'mesh',post:3.5,top:3.5,bal:.2},glass:{kind:'glass',post:2.5,top:2,bal:0}})[railConfig.type]||{kind:'bal',post:4,top:3.5,bal:1.25};
+ function guardRun(a,b,za,zb,h,skipA,skipB,stairRun){
+  var dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<.3)return '';
+  var out=[],count=Math.max(1,Math.ceil(L/Math.max(3,railConfig.postSpacing)-1e-6)),br=stairRun?.34:.28,top=h-.1,i,t,z;
+  function rp(t,dz){return P(a.x+dx*t,a.y+dy*t,za+(zb-za)*t+dz)}
+  if(RS.kind==='glass'){for(i=0;i<count;i++){var t0=i/count+.12/L,t1=(i+1)/count-.12/L;if(t1>t0)out.push(path([rp(t0,.25),rp(t1,.25),rp(t1,top-.05),rp(t0,top-.05)],'railglass'))}}
+  else if(RS.kind==='cable'||RS.kind==='rod'){var stepH=(RS.kind==='cable'?3:4)/12,nl=Math.max(1,Math.ceil(h/stepH)-1);for(i=1;i<=nl;i++){z=h*i/(nl+1);out.push(line(rp(0,z),rp(1,z),RS.kind==='cable'?'railcable':'railrod'))}}
+  else if(RS.kind==='mesh'){var g=4/12,nv=Math.min(400,Math.floor(L/g));for(i=1;i<=nv;i++){t=i*g/L;if(t<1)out.push(line(rp(t,br),rp(t,top),'railmesh'))}for(z=br+g;z<top-.05;z+=g)out.push(line(rp(0,z),rp(1,z),'railmesh'));out.push(line(rp(0,br),rp(1,br),'deckbottomrail'));out.push(line(rp(0,top),rp(1,top),'deckbottomrail'))}
+  else{var ctr=(RS.bal+3.75)/12,nb=Math.min(400,Math.max(1,Math.ceil(L/ctr)));for(i=1;i<nb;i++){t=i/nb;out.push(line(rp(t,br),rp(t,top),'deckbaluster'))}out.push(line(rp(0,br),rp(1,br),'deckbottomrail'))}
+  var cw=Math.max(3.5,(RS.post+1.2)/12*base);
+  for(i=0;i<=count;i++){if((i===0&&skipA)||(i===count&&skipB))continue;t=i/count;var pc=rp(t,h+.05);out.push(line(rp(t,-.08),rp(t,h),'deckrailpost'));out.push('<rect class="postcap" x="'+(pc.x-cw/2).toFixed(1)+'" y="'+(pc.y-cw*.3).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+(cw*.6).toFixed(1)+'" rx="1.2"/>')}
+  out.push(line(rp(0,h),rp(1,h),'decktoprail'));
+  return out.join('');
+ }
  function deckRailing(){
   if(!railConfig.enabled||view.mode==='structure'||view.mode==='wire'||!showAt(5))return '';
-  var out=[],railZ=deckZ+deckLift+railConfig.height,baseZ=deckZ+deckLift+.16;
-  var stair=m.stairs&&m.stairs[0],gapCenter=stair&&stair.attachPoint?stair.attachPoint:null,gapWidth=stair?Math.max(2.2,stair.width+.30):0;
+  var out=[],zs=deckZ+deckLift+.06,railZ=zs+railConfig.height,baseZ=zs+.1;
   function nearHouseEdge(a,b){
    var eps=.22,st=m.stairs&&m.stairs[0],edge='top';
    if(st&&st.attachNormal){var hx=n(st.attachNormal.nx),hy=n(st.attachNormal.ny);if(Math.abs(hy)>=Math.abs(hx)&&hy<0)edge='bottom'}
    if(edge==='top')return Math.abs(a.y)<eps&&Math.abs(b.y)<eps;
-   if(edge==='bottom')return Math.abs(a.y-m.h)<eps&&Math.abs(b.y-m.h)<eps;
-   if(edge==='left')return Math.abs(a.x)<eps&&Math.abs(b.x)<eps;
-   return Math.abs(a.x-m.w)<eps&&Math.abs(b.x-m.w)<eps;
+   return Math.abs(a.y-m.h)<eps&&Math.abs(b.y-m.h)<eps;
   }
   function pointOnSegment(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy;if(!p||L2<1e-6)return null;var t=((p.x-a.x)*dx+(p.y-a.y)*dy)/L2;t=Math.max(0,Math.min(1,t));var x=a.x+dx*t,y=a.y+dy*t;if(Math.hypot(p.x-x,p.y-y)>.35)return null;return {t:t,x:x,y:y,L:Math.sqrt(L2)}}
-  function renderSegment(a,b){
-   var dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<.3)return;
-   var count=Math.max(1,Math.ceil(L/Math.max(3,railConfig.postSpacing))),ux=dx/L,uy=dy/L;
-   function rp(t,z){return P(a.x+dx*t,a.y+dy*t,z)}
-   for(var i=0;i<=count;i++){var t=i/count,pc=rp(t,railZ+.06);out.push(line(rp(t,baseZ-.1),rp(t,railZ),'deckrailpost'));out.push('<rect class="postcap" x="'+(pc.x-5.5).toFixed(1)+'" y="'+(pc.y-3.2).toFixed(1)+'" width="11" height="6.4" rx="1.4"/>')}
-   out.push(line(rp(0,railZ),rp(1,railZ),'decktoprail'));
-   if(railConfig.type==='glass'){
-    for(var g=0;g<count;g++){var t0=g/count,t1=(g+1)/count;out.push(path([rp(t0,baseZ+.18),rp(t1,baseZ+.18),rp(t1,railZ-.18),rp(t0,railZ-.18)],'railglass'))}
-   }else if(railConfig.type==='cable'){
-    for(var c=1;c<=6;c++){var z=baseZ+(railConfig.height-.25)*c/7;out.push(line(rp(0,z),rp(1,z),'railcable'))}
-   }else{
-    var spacing=railConfig.type==='aluminum'?.38:.42,bal=Math.max(1,Math.floor(L/spacing));
-    for(var j=1;j<bal;j++){var tt=j/bal;out.push(line(rp(tt,baseZ+.08),rp(tt,railZ-.12),'deckbaluster'))}
-    out.push(line(rp(0,baseZ+.18),rp(1,baseZ+.18),'deckbottomrail'));
-   }
-  }
   m.per.forEach(function(q){
    if(nearHouseEdge(q.a,q.b))return;
-   var hit=pointOnSegment(gapCenter,q.a,q.b);
-   if(hit&&gapWidth>0){var dt=(gapWidth/2)/Math.max(.001,hit.L),t0=Math.max(0,hit.t-dt),t1=Math.min(1,hit.t+dt);if(t0>.03)renderSegment(q.a,{x:q.a.x+(q.b.x-q.a.x)*t0,y:q.a.y+(q.b.y-q.a.y)*t0});if(t1<.97)renderSegment({x:q.a.x+(q.b.x-q.a.x)*t1,y:q.a.y+(q.b.y-q.a.y)*t1},q.b);if(railConfig.gate){var ga={x:q.a.x+(q.b.x-q.a.x)*t0,y:q.a.y+(q.b.y-q.a.y)*t0},gb={x:q.a.x+(q.b.x-q.a.x)*t1,y:q.a.y+(q.b.y-q.a.y)*t1};out.push(line(P(ga.x,ga.y,baseZ+.16),P(gb.x,gb.y,railZ-.08),'gatebar'));out.push(line(P(gb.x,gb.y,baseZ+.16),P(ga.x,ga.y,railZ-.08),'gatebar'));out.push(line(P(ga.x,ga.y,railZ),P(gb.x,gb.y,railZ),'decktoprail'))}return}
-   renderSegment(q.a,q.b);
+   /* an opening for every stair on this edge, not only the first one */
+   var gaps=[];(m.stairs||[]).forEach(function(st){if(!st.attachPoint)return;var hit=pointOnSegment(st.attachPoint,q.a,q.b);if(!hit)return;var dt=(Math.max(2.2,st.width+.30)/2)/Math.max(.001,hit.L);gaps.push([Math.max(0,hit.t-dt),Math.min(1,hit.t+dt)])});
+   gaps.sort(function(c,d){return c[0]-d[0]});
+   function pt(t){return {x:q.a.x+(q.b.x-q.a.x)*t,y:q.a.y+(q.b.y-q.a.y)*t}}
+   var cur=0;gaps.forEach(function(gp){if(gp[0]-cur>.03)out.push(guardRun(pt(cur),pt(gp[0]),zs,zs,railConfig.height));
+    if(railConfig.gate){var ga=pt(gp[0]),gb=pt(gp[1]);out.push(line(P(ga.x,ga.y,baseZ+.16),P(gb.x,gb.y,railZ-.08),'gatebar'));out.push(line(P(gb.x,gb.y,baseZ+.16),P(ga.x,ga.y,railZ-.08),'gatebar'));out.push(line(P(ga.x,ga.y,railZ),P(gb.x,gb.y,railZ),'decktoprail'))}
+    cur=Math.max(cur,gp[1])});
+   if(1-cur>.03)out.push(guardRun(pt(cur),pt(1),zs,zs,railConfig.height));
   });
   return out.join('');
  }
@@ -477,6 +522,8 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
  /* P84.22.73: Dynamic deck and rail colors */
  var dc=DECK_COLORS[deckColorConfig.deck]||DECK_COLORS.cedar,rc=RAIL_COLORS[deckColorConfig.rail]||RAIL_COLORS.white;
  o.push('<style>.decking.top{fill:'+dc.top+'!important}.decking.side{fill:'+dc.side+'!important}.realistic .decking.top{fill:url(#deckBoardGradientDyn)!important}.realistic .decking.side{fill:'+dc.side+'!important}.stair{fill:'+dc.top+'!important}.riser{fill:'+dc.side+'!important}.stringer{fill:'+dc.side+'!important}.pictureframe.top{fill:'+dc.top+'!important}.pictureframe.side{fill:'+dc.side+'!important}.deckrailpost{stroke:'+rc.post+'!important}.decktoprail{stroke:'+rc.rail+'!important}.deckbaluster{stroke:'+rc.bal+'!important}.deckbottomrail{stroke:'+rc.bal+'!important}.railpost{stroke:'+rc.post+'!important}.handrail{stroke:'+rc.rail+'!important}.baluster{stroke:'+rc.bal+'!important}.stairbottomrail{stroke:'+rc.bal+'!important}.postcap{fill:'+rc.post+'!important}.realistic .deckrailpost{stroke:'+rc.post+'!important}.realistic .decktoprail{stroke:'+rc.rail+'!important}.realistic .deckbaluster{stroke:'+rc.bal+'!important}</style>');
+ (function(){function pw(inch,min){return Math.max(min,inch/12*base).toFixed(2)}
+  o.push('<style>[data-orbit-view] .deckrailpost{stroke-width:'+pw(RS.post,2.4)+'px!important;stroke-linecap:butt!important}[data-orbit-view] .decktoprail{stroke-width:'+pw(RS.top,2.2)+'px!important}[data-orbit-view] .deckbottomrail{stroke-width:'+pw(1.5,1.3)+'px!important}[data-orbit-view] .deckbaluster{stroke-width:'+pw(RS.bal,.9)+'px!important}[data-orbit-view] .railcable{stroke:#8a939b;stroke-width:'+pw(.19,.7)+'px!important}[data-orbit-view] .railrod{stroke:'+rc.bal+';stroke-width:'+pw(.5,1.1)+'px}[data-orbit-view] .railmesh{stroke:#4b5563;stroke-width:'+pw(.2,.6)+'px}</style>')})();
  o.push('<defs><linearGradient id="deckBoardGradientDyn" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="'+dc.grad[0]+'"/><stop offset=".5" stop-color="'+dc.grad[1]+'"/><stop offset="1" stop-color="'+dc.grad[2]+'"/></linearGradient></defs>');
  if(view.ground){var ga=P(Math.min(-8,fitBox.x0-6),Math.min(-3,fitBox.y0-2),groundZ-.03),gb=P(Math.max(m.w+8,fitBox.x1+6),Math.min(-3,fitBox.y0-2),groundZ-.03),gc=P(Math.max(m.w+8,fitBox.x1+6),Math.max(m.h+10,fitBox.y1+8),groundZ-.03),gd=P(Math.min(-8,fitBox.x0-6),Math.max(m.h+10,fitBox.y1+8),groundZ-.03);o.push(path([ga,gb,gc,gd],'ground'));if(view.realistic){var sa=P(-.3,-.3,groundZ-.02),sb=P(m.w+.5,-.3,groundZ-.02),sc=P(m.w+.5,m.h+.7,groundZ-.02),sd=P(-.3,m.h+.7,groundZ-.02);o.push(path([sa,sb,sc,sd],'shadow'))}}
  if(!m.jo.length&&!m.be.length&&!m.fo.length&&!m.stairs.length)o.push('<text class="sub" x="24" y="75">Somente o perímetro existe no 2D.</text>');
@@ -542,7 +589,7 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
     var lx=ny,ly=-nx,h=W/2,landZ=botZ+(topZ-botZ)*low/R,mid=run1+len/2;
     function flight(px,py,dx,dy,steps,risers,zt,zb,noPad){return {x:px,y:py,width:W,steps:steps,risers:risers,tread:T,rotation:0,attachPoint:{x:px,y:py},attachNormal:{nx:dx,ny:dy},topZ:zt,botZ:zb,noPad:noPad,sub:true}}
     out.push(flight(ax,ay,nx,ny,up-1,up,topZ,landZ,true));
-    out.push({landingBox:true,a:{x:ax+nx*run1,y:ay+ny*run1},b:{x:ax+nx*(run1+len),y:ay+ny*(run1+len)},width:W,z:landZ,ground:botZ,lx:lx,ly:ly});
+    out.push({landingBox:true,a:{x:ax+nx*run1,y:ay+ny*run1},b:{x:ax+nx*(run1+len),y:ay+ny*(run1+len)},width:W,z:landZ,ground:botZ,lx:lx,ly:ly,t:t});
     if(t==='left'||t==='both')out.push(flight(ax+nx*mid+lx*h,ay+ny*mid+ly*h,lx,ly,low-1,low,landZ,botZ,false));
     if(t==='right'||t==='both')out.push(flight(ax+nx*mid-lx*h,ay+ny*mid-ly*h,-lx,-ly,low-1,low,landZ,botZ,false));
     if(t==='front')out.push(flight(ax+nx*(run1+len),ay+ny*(run1+len),nx,ny,low-1,low,landZ,botZ,false));
@@ -556,6 +603,15 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
    [s.a,s.b].forEach(function(e,ei){[-1,1].forEach(function(sd){var d=ei?-.2:.2,ex=(s.b.x-s.a.x),ey=(s.b.y-s.a.y),el=Math.hypot(ex,ey)||1,px=e.x+ex/el*d+s.lx*sd*(hw-.2),py=e.y+ey/el*d+s.ly*sd*(hw-.2);o.push(box({x:px-.15,y:py},{x:px+.15,y:py},s.z-.72,postH,.3,'post'))})});
    o.push(box(s.a,s.b,s.z-.1,.62,s.width,'rim'));
    if(!frameOnly)o.push(box(s.a,s.b,s.z,.1,s.width+.08,'stair'));
+   /* P84.27.33: guard on the open sides of the landing */
+   if(railConfig.enabled&&!frameOnly){
+    var gh=Math.min(railConfig.height,3.5),ex2=s.b.x-s.a.x,ey2=s.b.y-s.a.y,el2=Math.hypot(ex2,ey2)||1,fx=ex2/el2,fy=ey2/el2,T2=s.t,W2=s.width;
+    function lp(d,sd){return {x:s.a.x+fx*d+s.lx*sd*hw,y:s.a.y+fy*d+s.ly*sd*hw}}
+    if(T2!=='front')o.push(guardRun(lp(el2,1),lp(el2,-1),s.z,s.z,gh));
+    [1,-1].forEach(function(sd){var open=(sd===1&&(T2==='left'||T2==='both'))||(sd===-1&&(T2==='right'||T2==='both'));
+     if(!open){o.push(guardRun(lp(0,sd),lp(el2,sd),s.z,s.z,gh));return}
+     var lo=el2/2-W2/2-.15,hi=el2/2+W2/2+.15;if(lo>.5)o.push(guardRun(lp(0,sd),lp(lo,sd),s.z,s.z,gh));if(el2-hi>.5)o.push(guardRun(lp(hi,sd),lp(el2,sd),s.z,s.z,gh))});
+   }
    return;
   }
   var run=s.steps*s.tread,ux=1,uy=0,nx=0,ny=1,attachX=s.x,attachY=s.y;
@@ -622,50 +678,13 @@ function post(x,y,size){var w=size==='4x4'?3.5/12:5.5/12,z1=beamZ-beamDrop-lumbe
   o.push(box(ta,tb,deckTopZ-.01,.48,.22,'beam'));
   [-1,1].forEach(function(side){var hx=attachX+ux*side*(s.width/2-.18),hy=attachY+uy*side*(s.width/2-.18);o.push(box({x:hx-nx*.04,y:hy-ny*.04},{x:hx+nx*.20,y:hy+ny*.20},deckTopZ-.08,.26,.20,'hanger'))});
 
-  // Railing unificado: a escada usa exatamente o mesmo sistema escolhido para o deck.
-  // O topo coincide com as extremidades da abertura do deck, eliminando a quebra visual.
+  /* P84.27.33: stair guard built by the same railing builder. Top of the guard at 36 in above the line of the step edges (code: 34 to 38 in). */
   if(railConfig.enabled&&!frameOnly){
+   var stairH=Math.min(railConfig.height,3);
    [-1,1].forEach(function(side){
-    var openingHalf=Math.max(1.1,(s.width+.30)/2),off=side*openingHalf,topBaseZ=deckTopZ+.02,bot=treadLevels[treadLevels.length-1]||{d:run-.5*treadDepth,z:rise};
-    var topX=attachX+ux*off,topY=attachY+uy*off,botX=attachX+nx*bot.d+ux*off,botY=attachY+ny*bot.d+uy*off;
-    var topRail=P(topX,topY,topBaseZ+railConfig.height),botRail=P(botX,botY,bot.z+railConfig.height);
-    // The top post is already created by the deck railing at the exact opening boundary.
-    // Here we create only the bottom post to avoid duplication and visual breakage.
-    o.push(line(P(botX,botY,bot.z+.06),botRail,'deckrailpost'));
-    o.push('<rect class="postcap" x="'+(botRail.x-5.5).toFixed(1)+'" y="'+(botRail.y-3.2).toFixed(1)+'" width="11" height="6.4" rx="1.4"/>');
-    o.push(line(topRail,botRail,'decktoprail'));
-
-    function railPoint(t,z){
-     var d=bot.d*t,x=topX+(botX-topX)*t,y=topY+(botY-topY)*t;
-     return P(x,y,z);
-    }
-    function baseAt(t){
-     var idx=Math.min(treadLevels.length-1,Math.max(0,Math.round(t*(treadLevels.length-1))));
-     return treadLevels[idx]?treadLevels[idx].z+.12:topBaseZ;
-    }
-    function railZAt(t){return (topBaseZ+railConfig.height)+(bot.z+railConfig.height-(topBaseZ+railConfig.height))*t}
-
-    if(railConfig.type==='glass'){
-     var panels=Math.max(1,Math.ceil(bot.d/4));
-     for(var gp=0;gp<panels;gp++){
-      var t0=gp/panels,t1=(gp+1)/panels;
-      o.push(path([railPoint(t0,baseAt(t0)+.10),railPoint(t1,baseAt(t1)+.10),railPoint(t1,railZAt(t1)-.18),railPoint(t0,railZAt(t0)-.18)],'railglass'));
-     }
-    }else if(railConfig.type==='cable'){
-     for(var c=1;c<=6;c++){
-      var frac=c/7;
-      o.push(line(railPoint(0,topBaseZ+.18+(railConfig.height-.35)*frac),railPoint(1,bot.z+.18+(railConfig.height-.35)*frac),'railcable'));
-     }
-    }else{
-     // Bottom rail follows the same slope and uses the same profile as the deck.
-     o.push(line(P(topX,topY,topBaseZ+.34),P(botX,botY,bot.z+.34),'deckbottomrail stairbottomrail'));
-     var spacing=railConfig.type==='aluminum'?.38:.42,balCount=Math.max(2,Math.floor(bot.d/spacing));
-     for(var bi=1;bi<balCount;bi++){
-      var t=bi/balCount,bz=baseAt(t),rz=railZAt(t);
-      var px=topX+(botX-topX)*t,py=topY+(botY-topY)*t;
-      o.push(line(P(px,py,bz),P(px,py,rz-.10),'deckbaluster'));
-     }
-    }
+    var openingHalf=Math.max(1.1,(s.width+.30)/2),off=side*openingHalf,bot=treadLevels[treadLevels.length-1]||{d:run-.5*treadDepth,z:groundContactZ+rise};
+    var A={x:attachX+ux*off,y:attachY+uy*off},B={x:attachX+nx*bot.d+ux*off,y:attachY+ny*bot.d+uy*off};
+    o.push(guardRun(A,B,deckTopZ+.02,bot.z,stairH,!s.sub,false,true));
    });
   }
  };

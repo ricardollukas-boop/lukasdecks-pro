@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.32",
+  "version": "P84.27.33",
   "build": "842710",
   "released": "2026-12-10",
-  "label": "DB Pro 1.0.0 P84.27.32",
-  "name": "3D paint order and house wall fixed; Structure card is now one compact row"
+  "label": "DB Pro 1.0.0 P84.27.33",
+  "name": "Railing: 8 market types, guard on landings, safety code (IRC R312) in the panel"
 }
