@@ -93,7 +93,38 @@
   function fixPlans(){var l=lang();if(l==='en')return;var ix=l==='pt'?0:1;
     ['dbproEarlyPlanModal','trialGate'].forEach(function(id){var root=document.getElementById(id);if(!root)return;
       var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var k=n.nodeValue.trim();var v=PLANS[k];if(v&&v[ix]&&k!==v[ix])n.nodeValue=n.nodeValue.replace(k,v[ix])}})}
-  function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans()}catch(e){}busy=false}
+  /* P84.27.51: entry screen with two clear tabs, "Sign in" and "Create account"; a known phone opens on Sign in */
+  var KNOWN='dbp27KnownUserV1',authInit=false;
+  function gateLogin(g){return g.classList.contains('auth-login')}
+  function authTabs(){
+    var g=document.getElementById('trialGate');if(!g||!g.getBoundingClientRect().height)return;
+    var intro=document.getElementById('trialIntro'),title=document.getElementById('trialTitle');
+    if(!intro||!intro.getBoundingClientRect().height||!title)return; /* the expired screen has no sign-in form */
+    var tabs=document.getElementById('dbpAuthTabs');
+    if(!tabs){tabs=document.createElement('div');tabs.id='dbpAuthTabs';tabs.setAttribute('role','tablist');
+      tabs.setAttribute('style','display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(148,163,184,.18);border-radius:14px;padding:4px;margin:12px 0 4px');
+      tabs.innerHTML='<button type="button" data-t="login" role="tab"></button><button type="button" data-t="create" role="tab"></button>';
+      tabs.addEventListener('click',function(ev){var b=ev.target.closest('[data-t]');if(!b)return;var want=b.getAttribute('data-t');
+        if(want==='login'&&!gateLogin(g)){var x=document.getElementById('trialSwitchToLogin');if(x)x.click()}
+        if(want==='create'&&gateLogin(g)){var y=document.getElementById('trialBackToCreate')||document.getElementById('trialSwitchToCreate');if(y)y.click()}
+        setTimeout(authTabs,60)});
+      var seg=document.getElementById('dbpLangSeg');(seg&&seg.parentNode===title.parentNode?seg:title).insertAdjacentElement('afterend',tabs)}
+    var back=document.getElementById('trialBackToCreate');if(back&&back.style.display!=='none')back.style.setProperty('display','none','important');
+    var on=gateLogin(g)?'login':'create';
+    [].forEach.call(tabs.querySelectorAll('[data-t]'),function(b){var t=b.getAttribute('data-t'),act=t===on;
+      var txt=t==='login'?T('Sign in','Entrar','Iniciar sesión'):T('Create account','Criar conta','Crear cuenta');if(b.textContent!==txt)b.textContent=txt;
+      b.setAttribute('aria-selected',act?'true':'false');
+      b.setAttribute('style','min-height:44px;border-radius:11px;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;'+(act?'background:#fff;color:#16243A;box-shadow:0 1px 3px rgba(15,23,42,.18)':'background:transparent;color:inherit;opacity:.75'))});
+    var sw=document.getElementById('trialSwitchToLogin');if(sw){var t2=T('I already have an account — sign in','Já tenho conta — entrar','Ya tengo cuenta — iniciar sesión');if(sw.textContent!==t2)sw.textContent=t2}
+    /* a phone that signed in before opens on "Sign in" once */
+    if(!authInit){authInit=true;var known=false;try{known=localStorage.getItem(KNOWN)==='1'}catch(e){}if(known&&!gateLogin(g)){var x2=document.getElementById('trialSwitchToLogin');if(x2)setTimeout(function(){x2.click();setTimeout(authTabs,60)},50)}}
+  }
+  /* remember that this phone has an account (no e-mail kept) */
+  setInterval(function(){try{var c=window.DBP_SUPABASE_CLIENT;if(c&&c.auth&&c.auth.getSession)c.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)localStorage.setItem(KNOWN,'1')},function(){})}catch(e){}},15000);
+  /* resend: a confirmed account gets no new e-mail, say so */
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#trialResendBtn');if(!b)return;
+    setTimeout(function(){var m=document.getElementById('trialMessage');if(!m)return;var add=T(' If your account is already confirmed, no new e-mail is sent: just sign in with your password.',' Se a sua conta já estiver confirmada, nenhum e-mail novo é enviado: é só entrar com a sua senha.',' Si tu cuenta ya está confirmada, no se envía un correo nuevo: solo inicia sesión con tu contraseña.');if(m.textContent.indexOf(add.trim().slice(0,20))<0)m.textContent=m.textContent+add},1500)},true);
+  function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans();authTabs()}catch(e){}busy=false}
   var tm=null;
   new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;run()},120)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();

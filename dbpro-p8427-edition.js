@@ -103,6 +103,7 @@ document.addEventListener('click',function(ev){
 function paint(){
  document.querySelectorAll('header b, .topbar b, #dbp27Top b').forEach(function(b){if(b.childNodes.length===1&&/^DB Pro$/.test(b.textContent.trim())&&b.getBoundingClientRect().top<90)b.textContent=E.name});
  document.title=E.name;
+ var tt=$('trialTitle');if(tt&&tt.textContent.trim()!==E.name&&/Deck Builder Pro|DB Pro/.test(tt.textContent))tt.textContent=E.name;
  var home=$('dbp27Home');
  if(home){
   var hero=$('dbpEdHero'),sig=lang()+'|'+access.full;
