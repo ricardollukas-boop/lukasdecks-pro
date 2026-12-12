@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DB Pro apps for deck builders — stairs, deck design, estimates, crew hours</title>
+<meta name="description" content="Pick only the tool you need: DB Stairs, DB Deck Designer, DB Estimate & Invoice, DB Crew Hours — or get everything in DB Pro. One account, free trial.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{--ink:#0F172A;--sub:#475569;--line:#E2E8F0;--bg:#F8FAFC;--or:#E07800}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0}
+.top img{width:40px;height:40px;border-radius:10px}
+.top b{font-size:18px;letter-spacing:-.01em}
+.langs{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.08);padding:3px;border-radius:999px}
+.langs button{border:0;background:transparent;color:#CBD5E1;font:600 13px/1 inherit;padding:8px 11px;border-radius:999px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--ink)}
+.hero{padding:34px 0 46px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;max-width:760px}
+.hero p{color:#CBD5E1;font-size:clamp(16px,2.4vw,19px);margin:0;max-width:640px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{font-size:13px;font-weight:600;color:#E2E8F0;border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:999px}
+main{padding:28px 0 10px}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--sub);margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.ic svg{width:26px;height:26px}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--ink);font-size:14px}
+.card ul li{margin:2px 0}
+.price{margin-top:auto;padding-top:6px}
+.price b{font-size:24px}
+.price small{color:var(--sub);font-size:14px}
+.price .yr{display:block;color:var(--sub);font-size:13px}
+.trial{font-size:13px;font-weight:700;color:#166534;background:#F0FDF4;border-radius:8px;padding:6px 9px;align-self:flex-start}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px 14px;border-radius:12px;color:#fff}
+.soon{font-size:12px;color:var(--sub);text-align:center}
+.full{margin-top:18px;background:linear-gradient(135deg,#0F172A,#1E293B);color:#fff;border-radius:22px;padding:22px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.full{grid-template-columns:1.4fr 1fr;align-items:center;padding:30px}}
+.full .tag{display:inline-block;background:var(--or);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.full h2{color:#fff;font-size:26px;margin:10px 0 6px}
+.full p{color:#CBD5E1;margin:0}
+.full ul{margin:12px 0 0;padding-left:18px;color:#E2E8F0}
+.full .box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px}
+.full .box b{font-size:30px}
+.full .box small{color:#CBD5E1}
+.full .btn{background:var(--or);margin-top:12px}
+.how{display:grid;gap:12px;grid-template-columns:1fr;margin:34px 0 10px}
+@media(min-width:800px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{display:block;margin-bottom:4px}
+.how span{color:var(--sub);font-size:15px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;margin-bottom:8px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 34px;color:var(--sub);font-size:14px}
+footer a{margin-right:14px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><img src="../icon-192.png" alt=""><b>DB Pro</b>
+   <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button><button type="button" data-l="es">ES</button></div>
+  </div>
+  <div class="hero">
+   <h1 data-t="h1"></h1>
+   <p data-t="sub"></p>
+   <div class="pills"><span data-t="p1"></span><span data-t="p2"></span><span data-t="p3"></span></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <h2 data-t="pick"></h2>
+ <p class="lead" data-t="pickSub"></p>
+ <div class="grid" id="grid"></div>
+
+ <section class="full">
+  <div>
+   <span class="tag" data-t="best"></span>
+   <h2>DB Pro</h2>
+   <p data-t="fullSub"></p>
+   <ul id="fullList"></ul>
+  </div>
+  <div class="box">
+   <b>$14.99</b> <small data-t="mo"></small><br>
+   <small data-t="fullYr"></small>
+   <div class="trial" style="margin-top:10px" data-t="trial30"></div>
+   <a class="btn" href="../?app=full" data-t="tryFull"></a>
+   <p class="soon" style="color:#94A3B8;margin-top:8px" data-t="soon"></p>
+  </div>
+ </section>
+
+ <section class="how">
+  <div><span class="n">1</span><b data-t="s1"></b><span data-t="s1d"></span></div>
+  <div><span class="n">2</span><b data-t="s2"></b><span data-t="s2d"></span></div>
+  <div><span class="n">3</span><b data-t="s3"></b><span data-t="s3d"></span></div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <a href="../privacy-policy.html" data-t="privacy"></a><a href="../terms-of-service.html" data-t="terms"></a>
+  <p style="margin:10px 0 0">© 2026 SIDEKIN LLC · <span data-t="tax"></span></p>
+ </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var I={
+ stairs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20V9"/></svg>',
+ deck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M3 9v6l9 5 9-5V9"/><path d="M12 14v6"/></svg>',
+ estimate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',
+ crew:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg>'
+};
+var APPS=[
+ {id:'stairs',name:'DB Stairs',color:'#2563EB',m:'$3.99',y:'$29'},
+ {id:'deck',name:'DB Deck Designer',color:'#0F766E',m:'$9.99',y:'$79'},
+ {id:'estimate',name:'DB Estimate & Invoice',color:'#B45F00',m:'$7.99',y:'$59'},
+ {id:'crew',name:'DB Crew Hours',color:'#7C3AED',m:'$7.99',y:'$59'}
+];
+var TX={
+ en:{h1:'The tools deck builders use every day. Pay only for the one you need.',sub:'Start with a single app — stairs, deck design, estimates or crew hours. Grow into the full DB Pro whenever you want, with the same account.',p1:'Android · web',p2:'Fractions to 1/16″',p3:'English · Português · Español',
+  pick:'Pick your app',pickSub:'Each app is a full tool on its own. Your projects stay with your account.',mo:'/ month',yr:'or {y} / year',trial15:'15 days free',trial30:'30 days free',try:'Try it free',soon:'Coming soon to Google Play',
+  best:'Everything in one app',fullSub:'All four apps together, plus profit tracking, payments and reports.',fullYr:'or $99 / year — about 2 months free',tryFull:'Try DB Pro free',
+  s1:'Download the app you need',s1d:'Create your account. The free trial starts right away — no card needed.',s2:'Use it on the job',s2d:'Works on your phone at the job site, in feet and inches with fractions.',s3:'Upgrade when you are ready',s3d:'Need more? Move to DB Pro with the same account. Cancel any time.',
+  privacy:'Privacy policy',terms:'Terms of use',tax:'Prices in US dollars. Sales tax may apply.',
+  f:{stairs:['Risers, treads and stringer cut','Landing with a turn','Stair drawing and cut list'],deck:['Draw the deck in minutes','Framing by code and construction sheets','Realistic 3D with the client’s house','Material list from the drawing'],estimate:['Estimate in two ways: per sq ft or package','Invoice as PDF and payments','Profit of each job'],crew:['Hours, absences and weekly totals','Several crews','DB Crew link for your crew leaders','Photos and notes from the job']},
+  d:{stairs:'Stair calculator for decks and porches.',deck:'Design the deck and show it to the client.',estimate:'Price the job, send the estimate, get paid.',crew:'Track your crew’s hours without paper.'},
+  full:['Stairs, deck drawing and realistic 3D','Estimates, invoices, payments and profit','Crew hours and DB Crew for leaders','Projects, materials and 20+ calculators']},
+ pt:{h1:'As ferramentas que o construtor de decks usa todo dia. Pague só pela que você precisa.',sub:'Comece com um app só — escadas, desenho do deck, orçamentos ou horas da equipe. Passe para o DB Pro completo quando quiser, com a mesma conta.',p1:'Android · web',p2:'Frações até 1/16″',p3:'English · Português · Español',
+  pick:'Escolha o seu app',pickSub:'Cada app é uma ferramenta completa. Seus projetos ficam na sua conta.',mo:'/ mês',yr:'ou {y} / ano',trial15:'15 dias grátis',trial30:'30 dias grátis',try:'Testar grátis',soon:'Em breve na Google Play',
+  best:'Tudo num app só',fullSub:'Os quatro apps juntos, mais lucro das obras, pagamentos e relatórios.',fullYr:'ou $99 / ano — cerca de 2 meses grátis',tryFull:'Testar o DB Pro grátis',
+  s1:'Baixe o app que você precisa',s1d:'Crie sua conta. O teste grátis começa na hora — sem cartão.',s2:'Use na obra',s2d:'Funciona no celular, na obra, em pés e polegadas com frações.',s3:'Mude de plano quando quiser',s3d:'Precisa de mais? Passe para o DB Pro com a mesma conta. Cancele quando quiser.',
+  privacy:'Política de privacidade',terms:'Termos de uso',tax:'Preços em dólares americanos. Pode haver imposto sobre vendas.',
+  f:{stairs:['Espelhos, pisos e corte da longarina','Patamar com curva','Desenho da escada e lista de cortes'],deck:['Desenhe o deck em minutos','Estrutura pelo código e plantas para construir','3D realista com a casa do cliente','Lista de materiais pelo desenho'],estimate:['Orçamento de dois jeitos: por pé² ou pacote','Fatura em PDF e pagamentos','Lucro de cada obra'],crew:['Horas, faltas e totais da semana','Várias equipes','Link do DB Crew para os líderes','Fotos e recados da obra']},
+  d:{stairs:'Calculadora de escadas para decks e varandas.',deck:'Desenhe o deck e mostre ao cliente.',estimate:'Calcule o preço, mande o orçamento, receba.',crew:'Controle as horas da equipe sem papel.'},
+  full:['Escadas, desenho do deck e 3D realista','Orçamentos, faturas, pagamentos e lucro','Horas da equipe e DB Crew para os líderes','Projetos, materiais e mais de 20 calculadoras']},
+ es:{h1:'Las herramientas que el constructor de decks usa cada día. Paga solo por la que necesitas.',sub:'Empieza con una sola app — escaleras, diseño del deck, presupuestos u horas del equipo. Pasa a DB Pro completo cuando quieras, con la misma cuenta.',p1:'Android · web',p2:'Fracciones hasta 1/16″',p3:'English · Português · Español',
+  pick:'Elige tu app',pickSub:'Cada app es una herramienta completa. Tus proyectos quedan en tu cuenta.',mo:'/ mes',yr:'o {y} / año',trial15:'15 días gratis',trial30:'30 días gratis',try:'Probar gratis',soon:'Pronto en Google Play',
+  best:'Todo en una app',fullSub:'Las cuatro apps juntas, más ganancia de cada obra, pagos e informes.',fullYr:'o $99 / año — unos 2 meses gratis',tryFull:'Probar DB Pro gratis',
+  s1:'Descarga la app que necesitas',s1d:'Crea tu cuenta. La prueba gratis empieza al instante — sin tarjeta.',s2:'Úsala en la obra',s2d:'Funciona en tu celular, en pies y pulgadas con fracciones.',s3:'Cambia de plan cuando quieras',s3d:'¿Necesitas más? Pasa a DB Pro con la misma cuenta. Cancela cuando quieras.',
+  privacy:'Política de privacidad',terms:'Términos de uso',tax:'Precios en dólares estadounidenses. Puede aplicar impuesto sobre ventas.',
+  f:{stairs:['Contrahuellas, huellas y corte de zanca','Descanso con giro','Dibujo de la escalera y lista de cortes'],deck:['Dibuja el deck en minutos','Estructura según el código y planos para construir','3D realista con la casa del cliente','Lista de materiales desde el dibujo'],estimate:['Presupuesto de dos formas: por pie² o paquete','Factura en PDF y pagos','Ganancia de cada obra'],crew:['Horas, faltas y totales de la semana','Varios equipos','Enlace de DB Crew para tus líderes','Fotos y notas de la obra']},
+  d:{stairs:'Calculadora de escaleras para decks y porches.',deck:'Diseña el deck y muéstralo al cliente.',estimate:'Calcula el precio, envía el presupuesto, cobra.',crew:'Controla las horas del equipo sin papel.'},
+  full:['Escaleras, dibujo del deck y 3D realista','Presupuestos, facturas, pagos y ganancia','Horas del equipo y DB Crew para líderes','Proyectos, materiales y más de 20 calculadoras']}
+};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pick(){var q=new URLSearchParams(location.search).get('lang');if(TX[q])return q;try{var s=localStorage.getItem('dbproLangChoice');if(TX[s])return s}catch(e){}var n=(navigator.language||'en').slice(0,2);return TX[n]?n:'en'}
+function render(l){
+ var t=TX[l];document.documentElement.lang=l==='pt'?'pt-BR':l;
+ document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(t[k]!=null)e.textContent=t[k]});
+ document.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});
+ document.getElementById('grid').innerHTML=APPS.map(function(a){
+  return '<article class="card"><div class="ic" style="background:'+a.color+'">'+I[a.id]+'</div><h3>'+esc(a.name)+'</h3><p>'+esc(t.d[a.id])+'</p><ul>'+t.f[a.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
+   +'<div class="price"><b>'+a.m+'</b> <small>'+esc(t.mo)+'</small><span class="yr">'+esc(t.yr.replace('{y}',a.y))+'</span></div>'
+   +'<span class="trial">'+esc(t.trial15)+'</span><a class="btn" style="background:'+a.color+'" href="../?app='+a.id+'">'+esc(t.try)+'</a><span class="soon">'+esc(t.soon)+'</span></article>'}).join('');
+ document.getElementById('fullList').innerHTML=t.full.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+}
+var L=pick();render(L);
+document.querySelector('.langs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;L=b.getAttribute('data-l');try{localStorage.setItem('dbproLangChoice',L)}catch(_){}render(L)});
+})();
+</script>
+</body>
+</html>
