@@ -126,7 +126,18 @@
     setTimeout(function(){var m=document.getElementById('trialMessage');if(!m)return;var add=T(' If your account is already confirmed, no new e-mail is sent: just sign in with your password.',' Se a sua conta já estiver confirmada, nenhum e-mail novo é enviado: é só entrar com a sua senha.',' Si tu cuenta ya está confirmada, no se envía un correo nuevo: solo inicia sesión con tu contraseña.');if(m.textContent.indexOf(add.trim().slice(0,20))<0)m.textContent=m.textContent+add},1500)},true);
   function fixProfitTitle(){var h=document.querySelector('#deckprofitPage h1');if(!h)return;var l='en';try{l=String(window.__dbproLangChoice&&window.__dbproLangChoice()||'en').slice(0,2)}catch(e){}
  var t=l==='pt'?'Preço da mão de obra e lucro':(l==='es'?'Precio de mano de obra y ganancia':'Labor price and profit');if(h.textContent!==t)h.textContent=t}
-function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans();authTabs();fixProfitTitle()}catch(e){}busy=false}
+function acctEmail(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||'{}');var u=v&&(v.user||(v.currentSession&&v.currentSession.user));if(u&&u.email)return u.email}}}catch(e){}return ''}
+function logoutRow(){var sh=document.getElementById('dbp27Sheet');if(!sh||!sh.classList.contains('open')||document.getElementById('dbpLogoutRow'))return;var em=acctEmail();if(!em||!window.DBPRO_LOGOUT)return;
+ var l='en';try{l=String(window.__dbproLangChoice&&window.__dbproLangChoice()||'en').slice(0,2)}catch(e){}
+ var T=function(a,b,c){return l==='pt'?b:(l==='es'?c:a)};
+ var host=sh.querySelector('.dbp27-sheet-in')||sh;
+ var b=document.createElement('button');b.type='button';b.id='dbpLogoutRow';b.className='dbp27-row';
+ b.style.cssText='margin-top:14px;border:1px solid #FECACA;background:#FEF2F2';
+ b.innerHTML='<span class="c"><strong style="color:#B91C1C">'+T('Sign out','Sair da conta','Cerrar sesión')+'</strong><small></small></span>';
+ b.querySelector('small').textContent=em;
+ b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();try{var x=sh.querySelector('[data-close]');x&&x.click()}catch(e){}try{window.DBPRO_LOGOUT()}catch(e){}});
+ host.appendChild(b)}
+function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans();authTabs();fixProfitTitle();logoutRow()}catch(e){}busy=false}
   var tm=null;
   new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;run()},120)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();

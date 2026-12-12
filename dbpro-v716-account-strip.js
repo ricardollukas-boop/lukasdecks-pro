@@ -113,7 +113,7 @@
   }
   function markBuild(){
     document.querySelectorAll('#appVersionBadge').forEach(b=>b.textContent=BUILD);
-    window.DBPRO_BUILD=BUILD;
+    window.DBPRO_LOGOUT=logout;window.DBPRO_BUILD=BUILD;
   }
   function boot(){ensureStrip();markBuild();fetchDays();setTimeout(fetchDays,1800)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
