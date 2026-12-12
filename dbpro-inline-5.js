@@ -805,7 +805,7 @@
     const r = await sb.auth.signUp({
       email,
       password,
-      options:{emailRedirectTo: getAuthRedirectUrl(), data:{legal_version:window.DECK_BUILDER_LEGAL_VERSION||'2026-07-08-v2',legal_accepted_at:new Date().toISOString()}}
+      options:{emailRedirectTo: getAuthRedirectUrl(), data:{legal_version:window.DECK_BUILDER_LEGAL_VERSION||'2026-07-08-v2',legal_accepted_at:new Date().toISOString(),dbpro_app:(function(){try{var e=window.DBPRO_EDITION;return e&&e.info?e.id:'full'}catch(_){return 'full'}})()}}
     });
     if(!r.error){
       const acceptedAt = new Date().toISOString();

@@ -3,7 +3,7 @@
    or DB Crew Hours (kept on this phone); ?app=full goes back to the full DB Pro.
    In a separate app: its own name, its function first, the other functions shown with a lock that opens the
    "Get the full DB Pro" offer. An account that paid for the full DB Pro sees everything unlocked.
-   An account that paid for this app passes the trial gate even after the 30 days. */
+   An account that paid for this app passes the trial gate after its trial (15 days in a separate app, 30 in DB Pro). */
 (function(){
 'use strict';
 var KEY='dbp27EditionV1';
@@ -32,7 +32,7 @@ var ed=null;try{ed=localStorage.getItem(KEY)}catch(e){}
 var E=ed&&EDS[ed]?EDS[ed]:null;
 var access={full:false,products:[],checked:false};
 window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer,buy:function(p){return buy(p)}};
-if(E){var early=function(){var tt=$('trialTitle');if(tt){tt.textContent=E.name;lockTitle()}};early();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',early)}
+if(E){var early=function(){var tt=$('trialTitle');if(tt){tt.textContent=E.name;lockTitle()}trial15()};early();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',early)}
 if(!E)return;
 document.documentElement.setAttribute('data-dbp-edition',ed);
 document.documentElement.style.setProperty('--dbp-ed-color',E.color);
@@ -101,6 +101,8 @@ document.addEventListener('click',function(ev){
 },true);
 
 /* ---------- paint: name, first card, locks, offer card ---------- */
+function trial15(){var g=$('trialGate');if(!g)return;var re=/\b30(?=(\s|-|&nbsp;)?(day|days|dias|días|-day)\b)/g,w=document.createTreeWalker(g,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(/\b30[\s-]*(day|days|dias|días)/i.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\b30([\s-]*)(day|days|dias|días)/gi,'15$1$2')}
+ if(!g.__ed15){g.__ed15=1;try{new MutationObserver(function(){trial15()}).observe(g,{childList:true,characterData:true,subtree:true})}catch(e){}}}
 function lockTitle(){var tt=$('trialTitle');if(!tt||tt.__edLock)return;tt.__edLock=1;try{new MutationObserver(function(){var E=window.DBPRO_EDITION&&window.DBPRO_EDITION.info;if(E&&tt.textContent!==E.name)tt.textContent=E.name}).observe(tt,{childList:true,characterData:true,subtree:true})}catch(e){}}
 function paint(){
  document.querySelectorAll('header b, .topbar b, #dbp27Top b').forEach(function(b){if(b.childNodes.length===1&&/^DB Pro$/.test(b.textContent.trim())&&b.getBoundingClientRect().top<90)b.textContent=E.name});
