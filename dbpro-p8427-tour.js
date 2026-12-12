@@ -14,7 +14,9 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function vis(el){if(!el)return false;var r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)return false;var c=getComputedStyle(el);return c.visibility!=='hidden'&&c.display!=='none'}
-function first(sel){var l=document.querySelectorAll(sel),i;for(i=0;i<l.length;i++)if(vis(l[i]))return l[i];return null}
+function first(sel){var l=document.querySelectorAll(sel),i;for(i=0;i<l.length;i++)if(vis(l[i])&&!l[i].closest('.dbp-ed-lock'))return l[i];return null}
+function edOk(k){try{var E=window.DBPRO_EDITION;return !E||E.isAllowed(k)}catch(e){return true}}
+function edName(){try{var E=window.DBPRO_EDITION;return E&&E.info?E.info.name:'DB Pro'}catch(e){return 'DB Pro'}}
 function gateOpen(){var g=$('trialGate');return !!(g&&vis(g))}
 function page(){var ps=document.querySelectorAll('.page'),i;for(i=0;i<ps.length;i++){if(!ps[i].classList.contains('hidden')&&ps[i].getBoundingClientRect().height>0)return ps[i]}return null}
 function toolId(){var v=document.querySelector('#calculatorPage .dbpro-tool-view.open');if(!v||!vis(v))return '';var p=first('#calculatorPage .dbpro-tool-view .dbpro-tool-panel');if(p)return String(p.id).replace('dbproPanel-','');return vis($('measureCalc'))||first('#calculatorPage .dbpro-measure-card')?'measureCalc':'tool'}
@@ -204,7 +206,8 @@ function welcome(){
   ['stairs',['Stairs','Escadas','Escaleras'],['Exact measures, drawing and cut list.','Medidas exatas, desenho e lista de cortes.','Medidas exactas, dibujo y lista de cortes.']],
   ['team',['Team and DB Crew','Equipe e DB Crew','Equipo y DB Crew'],['Log the crew hours, or let your leaders send them from their phone with DB Crew.','Marque as horas da equipe, ou deixe os líderes mandarem pelo celular com o DB Crew.','Registra las horas del equipo, o deja que tus líderes las envíen desde el teléfono con DB Crew.']]
  ];
- o.innerHTML='<div class="w-box"><div class="w-kicker">DB Pro</div><h2>'+esc(T(['Welcome! Here is what you can do','Bem-vindo! Veja o que dá para fazer','¡Bienvenido! Mira lo que puedes hacer']))+'</h2>'+
+ rows=rows.filter(function(r){return edOk(r[0]==='team'?'team':r[0])});
+ o.innerHTML='<div class="w-box"><div class="w-kicker">'+esc(edName())+'</div><h2>'+esc(T(['Welcome! Here is what you can do','Bem-vindo! Veja o que dá para fazer','¡Bienvenido! Mira lo que puedes hacer']))+'</h2>'+
   rows.map(function(r){return '<div class="w-row"><span class="w-ico">'+IC[r[0]]+'</span><span><b>'+esc(T(r[1]))+'</b><small>'+esc(T(r[2]))+'</small></span></div>'}).join('')+
   '<button type="button" class="w-go">'+esc(T(['Show me where everything is','Mostrar onde fica cada coisa','Muéstrame dónde está cada cosa']))+'<small>'+esc(T(['1 minute','1 minuto','1 minuto']))+'</small></button>'+
   '<button type="button" class="w-skip">'+esc(T(['Not now','Agora não','Ahora no']))+'</button></div>';

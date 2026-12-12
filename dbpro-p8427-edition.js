@@ -93,7 +93,7 @@ function appBlock(){
 /* ---------- navigation: locked parts open the offer ---------- */
 (function hookNav(){var N=window.DBPRO_SIMPLE_NAV;if(!N||!N.go){setTimeout(hookNav,100);return}if(N.__ed)return;var go=N.go;N.go=function(k){if(!allowed(k)){offer(k);return}return go.apply(this,arguments)};N.__ed=1})();
 document.addEventListener('click',function(ev){
- var t=ev.target.closest&&ev.target.closest('#dbp27Home [data-go],#dbp27Bar [data-go],#dbp27ToolsHome [data-tool],#dbp27OwnTools [data-own],.dbp-ed-lock');if(!t)return;
+ var t=ev.target.closest&&ev.target.closest('#dbp27Home [data-go],#dbp27Bar [data-go],#dbp27Sheet [data-go],#dbp27Learn [data-l=part],#dbp27ToolsHome [data-tool],#dbp27OwnTools [data-own],.dbp-ed-lock');if(!t)return;
  var k=t.getAttribute('data-go'),tool=t.getAttribute('data-tool'),own=t.getAttribute('data-own');
  var blocked=(k&&!allowed(k))||(tool&&!toolAllowed(tool))||(own&&!(access.full||E.own));
  if(!blocked)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();offer(k||'tools');
@@ -118,7 +118,7 @@ function paint(){
   else{if(!full){full=document.createElement('button');full.type='button';full.id='dbpEdFull';full.addEventListener('click',function(){offer('')});home.appendChild(full)}
    if(full.getAttribute('data-sig')!==sig){full.setAttribute('data-sig',sig);full.innerHTML='<span style="flex:1"><b>'+esc(T('Get the full DB Pro','Tenha o DB Pro completo','Obtén DB Pro completo'))+'</b><small>'+esc(T('Drawing, 3D, stairs, estimates, invoices and team hours in one app.','Desenho, 3D, escadas, orçamentos, faturas e horas da equipe num app só.','Dibujo, 3D, escaleras, presupuestos, facturas y horas del equipo en una sola app.'))+'</small></span><em>$14.99</em>'}}
  }
- document.querySelectorAll('#dbp27Home [data-go],#dbp27Bar [data-go]').forEach(function(b){if(b.id==='dbpEdHero')return;var k=b.getAttribute('data-go');b.classList.toggle('dbp-ed-lock',!allowed(k))});
+ document.querySelectorAll('#dbp27Home [data-go],#dbp27Bar [data-go],#dbp27Sheet [data-go]').forEach(function(b){if(b.id==='dbpEdHero')return;var k=b.getAttribute('data-go');b.classList.toggle('dbp-ed-lock',!allowed(k))});
  document.querySelectorAll('#dbp27ToolsHome [data-tool]').forEach(function(b){b.classList.toggle('dbp-ed-lock',!toolAllowed(b.getAttribute('data-tool')))});
  document.querySelectorAll('#dbp27OwnTools [data-own]').forEach(function(b){b.classList.toggle('dbp-ed-lock',!(access.full||E.own))});
 }

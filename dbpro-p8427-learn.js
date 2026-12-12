@@ -12,6 +12,8 @@ function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function vis(el){if(!el)return false;var r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)return false;var c=getComputedStyle(el);return c.visibility!=='hidden'&&c.display!=='none'}
+function edOk(k){try{var E=window.DBPRO_EDITION;return !E||E.isAllowed(k)}catch(e){return true}}
+function isEd(){try{if(window.DBPRO_EDITION)return !!window.DBPRO_EDITION.info;var q=new URLSearchParams(location.search).get('app');if(q)return /^(stairs|deck|estimate|crew)$/i.test(q);return /^(stairs|deck|estimate|crew)$/.test(localStorage.getItem('dbp27EditionV1')||'')}catch(e){return false}}
 function go(k){try{window.DBPRO_SIMPLE_NAV.go(k)}catch(e){}}
 function svg(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 var IC={
@@ -63,7 +65,7 @@ function css(){if($('dbp27LearnCss'))return;var s=document.createElement('style'
  '#dbp27Learn .item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:0 0 10px}',
  '#dbp27Learn .ico{flex:none;width:40px;height:40px;border-radius:12px;background:#FFF4E5;color:#B45F00;display:flex;align-items:center;justify-content:center}','#dbp27Learn .ico svg{width:22px;height:22px}',
  '#dbp27Learn .txt{flex:1;min-width:0}','#dbp27Learn .txt b{display:block;font-size:16px}','#dbp27Learn .txt small{display:block;color:#64748b;font-size:14px;margin-top:2px;line-height:1.35}',
- '#dbp27Learn .show{margin-top:10px;min-height:40px;border-radius:10px;border:1px solid #E07800;background:#fff;color:#B45F00;font:700 14px Inter,system-ui,sans-serif;padding:0 14px;cursor:pointer}',
+ '#dbp27Learn .item.lk{opacity:.7}','#dbp27Learn .show{margin-top:10px;min-height:40px;border-radius:10px;border:1px solid #E07800;background:#fff;color:#B45F00;font:700 14px Inter,system-ui,sans-serif;padding:0 14px;cursor:pointer}',
  '#dbp27Learn .crew{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px}','#dbp27Learn .crew p{margin:0 0 10px;color:#334155;font-size:15px}',
  '#dbp27Learn .step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}','#dbp27Learn .step span{flex:none;width:26px;height:26px;border-radius:50%;background:#16243A;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}',
  '#dbp27Learn .big{display:block;width:100%;min-height:48px;border-radius:12px;border:0;background:#E07800;color:#fff;font:700 16px Inter,system-ui,sans-serif;margin-top:12px;cursor:pointer}',
@@ -90,19 +92,22 @@ function paint(){
  var pg=$('tutorialsPage');if(!pg)return;css();
  var box=$('dbp27Learn');if(!box){box=document.createElement('div');box.id='dbp27Learn';pg.insertBefore(box,pg.firstChild)}
  pg.classList.add('dbp27-learn');
- var sig=lang();if(box.getAttribute('data-l')===sig)return;box.setAttribute('data-l',sig);
- var h='<h1>'+T('How to use DB Pro','Como usar o DB Pro','Cómo usar DB Pro')+'</h1><p class="sub">'+T('Pick a part of the app. "Show me" opens it and points at each button.','Escolha uma parte do app. "Me mostre" abre a tela e aponta cada botão.','Elige una parte de la app. "Muéstrame" la abre y señala cada botón.')+'</p>';
+ var nmE=(window.DBPRO_EDITION&&window.DBPRO_EDITION.info)?window.DBPRO_EDITION.info.name:'DB Pro';
+ var sig=lang()+'|'+((window.DBPRO_EDITION&&window.DBPRO_EDITION.access&&window.DBPRO_EDITION.access.full)?1:0)+'|'+nmE;if(box.getAttribute('data-l')===sig)return;box.setAttribute('data-l',sig);
+ var h='<h1>'+T('How to use '+nmE,'Como usar o '+nmE,'Cómo usar '+nmE)+'</h1><p class="sub">'+T('Pick a part of the app. "Show me" opens it and points at each button.','Escolha uma parte do app. "Me mostre" abre a tela e aponta cada botão.','Elige una parte de la app. "Muéstrame" la abre y señala cada botón.')+'</p>';
  h+='<button type="button" class="hero" data-l="welcome">'+IC.play+'<span><b>'+T('Start from the beginning','Começar do início','Empezar desde el inicio')+'</b><small>'+T('The welcome and the tour of the home screen, 1 minute.','As boas-vindas e o passeio pela tela inicial, 1 minuto.','La bienvenida y el recorrido por la pantalla de inicio, 1 minuto.')+'</small></span></button>';
  h+='<h2>'+T('Step by step','Passo a passo','Paso a paso')+'</h2>';
- parts().forEach(function(p,i){h+='<div class="item"><span class="ico">'+IC[p[0]]+'</span><div class="txt"><b>'+p[3]+'</b><small>'+p[4]+'</small><button type="button" class="show" data-l="part" data-i="'+i+'">'+(p[2]?T('Show me','Me mostre','Muéstrame'):T('Open the drawing','Abrir o desenho','Abrir el dibujo'))+'</button></div></div>'});
- h+='<h2>DB Crew</h2><div class="crew"><p>'+T('A free app for your crew leaders. No account and no download: it opens from a link.','Um app grátis para os líderes das suas equipes. Sem conta e sem baixar: abre por um link.','Una app gratis para los líderes de tus equipos. Sin cuenta y sin descargar: se abre con un enlace.')+'</p>'+
+  var ps=parts().map(function(p,i){return {p:p,i:i,ok:edOk(p[1])}}).sort(function(a,b){return (b.ok?1:0)-(a.ok?1:0)||a.i-b.i});
+ ps.forEach(function(x){var p=x.p,i=x.i;if(!x.ok){h+='<div class="item lk"><span class="ico">'+IC[p[0]]+'</span><div class="txt"><b>'+p[3]+'</b><small>'+p[4]+'</small><button type="button" class="show" data-l="full" data-k="'+p[1]+'">'+T('In the full DB Pro','No DB Pro completo','En DB Pro completo')+'</button></div></div>';return}
+  h+='<div class="item"><span class="ico">'+IC[p[0]]+'</span><div class="txt"><b>'+p[3]+'</b><small>'+p[4]+'</small><button type="button" class="show" data-l="part" data-i="'+i+'">'+(p[2]?T('Show me','Me mostre','Muéstrame'):T('Open the drawing','Abrir o desenho','Abrir el dibujo'))+'</button></div></div>'});
+ if(edOk('team'))h+='<h2>DB Crew</h2><div class="crew"><p>'+T('A free app for your crew leaders. No account and no download: it opens from a link.','Um app grátis para os líderes das suas equipes. Sem conta e sem baixar: abre por um link.','Una app gratis para los líderes de tus equipos. Sin cuenta y sin descargar: se abre con un enlace.')+'</p>'+
   [[T('In Team → Other crews, create the crew and tap "Create leader link".','Em Equipe → Outras equipes, crie a equipe e toque em "Criar link do líder".','En Equipo → Otros equipos, crea el equipo y toca "Crear enlace del líder".')],
    [T('Send the link to the leader by text or WhatsApp.','Mande o link ao líder por mensagem ou WhatsApp.','Envía el enlace al líder por mensaje o WhatsApp.')],
    [T('He logs the day with times, absences and photos, and sends it. You approve on the crew card.','Ele marca o dia com horários, faltas e fotos, e envia. Você aprova no cartão da equipe.','Él marca el día con horarios, faltas y fotos, y lo envía. Tú lo apruebas en la tarjeta del equipo.')]]
   .map(function(s,i){return '<div class="step"><span>'+(i+1)+'</span><small>'+s[0]+'</small></div>'}).join('')+
   '<button type="button" class="big" data-l="crew">'+T('Go to Other crews','Ir para Outras equipes','Ir a Otros equipos')+'</button></div>';
- h+='<h2>'+T('What’s new','Novidades','Novedades')+'</h2>';
- news().forEach(function(n){h+='<div class="item"><span class="ico">'+IC[n[0]]+'</span><div class="txt"><b>'+n[1]+'</b><small>'+n[2]+'</small></div></div>'});
+ if(!isEd()){h+='<h2>'+T('What’s new','Novidades','Novedades')+'</h2>';}
+ if(!isEd())news().forEach(function(n){h+='<div class="item"><span class="ico">'+IC[n[0]]+'</span><div class="txt"><b>'+n[1]+'</b><small>'+n[2]+'</small></div></div>'});
  box.innerHTML=h;
 }
 document.addEventListener('click',function(e){
@@ -110,6 +115,7 @@ document.addEventListener('click',function(e){
  if(a==='welcome'){if(window.DBPRO_TOUR)window.DBPRO_TOUR.start()}
  else if(a==='part'){var p=parts()[Number(b.getAttribute('data-i'))];if(p)showMe(p[1],p[2])}
  else if(a==='crew')openOthers();
+ else if(a==='full'){try{window.DBPRO_EDITION.offer(b.getAttribute('data-k'))}catch(e){}}
 },true);
 
 /* ---------- what's new, once per update, for people who already used the app ---------- */
@@ -124,6 +130,7 @@ function showNews(){
 }
 (function newsWatch(){
  if(get(NEWS_KEY)===NEWS_VER)return;
+ if(isEd()){set(NEWS_KEY,NEWS_VER);return}
  if(get('dbp27TourDoneV1')!=='1'){set(NEWS_KEY,NEWS_VER);return} /* new users get the welcome, which already shows all of this */
  var n=0;(function w(){if(get(NEWS_KEY)===NEWS_VER)return;if(onHome()&&!busy()){showNews();return}if(++n<200)setTimeout(w,1500)})();
 })();
