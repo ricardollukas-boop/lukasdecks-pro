@@ -893,3 +893,6 @@ html body #dbproPlanModal .dbp-toolbar .dbp-actions button.dbp-save,html body #d
 #dbp27StructSheet .sx-count{margin:0 0 10px;font:800 13.5px/1.2 Inter,system-ui,sans-serif;color:#B45F00}
 #dbp27StructSheet .sx-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #dbp27StructSheet .sx-sec{min-height:46px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;font:700 14px/1.2 Inter,system-ui,sans-serif;color:#16243A}
+
+/* P84.27.48 audit: room for the search icon in the material planner */
+#calculatorPage .dbpro-mp-search input,#materialAgendaPage .dbpro-mp-search input,#projectsPage .dbpro-mp-search input,body .dbpro-mp-search input{padding-left:44px!important}

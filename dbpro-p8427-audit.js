@@ -65,7 +65,33 @@
   document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='cjWidth')setTimeout(fixJoists,0)},true);
 
   var busy=false;
-  function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists()}catch(e){}busy=false}
+  /* P84.27.48: drawing toolbar "Edit" label in the app language */
+  function fixEditTool(){var b=document.querySelector('#drawingPage [data-draw-tool="edit"]');if(!b)return;var l='en';try{l=String(window.__dbproLangChoice&&window.__dbproLangChoice()||'en').slice(0,2)}catch(e){}
+    var t=l==='pt'?'Editar':l==='es'?'Editar':'Edit',sm=b.querySelector('small');if(sm&&sm.textContent!==t)sm.textContent=t;var al=l==='pt'?'Editar linhas':l==='es'?'Editar líneas':'Edit lines';if(b.getAttribute('aria-label')!==al)b.setAttribute('aria-label',al)}
+  /* P84.27.48: account deletion button in the app language (it had only Portuguese and English) */
+  function fixDelete(){var l='en';try{l=String(window.__dbproLangChoice&&window.__dbproLangChoice()||'en').slice(0,2)}catch(e){}
+    var t=l==='pt'?'Excluir minha conta':l==='es'?'Eliminar mi cuenta':'Delete Account';
+    document.querySelectorAll('#dbproDeleteAccountBtn,a[href="account-deletion.html"]').forEach(function(b){if(/^(Delete Account|Excluir minha conta|Eliminar mi cuenta)$/.test(b.textContent.trim())&&b.textContent.trim()!==t)b.textContent=t})}
+  /* P84.27.48: plans window and a gate message were only in English */
+  var PLANS={
+   'DB PRO MEMBERSHIP':['ASSINATURA DB PRO','MEMBRESÍA DB PRO'],
+   'Choose your plan':['Escolha seu plano','Elige tu plan'],
+   'Subscribe now or continue using every free-trial day. Viewing plans does not end your trial.':['Assine agora ou continue usando todos os dias do teste grátis. Ver os planos não encerra o seu teste.','Suscríbete ahora o sigue usando todos los días de la prueba gratis. Ver los planes no termina tu prueba.'],
+   'Flexible monthly access':['Acesso mensal, cancele quando quiser','Acceso mensual, cancela cuando quieras'],
+   'BEST VALUE':['MELHOR PREÇO','MEJOR PRECIO'],
+   'Annual':['Anual','Anual'],
+   'Monthly':['Mensal','Mensual'],
+   'Best for active deck builders':['Para quem constrói decks o ano todo','Para quien construye decks todo el año'],
+   '$14.99/mo':['$14.99/mês','$14.99/mes'],
+   '$99/year':['$99/ano','$99/año'],
+   'Restore Purchases':['Restaurar compras','Restaurar compras'],
+   'Your current trial remains active until you complete a purchase.':['Seu teste continua ativo até você concluir uma compra.','Tu prueba sigue activa hasta que completes una compra.'],
+   'Internet is required for login and trial check.':['Internet é necessária para login e verificação do teste.','Se necesita internet para iniciar sesión y verificar la prueba.']
+  };
+  function fixPlans(){var l=lang();if(l==='en')return;var ix=l==='pt'?0:1;
+    ['dbproEarlyPlanModal','trialGate'].forEach(function(id){var root=document.getElementById(id);if(!root)return;
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var k=n.nodeValue.trim();var v=PLANS[k];if(v&&v[ix]&&k!==v[ix])n.nodeValue=n.nodeValue.replace(k,v[ix])}})}
+  function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans()}catch(e){}busy=false}
   var tm=null;
   new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;run()},120)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();

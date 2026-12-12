@@ -2,13 +2,15 @@
  'use strict';
  const ENDPOINT_NAME='delete-account';
  const BUILD='p842138-hard-delete-auth-user';
+ /* P84.27.48: follows the app language (English, Portuguese and Spanish) */
+ const ES={'The secure connection is still loading. Please try again.':'La conexión segura aún está cargando. Inténtalo de nuevo.','Sign in before requesting account deletion.':'Inicia sesión antes de pedir la eliminación de la cuenta.','Delete my account':'Eliminar mi cuenta','This action is permanent. Your account and associated data will be deleted.':'Esta acción es permanente. Tu cuenta y los datos asociados serán eliminados.','You cannot undo this action.':'No podrás deshacer esta acción.','Projects, teams, reports, and preferences stored on this device will also be removed.':'Los proyectos, equipos, informes y preferencias guardados en este dispositivo también se eliminarán.','Confirm your password':'Confirma tu contraseña','Yes, I understand this action is permanent.':'Sí, entiendo que esta acción es permanente.','Cancel':'Cancelar','Delete permanently':'Eliminar para siempre','Verifying your identity…':'Verificando tu identidad…','Incorrect password. The account was not deleted.':'Contraseña incorrecta. La cuenta no fue eliminada.','Deleting your account and data…':'Eliminando tu cuenta y tus datos…','The deletion confirmation was not accepted by the server.':'El servidor no aceptó la confirmación de eliminación.','Your session expired. Sign in again and try once more.':'Tu sesión expiró. Inicia sesión otra vez e inténtalo de nuevo.','Your session was not authorized. Sign in again and try once more.':'Tu sesión no fue autorizada. Inicia sesión otra vez e inténtalo de nuevo.','The server could not complete the deletion.':'El servidor no pudo completar la eliminación.','The server did not confirm permanent account deletion.':'El servidor no confirmó la eliminación permanente de la cuenta.','The server still recognizes this account. Deletion was not completed safely.':'El servidor aún reconoce esta cuenta. La eliminación no se completó de forma segura.','Your account was deleted successfully. Create a new account to continue.':'Tu cuenta fue eliminada. Crea una cuenta nueva para continuar.','Could not delete the account.':'No se pudo eliminar la cuenta.','Delete Account':'Eliminar mi cuenta'};
  const t=(pt,en)=>{
-  let lang='en';try{lang=String(localStorage.getItem('deckBuilderLanguageV31')||localStorage.getItem('dbproLanguage')||document.documentElement.lang||navigator.language||'en').toLowerCase()}catch(e){}
-  return lang.startsWith('pt')?pt:en;
+  let lang='en';try{lang=String((window.__dbproLangChoice&&window.__dbproLangChoice())||localStorage.getItem('dbproLangChoice')||localStorage.getItem('deckBuilderLanguageV31')||document.documentElement.lang||'en').toLowerCase()}catch(e){}
+  return lang.startsWith('pt')?pt:lang.startsWith('es')?(ES[en]||en):en;
  };
  function client(){return window.DBP_SUPABASE_CLIENT||null}
  function clearLocalUserData(){
-  const preserve=['deckBuilderLanguageV31','deckBuilderLanguageV30','dbproLanguage','dbpro_language','appLanguage','dbp_device_id_v1','dbp_device_trial_v1','dbpro_onboarding_seen_v373'];
+  const preserve=['dbproLangChoice','deckBuilderLanguageV31','deckBuilderLanguageV30','dbproLanguage','dbpro_language','appLanguage','dbp_device_id_v1','dbp_device_trial_v1','dbpro_onboarding_seen_v373'];
   try{
    [...Object.keys(localStorage)].forEach(k=>{if(!preserve.includes(k))localStorage.removeItem(k)});
    sessionStorage.clear();

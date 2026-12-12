@@ -242,7 +242,10 @@
   /* ---------- leader link + inbox (DB Pro Crew app) ---------- */
   var IMPK='dbproTeamV2Imported';
   function sbc(){return window.DBP_SUPABASE_CLIENT||null}
-  function crewBase(){try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')+'crew/'}catch(_){}return String(window.DBPRO_CREW_APP_URL||'https://db-pro-crew.netlify.app/')}
+  function crewBase(){var PUB='https://ricardollukas-boop.github.io/lukasdecks-pro/crew/';try{var h=location.hostname,pr=location.protocol;
+    /* inside the phone app (Capacitor) or on this computer the address is not public: use the public DB Crew */
+    if(pr!=='https:'||!h||/^(localhost|127\.|10\.|192\.168\.)/.test(h))return /^(localhost|127\.)/.test(h)&&pr==='http:'&&/8765$/.test(location.port)?location.origin+location.pathname.replace(/[^\/]*$/,'')+'crew/':PUB;
+    return location.origin+location.pathname.replace(/[^\/]*$/,'')+'crew/'}catch(_){}return PUB}
   function crewUrl(tok){var b=crewBase();return b+(b.indexOf('?')<0?'?':'&')+'crew_invite='+encodeURIComponent(tok)}
   function sigOf(cid){return activeIn(cid).map(function(p){return p.id+'|'+p.name}).sort().join('~')}
   function rpc(name,args){var c=sbc();if(!c)return Promise.reject(new Error('offline'));return c.rpc(name,args||{}).then(function(r){if(r&&r.error)throw r.error;return r?r.data:null})}
