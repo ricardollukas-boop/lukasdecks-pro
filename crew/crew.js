@@ -42,7 +42,7 @@
     return rpc('dbpro_crew_open_v2',{p_token:S.tok}).then(function(d){
       if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d=null}}
       if(!d||!d.team){S.status='revoked';S.data=null;render();return}
-      S.data=d;S.status='ok';S.lastLoad=Date.now();set('dbcrewCache:'+S.tok,d);render();
+      S.data=d;S.status='ok';S.lastLoad=Date.now();set('dbcrewCache:'+S.tok,d);if(!get('dbcrewWelcomeV1',0)&&!S.sheet){S.wi=0;S.sheet='welcome'}render();
     }).catch(function(e){
       var c=get('dbcrewCache:'+S.tok,null);
       if(c&&c.team){S.data=c;S.status='ok';S.err=T('Offline — showing the last saved data.','Sem internet — mostrando os últimos dados salvos.','Sin internet — mostrando los últimos datos guardados.')}
@@ -105,9 +105,14 @@
     return h+'<button class="btn orange" data-a="tpOk">'+T('Done','Pronto','Listo')+'</button></div>'}
 
   /* ---------- views ---------- */
+  function welcome(){var i=S.wi||0,team=(S.data&&S.data.team)||{},sl=[
+    ['<svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg>',T('Log the day','Marque o dia','Marca el día'),T('Choose the day and the job, set start, lunch and end once, and mark who was absent.','Escolha o dia e a obra, coloque entrada, almoço e saída uma vez e marque quem faltou.','Elige el día y la obra, pon entrada, almuerzo y salida una vez y marca quién faltó.')],
+    ['<svg viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-2-7z"/></svg>',T('Send for approval','Envie para aprovação','Envía para aprobación'),T('Check the summary and send. No internet? It is saved and goes by itself later. While it waits, you can still correct it.','Confira o resumo e envie. Sem internet? Fica guardado e vai sozinho depois. Enquanto aguarda, ainda dá para corrigir.','Revisa el resumen y envía. ¿Sin internet? Se guarda y se envía solo después. Mientras espera, aún puedes corregirlo.')],
+    ['<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></svg>',T('Talk to the owner','Fale com o dono','Habla con el dueño'),T('Send messages and photos of the job. In Sent you see what was approved or rejected, and why.','Mande recados e fotos da obra. Em Envios você vê o que foi aprovado ou recusado, e o motivo.','Envía mensajes y fotos de la obra. En Envíos ves lo aprobado o rechazado, y el motivo.')]];
+    var x=sl[i];return '<div class="sheet-bg"></div><div class="sheet wel">'+(i===0?'<p class="wk">'+T('Welcome','Bem-vindo','Bienvenido')+(team.leader_name?', '+esc(team.leader_name):'')+'</p>':'')+'<div class="wico">'+x[0]+'</div><h2>'+x[1]+'</h2><p>'+x[2]+'</p><div class="dots">'+sl.map(function(_,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join('')+'</div><button class="btn orange" data-a="wNext">'+(i<sl.length-1?T('Next','Próximo','Siguiente'):T('Start','Começar','Empezar'))+'</button>'+(i<sl.length-1?'<button class="btn soft" data-a="wSkip">'+T('Skip','Pular','Saltar')+'</button>':'')+'</div>'}
   function flag(){var l=lang();return '<button class="flag" data-a="lang" aria-label="'+T('Language','Idioma','Idioma')+'">'+(l==='pt'?'🇧🇷 PT':l==='es'?'🇪🇸 ES':'🇺🇸 EN')+'</button>'}
   function header(){var t=S.data&&S.data.team;
-    return '<header class="top"><div class="brand"><img src="../icon-192.png" alt=""><div><b>DB Crew</b><small>'+(t?esc(t.name)+(t.leader_name?' · '+esc(t.leader_name):''):T('For crew leaders','Para líderes de equipe','Para líderes de equipo'))+'</small></div></div>'+flag()+'</header>'}
+    return '<header class="top"><div class="brand"><img src="../icon-192.png" alt=""><div><b>DB Crew</b><small>'+(t?esc(t.name)+(t.leader_name?' · '+esc(t.leader_name):''):T('For crew leaders','Para líderes de equipe','Para líderes de equipo'))+'</small></div></div><div class="hact">'+(S.data?'<button class="flag q" data-a="help" aria-label="'+T('How it works','Como funciona','Cómo funciona')+'">?</button>':'')+flag()+'</div></header>'}
   function nav(){var unread=unreadCount(),q=queue().filter(function(x){return x.tok===S.tok}).length;
     function b(id,ico,lbl,badge){return '<button class="'+(S.tab===id?'on':'')+'" data-a="tab" data-v="'+id+'"><span class="ico">'+ico+'</span>'+lbl+(badge?'<i class="badge">'+badge+'</i>':'')+'</button>'}
     return '<nav class="tabs">'+b('day','<svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg>',T('Log day','Marcar dia','Marcar día'),0)+b('sent','<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',T('Sent','Envios','Envíos'),q)+b('msgs','<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></svg>',T('Messages','Recados','Mensajes'),unread)+'</nav>'}
@@ -196,6 +201,7 @@
       if(!t.n)h+='<p class="info warn">'+T('Everyone is marked absent. Send anyway only if nobody worked.','Todos estão marcados como falta. Envie assim só se ninguém trabalhou.','Todos están marcados como ausentes. Envía así solo si nadie trabajó.')+'</p>';
       h+='<button class="btn orange" data-a="send"'+(!pj||S.busy?' disabled':'')+'>'+(S.busy?T('Sending…','Enviando…','Enviando…'):T('Send','Enviar','Enviar'))+'</button><button class="btn soft" data-a="close">'+T('Back','Voltar','Volver')+'</button></div>';return h}
     if(S.sheet==='time'&&S.tp)return tpSheet();
+    if(S.sheet==='welcome')return welcome();
     return '';
   }
 
@@ -258,6 +264,9 @@
       case 'rmph':f=form();f.photos.splice(Number(v),1);saveForm(f);S.keepScroll=true;render();break;
       case 'review':S.sheet='review';render();break;
       case 'send':send();break;
+      case 'help':S.wi=0;S.sheet='welcome';render();break;
+      case 'wNext':if((S.wi||0)<2){S.wi=(S.wi||0)+1;render()}else{set('dbcrewWelcomeV1',1);S.sheet=null;render()}break;
+      case 'wSkip':set('dbcrewWelcomeV1',1);S.sheet=null;render();break;
       case 'tpick':var mm=toMin(v)||0,hh=Math.floor(mm/60);S.tp={key:b.getAttribute('data-k'),h:hh%12||12,m:mm%60-(mm%5),ap:hh>=12?'PM':'AM'};S.sheet='time';S.keepScroll=true;render();break;
       case 'tp':var pp=b.getAttribute('data-p');S.tp[pp]=pp==='ap'?v:Number(v);S.keepScroll=true;render();break;
       case 'tpOk':var H=S.tp.h%12+(S.tp.ap==='PM'?12:0);setTime(S.tp.key,String(H).padStart(2,'0')+':'+String(S.tp.m).padStart(2,'0'));S.sheet=null;S.tp=null;S.keepScroll=true;render();break;

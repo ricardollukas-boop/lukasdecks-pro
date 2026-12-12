@@ -20,6 +20,7 @@ function page(){var ps=document.querySelectorAll('.page'),i;for(i=0;i<ps.length;
 function toolId(){var v=document.querySelector('#calculatorPage .dbpro-tool-view.open');if(!v||!vis(v))return '';var p=first('#calculatorPage .dbpro-tool-view .dbpro-tool-panel');if(p)return String(p.id).replace('dbproPanel-','');return vis($('measureCalc'))||first('#calculatorPage .dbpro-measure-card')?'measureCalc':'tool'}
 /* which tour belongs to what is on screen right now */
 function key(){
+ if(vis($('dbp27Real')))return 'real3d';
  if(vis($('dbproSafe3D')))return 'view3d';
  if(vis($('stairBlueprintOverlay')))return 'stairViewer';
  var p=page();if(!p)return '';
@@ -71,8 +72,16 @@ drawingPage:[
  ['#drawingPage button.primary.compact',['Send to estimate','Enviar para orçamento','Enviar al presupuesto'],['Takes the measures of the drawing to a new estimate.','Leva as medidas do desenho para um novo orçamento.','Lleva las medidas del dibujo a un nuevo presupuesto.']],QM
 ],
 view3d:[
+ ['[data-r3open]',['Realistic view for the client','Vista realista para o cliente','Vista realista para el cliente'],['Opens a photo-like 3D with a house that looks like the client’s. Good to show the finished job and save a picture.','Abre um 3D com cara de foto e uma casa parecida com a do cliente. Bom para mostrar o trabalho pronto e salvar uma imagem.','Abre un 3D con aspecto de foto y una casa parecida a la del cliente. Sirve para mostrar el trabajo terminado y guardar una imagen.']],
  [null,['Turn the deck','Gire o deck','Gira el deck'],['Drag one finger to turn. Use two fingers to zoom in and out.','Arraste um dedo para girar. Use dois dedos para aproximar e afastar.','Arrastra un dedo para girar. Usa dos dedos para acercar y alejar.']],
  ['#dbp273d',['What to show','O que mostrar','Qué mostrar'],['Finished, frame only or see-through. Choose the side you look from, the railing and the colors.','Pronto, só a estrutura ou transparente. Escolha de que lado olhar, o guarda-corpo e as cores.','Terminado, solo la estructura o transparente. Elige desde qué lado mirar, la barandilla y los colores.']]
+],
+real3d:[
+ [null,['Show the finished job','Mostre o trabalho pronto','Muestra el trabajo terminado'],['Drag one finger to turn, two fingers to zoom. This is the view to show the client.','Arraste um dedo para girar e use dois para aproximar. É a vista para mostrar ao cliente.','Arrastra un dedo para girar y usa dos para acercar. Es la vista para mostrar al cliente.']],
+ ['#dbp27Real [data-v="corner"]',['Ready-made angles','Ângulos prontos','Ángulos listos'],['Corner, front, side and top in one tap.','Canto, frente, lado e cima com um toque.','Esquina, frente, lado y arriba con un toque.']],
+ ['#dbp27Real [data-r="house"]',['Make it look like the client’s house','Deixe parecida com a casa do cliente','Que se parezca a la casa del cliente'],['Siding or brick, colors, door, windows and how many floors.','Revestimento ou tijolo, cores, porta, janelas e quantos andares.','Revestimiento o ladrillo, colores, puerta, ventanas y cuántos pisos.']],
+ ['#dbp27Real [data-r="colors"]',['Deck colors','Cores do deck','Colores del deck'],['Change the decking and railing colors to compare options with the client.','Troque a cor do piso e do guarda-corpo para comparar opções com o cliente.','Cambia el color del piso y la baranda para comparar opciones con el cliente.']],
+ ['#dbp27Real [data-r="photo"]',['Save the picture','Salvar a foto','Guardar la foto'],['Saves or shares an image to send with the estimate.','Salva ou compartilha uma imagem para mandar junto com o orçamento.','Guarda o comparte una imagen para enviar con el presupuesto.']]
 ],
 stairViewer:[
  ['.dbpro-stair-v3-toolbar [data-action="in"]',['Zoom','Zoom','Zoom'],['Zoom with these buttons or with two fingers. "Fit" shows the whole sheet again.','Amplie com estes botões ou com dois dedos. "Ajustar" mostra a folha inteira de novo.','Amplía con estos botones o con dos dedos. "Ajustar" muestra la hoja entera otra vez.']],
@@ -102,7 +111,7 @@ crewtimePage:[
  ['#dbpTeam .tabs [data-v="mine"]',['My crew','Minha equipe','Mi equipo'],['The people who work with you. You log their hours yourself.','Quem trabalha com você. Você mesmo marca as horas.','Quienes trabajan contigo. Tú registras las horas.']],
  ['#dbpTeam [data-a="newP"]',['Add a person','Adicionar pessoa','Agregar persona'],['Name and how you pay: by hour or by day. Do this once for each person.','Nome e como você paga: por hora ou por dia. Faça uma vez para cada pessoa.','Nombre y cómo pagas: por hora o por día. Hazlo una vez por persona.']],
  ['#dbpTeam [data-a="saveDay"]',['Save the hours','Salvar as horas','Guardar las horas'],['Set clock in, lunch and clock out once, uncheck who was absent and save.','Coloque entrada, almoço e saída uma vez, desmarque quem faltou e salve.','Pon entrada, almuerzo y salida una vez, desmarca quien faltó y guarda.']],
- ['#dbpTeam .tabs [data-v="others"]',['Other crews','Outras equipes','Otros equipos'],['Crews you send to a job without you. The leader sends the hours by a link.','Equipes que você manda para a obra sem você. O líder envia as horas por um link.','Equipos que envías a la obra sin ti. El líder envía las horas por un enlace.']],
+ ['#dbpTeam .tabs [data-v="others"]',['Other crews','Outras equipes','Otros equipos'],['Crews you send to a job without you. The leader gets a link to the free DB Crew app, logs the day with absences and photos, and you approve.','Equipes que você manda para a obra sem você. O líder recebe um link do app DB Crew (grátis, sem conta), marca o dia com faltas e fotos, e você aprova.','Equipos que envías a la obra sin ti. El líder envía las horas por un enlace.']],
  ['#dbpTeam .tabs [data-v="info"]',['Reports','Relatórios','Informes'],['Hours, absences and how much to pay, by week, fortnight or month. Also: overtime, hours per job, mark who was paid, send each person their summary, PDF and spreadsheet.','Horas, faltas e quanto pagar, por semana, quinzena ou mês. Também: hora extra, horas por obra, marcar quem já foi pago, enviar o resumo para cada pessoa, PDF e planilha.','Horas, faltas y cuánto pagar, por semana, quincena o mes. También: horas extra, horas por obra, marcar quién fue pagado, enviar el resumen a cada persona, PDF y hoja.']],QM
 ],
 materialAgendaPage:[
@@ -136,8 +145,9 @@ companiesPage:[
  ['#companiesList',['Saved companies','Empresas salvas','Empresas guardadas'],['Tap one to edit or delete it.','Toque em uma para editar ou excluir.','Toca una para editarla o eliminarla.']],QM
 ],
 tutorialsPage:[
- ['#tutorialsPage .rw-pick',['Guided videos','Vídeos guiados','Videos guiados'],['Short demonstrations: build a deck, invoice, estimate and stairs.','Demonstrações curtas: montar deck, invoice, orçamento e escada.','Demostraciones cortas: armar un deck, factura, presupuesto y escalera.']],
- ['#tutorialsPage .dbpro760-card',['Lessons by subject','Aulas por assunto','Lecciones por tema'],['Tap a subject to see the step by step of that part of the app.','Toque num assunto para ver o passo a passo daquela parte do app.','Toca un tema para ver el paso a paso de esa parte de la app.']],QM
+ ['#dbp27Learn .hero',['From the beginning','Do início','Desde el inicio'],['The welcome and the tour of the home screen again.','As boas-vindas e o passeio pela tela inicial de novo.','La bienvenida y el recorrido por la pantalla de inicio otra vez.']],
+ ['#dbp27Learn .show',['Show me','Me mostre','Muéstrame'],['Opens that part of the app and points at each button.','Abre aquela parte do app e aponta cada botão.','Abre esa parte de la app y señala cada botón.']],
+ ['#dbp27Learn .crew',['DB Crew','DB Crew','DB Crew'],['How your leaders send the hours from their phone.','Como os seus líderes mandam as horas pelo celular.','Cómo tus líderes envían las horas desde su teléfono.']]
 ],
 tools:[
  ['#dbp27ToolsHome .dbp27-th-card',['Calculators','Calculadoras','Calculadoras'],['They are grouped by subject. Tap one to open it.','Estão separadas por assunto. Toque em uma para abrir.','Están agrupadas por tema. Toca una para abrirla.']],
@@ -190,9 +200,9 @@ function welcome(){
  var o=document.createElement('div');o.id='dbp27Welcome';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
  var rows=[
   ['estimate',['Estimate','Orçamento','Presupuesto'],['Price a deck and send it to the client.','Calcule o preço do deck e mande para o cliente.','Calcula el precio del deck y envíalo al cliente.']],
-  ['drawing',['Deck drawing','Desenho do deck','Dibujo del deck'],['Draw it with your finger and see it in 3D.','Desenhe com o dedo e veja em 3D.','Dibújalo con el dedo y míralo en 3D.']],
+  ['drawing',['Deck drawing','Desenho do deck','Dibujo del deck'],['Draw it with your finger, check the structure by code and show the client a realistic 3D.','Desenhe com o dedo, confira a estrutura pelo código e mostre ao cliente um 3D realista.','Dibújalo con el dedo, revisa la estructura según el código y muestra al cliente un 3D realista.']],
   ['stairs',['Stairs','Escadas','Escaleras'],['Exact measures, drawing and cut list.','Medidas exatas, desenho e lista de cortes.','Medidas exactas, dibujo y lista de cortes.']],
-  ['team',['Team','Equipe','Equipo'],['Log the crew hours and see what to pay.','Marque as horas da equipe e veja quanto pagar.','Registra las horas del equipo y mira cuánto pagar.']]
+  ['team',['Team and DB Crew','Equipe e DB Crew','Equipo y DB Crew'],['Log the crew hours, or let your leaders send them from their phone with DB Crew.','Marque as horas da equipe, ou deixe os líderes mandarem pelo celular com o DB Crew.','Registra las horas del equipo, o deja que tus líderes las envíen desde el teléfono con DB Crew.']]
  ];
  o.innerHTML='<div class="w-box"><div class="w-kicker">DB Pro</div><h2>'+esc(T(['Welcome! Here is what you can do','Bem-vindo! Veja o que dá para fazer','¡Bienvenido! Mira lo que puedes hacer']))+'</h2>'+
   rows.map(function(r){return '<div class="w-row"><span class="w-ico">'+IC[r[0]]+'</span><span><b>'+esc(T(r[1]))+'</b><small>'+esc(T(r[2]))+'</small></span></div>'}).join('')+

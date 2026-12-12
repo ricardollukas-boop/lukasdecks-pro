@@ -117,7 +117,7 @@
     gJobs:['Jobs','Obras','Obras'],gMoney:['Money','Dinheiro','Dinero'],gCompany:['Company','Empresa','Empresa'],gHelp:['Help','Ajuda','Ayuda'],
     profile:['Company profile','Perfil da empresa','Perfil de la empresa'],profileD:['Name, contact and logo used on documents.','Nome, contato e logo usados nos documentos.','Nombre, contacto y logo usados en documentos.'],
     companies:['Companies','Empresas','Empresas'],companiesD:['Other companies you issue invoices for.','Outras empresas para as quais você emite faturas.','Otras empresas para las que emites facturas.'],
-    tutorials:['Tutorials','Tutoriais','Tutoriales'],tutorialsD:['Short guided lessons for each part of the app.','Aulas curtas e guiadas de cada parte do app.','Lecciones cortas y guiadas de cada parte de la app.'],
+    tutorials:['How to use the app','Como usar o app','Cómo usar la app'],tutorialsD:['Step by step of every part, DB Crew and what is new.','Passo a passo de cada parte, DB Crew e novidades.','Paso a paso de cada parte, DB Crew y novedades.'],
     tour:['App tour','Passeio pelo app','Recorrido por la app'],tourD:['See again where everything is.','Veja de novo onde fica cada coisa.','Mira otra vez dónde está cada cosa.'],
     feedback:['Send feedback','Enviar opinião','Enviar opinión'],feedbackD:['Tell us what to improve.','Conte o que podemos melhorar.','Cuéntanos qué mejorar.'],
     about:['About DB Pro','Sobre o DB Pro','Acerca de DB Pro'],aboutD:['Version and device check.','Versão e verificação do aparelho.','Versión y revisión del dispositivo.'],
