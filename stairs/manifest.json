@@ -1,0 +1,19 @@
+{
+  "name": "DB Stairs — Stair Calculator",
+  "short_name": "DB Stairs",
+  "description": "Stair calculator for deck builders: risers, stringer cut, landings with a turn, drawing and cut list, with fractions to 1/16 inch.",
+  "id": "/stairs/",
+  "start_url": "/?app=stairs&store=play&source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E3A8A",
+  "theme_color": "#1E3A8A",
+  "lang": "en-US",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {"src": "/stairs/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/stairs/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/stairs/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
