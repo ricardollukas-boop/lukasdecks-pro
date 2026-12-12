@@ -137,6 +137,36 @@ function logoutRow(){var sh=document.getElementById('dbp27Sheet');if(!sh||!sh.cl
  b.querySelector('small').textContent=em;
  b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();try{var x=sh.querySelector('[data-close]');x&&x.click()}catch(e){}try{window.DBPRO_LOGOUT()}catch(e){}});
  host.appendChild(b)}
+
+/* notices (appAlert) in the user's language */
+var ALERTS={
+'Backup imported successfully.':['Backup importado com sucesso.','Copia importada con éxito.'],
+'Board result copied to estimate.':['Resultado das tábuas enviado para o orçamento.','Resultado de las tablas enviado al presupuesto.'],
+'Concrete result copied to estimate.':['Resultado do concreto enviado para o orçamento.','Resultado del concreto enviado al presupuesto.'],
+'Copied. You can paste it into WhatsApp or email.':['Copiado. Você pode colar no WhatsApp ou no e-mail.','Copiado. Puedes pegarlo en WhatsApp o en el correo.'],
+'Deck area sent to estimate.':['Área do deck enviada para o orçamento.','Área del deck enviada al presupuesto.'],
+'Draw at least one side.':['Desenhe pelo menos um lado.','Dibuja al menos un lado.'],
+'Draw at least two sides first.':['Desenhe pelo menos dois lados primeiro.','Dibuja al menos dos lados primero.'],
+'Drawing sides sent to estimate. Add area if this is an L-shape.':['Lados do desenho enviados para o orçamento. Some a área se o deck for em L.','Lados del dibujo enviados al presupuesto. Suma el área si el deck es en L.'],
+'Enter deck board measurements first.':['Preencha as medidas das tábuas primeiro.','Completa primero las medidas de las tablas.'],
+'Enter deck width and length first.':['Preencha a largura e o comprimento do deck primeiro.','Completa primero el ancho y el largo del deck.'],
+'Enter footing quantity first.':['Preencha a quantidade de sapatas primeiro.','Completa primero la cantidad de zapatas.'],
+'Enter joist measurements first.':['Preencha as medidas das vigotas primeiro.','Completa primero las medidas de las viguetas.'],
+'Enter valid stair measurements first.':['Preencha medidas válidas da escada primeiro.','Completa primero medidas válidas de la escalera.'],
+'Invalid backup file.':['Arquivo de backup inválido.','Archivo de copia no válido.'],
+'Joist result copied to estimate.':['Resultado das vigotas enviado para o orçamento.','Resultado de las viguetas enviado al presupuesto.'],
+'Please choose a logo smaller than 1.5 MB.':['Escolha um logo com menos de 1,5 MB.','Elige un logo de menos de 1,5 MB.'],
+'Popup blocked. Please allow popups to print the estimate.':['A janela foi bloqueada. Permita pop-ups para imprimir o orçamento.','Ventana bloqueada. Permite ventanas emergentes para imprimir el presupuesto.'],
+'Project was not found or was already deleted.':['Projeto não encontrado ou já excluído.','Proyecto no encontrado o ya eliminado.'],
+'Rates saved on this device.':['Valores salvos neste aparelho.','Precios guardados en este dispositivo.'],
+'Select a side first.':['Selecione um lado primeiro.','Selecciona un lado primero.'],
+'Stair design sent to estimate.':['Escada enviada para o orçamento.','Escalera enviada al presupuesto.']
+};
+var ALERT_PT={'Informe o endereço da obra.':['Enter the job address.','Ingresa la dirección de la obra.']};
+function trAlert(m){if(typeof m!=='string')return m;var l='en';try{l=String(window.__dbproLangChoice&&window.__dbproLangChoice()||'en').slice(0,2)}catch(e){}
+ var k=m.trim();if(ALERTS[k]){return l==='pt'?ALERTS[k][0]:(l==='es'?ALERTS[k][1]:m)}if(ALERT_PT[k]){return l==='pt'?m:(l==='es'?ALERT_PT[k][1]:ALERT_PT[k][0])}return m}
+function wrapAlert(){var f=window.appAlert;if(typeof f!=='function'||f.__tr)return;var w=function(msg,title){return f.call(this,trAlert(msg),title)};w.__tr=true;try{window.appAlert=w}catch(e){}}
+wrapAlert();setTimeout(wrapAlert,800);setTimeout(wrapAlert,3000);
 function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans();authTabs();fixProfitTitle();logoutRow()}catch(e){}busy=false}
   var tm=null;
   new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;run()},120)}).observe(document.documentElement,{childList:true,subtree:true});
