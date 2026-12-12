@@ -32,6 +32,7 @@ var ed=null;try{ed=localStorage.getItem(KEY)}catch(e){}
 var E=ed&&EDS[ed]?EDS[ed]:null;
 var access={full:false,products:[],checked:false};
 window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer,buy:function(p){return buy(p)}};
+if(E){var early=function(){var tt=$('trialTitle');if(tt){tt.textContent=E.name;lockTitle()}};early();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',early)}
 if(!E)return;
 document.documentElement.setAttribute('data-dbp-edition',ed);
 document.documentElement.style.setProperty('--dbp-ed-color',E.color);
@@ -100,10 +101,11 @@ document.addEventListener('click',function(ev){
 },true);
 
 /* ---------- paint: name, first card, locks, offer card ---------- */
+function lockTitle(){var tt=$('trialTitle');if(!tt||tt.__edLock)return;tt.__edLock=1;try{new MutationObserver(function(){var E=window.DBPRO_EDITION&&window.DBPRO_EDITION.info;if(E&&tt.textContent!==E.name)tt.textContent=E.name}).observe(tt,{childList:true,characterData:true,subtree:true})}catch(e){}}
 function paint(){
  document.querySelectorAll('header b, .topbar b, #dbp27Top b').forEach(function(b){if(b.childNodes.length===1&&/^DB Pro$/.test(b.textContent.trim())&&b.getBoundingClientRect().top<90)b.textContent=E.name});
  document.title=E.name;
- var tt=$('trialTitle');if(tt&&tt.textContent.trim()!==E.name&&/Deck Builder Pro|DB Pro/.test(tt.textContent))tt.textContent=E.name;
+ var tt=$('trialTitle');if(tt&&tt.textContent.trim()!==E.name&&/Deck Builder Pro|DB Pro/.test(tt.textContent))tt.textContent=E.name;lockTitle();
  var home=$('dbp27Home');
  if(home){
   var hero=$('dbpEdHero'),sig=lang()+'|'+access.full;
