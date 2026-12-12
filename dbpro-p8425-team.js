@@ -6,7 +6,7 @@
 (function(){
   'use strict';
   var HK='dbproCrewHelpersV1',EK='dbproCrewEntriesV1',CK='dbproTeamV2Crews',TABK='dbproTeamV3Tab',MINE='mine';
-  var S={tab:'mine',date:ymd(new Date()),sel:{},editId:null,person:null,crewForm:null,logCrew:null,showLink:false,period:'week',off:0,open:{},confirm:null,day:ymd(new Date()),form:{project:'',ih:'7',im:'00',ia:'AM',oh:'3',om:'30',oa:'PM',lunch:'30',notes:''},out:{},exc:{},excOpen:null,linkOpen:null,busy:false,inbox:{rows:[],at:0,loading:false,auth:true}};
+  var S={tab:'mine',date:ymd(new Date()),sel:{},editId:null,person:null,crewForm:null,logCrew:null,showLink:false,period:'week',off:0,open:{},confirm:null,day:ymd(new Date()),form:{project:'',ih:'7',im:'00',ia:'AM',oh:'3',om:'30',oa:'PM',lunch:'30',notes:''},out:{},exc:{},excOpen:null,linkOpen:null,busy:false,inbox:{rows:[],notes:[],at:0,loading:false,auth:true,v2:false},rejNote:{},reply:{},pics:{},picsOpen:{},syncing:{},syncFail:{},notesAll:{}};
   function lang(){try{return window.__dbproLangChoice?window.__dbproLangChoice():'en'}catch(_){return 'en'}}
   function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
   function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}}
@@ -93,7 +93,7 @@
     '#dbpTeam input:focus,#dbpTeam select:focus{outline:2px solid #1677d2;outline-offset:1px;border-color:#1677d2}',
     '#dbpTeam .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
     '#dbpTeam input.big{font-size:26px;font-weight:700;text-align:center;min-height:60px}',
-    '#dbpTeam .linkbox{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}','#dbpTeam .linkbox .url{font-size:13px;color:#334155;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:10px 0;word-break:break-all;user-select:all}','#dbpTeam .warnp{font-size:14px;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px;margin:10px 0}','#dbpTeam .notice{font-size:15px;font-weight:700;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px;margin-bottom:14px}','#dbpTeam .subbox{border:1px solid #fdba74;background:#fff7ed;border-radius:14px;padding:12px;margin-top:12px}','#dbpTeam .subbox .subh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}','#dbpTeam .subbox .subh b{font-size:15px;color:#0f172a}','#dbpTeam .subbox small{display:block;font-size:13px;color:#475569;margin-top:4px}','#dbpTeam .subbox small.note{font-style:italic}','#dbpTeam .subw{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid #fed7aa;margin-top:8px}','#dbpTeam .subw b{font-size:15px;color:#0f172a}','#dbpTeam .subw i{font-style:normal;font-weight:700;color:#0f172a;grid-row:1/3;grid-column:2;align-self:center}','#dbpTeam .subw span{font-size:13px;color:#475569}',
+    '#dbpTeam .subw.abs{color:#94a3b8}','#dbpTeam .subpics{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}','#dbpTeam .subpics img,#dbpTeam .nb img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;display:block}','#dbpTeam .subpics .ld{width:84px;height:84px;border-radius:10px;background:#f1f5f9}','#dbpTeam .rjnote{margin-top:10px}','#dbpTeam .notes{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}','#dbpTeam .notes .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}','#dbpTeam .tag.new{background:#fee2e2;color:#b91c1c}','#dbpTeam .nb{background:#f1f5f9;border-radius:12px;padding:8px 10px;margin:6px 0;max-width:88%}','#dbpTeam .nb.me{background:#fff4e5;margin-left:auto}','#dbpTeam .nb small{display:block;font-size:12px;color:#64748b}','#dbpTeam .nb p{margin:2px 0 0;font-size:15px;white-space:pre-wrap}','#dbpTeam .notes textarea{margin:8px 0}','#dbpTeam .lnk{background:none;border:0;color:#b45f00;font-weight:600;padding:4px 0;text-decoration:underline;cursor:pointer;font-size:14px}','#dbpTeam .linkbox{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}','#dbpTeam .linkbox .url{font-size:13px;color:#334155;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:10px 0;word-break:break-all;user-select:all}','#dbpTeam .warnp{font-size:14px;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px;margin:10px 0}','#dbpTeam .notice{font-size:15px;font-weight:700;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px;margin-bottom:14px}','#dbpTeam .subbox{border:1px solid #fdba74;background:#fff7ed;border-radius:14px;padding:12px;margin-top:12px}','#dbpTeam .subbox .subh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}','#dbpTeam .subbox .subh b{font-size:15px;color:#0f172a}','#dbpTeam .subbox small{display:block;font-size:13px;color:#475569;margin-top:4px}','#dbpTeam .subbox small.note{font-style:italic}','#dbpTeam .subw{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid #fed7aa;margin-top:8px}','#dbpTeam .subw b{font-size:15px;color:#0f172a}','#dbpTeam .subw i{font-style:normal;font-weight:700;color:#0f172a;grid-row:1/3;grid-column:2;align-self:center}','#dbpTeam .subw span{font-size:13px;color:#475569}',
     '#dbpTeam .std{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:16px;padding:14px;margin-top:16px}','#dbpTeam .std h3,#dbpTeam .today h3{margin:0;font-size:17px;font-weight:700;color:#0f172a}','#dbpTeam .std .hint{margin:4px 0 0}','#dbpTeam .today{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:20px 0 8px}','#dbpTeam .today small{font-size:12px;color:#64748b;text-align:right;max-width:55%}','#dbpTeam .wk{display:flex;align-items:center;gap:12px;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:8px;background:#fff}','#dbpTeam .wk .main{flex:1;min-width:0}','#dbpTeam .wk .main b{display:block;font-size:16px;color:#0f172a}','#dbpTeam .wk .main small{font-size:13px;font-weight:600;color:#15803d}','#dbpTeam .wk.off .main small{color:#64748b}','#dbpTeam .wk.exc .main small{color:#c2410c}','#dbpTeam .wk.off{background:#f8fafc}','#dbpTeam .wk.off .main b{color:#64748b}','#dbpTeam .ck{flex:none;width:34px;height:34px;border-radius:9px;border:2px solid #94a3b8;background:#fff;color:#fff;font-size:20px;font-weight:700;line-height:1;padding:0}','#dbpTeam .ck.on{background:#1976d2;border-color:#1976d2}','#dbpTeam .ck:disabled{background:#15803d;border-color:#15803d;opacity:.8}','#dbpTeam .wk .btn.sm{width:auto;flex:none}','#dbpTeam .excbox{border:1px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:4px 12px 12px;margin-top:6px}',
     '#dbpTeam .trow{display:grid;grid-template-columns:1fr auto 1fr 72px;gap:8px;align-items:center}','#dbpTeam .trow i{font-style:normal;font-size:26px;font-weight:700;color:#475569}','#dbpTeam .ampm{min-height:60px;border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-size:18px;font-weight:700}',
     '#dbpTeam .stepper{display:grid;grid-template-columns:54px 54px 1fr 54px 54px;gap:6px;align-items:stretch}',
@@ -242,7 +242,8 @@
   /* ---------- leader link + inbox (DB Pro Crew app) ---------- */
   var IMPK='dbproTeamV2Imported';
   function sbc(){return window.DBP_SUPABASE_CLIENT||null}
-  function crewUrl(tok){var b=String(window.DBPRO_CREW_APP_URL||'https://db-pro-crew.netlify.app/');return b+(b.indexOf('?')<0?'?':'&')+'crew_invite='+encodeURIComponent(tok)}
+  function crewBase(){try{if(/github\.io$|^localhost$|^127\./.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,'')+'crew/'}catch(_){}return String(window.DBPRO_CREW_APP_URL||'https://db-pro-crew.netlify.app/')}
+  function crewUrl(tok){var b=crewBase();return b+(b.indexOf('?')<0?'?':'&')+'crew_invite='+encodeURIComponent(tok)}
   function sigOf(cid){return activeIn(cid).map(function(p){return p.id+'|'+p.name}).sort().join('~')}
   function rpc(name,args){var c=sbc();if(!c)return Promise.reject(new Error('offline'));return c.rpc(name,args||{}).then(function(r){if(r&&r.error)throw r.error;return r?r.data:null})}
   function rpcErr(e){var m=String(e&&(e.message||e)||'');if(/auth|jwt|session|required/i.test(m))return T('Sign in to your account to use the leader link.','Entre na sua conta para usar o link do líder.','Inicia sesión en tu cuenta para usar el enlace del líder.');return T('Could not reach the server. Check the internet and try again.','Não foi possível falar com o servidor. Verifique a internet e tente de novo.','No se pudo conectar con el servidor. Revisa internet e inténtalo de nuevo.')}
@@ -253,9 +254,20 @@
     var lead=ps.filter(function(p){return p.isLeader})[0],tok=uid().replace(/-/g,'');
     S.busy=true;render();
     rpc('dbpro_create_crew_team',{p_name:c.name,p_leader_name:lead?lead.name:'',p_leader_phone:lead?(lead.phone||''):'',p_invite_token:tok,p_members:ps.map(function(p){return {helper_id:String(p.id),helper_name:p.name}})})
-      .then(function(id){setLink(cid,{teamId:id,token:tok,sig:sigOf(cid)});S.linkOpen=cid;toast(T('Leader link created','Link do líder criado','Enlace del líder creado'))})
+      .then(function(id){setLink(cid,{teamId:id,token:tok,sig:sigOf(cid)});S.linkOpen=cid;toast(T('Leader link created','Link do líder criado','Enlace del líder creado'));syncOne(cid,true)})
       .catch(function(e){toast(rpcErr(e),'warn')}).then(function(){S.busy=false;render()});
   }
+  function syncKey(c){return sigOf(c.id)+'#'+c.name+'#'+jobsFor(c).join('|')}
+  function jobsFor(c){var l=[];if(c.job)l.push(String(c.job));jobs().forEach(function(j){if(l.indexOf(j)<0)l.push(j)});return l.slice(0,30)}
+  function syncOne(cid,force){
+    var c=byId(crews(),cid);if(!c||!c.link||!c.link.teamId||S.syncing[cid])return Promise.resolve();
+    var key=syncKey(c);if(!force&&c.link.sync===key)return Promise.resolve();
+    S.syncing[cid]=1;
+    return rpc('dbpro_crew_sync_v2',{p_team_id:c.link.teamId,p_name:c.name,p_members:activeIn(cid).map(function(p){return {helper_id:String(p.id),helper_name:p.name}}),p_jobs:jobsFor(c),p_company:null})
+      .then(function(){var cs=crews(),cc=byId(cs,cid);if(cc&&cc.link){cc.link.sync=key;cc.link.sig=sigOf(cid);save(CK,cs)}delete S.syncFail[cid]})
+      .catch(function(){S.syncFail[cid]=1}).then(function(){delete S.syncing[cid]});
+  }
+  function syncAll(){if(!sbc())return;crews().forEach(function(c){if(c.link)syncOne(c.id)})}
   function revokeLink(cid,then){
     var c=byId(crews(),cid);if(!c||!c.link||S.busy)return;S.busy=true;render();
     rpc('dbpro_revoke_crew_team',{p_team_id:c.link.teamId}).then(function(){setLink(cid,null);S.busy=false;if(then)then();else{toast(T('Link turned off','Link desativado','Enlace desactivado'));render()}})
@@ -264,7 +276,7 @@
   function copyLink(cid){var c=byId(crews(),cid);if(!c||!c.link)return;var u=crewUrl(c.link.token),ok=function(){toast(T('Link copied','Link copiado','Enlace copiado'))};
     try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(u).then(ok,function(){fallbackCopy(u,ok)})}catch(_){}fallbackCopy(u,ok)}
   function fallbackCopy(u,ok){try{var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok()}catch(_){}}
-  function shareLink(cid){var c=byId(crews(),cid);if(!c||!c.link)return;var u=crewUrl(c.link.token),txt=T('Open this link to log the crew hours in DB Pro Crew:','Abra este link para marcar as horas da equipe no DB Pro Crew:','Abre este enlace para registrar las horas del equipo en DB Pro Crew:');
+  function shareLink(cid){var c=byId(crews(),cid);if(!c||!c.link)return;var u=crewUrl(c.link.token),txt=T('Open this link to log the crew hours in DB Crew:','Abra este link para marcar as horas da equipe no DB Crew:','Abre este enlace para registrar las horas del equipo en DB Crew:');
     if(navigator.share){navigator.share({title:c.name,text:txt,url:u}).catch(function(){})}else copyLink(cid)}
   function importedSet(){var m={};load(IMPK).forEach(function(x){m[String(x)]=1});entries().forEach(function(e){if(e.cloudSubmissionId)m[String(e.cloudSubmissionId)]=1});return m}
   function pendingRows(){var imp=importedSet();return (S.inbox.rows||[]).filter(function(r){return r&&r.id&&!r.imported_at&&String(r.review_status||'pending')==='pending'&&!imp[String(r.id)]})}
@@ -273,7 +285,8 @@
   function loadInbox(force){
     if(S.inbox.loading||!sbc())return;if(!force&&Date.now()-S.inbox.at<60000)return;
     S.inbox.loading=true;S.inbox.at=Date.now();
-    rpc('dbpro_list_crew_messages_v416').then(function(d){if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d=[]}}S.inbox.rows=Array.isArray(d)?d:[];S.inbox.auth=true})
+    rpc('dbpro_crew_inbox_v2').then(function(d){if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d=null}}if(!d||!Array.isArray(d.submissions))throw new Error('v2');S.inbox.rows=d.submissions;S.inbox.notes=Array.isArray(d.notes)?d.notes:[];S.inbox.v2=true;S.inbox.auth=true;syncAll()})
+      .catch(function(e){if(/auth|jwt|session|required/i.test(String(e&&e.message||'')))throw e;return rpc('dbpro_list_crew_messages_v416').then(function(d){if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d=[]}}S.inbox.rows=Array.isArray(d)?d:[];S.inbox.auth=true})})
       .catch(function(e){if(/auth|jwt|session|required/i.test(String(e&&e.message||'')))S.inbox.auth=false})
       .then(function(){S.inbox.loading=false;if(S.tab==='others'&&!S.person&&!S.crewForm&&!S.logCrew)render()});
   }
@@ -283,7 +296,7 @@
     var all=helpers(),cid=rowCrew(r),es=entries(),n=0,miss=0;
     if(!es.some(function(e){return String(e.cloudSubmissionId)===String(id)})){
       (r.workers||[]).forEach(function(w){var p=byId(all,w.helper_id)||(cid?crewPeople(cid,all).filter(function(x){return String(x.name).trim().toLowerCase()===String(w.helper_name||'').trim().toLowerCase()})[0]:null);
-        if(!p||!w.clock_in||!w.clock_out){miss++;return}
+        if(w.absent)return;if(!p||!w.clock_in||!w.clock_out){miss++;return}
         es.push({id:uid(),helperId:p.id,date:String(r.work_date).slice(0,10),project:r.project||'',clockIn:String(w.clock_in).slice(0,5),clockOut:String(w.clock_out).slice(0,5),lunch:Number(w.lunch_minutes)||0,notes:[r.notes,w.notes].filter(Boolean).join(' — '),source:'crew-link',cloudSubmissionId:String(id)});n++});
       if(n)save(EK,es)}
     markImported(id);S.busy=true;
@@ -292,17 +305,32 @@
     rpc('dbpro_review_crew_submission_v322',{p_submission_id:id,p_status:'approved',p_note:''}).then(function(){return rpc('dbpro_mark_crew_submission_imported',{p_submission_id:id})}).catch(function(){}).then(function(){S.busy=false;loadInbox(true)});
   }
   function rejectSub(id){if(S.busy)return;S.busy=true;render();
-    rpc('dbpro_review_crew_submission_v322',{p_submission_id:id,p_status:'rejected',p_note:''}).then(function(){markImported(id);toast(T('Submission rejected','Envio recusado','Envío rechazado'))}).catch(function(e){toast(rpcErr(e),'warn')}).then(function(){S.busy=false;S.confirm=null;render();loadInbox(true)})}
+    rpc('dbpro_review_crew_submission_v322',{p_submission_id:id,p_status:'rejected',p_note:String(S.rejNote[id]||'').trim()}).then(function(){markImported(id);toast(T('Submission rejected','Envio recusado','Envío rechazado'))}).catch(function(e){toast(rpcErr(e),'warn')}).then(function(){S.busy=false;S.confirm=null;render();loadInbox(true)})}
   function subBox(r){
     var all=helpers(),tot=0,cf=S.confirm==='s:'+r.id;
-    var rows=(r.workers||[]).map(function(w){var mn=mins(w.clock_in,w.clock_out,w.lunch_minutes);tot+=mn;return '<div class="subw"><b>'+esc(w.helper_name||'')+'</b><span>'+esc(ft(w.clock_in)+' – '+ft(w.clock_out)+(Number(w.lunch_minutes)?' · '+T('lunch','almoço','almuerzo')+' '+Number(w.lunch_minutes)+' min':''))+'</span><i>'+fh(mn/60)+'</i></div>'}).join('');
-    return '<div class="subbox"><div class="subh"><span class="tag lead">'+T('sent by leader','enviado pelo líder','enviado por el líder')+'</span><b>'+esc(fdate(String(r.work_date).slice(0,10),true))+'</b></div><small>'+esc(r.project||T('No job','Sem obra','Sin obra'))+' · '+(r.workers||[]).length+' '+T('people','pessoas','personas')+' · '+fh(tot/60)+'</small>'+(r.notes?'<small class="note">'+esc(r.notes)+'</small>':'')+rows+
+    var nAbs=0,rows=(r.workers||[]).map(function(w){if(w.absent){nAbs++;return '<div class="subw abs"><b>'+esc(w.helper_name||'')+'</b><span>'+T('Absent','Faltou','Faltó')+'</span><i></i></div>'}var mn=mins(w.clock_in,w.clock_out,w.lunch_minutes);tot+=mn;return '<div class="subw"><b>'+esc(w.helper_name||'')+'</b><span>'+esc(ft(w.clock_in)+' – '+ft(w.clock_out)+(Number(w.lunch_minutes)?' · '+T('lunch','almoço','almuerzo')+' '+Number(w.lunch_minutes)+' min':''))+'</span><i>'+fh(mn/60)+'</i></div>'}).join('');
+    var phs=Array.isArray(r.photos)?r.photos:[],pics='';
+    if(phs.length){if(S.picsOpen[r.id])pics='<div class="subpics">'+phs.map(function(pid){return S.pics[pid]?'<a href="'+S.pics[pid]+'" target="_blank" rel="noopener"><img src="'+S.pics[pid]+'" alt=""></a>':'<span class="ld"></span>'}).join('')+'</div>';else pics='<button class="btn soft sm" data-a="subPics" data-id="'+esc(r.id)+'">'+T('See photos','Ver fotos','Ver fotos')+' ('+phs.length+')</button>'}
+    return '<div class="subbox"><div class="subh"><span class="tag lead">'+T('sent by leader','enviado pelo líder','enviado por el líder')+'</span><b>'+esc(fdate(String(r.work_date).slice(0,10),true))+'</b></div><small>'+esc(r.project||T('No job','Sem obra','Sin obra'))+' · '+(function(n){return n+' '+(n===1?T('person','pessoa','persona'):T('people','pessoas','personas'))})((r.workers||[]).length-nAbs)+(nAbs?' · '+nAbs+' '+T('absent','falta(s)','falta(s)'):'')+' · '+fh(tot/60)+'</small>'+(r.updated_at?'<small class="note">'+T('Corrected by the leader','Corrigido pelo líder','Corregido por el líder')+'</small>':'')+(r.notes?'<small class="note">'+esc(r.notes)+'</small>':'')+rows+pics+(cf?'<textarea class="rjnote" data-rj="'+esc(r.id)+'" rows="2" maxlength="400" placeholder="'+T('Reason (the leader sees it)','Motivo (o líder vê)','Motivo (el líder lo ve)')+'">'+esc(S.rejNote[r.id]||'')+'</textarea>':'')+
       '<div class="row2" style="margin-top:10px"><button class="btn orange" data-a="subOk" data-id="'+esc(r.id)+'"'+(S.busy?' disabled':'')+'>'+T('Approve','Aprovar','Aprobar')+'</button>'+(cf?'<button class="btn danger" data-a="subNo2" data-id="'+esc(r.id)+'">'+T('Confirm reject','Confirmar recusa','Confirmar rechazo')+'</button>':'<button class="btn soft" data-a="subNo" data-id="'+esc(r.id)+'">'+T('Reject','Recusar','Rechazar')+'</button>')+'</div></div>';
   }
+  function notesOf(c){if(!c.link||!c.link.teamId)return [];return (S.inbox.notes||[]).filter(function(n){return String(n.team_id)===String(c.link.teamId)})}
+  function noteBlock(c){
+    if(!c.link||!S.inbox.v2)return '';
+    var ns=notesOf(c),unread=ns.filter(function(n){return n.from==='leader'&&!n.seen_at}).length,all=S.notesAll[c.id],show=all?ns:ns.slice(-3),h='<div class="notes"><div class="nh"><b>'+T('Messages with the leader','Recados com o líder','Mensajes con el líder')+'</b>'+(unread?'<span class="tag new">'+unread+' '+T('new','novo(s)','nuevo(s)')+'</span>':'')+'</div>';
+    if(!ns.length)h+='<p class="hint" style="margin:6px 0">'+T('No messages yet. The leader can send messages and photos from DB Crew.','Nenhum recado ainda. O líder pode mandar recados e fotos pelo DB Crew.','Aún no hay mensajes. El líder puede enviar mensajes y fotos desde DB Crew.')+'</p>';
+    if(ns.length>show.length)h+='<button class="lnk" data-a="noteMore" data-id="'+esc(c.id)+'">'+T('See all','Ver todos','Ver todos')+' ('+ns.length+')</button>';
+    show.forEach(function(n){var me=n.from==='owner';h+='<div class="nb '+(me?'me':'')+'"><small>'+(me?T('You','Você','Tú'):T('Leader','Líder','Líder'))+' · '+esc(fstamp(n.created_at))+'</small>'+(n.body?'<p>'+esc(n.body)+'</p>':'')+(n.has_photo?(S.pics[n.id]?'<a href="'+S.pics[n.id]+'" target="_blank" rel="noopener"><img src="'+S.pics[n.id]+'" alt=""></a>':'<button class="lnk" data-a="notePic" data-id="'+esc(n.id)+'">'+T('See photo','Ver foto','Ver foto')+'</button>'):'')+'</div>'});
+    h+='<textarea data-rp="'+esc(c.id)+'" rows="2" maxlength="1000" placeholder="'+T('Message to the leader','Recado para o líder','Mensaje para el líder')+'">'+esc(S.reply[c.id]||'')+'</textarea><button class="btn soft" data-a="noteSend" data-id="'+esc(c.id)+'"'+(S.busy?' disabled':'')+'>'+T('Send message','Enviar recado','Enviar mensaje')+'</button></div>';
+    return h}
+  function fstamp(iso){try{var d=new Date(iso);return d.toLocaleDateString(loc(),{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'})}catch(_){return ''}}
+  function loadPic(pid){if(S.pics[pid])return Promise.resolve();return rpc('dbpro_crew_owner_photo_v2',{p_id:pid}).then(function(d){if(d)S.pics[pid]=d})}
+  function sendNote(cid){var c=byId(crews(),cid),body=String(S.reply[cid]||'').trim();if(!c||!c.link||!body||S.busy)return;S.busy=true;render();
+    rpc('dbpro_crew_owner_note_v2',{p_team_id:c.link.teamId,p_body:body}).then(function(){S.reply[cid]='';toast(T('Message sent to the leader','Recado enviado ao líder','Mensaje enviado al líder'))}).catch(function(e){toast(rpcErr(e),'warn')}).then(function(){S.busy=false;S.inbox.loading=false;loadInbox(true);render()})}
   function linkBlock(c){
     var h='<div class="linkbox">',open=S.linkOpen===c.id;
-    if(!c.link){h+='<button class="btn soft" data-a="mkLink" data-id="'+esc(c.id)+'"'+(S.busy?' disabled':'')+'>'+T('Create leader link','Criar link do líder','Crear enlace del líder')+'</button><p class="hint" style="margin:8px 0 0">'+T('The leader opens the link in the DB Pro Crew app and sends the crew hours for you to approve.','O líder abre o link no app DB Pro Crew e envia as horas da equipe para você aprovar.','El líder abre el enlace en la app DB Pro Crew y envía las horas del equipo para que las apruebes.')+'</p>'}
-    else{var changed=c.link.sig!==sigOf(c.id),cf=S.confirm==='l:'+c.id;
+    if(!c.link){h+='<button class="btn soft" data-a="mkLink" data-id="'+esc(c.id)+'"'+(S.busy?' disabled':'')+'>'+T('Create leader link','Criar link do líder','Crear enlace del líder')+'</button><p class="hint" style="margin:8px 0 0">'+T('The leader opens the link in DB Crew, logs the crew day (with absences and photos) and sends it for you to approve. If you change the people or the jobs, the link stays the same.','O líder abre o link no DB Crew, marca o dia da equipe (com faltas e fotos) e envia para você aprovar. Se mudar as pessoas ou as obras, o link continua o mesmo.','El líder abre el enlace en DB Crew, registra el día del equipo (con faltas y fotos) y lo envía para que lo apruebes. Si cambias las personas o las obras, el enlace sigue igual.')+'</p>'}
+    else{var changed=c.link.sig!==sigOf(c.id)&&!!S.syncFail[c.id],cf=S.confirm==='l:'+c.id;
       h+='<button class="btn soft" data-a="tgLink" data-id="'+esc(c.id)+'">'+T('Leader link','Link do líder','Enlace del líder')+' · '+T('active','ativo','activo')+' '+(open?'▴':'▾')+'</button>';
       if(changed)h+='<p class="warnp">'+T('The crew people changed. Create a new link and send it to the leader again.','As pessoas da equipe mudaram. Gere um novo link e envie de novo ao líder.','Las personas del equipo cambiaron. Genera un nuevo enlace y envíalo otra vez al líder.')+'</p><button class="btn" data-a="reLink" data-id="'+esc(c.id)+'"'+(S.busy?' disabled':'')+'>'+T('Create new link','Gerar novo link','Generar nuevo enlace')+'</button>';
       if(open)h+='<div class="url">'+esc(crewUrl(c.link.token))+'</div><div class="row2"><button class="btn" data-a="cpLink" data-id="'+esc(c.id)+'">'+T('Copy','Copiar','Copiar')+'</button><button class="btn orange" data-a="shLink" data-id="'+esc(c.id)+'">'+T('Share','Compartilhar','Compartir')+'</button></div><div style="height:8px"></div>'+(cf?'<button class="btn danger" data-a="offLink2" data-id="'+esc(c.id)+'">'+T('Confirm: turn off this link','Confirmar: desativar este link','Confirmar: desactivar este enlace')+'</button>':'<button class="btn soft" data-a="offLink" data-id="'+esc(c.id)+'">'+T('Turn off link','Desativar link','Desactivar enlace')+'</button>')}
@@ -329,7 +357,7 @@
       h+='<div class="row2"><button class="btn orange" data-a="openLog" data-id="'+esc(c.id)+'">'+T('Log hours','Marcar horas','Registrar horas')+'</button><button class="btn soft" data-a="newP" data-v="'+esc(c.id)+'">+ '+T('Person','Pessoa','Persona')+'</button></div><div style="height:6px"></div>';
       ps.forEach(function(p,i){h+=personRow(p,es,i===0)});
       (byCrew[c.id]||[]).forEach(function(r){h+=subBox(r)});
-      h+=linkBlock(c);
+      h+=linkBlock(c)+noteBlock(c);
       h+='<div class="acts" style="margin-top:12px"><button class="btn soft sm" data-a="editC" data-id="'+esc(c.id)+'">'+T('Edit crew','Editar equipe','Editar equipo')+'</button>'+(cc?'<button class="btn danger sm" data-a="delC2" data-id="'+esc(c.id)+'">'+T('Confirm: delete crew and its people','Confirmar: excluir equipe e pessoas','Confirmar: eliminar equipo y personas')+'</button>':'<button class="btn soft sm" data-a="delC" data-id="'+esc(c.id)+'">'+T('Delete crew','Excluir equipe','Eliminar equipo')+'</button>')+'</div></div>';
     });
     if(cs.length||pend.length)h+='<button class="btn soft" data-a="inboxRefresh">'+(S.inbox.loading?T('Checking…','Verificando…','Verificando…'):T('Check for hours sent by leaders','Verificar horas enviadas pelos líderes','Verificar horas enviadas por los líderes'))+'</button>';
@@ -492,6 +520,10 @@
       case 'offLink2':S.confirm=null;revokeLink(id);break;
       case 'reLink':revokeLink(id,function(){createLink(id)});break;
       case 'subOk':approveSub(id);break;
+      case 'subPics':S.picsOpen[id]=1;render();(function(){var r=(S.inbox.rows||[]).filter(function(x){return String(x.id)===String(id)})[0];Promise.all(((r&&r.photos)||[]).map(loadPic)).then(render,render)})();break;
+      case 'notePic':loadPic(id).then(render,function(){toast(T('Could not open the photo.','Não deu para abrir a foto.','No se pudo abrir la foto.'),'warn')});break;
+      case 'noteMore':S.notesAll[id]=1;render();break;
+      case 'noteSend':sendNote(id);break;
       case 'subNo':S.confirm='s:'+id;render();break;
       case 'subNo2':rejectSub(id);break;
       case 'inboxRefresh':loadInbox(true);render();break;
@@ -545,7 +577,7 @@
     }
   }
   function onClick(ev){var r=root(),el=ev.target.closest('[data-a]');if(!el||!r.contains(el))return;if(el.disabled)return;ev.preventDefault();act(el.getAttribute('data-a'),el)}
-  function onInput(ev){var t=ev.target,x=t.getAttribute('data-x');if(x){var xp=x.split('|');if(S.exc[xp[0]]){S.exc[xp[0]][xp[1]]=t.value;updPreview()}return}var f=t.getAttribute('data-f'),p=t.getAttribute('data-p'),c=t.getAttribute('data-c');
+  function onInput(ev){var t=ev.target,x=t.getAttribute('data-x');var rj=t.getAttribute('data-rj'),rp=t.getAttribute('data-rp');if(rj){S.rejNote[rj]=t.value;return}if(rp){S.reply[rp]=t.value;return}if(x){var xp=x.split('|');if(S.exc[xp[0]]){S.exc[xp[0]][xp[1]]=t.value;updPreview()}return}var f=t.getAttribute('data-f'),p=t.getAttribute('data-p'),c=t.getAttribute('data-c');
     if(f==='date'){if(t.value){if(t.value!==S.date){S.out={};S.exc={};S.excOpen=null}S.date=t.value;if(ev.type==='change')render()}}
     else if(f==='day'){if(t.value){S.day=t.value;if(ev.type==='change')render()}}
     else if(f){S.form[f]=t.value;if(f!=='project'&&f!=='notes')updPreview()}
