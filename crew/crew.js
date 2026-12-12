@@ -89,12 +89,20 @@
   function projectOf(f){return f.project==='__other'?String(f.other||'').trim():String(f.project||'').trim()}
 
   /* time picker: hour / minute / AM-PM selects (the same model as DB Pro) */
-  function timeSel(key,val){var m=toMin(val)||0,h=Math.floor(m/60),mi=m%60,ap=h>=12?'PM':'AM',hh=h%12||12,o='';
-    o+='<div class="tsel" data-t="'+key+'"><select data-p="h" aria-label="'+T('Hour','Hora','Hora')+'">';for(var i=1;i<=12;i++)o+='<option'+(i===hh?' selected':'')+'>'+i+'</option>';
-    o+='</select><span>:</span><select data-p="m" aria-label="'+T('Minutes','Minutos','Minutos')+'">';for(var j=0;j<60;j+=5){var s=String(j).padStart(2,'0');o+='<option value="'+s+'"'+(j===mi-(mi%5)?' selected':'')+'>'+s+'</option>'}
-    o+='</select><select data-p="a" aria-label="AM/PM"><option'+(ap==='AM'?' selected':'')+'>AM</option><option'+(ap==='PM'?' selected':'')+'>PM</option></select></div>';return o}
-  function readTime(box){var h=Number(box.querySelector('[data-p="h"]').value)%12,m=Number(box.querySelector('[data-p="m"]').value),a=box.querySelector('[data-p="a"]').value;if(a==='PM')h+=12;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
-  function lunchSel(key,val){var o='<select class="lunch" data-l="'+key+'">';[0,15,20,30,45,60,90].forEach(function(v){o+='<option value="'+v+'"'+(Number(val)===v?' selected':'')+'>'+(v?v+' min':T('No lunch','Sem almoço','Sin almuerzo'))+'</option>'});return o+'</select>'}
+  function timeSel(key,val){return '<button class="tbtn" data-a="tpick" data-k="'+esc(key)+'" data-v="'+esc(val)+'">'+t12(val)+'<svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>'}
+  function lunchSel(key,val){var o='<div class="lchips">';[0,15,30,45,60].forEach(function(v){o+='<button class="lc'+(Number(val)===v?' on':'')+'" data-a="lunch" data-l="'+esc(key)+'" data-v="'+v+'">'+(v?v+'m':T('None','Sem','Sin'))+'</button>'});return o+'</div>'}
+  function setTime(key,val){var f=form();
+    if(key==='in'||key==='out'){f[key]=val;((S.data&&S.data.members)||[]).forEach(function(m){var p=f.people[m.helper_id];if(p&&!p.own)p[key]=val})}
+    else{var k=key.split(':');var p=f.people[k[1]]||(f.people[k[1]]={});p[k[2]]=val}
+    saveForm(f)}
+  function setLunch(l,n){var f=form();
+    if(l==='all'){f.lunch=n;((S.data&&S.data.members)||[]).forEach(function(m){var p=f.people[m.helper_id];if(p&&!p.own)p.lunch=n})}else{var pid=l.slice(2);(f.people[pid]||(f.people[pid]={})).lunch=n}
+    saveForm(f)}
+  function tpSheet(){var t=S.tp,h='<div class="sheet-bg" data-a="close"></div><div class="sheet tp"><h2>'+(/out$/.test(t.key)?T('End time','Hora de saída','Hora de salida'):T('Start time','Hora de entrada','Hora de entrada'))+'</h2><div class="tpshow">'+t.h+':'+String(t.m).padStart(2,'0')+' <span>'+t.ap+'</span></div>';
+    h+='<div class="seg ap"><button class="'+(t.ap==='AM'?'on':'')+'" data-a="tp" data-p="ap" data-v="AM">AM</button><button class="'+(t.ap==='PM'?'on':'')+'" data-a="tp" data-p="ap" data-v="PM">PM</button></div>';
+    h+='<div class="lbl">'+T('Hour','Hora','Hora')+'</div><div class="grid g6">';for(var i=1;i<=12;i++)h+='<button class="'+(t.h===i?'on':'')+'" data-a="tp" data-p="h" data-v="'+i+'">'+i+'</button>';h+='</div>';
+    h+='<div class="lbl">'+T('Minutes','Minutos','Minutos')+'</div><div class="grid g6">';for(var j=0;j<60;j+=5)h+='<button class="'+(t.m===j?'on':'')+'" data-a="tp" data-p="m" data-v="'+j+'">'+String(j).padStart(2,'0')+'</button>';h+='</div>';
+    return h+'<button class="btn orange" data-a="tpOk">'+T('Done','Pronto','Listo')+'</button></div>'}
 
   /* ---------- views ---------- */
   function flag(){var l=lang();return '<button class="flag" data-a="lang" aria-label="'+T('Language','Idioma','Idioma')+'">'+(l==='pt'?'🇧🇷 PT':l==='es'?'🇪🇸 ES':'🇺🇸 EN')+'</button>'}
@@ -187,6 +195,7 @@
       if(!pj)h+='<p class="info warn">'+T('Choose the job first.','Escolha a obra primeiro.','Elige la obra primero.')+'</p>';
       if(!t.n)h+='<p class="info warn">'+T('Everyone is marked absent. Send anyway only if nobody worked.','Todos estão marcados como falta. Envie assim só se ninguém trabalhou.','Todos están marcados como ausentes. Envía así solo si nadie trabajó.')+'</p>';
       h+='<button class="btn orange" data-a="send"'+(!pj||S.busy?' disabled':'')+'>'+(S.busy?T('Sending…','Enviando…','Enviando…'):T('Send','Enviar','Enviar'))+'</button><button class="btn soft" data-a="close">'+T('Back','Voltar','Volver')+'</button></div>';return h}
+    if(S.sheet==='time'&&S.tp)return tpSheet();
     return '';
   }
 
@@ -249,6 +258,10 @@
       case 'rmph':f=form();f.photos.splice(Number(v),1);saveForm(f);S.keepScroll=true;render();break;
       case 'review':S.sheet='review';render();break;
       case 'send':send();break;
+      case 'tpick':var mm=toMin(v)||0,hh=Math.floor(mm/60);S.tp={key:b.getAttribute('data-k'),h:hh%12||12,m:mm%60-(mm%5),ap:hh>=12?'PM':'AM'};S.sheet='time';S.keepScroll=true;render();break;
+      case 'tp':var pp=b.getAttribute('data-p');S.tp[pp]=pp==='ap'?v:Number(v);S.keepScroll=true;render();break;
+      case 'tpOk':var H=S.tp.h%12+(S.tp.ap==='PM'?12:0);setTime(S.tp.key,String(H).padStart(2,'0')+':'+String(S.tp.m).padStart(2,'0'));S.sheet=null;S.tp=null;S.keepScroll=true;render();break;
+      case 'lunch':setLunch(b.getAttribute('data-l'),Number(v)||0);S.keepScroll=true;render();break;
       case 'openSub':S.openSub=S.openSub===id?null:id;S.keepScroll=true;render();break;
       case 'fix':S.date=v;S.tab='day';window.scrollTo(0,0);render();break;
       case 'flush':flush().then(function(){return load(true)});break;
@@ -262,14 +275,6 @@
   app.addEventListener('change',function(ev){
     var el=ev.target,f;
     if(el.id==='dpick'){if(el.value&&el.value<=today()){S.date=el.value;render()}return}
-    var ts=el.closest('.tsel');
-    if(ts){f=form();var key=ts.getAttribute('data-t'),val=readTime(ts);
-      if(key==='in'||key==='out'){var old=f[key];f[key]=val;((S.data&&S.data.members)||[]).forEach(function(m){var p=f.people[m.helper_id];if(p&&!p.own)p[key]=val})}
-      else{var k=key.split(':');var p=f.people[k[1]]||(f.people[k[1]]={});p[k[2]]=val}
-      saveForm(f);S.keepScroll=true;render();return}
-    if(el.matches('select.lunch')){f=form();var l=el.getAttribute('data-l'),n=Number(el.value)||0;
-      if(l==='all'){f.lunch=n;((S.data&&S.data.members)||[]).forEach(function(m){var p=f.people[m.helper_id];if(p&&!p.own)p.lunch=n})}else{var pid=l.slice(2);(f.people[pid]||(f.people[pid]={})).lunch=n}
-      saveForm(f);S.keepScroll=true;render();return}
     if(el.id==='addPhoto'){f=form();var files=[].slice.call(el.files||[],0,6-(f.photos||[]).length);Promise.all(files.map(shrink)).then(function(list){f=form();f.photos=(f.photos||[]).concat(list).slice(0,6);saveForm(f);S.keepScroll=true;render()}).catch(function(){toast(T('Could not read the photo.','Não deu para ler a foto.','No se pudo leer la foto.'),'warn')});return}
     if(el.id==='msgPhoto'){var fl=el.files&&el.files[0];if(fl)shrink(fl).then(function(d){sendMsg(d)});return}
   });
