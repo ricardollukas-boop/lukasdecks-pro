@@ -264,8 +264,9 @@
   +'#dbp27Real .r3-top b{flex:1;font:800 18px/1.2 Inter,system-ui,sans-serif}#dbp27Real button{min-height:44px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#16243A;font:700 14px/1.1 Inter,system-ui,sans-serif;padding:0 12px}'
   +'#dbp27Real button.p{background:#E07800;border-color:#E07800;color:#fff}#dbp27Real .r3-view{position:relative;flex:1;min-height:0;touch-action:none}#dbp27Real .r3-view canvas{display:block}'
   +'#dbp27Real .r3-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:600 15px Inter,system-ui,sans-serif;text-align:center;padding:20px}'
-  +'#dbp27Real .r3-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff}#dbp27Real .r3-bar.two{grid-template-columns:repeat(3,1fr);padding-top:0}'
-  +'#dbp27Real .r3-sheet{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 14px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}'
+  +'#dbp27Real .r3-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff}#dbp27Real .r3-bar.two{grid-template-columns:repeat(4,1fr);padding-top:0}'
+  +'#dbp27Real .r3-note{margin:0 0 10px;font-size:14px;color:#475569}#dbp27Real .r3-hrow{display:flex;gap:8px;margin-top:10px}#dbp27Real .r3-hrow input{flex:1;min-width:0;font-size:16px;padding:12px;border:1px solid #CBD5E1;border-radius:12px}#dbp27Real .r3-hrow button{padding:0 18px;border-radius:12px;font-weight:700}#dbp27Real .r3-herr{color:#B91C1C;font-size:13px;margin:6px 0 0;min-height:1px}'
+   +'#dbp27Real .r3-sheet{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 14px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}'
   +'#dbp27Real .r3-sheet h3{margin:12px 0 6px;font:800 13px/1.2 Inter,system-ui,sans-serif;color:#475569;text-transform:uppercase;letter-spacing:.4px}#dbp27Real .r3-sheet h3:first-child{margin-top:0}'
   +'#dbp27Real .r3-chips{display:flex;flex-wrap:wrap;gap:6px}#dbp27Real .r3-chips button.on{border-color:#E07800;background:#FFF4E5;color:#B45F00}'
   +'#dbp27Real .r3-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#dbp27Real .r3-sw button{min-height:44px;padding:0;border:2px solid #E2E8F0}#dbp27Real .r3-sw button.on{border:3px solid #E07800}'
@@ -277,7 +278,7 @@
     ui.innerHTML='<div class="r3-top"><b>'+esc(T('Realistic view','Vista realista','Vista realista'))+'</b><button type="button" data-r="photo" class="p">'+esc(T('Save picture','Salvar foto','Guardar foto'))+'</button><button type="button" data-r="close" aria-label="'+esc(T('Close','Fechar','Cerrar'))+'">✕</button></div>'
      +'<div class="r3-view"><div class="r3-msg">'+esc(T('Preparing the 3D…','Preparando o 3D…','Preparando el 3D…'))+'</div></div>'
      +'<div class="r3-bar"><button type="button" data-v="corner">'+esc(T('Corner','Canto','Esquina'))+'</button><button type="button" data-v="front">'+esc(T('Front','Frente','Frente'))+'</button><button type="button" data-v="side">'+esc(T('Side','Lado','Lado'))+'</button><button type="button" data-v="top">'+esc(T('Top','Cima','Arriba'))+'</button></div>'
-     +'<div class="r3-bar two"><button type="button" data-r="house">'+esc(T('House','Casa','Casa'))+'</button><button type="button" data-r="colors">'+esc(T('Colors','Cores','Colores'))+'</button><button type="button" data-r="rail">'+esc(T('Railing','Guarda-corpo','Baranda'))+'</button></div>';
+     +'<div class="r3-bar two"><button type="button" data-r="height">'+esc(T('Height','Altura','Altura'))+'</button><button type="button" data-r="house">'+esc(T('House','Casa','Casa'))+'</button><button type="button" data-r="colors">'+esc(T('Colors','Cores','Colores'))+'</button><button type="button" data-r="rail">'+esc(T('Railing','Guarda-corpo','Baranda'))+'</button></div>';
     document.body.appendChild(ui);document.documentElement.style.overflow='hidden';
     ui.addEventListener('click',onClick);window.addEventListener('resize',resize);
     load().then(function(){
@@ -289,12 +290,25 @@
   }
   function close(){if(!ui)return;ui.remove();ui=null;document.documentElement.style.overflow='';window.removeEventListener('resize',resize);if(raf){cancelAnimationFrame(raf);raf=0}}
   function rebuild(){build();kick()}
+  /* deck height without a stair: kept on the first perimeter side of the drawing */
+  function sides(){try{var S=window.__DBPRO_DRAW_STATE;return S&&Array.isArray(S.items)?S.items.filter(function(i){return i&&i.type==='side'&&!i.joist}):[]}catch(e){return []}}
+  window.dbproDeckHeightIn=function(){var l=sides(),i;for(i=0;i<l.length;i++){var v=Number(l[i].deckHeightIn);if(v>0)return v}return 36};
+  window.dbproSetDeckHeightIn=function(v){v=Number(v);if(!(v>=4&&v<=240))return false;var l=sides();if(!l.length)return false;l.forEach(function(x){delete x.deckHeightIn});l[0].deckHeightIn=Math.round(v*16)/16;try{window.drawRender&&window.drawRender()}catch(e){}try{window.dispatchEvent(new Event('dbpro:drawchange'))}catch(e){}return true};
+  function parseH(t){t=String(t||'').trim();if(!t)return 0;var v=0;try{v=Number(window.parseMeasure(t))}catch(e){v=parseFloat(t)}if(!isFinite(v))return 0;return /'|ft|pé|pie/i.test(t)?v*12:v}
+  function fmtH(v){try{return window.formatFeetInchesFraction(v)}catch(e){return v+'"'}}
   function sheet(kind){
     var old=ui.querySelector('.r3-sheet');if(old){var same=old.getAttribute('data-k')===kind;old.remove();if(same)return}
     var s=document.createElement('div');s.className='r3-sheet';s.setAttribute('data-k',kind);var h='';
     function chips(attr,list,cur,lab){return '<div class="r3-chips">'+list.map(function(o){return '<button type="button" data-'+attr+'="'+o[0]+'" class="'+(String(o[0])===String(cur)?'on':'')+'">'+esc(lab?lab(o):o[1])+'</button>'}).join('')+'</div>'}
     function sw(attr,list,cur){return '<div class="r3-sw">'+list.map(function(o){return '<button type="button" data-'+attr+'="'+o[0]+'" title="'+esc(o[1])+'" aria-label="'+esc(o[1])+'" style="background:'+o[0]+'" class="'+(o[0].toLowerCase()===String(cur).toLowerCase()?'on':'')+'"></button>'}).join('')+'</div>'}
     var Ln=lang()==='pt'?1:lang()==='es'?2:0;
+    if(kind==='height'){
+      var m0=data.m,hasSt=m0&&m0.stairs&&m0.stairs.length;
+      h+='<h3>'+esc(T('Deck height','Altura do deck','Altura del deck'))+'</h3><p class="r3-note">'+esc(T('From the ground to the top of the boards.','Do chão até o topo das tábuas.','Del suelo a la parte de arriba de las tablas.'))+'</p>';
+      if(hasSt)h+='<p class="r3-note"><b>'+esc(fmtH(data.deckIn))+'</b> — '+esc(T('set by the stair. To change it, change the stair height in the drawing.','definida pela escada. Para mudar, mude a altura da escada no desenho.','definida por la escalera. Para cambiarla, cambia la altura de la escalera en el dibujo.'))+'</p>';
+      else{h+='<div class="r3-chips">'+[12,24,36,48,72,96].map(function(v){return '<button type="button" data-hq="'+v+'" class="'+(Math.abs(data.deckIn-v)<.01?'on':'')+'">'+esc(fmtH(v))+'</button>'}).join('')+'</div>'
+        +'<div class="r3-hrow"><input id="r3H" type="text" inputmode="text" autocomplete="off" value="'+esc(fmtH(data.deckIn))+'" aria-label="'+esc(T('Deck height','Altura do deck','Altura del deck'))+'"><button type="button" data-r="hset" class="p">'+esc(T('Apply','Aplicar','Aplicar'))+'</button></div><p class="r3-herr" role="alert"></p>'}
+    }else
     if(kind==='house'){
       h+='<h3>'+esc(T('Siding','Revestimento','Revestimiento'))+'</h3>'+chips('hs',SIDING,H.style,function(o){return o[1][Ln]});
       h+='<h3>'+esc(T('House color','Cor da casa','Color de la casa'))+'</h3>'+sw('hc',COLORS,H.color);
@@ -326,7 +340,10 @@
   function onClick(ev){
     var b=ev.target.closest('button');if(!b||!ui)return;var d=b.dataset;
     if(d.r==='close'){close();return}if(d.r==='photo'){photo();return}
-    if(d.r==='house'||d.r==='colors'||d.r==='rail'){if(data)sheet(d.r);return}
+    if(d.r==='house'||d.r==='colors'||d.r==='rail'||d.r==='height'){if(data)sheet(d.r);return}
+    if(d.r==='hset'||d.hq){var inp=ui.querySelector('#r3H'),v=d.hq?Number(d.hq):parseH(inp&&inp.value),er=ui.querySelector('.r3-herr');
+      if(!(v>=4&&v<=240)||!window.dbproSetDeckHeightIn(v)){if(er)er.textContent=T('Type a height between 4 in and 20 ft, like 3\' 2 1/2".','Digite uma altura entre 4 pol e 20 pés, como 3\' 2 1/2".','Escribe una altura entre 4 pulg y 20 pies, como 3\' 2 1/2".');return}
+      var sh=ui.querySelector('.r3-sheet');if(sh)sh.remove();rebuild();frame('corner');return}
     if(d.r==='done'){var s=ui.querySelector('.r3-sheet');if(s)s.remove();return}
     if(d.v){frame(d.v);return}
     var changed=true;

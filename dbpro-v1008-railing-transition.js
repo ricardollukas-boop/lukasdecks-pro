@@ -355,7 +355,7 @@ function makeSectionSvg(m){
 function makeSvg(m){
  if(view.mode==='section')return makeSectionSvg(m);
  if(!m)return '<div class="safe3d-error">Draw a perimeter to generate the model.</div>';
- var stairDeckHeight=(m.stairs&&m.stairs.length)?stairHeightInches(m.stairs[0]):36,deckZ=stairDeckHeight/12,beamZ=Math.max(.35,deckZ-.92),W=820,H=560,groundZ=0,cx=m.w/2,cy=m.h/2;
+ var stairDeckHeight=(m.stairs&&m.stairs.length)?stairHeightInches(m.stairs[0]):(window.dbproDeckHeightIn?window.dbproDeckHeightIn():36),deckZ=stairDeckHeight/12,beamZ=Math.max(.35,deckZ-.92),W=820,H=560,groundZ=0,cx=m.w/2,cy=m.h/2;
  var ex=view.exploded?1:0,deckLift=ex*1.65,joistLift=ex*.75,beamDrop=ex*.8;
  /* P84.27.22: the camera frames the deck together with its stairs, so a long stair is not cut off. */
  var fitSpan=Math.max(m.w,m.h),fitBox={x0:0,y0:0,x1:m.w,y1:m.h};
@@ -808,7 +808,7 @@ else installDirect3DButton();
 new MutationObserver(function(){installDirect3DButton()}).observe(document.documentElement,{childList:true,subtree:true});
 window.dbproOpen3D=open3D;window.dbproClose3D=close3D;window.DBPRO_3D_BUILD='v1008-railing-transition-p84.22.91';
 /* P84.27.44: scene data for the realistic 3D view (dbpro-p8427-real3d.js) */
-window.dbproDeckSceneData=function(){var m=model();var dh=(m.stairs&&m.stairs.length)?stairHeightInches(m.stairs[0]):36;var prep=null;try{prep=window.DBPRO_DECKPREP?window.DBPRO_DECKPREP.planFt():null}catch(e){}
+window.dbproDeckSceneData=function(){var m=model();var dh=(m.stairs&&m.stairs.length)?stairHeightInches(m.stairs[0]):(window.dbproDeckHeightIn?window.dbproDeckHeightIn():36);var prep=null;try{prep=window.DBPRO_DECKPREP?window.DBPRO_DECKPREP.planFt():null}catch(e){}
  return {m:m,deckIn:dh,deckKey:deckColorConfig.deck,railKey:deckColorConfig.rail,deckColors:DECK_COLORS,railColors:RAIL_COLORS,rail:railConfig,house:houseConfig,prep:prep,
   saveHouse:function(){saveHouseConfig();try{scheduleRender()}catch(e){}},setDeck:function(k){deckColorConfig.deck=k;saveDeckColors();try{scheduleRender()}catch(e){}},setRail:function(k){deckColorConfig.rail=k;saveDeckColors();try{scheduleRender()}catch(e){}}}};
 })();

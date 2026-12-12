@@ -124,7 +124,9 @@
   /* resend: a confirmed account gets no new e-mail, say so */
   document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#trialResendBtn');if(!b)return;
     setTimeout(function(){var m=document.getElementById('trialMessage');if(!m)return;var add=T(' If your account is already confirmed, no new e-mail is sent: just sign in with your password.',' Se a sua conta já estiver confirmada, nenhum e-mail novo é enviado: é só entrar com a sua senha.',' Si tu cuenta ya está confirmada, no se envía un correo nuevo: solo inicia sesión con tu contraseña.');if(m.textContent.indexOf(add.trim().slice(0,20))<0)m.textContent=m.textContent+add},1500)},true);
-  function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans();authTabs()}catch(e){}busy=false}
+  function fixProfitTitle(){var h=document.querySelector('#deckprofitPage h1');if(!h)return;var l='en';try{l=String(window.__dbproLangChoice&&window.__dbproLangChoice()||'en').slice(0,2)}catch(e){}
+ var t=l==='pt'?'Preço da mão de obra e lucro':(l==='es'?'Precio de mano de obra y ganancia':'Labor price and profit');if(h.textContent!==t)h.textContent=t}
+function run(){if(busy)return;busy=true;try{cleanFractions(document);fixTexts();fixJoists();fixEditTool();fixDelete();fixPlans();authTabs();fixProfitTitle()}catch(e){}busy=false}
   var tm=null;
   new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;run()},120)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
