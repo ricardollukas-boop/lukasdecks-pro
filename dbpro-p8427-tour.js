@@ -267,7 +267,7 @@ function place(){
 /* ---------- first visit: the tour starts by itself ---------- */
 function seen(){try{return JSON.parse(get(K_SEEN)||'{}')||{}}catch(e){return {}}}
 function markSeen(k){var s=seen();s[k]=1;set(K_SEEN,JSON.stringify(s))}
-function busy(){return !!($('dbp27Welcome')||$('dbp27TourCard')||$('dbpHelp')||$('dbp27StSheet')||gateOpen())}
+function busy(){return !!($('dbp27Welcome')||$('dbp27TourCard')||$('dbpHelp')||$('dbp27StSheet')||$('dbpBkAsk')||$('dbp27News')||gateOpen())}
 var lastKey='',timer=null;
 function watch(){
  ensureQ();
@@ -301,7 +301,7 @@ function maybeWelcome(){
  welcome();return true;
 }
 var tries=0;
-(function wait(){if(get(K_DONE)==='1')return;if(maybeWelcome())return;if(++tries<240)setTimeout(wait,1000)})();
+(function wait(){if(get(K_DONE)==='1')return;maybeWelcome();if(++tries<240)setTimeout(wait,1000)})();
 setInterval(watch,600);
 window.DBPRO_TOUR={start:function(){set(K_OFF,'0');try{window.DBPRO_SIMPLE_NAV.go('home')}catch(e){}setTimeout(welcome,300)},run:run,key:key,keys:function(){return Object.keys(TOURS)},reset:function(){try{localStorage.removeItem(K_DONE);localStorage.removeItem(K_SEEN);localStorage.removeItem(K_OFF)}catch(e){}}};
 })();

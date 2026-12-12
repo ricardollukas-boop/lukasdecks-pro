@@ -71,7 +71,7 @@
     }).catch(function(){paint()});
   }
   function ask(m){
-    if(document.getElementById('dbpBkAsk'))return;css();
+    if(document.getElementById('dbpBkAsk'))return;css();try{var w=document.getElementById('dbp27Welcome');if(w)w.remove();document.querySelectorAll('#dbp27TourShade,#dbp27TourHole,#dbp27TourCard').forEach(function(e){e.remove()})}catch(_){}
     var d=document.createElement('div');d.id='dbpBkAsk';d.setAttribute('translate','no');
     d.innerHTML='<div class="sh"><h2>'+T('Restore your data?','Restaurar seus dados?','¿Restaurar tus datos?')+'</h2><p>'+T('This device has no projects yet, and your account has a cloud backup from ','Este aparelho ainda não tem projetos, e sua conta tem um backup na nuvem de ','Este dispositivo aún no tiene proyectos, y tu cuenta tiene una copia en la nube del ')+'<b>'+esc(fdt(m.updated_at))+'</b> ('+esc(m.device_label||'')+').</p><button type="button" class="b pri" data-k="y">'+T('Restore backup','Restaurar backup','Restaurar copia')+'</button><button type="button" class="b" data-k="n">'+T('Not now','Agora não','Ahora no')+'</button></div>';
     d.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;d.remove();if(b.getAttribute('data-k')==='y')restore();else{ST.conflict=true;paint()}});
