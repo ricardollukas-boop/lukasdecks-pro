@@ -86,6 +86,8 @@
    '$99/year':['$99/ano','$99/año'],
    'Restore Purchases':['Restaurar compras','Restaurar compras'],
    'Your current trial remains active until you complete a purchase.':['Seu teste continua ativo até você concluir uma compra.','Tu prueba sigue activa hasta que completes una compra.'],
+   'Your Free Trial Has Expired':['Seu teste grátis terminou','Tu prueba gratis terminó'],
+   'Your projects and data are safely stored. Subscribe to continue where you left off.':['Seus projetos e dados estão guardados. Assine para continuar de onde parou.','Tus proyectos y datos están guardados. Suscríbete para seguir donde lo dejaste.'],
    'Internet is required for login and trial check.':['Internet é necessária para login e verificação do teste.','Se necesita internet para iniciar sesión y verificar la prueba.']
   };
   function fixPlans(){var l=lang();if(l==='en')return;var ix=l==='pt'?0:1;

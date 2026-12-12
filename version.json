@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.49",
-  "build": "842749",
+  "version": "P84.27.50",
+  "build": "842750",
   "released": "2026-12-12",
-  "label": "DB Pro 1.0.0 P84.27.49",
-  "name": "P84.27.49 — base dos apps separados (DB Stairs, Deck Designer, Estimate & Invoice, Crew Hours)"
+  "label": "DB Pro 1.0.0 P84.27.50",
+  "name": "P84.27.50 — compra de cada app separado (Stripe) e liberação automática"
 }

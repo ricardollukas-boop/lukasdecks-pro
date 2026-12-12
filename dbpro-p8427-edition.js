@@ -13,16 +13,16 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var BASE=['home','more','profile','companies','tutorials','feedback','about','legal','tour','tools'];
 var EDS={
- stairs:{name:'DB Stairs',main:'stairs',color:'#2563EB',price:'$3.99',allow:BASE.concat(['stairs']),tools:['stairs','quickStairs'],own:false,
+ stairs:{name:'DB Stairs',main:'stairs',color:'#2563EB',price:'$3.99',year:'$29',links:{m:'https://buy.stripe.com/00w14m78F3qS1uj1Ol97G03',y:'https://buy.stripe.com/4gM5kCcsZ3qS7SH9gN97G04'},allow:BASE.concat(['stairs']),tools:['stairs','quickStairs'],own:false,
   pitch:function(){return T('Stair calculator: risers, stringer cut, landing with a turn, drawing and cut list.','Calculadora de escada: espelhos, corte da longarina, patamar com curva, desenho e lista de cortes.','Calculadora de escaleras: contrahuellas, corte de zanca, descanso con giro, dibujo y lista de cortes.')},
   open:function(){return T('Open the stair calculator','Abrir a calculadora de escada','Abrir la calculadora de escaleras')}},
- deck:{name:'DB Deck Designer',main:'drawing',color:'#0F766E',price:'$9.99',allow:BASE.concat(['drawing','projects','materials']),tools:['deckArea','boards','joists','railing','materialPlanner','concrete','linear','measureCalc'],own:true,
+ deck:{name:'DB Deck Designer',main:'drawing',color:'#0F766E',price:'$9.99',year:'$79',links:{m:'https://buy.stripe.com/8x200i64B4uW1uj78F97G05',y:'https://buy.stripe.com/00w28q2Sp4uW3Cr8cJ97G06'},allow:BASE.concat(['drawing','projects','materials']),tools:['deckArea','boards','joists','railing','materialPlanner','concrete','linear','measureCalc'],own:true,
   pitch:function(){return T('Draw the deck, framing by code, construction sheets and a realistic 3D with the client’s house.','Desenhe o deck, estrutura pelo código, plantas para construir e 3D realista com a casa do cliente.','Dibuja el deck, estructura según el código, planos para construir y 3D realista con la casa del cliente.')},
   open:function(){return T('Draw a deck','Desenhar um deck','Dibujar un deck')}},
- estimate:{name:'DB Estimate & Invoice',main:'estimate',color:'#B45F00',price:'$7.99',allow:BASE.concat(['estimate','invoice','payments','deckprofit','actualprofit','projects']),tools:['profit','measureCalc','linear','deckArea'],own:false,
+ estimate:{name:'DB Estimate & Invoice',main:'estimate',color:'#B45F00',price:'$7.99',year:'$59',links:{m:'https://buy.stripe.com/8x2cN478F0eG8WL50x97G07',y:'https://buy.stripe.com/9B6aEWgJf8Lcgpd9gN97G08'},allow:BASE.concat(['estimate','invoice','payments','deckprofit','actualprofit','projects']),tools:['profit','measureCalc','linear','deckArea'],own:false,
   pitch:function(){return T('Estimates, invoices as PDF, payments and the profit of each job.','Orçamentos, faturas em PDF, pagamentos e o lucro de cada obra.','Presupuestos, facturas en PDF, pagos y la ganancia de cada obra.')},
   open:function(){return T('New estimate','Novo orçamento','Nuevo presupuesto')}},
- crew:{name:'DB Crew Hours',main:'team',color:'#7C3AED',price:'$7.99',allow:BASE.concat(['team']),tools:[],own:false,
+ crew:{name:'DB Crew Hours',main:'team',color:'#7C3AED',price:'$7.99',year:'$59',links:{m:'https://buy.stripe.com/8x26oG2Sp8Lc2yn78F97G09',y:'https://buy.stripe.com/28EdR8dx38LcgpdcsZ97G0a'},allow:BASE.concat(['team']),tools:[],own:false,
   pitch:function(){return T('Your crew and other crews: hours, absences, weekly totals and DB Crew for your leaders.','Sua equipe e outras equipes: horas, faltas, totais da semana e o DB Crew para os líderes.','Tu equipo y otros equipos: horas, faltas, totales de la semana y DB Crew para tus líderes.')},
   open:function(){return T('Open team hours','Abrir horas da equipe','Abrir horas del equipo')}}
 };
@@ -31,7 +31,7 @@ var EDS={
 var ed=null;try{ed=localStorage.getItem(KEY)}catch(e){}
 var E=ed&&EDS[ed]?EDS[ed]:null;
 var access={full:false,products:[],checked:false};
-window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer};
+window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer,buy:function(p){return buy(p)}};
 if(!E)return;
 document.documentElement.setAttribute('data-dbp-edition',ed);
 document.documentElement.style.setProperty('--dbp-ed-color',E.color);
@@ -44,13 +44,13 @@ var css=document.createElement('style');css.textContent=[
  '#dbp27Bar .dbp-ed-lock::after{top:2px;right:calc(50% - 22px);width:16px;height:16px;background-size:10px;border-radius:5px}',
  '#dbpEdHero{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;margin:0 0 14px;background:var(--dbp-ed-color);color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.18)}',
  '#dbpEdHero small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}','#dbpEdHero b{display:block;font-size:22px;margin:4px 0 6px}','#dbpEdHero span{display:block;font-size:14.5px;line-height:1.4;opacity:.95}','#dbpEdHero i{display:inline-block;margin-top:12px;background:#fff;color:#16243A;font-style:normal;font-weight:700;border-radius:12px;padding:10px 16px}',
- '#dbpEdFull{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid #E07800;background:#FFF4E5;border-radius:16px;padding:14px;margin:14px 0;font:inherit;color:#152238;cursor:pointer}',
+ '#dbpEdBuy{display:block;width:100%;margin:-4px 0 14px;min-height:46px;border-radius:12px;border:1px solid var(--dbp-ed-color);background:#fff;color:var(--dbp-ed-color);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}','#dbpEdFull{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid #E07800;background:#FFF4E5;border-radius:16px;padding:14px;margin:14px 0;font:inherit;color:#152238;cursor:pointer}',
  '#dbpEdFull b{display:block;font-size:16px}','#dbpEdFull small{display:block;font-size:13.5px;color:#7C3E00;margin-top:2px}','#dbpEdFull em{flex:none;font-style:normal;font-weight:800;color:#B45F00}',
  '#dbpEdSheet{position:fixed;inset:0;z-index:2147483260;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;font-family:Inter,system-ui,sans-serif}',
  '#dbpEdSheet .sh{background:#fff;color:#152238;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}',
  '#dbpEdSheet .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B45F00}','#dbpEdSheet h2{margin:4px 0 8px;font-size:22px}','#dbpEdSheet p{margin:0 0 12px;color:#334155;font-size:15px}',
  '#dbpEdSheet ul{margin:0 0 14px;padding:0;list-style:none}','#dbpEdSheet li{padding:8px 0 8px 28px;position:relative;font-size:15px;border-top:1px solid #E2E8F0}','#dbpEdSheet li:first-child{border-top:0}','#dbpEdSheet li::before{content:"✓";position:absolute;left:4px;color:#15803D;font-weight:800}',
- '#dbpEdSheet .pr{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}','#dbpEdSheet .pr b{font-size:26px}','#dbpEdSheet .pr span{color:#64748B;font-size:14px}',
+ '#dbpEdSheet .ap,#trialGate .dbp-ed-ap .ap{border:1px solid #CBD5E1;border-radius:14px;padding:12px;margin:0 0 14px}','.dbp-ed-ap .apk,#dbpEdSheet .apk{font-weight:800;font-size:14px;margin:0 0 8px;color:#152238}','.dbp-ed-ap .apk{color:inherit!important;opacity:.9}','.dbp-ed-ap>div:last-child{color:inherit!important;opacity:.75}','#dbpEdSheet .apr,.dbp-ed-ap .apr{display:grid;grid-template-columns:1fr 1fr;gap:8px}','#dbpEdSheet .apb,.dbp-ed-ap .apb{margin:0!important;min-height:58px!important;border:1px solid var(--dbp-ed-color)!important;background:#fff!important;color:#152238!important;border-radius:12px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit}','#dbpEdSheet .apb b,.dbp-ed-ap .apb b{font-size:19px;color:var(--dbp-ed-color)}','#dbpEdSheet .apb span,.dbp-ed-ap .apb span{font-size:12.5px;color:#64748B;font-weight:600}','#dbpEdSheet .pr{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}','#dbpEdSheet .pr b{font-size:26px}','#dbpEdSheet .pr span{color:#64748B;font-size:14px}',
  '#dbpEdSheet button{display:block;width:100%;min-height:50px;border-radius:12px;font:700 16px Inter,system-ui,sans-serif;margin-top:10px;cursor:pointer}','#dbpEdSheet .ok{background:#E07800;border:0;color:#fff}','#dbpEdSheet .sk{background:#fff;border:1px solid #CBD5E1;color:#152238}'
 ].join('');(document.head||document.documentElement).appendChild(css);
 
@@ -65,9 +65,29 @@ function offer(k){
   T('Estimates, invoices and payments','Orçamentos, faturas e pagamentos','Presupuestos, facturas y pagos'),
   T('Team hours and DB Crew for your leaders','Horas da equipe e DB Crew para os líderes','Horas del equipo y DB Crew para tus líderes'),
   T('Everything connected: the drawing becomes the estimate, the estimate becomes the invoice','Tudo ligado: o desenho vira orçamento e o orçamento vira fatura','Todo conectado: el dibujo se vuelve presupuesto y el presupuesto, factura')];
- o.innerHTML='<div class="sh"><div class="k">DB Pro</div><h2>'+esc(what?T(what+' is in the full DB Pro',what+' está no DB Pro completo',what+' está en DB Pro completo'):T('Get the full DB Pro','Tenha o DB Pro completo','Obtén DB Pro completo'))+'</h2><p>'+esc(T('Same account, nothing to set up again. Everything you did in '+E.name+' stays.','A mesma conta, sem configurar nada de novo. Tudo o que você fez no '+E.name+' continua.','La misma cuenta, sin configurar nada otra vez. Todo lo que hiciste en '+E.name+' se queda.'))+'</p><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="pr"><b>$14.99</b><span>'+esc(T('per month · or $99 per year','por mês · ou $99 por ano','al mes · o $99 al año'))+'</span></div><button type="button" class="ok" data-e="plans">'+esc(T('See the plans','Ver os planos','Ver los planes'))+'</button><button type="button" class="sk" data-e="close">'+esc(T('Not now','Agora não','Ahora no'))+'</button></div>';
- o.addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(!b&&ev.target!==o)return;o.remove();if(b&&b.getAttribute('data-e')==='plans'){try{window.dbproOpenEarlyPlans&&window.dbproOpenEarlyPlans()}catch(e){}}});
+ var self=k==='__self';
+ o.innerHTML='<div class="sh"><div class="k">'+esc(self?E.name:'DB Pro')+'</div><h2>'+esc(self?T('Keep using '+E.name,'Continue usando o '+E.name,'Sigue usando '+E.name):what?T(what+' is in the full DB Pro',what+' está no DB Pro completo',what+' está en DB Pro completo'):T('Get the full DB Pro','Tenha o DB Pro completo','Obtén DB Pro completo'))+'</h2>'+(self?'<p>'+esc(T('Pay for this app only, or get everything with the full DB Pro.','Pague só este app, ou tenha tudo com o DB Pro completo.','Paga solo esta app, o ten todo con DB Pro completo.'))+'</p>'+appBlock()+'<div class="k" style="margin:4px 0 8px">'+esc(T('Or the full DB Pro','Ou o DB Pro completo','O DB Pro completo'))+'</div>':'')+'<p>'+esc(T('Same account, nothing to set up again. Everything you did in '+E.name+' stays.','A mesma conta, sem configurar nada de novo. Tudo o que você fez no '+E.name+' continua.','La misma cuenta, sin configurar nada otra vez. Todo lo que hiciste en '+E.name+' se queda.'))+'</p><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="pr"><b>$14.99</b><span>'+esc(T('per month · or $99 per year','por mês · ou $99 por ano','al mes · o $99 al año'))+'</span></div><button type="button" class="ok" data-e="plans">'+esc(T('See the plans','Ver os planos','Ver los planes'))+'</button><button type="button" class="sk" data-e="close">'+esc(T('Not now','Agora não','Ahora no'))+'</button></div>';
+ o.addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(!b&&ev.target!==o)return;o.remove();var a=b&&b.getAttribute('data-e');if(a==='plans'){try{window.dbproOpenEarlyPlans&&window.dbproOpenEarlyPlans()}catch(e){}}else if(a==='buyM')buy('m');else if(a==='buyY')buy('y')});
  document.body.appendChild(o);
+}
+
+/* ---------- buying this app (Stripe payment link tied to the account) ---------- */
+var poll=null;
+function buy(period){
+ var url=E.links&&E.links[period];if(!url)return;
+ var c=sbc(),go=function(u){try{window.open(u,'_blank','noopener,noreferrer')}catch(e){location.href=u}};
+ if(!c||!c.auth){alert(T('Sign in first.','Entre na sua conta primeiro.','Inicia sesión primero.'));return}
+ c.auth.getUser().then(function(r){var user=r&&r.data&&r.data.user;
+  if(!user||!user.id){alert(T('Sign in first.','Entre na sua conta primeiro.','Inicia sesión primero.'));return}
+  var t=new URL(url);t.searchParams.set('client_reference_id',user.id);if(user.email)t.searchParams.set('prefilled_email',user.email);t.searchParams.set('locale','auto');go(t.toString());
+  /* check for the payment every 5 s for 3 minutes, and when the person comes back */
+  var n=0;if(poll)clearInterval(poll);poll=setInterval(function(){check();if(++n>36||access.products.indexOf(ed)>=0||access.full){clearInterval(poll);poll=null}},5000);
+ },function(){});
+}
+function owns(){return access.full||access.products.indexOf(ed)>=0}
+function appBlock(){
+ if(owns()||!E.links)return '';
+ return '<div class="ap"><div class="apk">'+esc(T('Only '+E.name,'Só o '+E.name,'Solo '+E.name))+'</div><div class="apr"><button type="button" class="apb" data-e="buyM"><b>'+esc(E.price)+'</b><span>'+esc(T('per month','por mês','al mes'))+'</span></button><button type="button" class="apb" data-e="buyY"><b>'+esc(E.year)+'</b><span>'+esc(T('per year','por ano','al año'))+'</span></button></div></div>';
 }
 
 /* ---------- navigation: locked parts open the offer ---------- */
@@ -88,6 +108,10 @@ function paint(){
   var hero=$('dbpEdHero'),sig=lang()+'|'+access.full;
   if(!hero){hero=document.createElement('button');hero.type='button';hero.id='dbpEdHero';hero.setAttribute('data-go',E.main);var hello=home.querySelector('.dbp27-hello');if(hello&&hello.nextSibling)home.insertBefore(hero,hello.nextSibling);else home.insertBefore(hero,home.firstChild)}
   if(hero.getAttribute('data-sig')!==sig){hero.setAttribute('data-sig',sig);hero.innerHTML='<small>'+esc(E.name)+'</small><b>'+esc(E.open())+'</b><span>'+esc(E.pitch())+'</span><i>'+esc(T('Start','Começar','Empezar'))+'</i>'}
+  var bt=$('dbpEdBuy');
+  if(owns()||!access.checked){if(bt)bt.remove()}
+  else{if(!bt){bt=document.createElement('button');bt.type='button';bt.id='dbpEdBuy';bt.addEventListener('click',function(){offer('__self')});hero.parentNode.insertBefore(bt,hero.nextSibling)}
+   if(bt.getAttribute('data-sig')!==sig){bt.setAttribute('data-sig',sig);bt.innerHTML=esc(T('Subscribe to '+E.name+' · '+E.price+'/month','Assinar o '+E.name+' · '+E.price+'/mês','Suscribirse a '+E.name+' · '+E.price+'/mes'))}}
   var full=$('dbpEdFull');
   if(access.full){if(full)full.remove()}
   else{if(!full){full=document.createElement('button');full.type='button';full.id='dbpEdFull';full.addEventListener('click',function(){offer('')});home.appendChild(full)}
@@ -108,12 +132,22 @@ function check(){
  },function(){});
 }
 /* paid for this app: the trial gate does not block it */
+function gateOffer(){
+ var g=$('trialGate');if(!g||!g.getBoundingClientRect().height)return;
+ var anchor=$('payMonthlyBtn');if(!anchor||!anchor.getBoundingClientRect().height)return;
+ var box=g.querySelector('.dbp-ed-ap');if(owns()){if(box)box.remove();return}
+ var sig=lang();if(box&&box.getAttribute('data-sig')===sig)return;if(box)box.remove();
+ box=document.createElement('div');box.className='dbp-ed-ap';box.setAttribute('data-sig',sig);box.innerHTML=appBlock()+'<div style="font:700 13px Inter,system-ui,sans-serif;color:#64748B;margin:0 0 8px">'+esc(T('Or everything with the full DB Pro:','Ou tudo com o DB Pro completo:','O todo con DB Pro completo:'))+'</div>';
+ box.addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(!b)return;ev.preventDefault();buy(b.getAttribute('data-e')==='buyY'?'y':'m')});
+ anchor.parentNode.insertBefore(box,anchor);
+}
 function liftGate(){
  if(access.full||access.products.indexOf(ed)<0)return;
- var g=$('trialGate');if(g&&g.getBoundingClientRect().height>0&&!document.querySelector('#trialGate input[type=password]:not([hidden])')){g.style.display='none';document.body.classList.remove('trial-locked');document.documentElement.classList.remove('trial-locked')}
+ /* the access gate shows the "trial expired" screen only for state "expired": this account paid for this app */
+ if(window.__DBPRO_ACCESS_STATE__==='expired'){window.__DBPRO_ACCESS_STATE__='paid';document.documentElement.setAttribute('data-dbp-ed-paid','1')}
 }
 var tm=null;
-new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;try{paint();liftGate()}catch(e){}},150)}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;try{paint();liftGate();gateOffer()}catch(e){}},150)}).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
 setTimeout(check,2500);setInterval(function(){if(!document.hidden)check()},90000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
