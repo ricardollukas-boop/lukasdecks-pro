@@ -362,7 +362,8 @@
 
   function getAuthRedirectUrl(){
     // Never reuse a URL containing Supabase callback tokens or stale query parameters.
-    return window.location.origin + window.location.pathname;
+    var ed='';try{var E=window.DBPRO_EDITION;if(E&&E.info)ed='?app='+E.id}catch(_){}
+    return window.location.origin + window.location.pathname + ed;
   }
   function cleanAuthCallbackUrl(){
     const h=window.location.hash||'', q=window.location.search||'';
