@@ -1,0 +1,120 @@
+/* DB Pro P84.27.49 — one code, five apps.
+   ?app=stairs | deck | estimate | crew opens the app as DB Stairs, DB Deck Designer, DB Estimate & Invoice
+   or DB Crew Hours (kept on this phone); ?app=full goes back to the full DB Pro.
+   In a separate app: its own name, its function first, the other functions shown with a lock that opens the
+   "Get the full DB Pro" offer. An account that paid for the full DB Pro sees everything unlocked.
+   An account that paid for this app passes the trial gate even after the 30 days. */
+(function(){
+'use strict';
+var KEY='dbp27EditionV1';
+function lang(){try{var l=String((window.__dbproLangChoice&&window.__dbproLangChoice())||localStorage.getItem('dbproLangChoice')||'en').toLowerCase();return l.indexOf('pt')===0?'pt':l.indexOf('es')===0?'es':'en'}catch(e){return 'en'}}
+function T(en,pt,es){var l=lang();return l==='pt'?pt:l==='es'?es:en}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var BASE=['home','more','profile','companies','tutorials','feedback','about','legal','tour','tools'];
+var EDS={
+ stairs:{name:'DB Stairs',main:'stairs',color:'#2563EB',price:'$3.99',allow:BASE.concat(['stairs']),tools:['stairs','quickStairs'],own:false,
+  pitch:function(){return T('Stair calculator: risers, stringer cut, landing with a turn, drawing and cut list.','Calculadora de escada: espelhos, corte da longarina, patamar com curva, desenho e lista de cortes.','Calculadora de escaleras: contrahuellas, corte de zanca, descanso con giro, dibujo y lista de cortes.')},
+  open:function(){return T('Open the stair calculator','Abrir a calculadora de escada','Abrir la calculadora de escaleras')}},
+ deck:{name:'DB Deck Designer',main:'drawing',color:'#0F766E',price:'$9.99',allow:BASE.concat(['drawing','projects','materials']),tools:['deckArea','boards','joists','railing','materialPlanner','concrete','linear','measureCalc'],own:true,
+  pitch:function(){return T('Draw the deck, framing by code, construction sheets and a realistic 3D with the client’s house.','Desenhe o deck, estrutura pelo código, plantas para construir e 3D realista com a casa do cliente.','Dibuja el deck, estructura según el código, planos para construir y 3D realista con la casa del cliente.')},
+  open:function(){return T('Draw a deck','Desenhar um deck','Dibujar un deck')}},
+ estimate:{name:'DB Estimate & Invoice',main:'estimate',color:'#B45F00',price:'$7.99',allow:BASE.concat(['estimate','invoice','payments','deckprofit','actualprofit','projects']),tools:['profit','measureCalc','linear','deckArea'],own:false,
+  pitch:function(){return T('Estimates, invoices as PDF, payments and the profit of each job.','Orçamentos, faturas em PDF, pagamentos e o lucro de cada obra.','Presupuestos, facturas en PDF, pagos y la ganancia de cada obra.')},
+  open:function(){return T('New estimate','Novo orçamento','Nuevo presupuesto')}},
+ crew:{name:'DB Crew Hours',main:'team',color:'#7C3AED',price:'$7.99',allow:BASE.concat(['team']),tools:[],own:false,
+  pitch:function(){return T('Your crew and other crews: hours, absences, weekly totals and DB Crew for your leaders.','Sua equipe e outras equipes: horas, faltas, totais da semana e o DB Crew para os líderes.','Tu equipo y otros equipos: horas, faltas, totales de la semana y DB Crew para tus líderes.')},
+  open:function(){return T('Open team hours','Abrir horas da equipe','Abrir horas del equipo')}}
+};
+/* choose the app from the address, keep it on this phone */
+(function(){try{var q=new URLSearchParams(location.search).get('app');if(q){q=q.toLowerCase();if(EDS[q])localStorage.setItem(KEY,q);else if(q==='full'||q==='pro')localStorage.removeItem(KEY)}}catch(e){}})();
+var ed=null;try{ed=localStorage.getItem(KEY)}catch(e){}
+var E=ed&&EDS[ed]?EDS[ed]:null;
+var access={full:false,products:[],checked:false};
+window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer};
+if(!E)return;
+document.documentElement.setAttribute('data-dbp-edition',ed);
+document.documentElement.style.setProperty('--dbp-ed-color',E.color);
+function allowed(k){return !E||access.full||E.allow.indexOf(k)>=0}
+function toolAllowed(t){return !E||access.full||E.tools.indexOf(t)>=0}
+
+/* ---------- styles ---------- */
+var css=document.createElement('style');css.textContent=[
+ '.dbp-ed-lock{position:relative;opacity:.62}','.dbp-ed-lock::after{content:"";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:7px;background:#16243A url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Crect x=%275%27 y=%2711%27 width=%2714%27 height=%2710%27 rx=%272%27/%3E%3Cpath d=%27M8 11V7a4 4 0 0 1 8 0v4%27/%3E%3C/svg%3E") center/14px no-repeat}',
+ '#dbp27Bar .dbp-ed-lock::after{top:2px;right:calc(50% - 22px);width:16px;height:16px;background-size:10px;border-radius:5px}',
+ '#dbpEdHero{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;margin:0 0 14px;background:var(--dbp-ed-color);color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.18)}',
+ '#dbpEdHero small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}','#dbpEdHero b{display:block;font-size:22px;margin:4px 0 6px}','#dbpEdHero span{display:block;font-size:14.5px;line-height:1.4;opacity:.95}','#dbpEdHero i{display:inline-block;margin-top:12px;background:#fff;color:#16243A;font-style:normal;font-weight:700;border-radius:12px;padding:10px 16px}',
+ '#dbpEdFull{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid #E07800;background:#FFF4E5;border-radius:16px;padding:14px;margin:14px 0;font:inherit;color:#152238;cursor:pointer}',
+ '#dbpEdFull b{display:block;font-size:16px}','#dbpEdFull small{display:block;font-size:13.5px;color:#7C3E00;margin-top:2px}','#dbpEdFull em{flex:none;font-style:normal;font-weight:800;color:#B45F00}',
+ '#dbpEdSheet{position:fixed;inset:0;z-index:2147483260;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;font-family:Inter,system-ui,sans-serif}',
+ '#dbpEdSheet .sh{background:#fff;color:#152238;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}',
+ '#dbpEdSheet .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B45F00}','#dbpEdSheet h2{margin:4px 0 8px;font-size:22px}','#dbpEdSheet p{margin:0 0 12px;color:#334155;font-size:15px}',
+ '#dbpEdSheet ul{margin:0 0 14px;padding:0;list-style:none}','#dbpEdSheet li{padding:8px 0 8px 28px;position:relative;font-size:15px;border-top:1px solid #E2E8F0}','#dbpEdSheet li:first-child{border-top:0}','#dbpEdSheet li::before{content:"✓";position:absolute;left:4px;color:#15803D;font-weight:800}',
+ '#dbpEdSheet .pr{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}','#dbpEdSheet .pr b{font-size:26px}','#dbpEdSheet .pr span{color:#64748B;font-size:14px}',
+ '#dbpEdSheet button{display:block;width:100%;min-height:50px;border-radius:12px;font:700 16px Inter,system-ui,sans-serif;margin-top:10px;cursor:pointer}','#dbpEdSheet .ok{background:#E07800;border:0;color:#fff}','#dbpEdSheet .sk{background:#fff;border:1px solid #CBD5E1;color:#152238}'
+].join('');(document.head||document.documentElement).appendChild(css);
+
+/* ---------- the offer of the full DB Pro ---------- */
+var NAMES={estimate:['Estimates','Orçamentos','Presupuestos'],invoice:['Invoices','Faturas','Facturas'],drawing:['Deck drawing and 3D','Desenho do deck e 3D','Dibujo del deck y 3D'],stairs:['Stairs','Escadas','Escaleras'],team:['Team hours and DB Crew','Horas da equipe e DB Crew','Horas del equipo y DB Crew'],projects:['Projects','Projetos','Proyectos'],payments:['Payments','Pagamentos','Pagos'],materials:['Materials','Materiais','Materiales'],deckprofit:['Labor price and profit','Preço da mão de obra e lucro','Precio de mano de obra y ganancia'],actualprofit:['Actual profit','Lucro real','Ganancia real'],tools:['Calculators','Calculadoras','Calculadoras']};
+function nm(k){var n=NAMES[k];return n?T(n[0],n[1],n[2]):''}
+function offer(k){
+ var old=$('dbpEdSheet');if(old)old.remove();
+ var what=nm(k),o=document.createElement('div');o.id='dbpEdSheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ var list=[T('Deck drawing, framing by code and realistic 3D','Desenho do deck, estrutura pelo código e 3D realista','Dibujo del deck, estructura según el código y 3D realista'),
+  T('Stairs with landing, drawing and cut list','Escadas com patamar, desenho e lista de cortes','Escaleras con descanso, dibujo y lista de cortes'),
+  T('Estimates, invoices and payments','Orçamentos, faturas e pagamentos','Presupuestos, facturas y pagos'),
+  T('Team hours and DB Crew for your leaders','Horas da equipe e DB Crew para os líderes','Horas del equipo y DB Crew para tus líderes'),
+  T('Everything connected: the drawing becomes the estimate, the estimate becomes the invoice','Tudo ligado: o desenho vira orçamento e o orçamento vira fatura','Todo conectado: el dibujo se vuelve presupuesto y el presupuesto, factura')];
+ o.innerHTML='<div class="sh"><div class="k">DB Pro</div><h2>'+esc(what?T(what+' is in the full DB Pro',what+' está no DB Pro completo',what+' está en DB Pro completo'):T('Get the full DB Pro','Tenha o DB Pro completo','Obtén DB Pro completo'))+'</h2><p>'+esc(T('Same account, nothing to set up again. Everything you did in '+E.name+' stays.','A mesma conta, sem configurar nada de novo. Tudo o que você fez no '+E.name+' continua.','La misma cuenta, sin configurar nada otra vez. Todo lo que hiciste en '+E.name+' se queda.'))+'</p><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="pr"><b>$14.99</b><span>'+esc(T('per month · or $99 per year','por mês · ou $99 por ano','al mes · o $99 al año'))+'</span></div><button type="button" class="ok" data-e="plans">'+esc(T('See the plans','Ver os planos','Ver los planes'))+'</button><button type="button" class="sk" data-e="close">'+esc(T('Not now','Agora não','Ahora no'))+'</button></div>';
+ o.addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(!b&&ev.target!==o)return;o.remove();if(b&&b.getAttribute('data-e')==='plans'){try{window.dbproOpenEarlyPlans&&window.dbproOpenEarlyPlans()}catch(e){}}});
+ document.body.appendChild(o);
+}
+
+/* ---------- navigation: locked parts open the offer ---------- */
+(function hookNav(){var N=window.DBPRO_SIMPLE_NAV;if(!N||!N.go){setTimeout(hookNav,100);return}if(N.__ed)return;var go=N.go;N.go=function(k){if(!allowed(k)){offer(k);return}return go.apply(this,arguments)};N.__ed=1})();
+document.addEventListener('click',function(ev){
+ var t=ev.target.closest&&ev.target.closest('#dbp27Home [data-go],#dbp27Bar [data-go],#dbp27ToolsHome [data-tool],#dbp27OwnTools [data-own],.dbp-ed-lock');if(!t)return;
+ var k=t.getAttribute('data-go'),tool=t.getAttribute('data-tool'),own=t.getAttribute('data-own');
+ var blocked=(k&&!allowed(k))||(tool&&!toolAllowed(tool))||(own&&!(access.full||E.own));
+ if(!blocked)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();offer(k||'tools');
+},true);
+
+/* ---------- paint: name, first card, locks, offer card ---------- */
+function paint(){
+ document.querySelectorAll('header b, .topbar b, #dbp27Top b').forEach(function(b){if(b.childNodes.length===1&&/^DB Pro$/.test(b.textContent.trim())&&b.getBoundingClientRect().top<90)b.textContent=E.name});
+ document.title=E.name;
+ var home=$('dbp27Home');
+ if(home){
+  var hero=$('dbpEdHero'),sig=lang()+'|'+access.full;
+  if(!hero){hero=document.createElement('button');hero.type='button';hero.id='dbpEdHero';hero.setAttribute('data-go',E.main);var hello=home.querySelector('.dbp27-hello');if(hello&&hello.nextSibling)home.insertBefore(hero,hello.nextSibling);else home.insertBefore(hero,home.firstChild)}
+  if(hero.getAttribute('data-sig')!==sig){hero.setAttribute('data-sig',sig);hero.innerHTML='<small>'+esc(E.name)+'</small><b>'+esc(E.open())+'</b><span>'+esc(E.pitch())+'</span><i>'+esc(T('Start','Começar','Empezar'))+'</i>'}
+  var full=$('dbpEdFull');
+  if(access.full){if(full)full.remove()}
+  else{if(!full){full=document.createElement('button');full.type='button';full.id='dbpEdFull';full.addEventListener('click',function(){offer('')});home.appendChild(full)}
+   if(full.getAttribute('data-sig')!==sig){full.setAttribute('data-sig',sig);full.innerHTML='<span style="flex:1"><b>'+esc(T('Get the full DB Pro','Tenha o DB Pro completo','Obtén DB Pro completo'))+'</b><small>'+esc(T('Drawing, 3D, stairs, estimates, invoices and team hours in one app.','Desenho, 3D, escadas, orçamentos, faturas e horas da equipe num app só.','Dibujo, 3D, escaleras, presupuestos, facturas y horas del equipo en una sola app.'))+'</small></span><em>$14.99</em>'}}
+ }
+ document.querySelectorAll('#dbp27Home [data-go],#dbp27Bar [data-go]').forEach(function(b){if(b.id==='dbpEdHero')return;var k=b.getAttribute('data-go');b.classList.toggle('dbp-ed-lock',!allowed(k))});
+ document.querySelectorAll('#dbp27ToolsHome [data-tool]').forEach(function(b){b.classList.toggle('dbp-ed-lock',!toolAllowed(b.getAttribute('data-tool')))});
+ document.querySelectorAll('#dbp27OwnTools [data-own]').forEach(function(b){b.classList.toggle('dbp-ed-lock',!(access.full||E.own))});
+}
+
+/* ---------- what this account bought ---------- */
+function sbc(){return window.DBP_SUPABASE_CLIENT||null}
+function check(){
+ var c=sbc();if(!c||!c.rpc)return;
+ c.rpc('dbpro_my_access').then(function(r){if(!r||r.error||!r.data)return;var d=r.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){return}}
+  access.full=!!d.full_paid;access.products=Array.isArray(d.products)?d.products:[];access.checked=true;
+  liftGate();paint();
+ },function(){});
+}
+/* paid for this app: the trial gate does not block it */
+function liftGate(){
+ if(access.full||access.products.indexOf(ed)<0)return;
+ var g=$('trialGate');if(g&&g.getBoundingClientRect().height>0&&!document.querySelector('#trialGate input[type=password]:not([hidden])')){g.style.display='none';document.body.classList.remove('trial-locked');document.documentElement.classList.remove('trial-locked')}
+}
+var tm=null;
+new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;try{paint();liftGate()}catch(e){}},150)}).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+setTimeout(check,2500);setInterval(function(){if(!document.hidden)check()},90000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+})();
