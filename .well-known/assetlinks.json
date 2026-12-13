@@ -1,18 +1,38 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.sidekinlabs.dbstairs",
-      "sha256_cert_fingerprints": ["FE:E8:86:7D:3A:D5:0A:1A:45:58:BC:79:05:5D:8A:52:3D:4D:43:66:95:A3:D5:BA:2B:6E:44:AD:F6:77:A0:40"]
+      "sha256_cert_fingerprints": [
+        "FE:E8:86:7D:3A:D5:0A:1A:45:58:BC:79:05:5D:8A:52:3D:4D:43:66:95:A3:D5:BA:2B:6E:44:AD:F6:77:A0:40"
+      ]
     }
   },
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.sidekinlabs.dbdeck",
-      "sha256_cert_fingerprints": ["BF:13:97:1F:E0:38:B1:C4:ED:80:72:DE:DA:B4:32:19:89:3D:7B:90:E9:D9:3D:B7:B1:6F:E6:98:B8:B4:D5:A1"]
+      "sha256_cert_fingerprints": [
+        "BF:13:97:1F:E0:38:B1:C4:ED:80:72:DE:DA:B4:32:19:89:3D:7B:90:E9:D9:3D:B7:B1:6F:E6:98:B8:B4:D5:A1"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sidekinlabs.dbestimate",
+      "sha256_cert_fingerprints": [
+        "62:77:0B:1B:42:E4:23:73:26:E4:0A:20:1E:1D:9E:B5:4A:8A:12:43:FB:CB:C1:92:9D:9A:BC:C2:D2:25:0D:03"
+      ]
     }
   }
 ]
