@@ -1,0 +1,19 @@
+{
+  "name": "DB Estimate & Invoice — Deck Estimates",
+  "short_name": "DB Estimate",
+  "description": "Estimates and invoices for deck builders: price a deck step by step, send the proposal and invoice as PDF, track payments and the profit of each job.",
+  "id": "/estimate/",
+  "start_url": "/?app=estimate&store=play&source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#B45F00",
+  "theme_color": "#B45F00",
+  "lang": "en-US",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {"src": "/estimate/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/estimate/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/estimate/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
