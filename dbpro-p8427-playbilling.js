@@ -1,4 +1,7 @@
-/* DB Pro P84.27.64 — Google Play Billing inside the Play apps.
+/* DB Pro P84.27.66 — the separate apps also sell the full DB Pro through Google Play: products full_monthly and
+   full_yearly inside each app's own package. A person who already pays for this app on Google Play changes plan
+   (the old subscription is replaced, the unused time becomes credit) instead of paying twice.
+   P84.27.64 — Google Play Billing inside the Play apps.
    Decision (12/12/2026): the apps on Google Play sell their own subscription through Google Play
    (option 1). In the Play app (store mode) with the Digital Goods API available, the buttons of this
    app come back with the Google Play price, and buying opens the Google Play payment sheet.
@@ -18,7 +21,7 @@
   function sku(app,p){return app+'_'+(p==='y'?'yearly':'monthly')}
   function sbc(){return window.DBP_SUPABASE_CLIENT||null}
   function msg(t){try{(window.appAlert||alert)(t)}catch(e){try{alert(t)}catch(_){}}}
-  var service=null,busy=false;
+  var service=null,busy=false,mine=[];
 
   function money(p){try{return new Intl.NumberFormat(navigator.language||'en-US',{style:'currency',currency:p.currency}).format(Number(p.value))}catch(e){return p.currency+' '+p.value}}
 
@@ -33,16 +36,19 @@
     },function(){return null});
   }
 
-  function buy(period){
+  function buy(period,fullApp){
     if(busy||!service)return false;
     var c=sbc();
     if(!c||!c.auth){msg(T('Sign in first.','Entre na sua conta primeiro.','Inicia sesión primero.'));return false}
-    var app=ed(),id=sku(app,period);busy=true;
+    var app=ed(),id=sku(fullApp?'full':app,period);busy=true;
+    /* the full DB Pro bought in a separate app replaces this app's own Google Play subscription */
+    var data={sku:id};
+    if(fullApp&&app!=='full'){var old=null;mine.forEach(function(p){if(p&&p.purchaseToken&&p.itemId&&p.itemId.indexOf(app+'_')===0)old=p});if(old){data.oldSku=old.itemId;data.purchaseToken=old.purchaseToken;data.replacementMode='withTimeProration';data.prorationMode='immediateWithTimeProration'}}
     c.auth.getUser().then(function(r){
       var user=r&&r.data&&r.data.user;
       if(!user||!user.id){busy=false;msg(T('Sign in first.','Entre na sua conta primeiro.','Inicia sesión primero.'));return}
       var req;
-      try{req=new PaymentRequest([{supportedMethods:PLAY,data:{sku:id}}],{total:{label:'Total',amount:{currency:'USD',value:'0'}}})}
+      try{req=new PaymentRequest([{supportedMethods:PLAY,data:data}],{total:{label:'Total',amount:{currency:'USD',value:'0'}}})}
       catch(e){busy=false;msg(T('Google Play payment is not available on this phone.','O pagamento pelo Google Play não está disponível neste celular.','El pago con Google Play no está disponible en este teléfono.'));return}
       return req.show().then(function(res){
         var token=res&&res.details&&res.details.purchaseToken;
@@ -89,9 +95,19 @@
         try{var ED=window.DBPRO_EDITION;if(ED){ED.buy=function(p){return buy(p)};ED.__store=true}}catch(e){}
         note();
       },function(){/* no products yet: the store app stays as before */});
+      /* P84.27.66: the full DB Pro sold inside a separate app (same package), only when its products exist */
+      if(app!=='full')s.getDetails([sku('full','m'),sku('full','y')]).then(function(d){
+        var m=null,y=null;(d||[]).forEach(function(it){if(!it||!it.price)return;if(it.itemId===sku('full','m'))m=it;if(it.itemId===sku('full','y'))y=it});
+        if(!m||!y)return;
+        window.DBPRO_PLAY_FULL={price:money(m.price),year:money(y.price),buy:function(p){return buy(p==='y'?'y':'m',true)}};
+        document.documentElement.classList.add('dbp-play-full');
+        var c2=document.createElement('style');c2.id='dbpPlayFullCss';c2.textContent='html.dbp-store-app.dbp-play-full #dbpEdFull{display:flex!important}';
+        (document.head||document.documentElement).appendChild(c2);
+        try{var ED=window.DBPRO_EDITION;if(ED&&ED.repaint)ED.repaint()}catch(e){}
+      },function(){});
       /* restore and renew: the purchases on this phone go to the server on every start */
-      var go=function(){s.listPurchases().then(function(list){list=(list||[]).filter(function(p){return p&&p.purchaseToken&&/_(monthly|yearly)$/.test(p.itemId)});if(list.length)verify(list)},function(){})};
-      setTimeout(go,3000);
+      var go=function(){s.listPurchases().then(function(list){list=(list||[]).filter(function(p){return p&&p.purchaseToken&&/_(monthly|yearly)$/.test(p.itemId)});mine=list;if(list.length)verify(list)},function(){})};
+      go();setTimeout(go,3000);
       document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(go,800)});
       /* the full DB Pro app: the plans of the trial screen buy the full subscription through Google Play */
       document.addEventListener('click',function(ev){
