@@ -34,5 +34,17 @@
         "62:77:0B:1B:42:E4:23:73:26:E4:0A:20:1E:1D:9E:B5:4A:8A:12:43:FB:CB:C1:92:9D:9A:BC:C2:D2:25:0D:03"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sidekinlabs.dbcrew",
+      "sha256_cert_fingerprints": [
+        "A7:A8:6B:7C:38:F2:81:2D:62:A0:1B:3B:BB:A3:8E:BF:DC:2F:4D:4F:D1:60:A6:7E:60:E0:55:FE:4A:C5:DC:1E"
+      ]
+    }
   }
 ]
