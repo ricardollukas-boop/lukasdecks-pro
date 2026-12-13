@@ -64,8 +64,6 @@
     window.getDigitalGoodsService(PLAY).then(function(s){
       if(!s)return;service=s;
       var app=ed();
-      window.__dbpPlayBilling=true;
-      document.documentElement.classList.add('dbp-play-billing');
       var css=document.createElement('style');css.id='dbpPlayCss';
       css.textContent=[
         'html.dbp-store-app.dbp-play-billing .ap,html.dbp-store-app.dbp-play-billing .dbp-ed-ap{display:block!important}',
@@ -76,17 +74,21 @@
         'html.dbp-store-app.dbp-play-billing:not([data-dbp-edition]) #payMonthlyBtn,html.dbp-store-app.dbp-play-billing:not([data-dbp-edition]) #payYearlyBtn{display:block!important}',
         'html.dbp-store-app.dbp-play-billing:not([data-dbp-edition]) #dbpStoreNote{display:none!important}'
       ].join('');
-      (document.head||document.documentElement).appendChild(css);
-      /* the prices of Google Play replace the website prices */
+      /* the prices of Google Play replace the website prices; without products in Play Console nothing is shown */
       s.getDetails([sku(app,'m'),sku(app,'y')]).then(function(d){
+        if(!d||!d.length)throw new Error('no products');
+        window.__dbpPlayBilling=true;
+        document.documentElement.classList.add('dbp-play-billing');
+        (document.head||document.documentElement).appendChild(css);
         var E=window.DBPRO_EDITION&&window.DBPRO_EDITION.info;
         (d||[]).forEach(function(it){var p=it&&it.price;if(!p)return;if(E){if(it.itemId===sku(app,'m'))E.price=money(p);if(it.itemId===sku(app,'y'))E.year=money(p)}});
         var old=document.querySelector('#trialGate .dbp-ed-ap');if(old)old.remove();
-      },function(){}).then(function(){
+        return true;
+      }).then(function(){
         window.DBPRO_PLAY_BUY=buy;
         try{var ED=window.DBPRO_EDITION;if(ED){ED.buy=function(p){return buy(p)};ED.__store=true}}catch(e){}
         note();
-      });
+      },function(){/* no products yet: the store app stays as before */});
       /* restore and renew: the purchases on this phone go to the server on every start */
       var go=function(){s.listPurchases().then(function(list){list=(list||[]).filter(function(p){return p&&p.purchaseToken&&/_(monthly|yearly)$/.test(p.itemId)});if(list.length)verify(list)},function(){})};
       setTimeout(go,3000);
