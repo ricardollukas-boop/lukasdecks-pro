@@ -1,0 +1,19 @@
+{
+  "name": "DB Crew Hours — Crew Time Tracking",
+  "short_name": "DB Crew Hours",
+  "description": "Crew hours for deck builders: log hours for your crew, let leaders log their own crews, see who was absent, weekly totals and pay reports.",
+  "id": "/crewhours/",
+  "start_url": "/?app=crew&store=play&source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7C3AED",
+  "theme_color": "#7C3AED",
+  "lang": "en-US",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {"src": "/crewhours/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/crewhours/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/crewhours/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
