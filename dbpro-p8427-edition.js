@@ -1,4 +1,4 @@
-/* DB Pro P84.27.49 — one code, five apps.
+/* DB Pro P84.27.64 — one code, five apps. (P84.27.64: buying goes through Google Play Billing when the Play app offers it)
    ?app=stairs | deck | estimate | crew opens the app as DB Stairs, DB Deck Designer, DB Estimate & Invoice
    or DB Crew Hours (kept on this phone); ?app=full goes back to the full DB Pro.
    In a separate app: its own name, its function first, the other functions shown with a lock that opens the
@@ -31,7 +31,7 @@ var EDS={
 var ed=null;try{ed=localStorage.getItem(KEY)}catch(e){}
 var E=ed&&EDS[ed]?EDS[ed]:null;
 var access={full:false,products:[],checked:false};
-window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer,buy:function(p){return buy(p)}};
+window.DBPRO_EDITION={id:E?ed:'full',info:E,access:access,unlocked:function(){return !E||access.full},isAllowed:allowed,offer:offer,buy:function(p){return buy(p)},refresh:function(){check()}};
 if(E){var early=function(){var tt=$('trialTitle');if(tt){tt.textContent=E.name;lockTitle()}trial15()};early();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',early)}
 if(!E)return;
 document.documentElement.setAttribute('data-dbp-edition',ed);
@@ -68,6 +68,8 @@ function offer(k){
   T('Everything connected: the drawing becomes the estimate, the estimate becomes the invoice','Tudo ligado: o desenho vira orçamento e o orçamento vira fatura','Todo conectado: el dibujo se vuelve presupuesto y el presupuesto, factura')];
  var self=k==='__self';
  o.innerHTML='<div class="sh"><div class="k">'+esc(self?E.name:'DB Pro')+'</div><h2>'+esc(self?T('Keep using '+E.name,'Continue usando o '+E.name,'Sigue usando '+E.name):what?T(what+' is in the full DB Pro',what+' está no DB Pro completo',what+' está en DB Pro completo'):T('Get the full DB Pro','Tenha o DB Pro completo','Obtén DB Pro completo'))+'</h2>'+(self?'<p>'+esc(T('Pay for this app only, or get everything with the full DB Pro.','Pague só este app, ou tenha tudo com o DB Pro completo.','Paga solo esta app, o ten todo con DB Pro completo.'))+'</p>'+appBlock()+'<div class="k" style="margin:4px 0 8px">'+esc(T('Or the full DB Pro','Ou o DB Pro completo','O DB Pro completo'))+'</div>':'')+'<p>'+esc(T('Same account, nothing to set up again. Everything you did in '+E.name+' stays.','A mesma conta, sem configurar nada de novo. Tudo o que você fez no '+E.name+' continua.','La misma cuenta, sin configurar nada otra vez. Todo lo que hiciste en '+E.name+' se queda.'))+'</p><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="pr"><b>$14.99</b><span>'+esc(T('per month · or $99 per year','por mês · ou $99 por ano','al mes · o $99 al año'))+'</span></div><button type="button" class="ok" data-e="plans">'+esc(T('See the plans','Ver os planos','Ver los planes'))+'</button><button type="button" class="sk" data-e="close">'+esc(T('Not now','Agora não','Ahora no'))+'</button></div>';
+ /* P84.27.64: in the Google Play app only this app is sold, so the sheet shows only this app */
+ if(self&&window.DBPRO_PLAY_BUY&&!owns())o.innerHTML='<div class="sh"><div class="k">'+esc(E.name)+'</div><h2>'+esc(T('Keep using '+E.name,'Continue usando o '+E.name,'Sigue usando '+E.name))+'</h2><p>'+esc(E.pitch())+'</p>'+appBlock()+'<p style="font-size:13px;color:#64748B">'+esc(T('Billed by Google Play. Renews automatically; cancel anytime in Google Play.','Cobrado pelo Google Play. Renova automaticamente; cancele quando quiser no Google Play.','Cobrado por Google Play. Se renueva automáticamente; cancela cuando quieras en Google Play.'))+'</p><button type="button" class="sk" data-e="close">'+esc(T('Not now','Agora não','Ahora no'))+'</button></div>';
  o.addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(!b&&ev.target!==o)return;o.remove();var a=b&&b.getAttribute('data-e');if(a==='plans'){try{window.dbproOpenEarlyPlans&&window.dbproOpenEarlyPlans()}catch(e){}}else if(a==='buyM')buy('m');else if(a==='buyY')buy('y')});
  document.body.appendChild(o);
 }
@@ -75,6 +77,7 @@ function offer(k){
 /* ---------- buying this app (Stripe payment link tied to the account) ---------- */
 var poll=null;
 function buy(period){
+ if(typeof window.DBPRO_PLAY_BUY==='function')return window.DBPRO_PLAY_BUY(period);
  var url=E.links&&E.links[period];if(!url)return;
  var c=sbc(),go=function(u){try{window.open(u,'_blank','noopener,noreferrer')}catch(e){location.href=u}};
  if(!c||!c.auth){alert(T('Sign in first.','Entre na sua conta primeiro.','Inicia sesión primero.'));return}
@@ -139,10 +142,10 @@ function check(){
 /* paid for this app: the trial gate does not block it */
 function gateOffer(){
  var g=$('trialGate');if(!g||!g.getBoundingClientRect().height)return;
- var anchor=$('payMonthlyBtn');if(!anchor||!anchor.getBoundingClientRect().height)return;
+ var anchor=$('payMonthlyBtn');if(!anchor||!anchor.getBoundingClientRect().height){anchor=window.DBPRO_PLAY_BUY?$('dbpStoreNote'):null;if(anchor)anchor=anchor.nextSibling||anchor}if(!anchor)return;
  var box=g.querySelector('.dbp-ed-ap');if(owns()){if(box)box.remove();return}
  var sig=lang();if(box&&box.getAttribute('data-sig')===sig)return;if(box)box.remove();
- box=document.createElement('div');box.className='dbp-ed-ap';box.setAttribute('data-sig',sig);box.innerHTML=appBlock()+'<div style="font:700 13px Inter,system-ui,sans-serif;color:#64748B;margin:0 0 8px">'+esc(T('Or everything with the full DB Pro:','Ou tudo com o DB Pro completo:','O todo con DB Pro completo:'))+'</div>';
+ box=document.createElement('div');box.className='dbp-ed-ap';box.setAttribute('data-sig',sig);box.innerHTML=appBlock()+(window.DBPRO_PLAY_BUY?'':'<div style="font:700 13px Inter,system-ui,sans-serif;color:#64748B;margin:0 0 8px">'+esc(T('Or everything with the full DB Pro:','Ou tudo com o DB Pro completo:','O todo con DB Pro completo:'))+'</div>');
  box.addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(!b)return;ev.preventDefault();buy(b.getAttribute('data-e')==='buyY'?'y':'m')});
  anchor.parentNode.insertBefore(box,anchor);
 }

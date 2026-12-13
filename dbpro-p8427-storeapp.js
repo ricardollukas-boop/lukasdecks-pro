@@ -38,6 +38,7 @@
   (document.head||document.documentElement).appendChild(css);
   /* the end-of-trial screen: a plain sentence instead of the plans */
   function note(){
+    if(window.__dbpPlayBilling)return; /* P84.27.64: Google Play Billing writes its own sentence */
     var g=document.getElementById('trialGate');if(!g)return;
     var grid=g.querySelector('.plan-grid');if(!grid)return;
     var n=document.getElementById('dbpStoreNote');
@@ -51,7 +52,7 @@
   window.open=function(u){if(isPay(u))return null;return oOpen.apply(window,arguments)};
   document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(a&&isPay(a.href)){ev.preventDefault();ev.stopPropagation()}},true);
   try{var E=window.DBPRO_EDITION;if(E){E.buy=function(){return false}}}catch(e){}
-  function tick(){note();try{var E=window.DBPRO_EDITION;if(E&&!E.__store){E.buy=function(){return false};E.__store=true}}catch(e){}}
+  function tick(){note();try{var E=window.DBPRO_EDITION;if(E&&!E.__store&&!window.__dbpPlayBilling){E.buy=function(){return false};E.__store=true}}catch(e){}}
   var tm=null;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;tick()},200)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 })();
