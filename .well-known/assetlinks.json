@@ -46,5 +46,17 @@
         "A7:A8:6B:7C:38:F2:81:2D:62:A0:1B:3B:BB:A3:8E:BF:DC:2F:4D:4F:D1:60:A6:7E:60:E0:55:FE:4A:C5:DC:1E"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lukasdecks.deckbuilderpro",
+      "sha256_cert_fingerprints": [
+        "95:50:55:B1:A1:2F:9C:39:CC:FD:36:45:6F:C4:87:46:EA:B2:0A:2E:03:30:4D:63:EB:B6:72:3A:AD:8A:B6:F2"
+      ]
+    }
   }
 ]
