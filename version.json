@@ -1,7 +1,7 @@
 {
-  "version": "P84.27.67",
-  "build": 842767,
+  "version": "P84.27.68",
+  "build": 842768,
   "released": "2026-12-15",
-  "label": "DB Pro 1.0.0 P84.27.67",
-  "name": "P84.27.67 — link de redefinição de senha abre a tela de nova senha (não fica mais atrás da tela de login)"
+  "label": "DB Pro 1.0.0 P84.27.68",
+  "name": "P84.27.68 — o DB Pro completo não abre mais como um dos apps separados quando os dois estão no mesmo celular"
 }
