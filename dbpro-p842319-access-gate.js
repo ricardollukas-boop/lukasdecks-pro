@@ -31,7 +31,9 @@
       style(gate,'z-index','2147483647','important');
       style(document.getElementById('trialBanner'),'display','none','important');
       style(document.getElementById('subscriptionPanel'),'display','none','important');
-    }else if(state==='developer'||state==='paid'||state==='trial'||state==='public'){
+    }else if(state==='developer'||state==='paid'||state==='trial'||state==='public'||state==='recovery'){
+      // 'recovery': the reset-password link signed the user in only to choose a new
+      // password; the login gate must not cover the new-password dialog.
       style(gate,'display','none','important');
     }else if(state==='login'||state==='pending'){
       // A cached session must not dismiss an unresolved or failed access check.
